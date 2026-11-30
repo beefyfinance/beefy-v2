@@ -1,5 +1,105 @@
 [
   {
+    "id": "stakedao-eth+",
+    "name": "ETH+/WETH",
+    "type": "standard",
+    "token": "ETH+ETH-f",
+    "tokenAddress": "0xe8a5677171c87fCB65b76957f2852515B404C7b1",
+    "tokenDecimals": 18,
+    "tokenProviderId": "curve",
+    "earnContractAddress": "0xf70212Bb3474D903348CF4442B4598290736994C",
+    "earnedToken": "mooStakeDao-ETH+-ETH",
+    "earnedTokenAddress": "0xf70212Bb3474D903348CF4442B4598290736994C",
+    "oracle": "lps",
+    "oracleId": "convex-eth+",
+    "status": "active",
+    "createdAt": 1796017559,
+    "platformId": "stakedao",
+    "assets": ["ETH+", "WETH"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "risks": {
+      "complex": false,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": false,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "multi-lp",
+    "addLiquidityUrl": "https://www.curve.finance/dex/ethereum/pools/0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
+    "removeLiquidityUrl": "https://www.curve.finance/dex/ethereum/pools/0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
+    "network": "ethereum",
+    "zaps": [
+      {
+        "strategyId": "curve",
+        "poolAddress": "0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
+        "methods": [
+          {
+            "type": "fixed",
+            "target": "0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
+            "coins": [
+              "0xE72B141DF173b999AE7c1aDcbF60Cc9833Ce56a8",
+              "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "convex-eth+",
+    "name": "ETH+/WETH",
+    "type": "standard",
+    "token": "ETH+ETH-f",
+    "tokenAddress": "0xe8a5677171c87fCB65b76957f2852515B404C7b1",
+    "tokenDecimals": 18,
+    "tokenProviderId": "curve",
+    "earnContractAddress": "0x8cFE2f46052efE1a0784b0a28C802474C1dfd9D0",
+    "earnedToken": "mooConvexETH+",
+    "earnedTokenAddress": "0x8cFE2f46052efE1a0784b0a28C802474C1dfd9D0",
+    "oracle": "lps",
+    "oracleId": "convex-eth+",
+    "status": "active",
+    "createdAt": 1703151273,
+    "updatedAt": 1796017558,
+    "platformId": "convex",
+    "assets": ["ETH+", "WETH"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "risks": {
+      "updatedAt": 1765557014,
+      "complex": false,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": false,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "multi-lp",
+    "addLiquidityUrl": "https://www.curve.finance/dex/ethereum/pools/0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
+    "removeLiquidityUrl": "https://curve.finance/dex/ethereum/pools/0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
+    "network": "ethereum",
+    "zaps": [
+      {
+        "strategyId": "curve",
+        "poolAddress": "0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
+        "methods": [
+          {
+            "type": "fixed",
+            "target": "0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
+            "coins": [
+              "0xE72B141DF173b999AE7c1aDcbF60Cc9833Ce56a8",
+              "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "aero-cow-ethereum-bifi-weth-vault",
     "name": "BIFI-WETH",
     "type": "standard",
@@ -9635,59 +9735,6 @@
         ],
         "bptIndex": 0,
         "hasNestedPool": true
-      }
-    ]
-  },
-  {
-    "id": "convex-eth+",
-    "name": "ETH+/WETH",
-    "type": "standard",
-    "token": "ETH+ETH-f",
-    "tokenAddress": "0xe8a5677171c87fCB65b76957f2852515B404C7b1",
-    "tokenDecimals": 18,
-    "tokenProviderId": "curve",
-    "earnContractAddress": "0x8cFE2f46052efE1a0784b0a28C802474C1dfd9D0",
-    "earnedToken": "mooConvexETH+",
-    "earnedTokenAddress": "0x8cFE2f46052efE1a0784b0a28C802474C1dfd9D0",
-    "oracle": "lps",
-    "oracleId": "convex-eth+",
-    "status": "eol",
-    "createdAt": 1703151273,
-    "retireReason": "rewards",
-    "retiredAt": 1773048290,
-    "platformId": "convex",
-    "assets": ["ETH+", "WETH"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
-    "risks": {
-      "updatedAt": 1765557014,
-      "complex": false,
-      "curated": false,
-      "notAudited": false,
-      "notBattleTested": false,
-      "notCorrelated": false,
-      "notTimelocked": false,
-      "notVerified": false,
-      "synthAsset": false
-    },
-    "strategyTypeId": "multi-lp",
-    "buyTokenUrl": "https://curve.finance/#/ethereum/pools/factory-crypto-256/swap",
-    "addLiquidityUrl": "https://curve.finance/#/ethereum/pools/factory-crypto-256/deposit",
-    "removeLiquidityUrl": "https://curve.finance/#/ethereum/pools/factory-crypto-256/withdraw",
-    "network": "ethereum",
-    "zaps": [
-      {
-        "strategyId": "curve",
-        "poolAddress": "0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
-        "methods": [
-          {
-            "type": "fixed",
-            "target": "0x7fb53345f1B21aB5d9510ADB38F7d3590BE6364b",
-            "coins": [
-              "0xE72B141DF173b999AE7c1aDcbF60Cc9833Ce56a8",
-              "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
-            ]
-          }
-        ]
       }
     ]
   },
