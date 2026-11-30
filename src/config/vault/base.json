@@ -1,5 +1,54 @@
 [
   {
+    "id": "stakedao-base-lcap-eusd",
+    "name": "LCAP/eUSD",
+    "type": "standard",
+    "token": "LCAPeUSD",
+    "tokenAddress": "0xba0C274085A078D19C46F2D902698A841cBFb289",
+    "tokenDecimals": 18,
+    "tokenProviderId": "curve",
+    "earnContractAddress": "0xa8DA674e75D0B78f720818312F33633811083431",
+    "earnedToken": "mooStakeDao-LCAP-eUSD",
+    "earnedTokenAddress": "0xa8DA674e75D0B78f720818312F33633811083431",
+    "oracle": "lps",
+    "oracleId": "curve-base-lcap-eusd",
+    "status": "active",
+    "createdAt": 1796017557,
+    "platformId": "stakedao",
+    "assets": ["LCAP", "eUSD"],
+    "migrationIds": ["l2-convex", "l2-curve"],
+    "risks": {
+      "complex": false,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": false,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "multi-lp",
+    "addLiquidityUrl": "https://www.curve.finance/dex/base/pools/0xba0C274085A078D19C46F2D902698A841cBFb289",
+    "removeLiquidityUrl": "https://www.curve.finance/dex/base/pools/0xba0C274085A078D19C46F2D902698A841cBFb289",
+    "network": "base",
+    "zaps": [
+      {
+        "strategyId": "curve",
+        "poolAddress": "0xba0C274085A078D19C46F2D902698A841cBFb289",
+        "methods": [
+          {
+            "type": "fixed-deposit-uint256",
+            "target": "0xba0C274085A078D19C46F2D902698A841cBFb289",
+            "coins": [
+              "0x4dA9A0f397dB1397902070f93a4D6ddBC0E0E6e8",
+              "0xCfA3Ef56d303AE4fAabA0592388F19d7C3399FB4"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "aero-cow-base-usdc-antc-vault",
     "name": "ANTc-USDC",
     "type": "standard",
