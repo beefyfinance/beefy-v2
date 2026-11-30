@@ -996,8 +996,8 @@ export async function saveCurveZap(
       found = true;
       return sortVaultKeys({
         ...vault,
-        addLiquidityUrl: `https://www.curve.finance/dex/${chainIdToCurveChainId(chainId)}/pools/${pool.id}/deposit`,
-        removeLiquidityUrl: `https://www.curve.finance/dex/${chainIdToCurveChainId(chainId)}/pools/${pool.id}/withdraw`,
+        addLiquidityUrl: `https://www.curve.finance/dex/${chainIdToCurveChainId(chainId)}/pools/${pool.address}`,
+        removeLiquidityUrl: `https://www.curve.finance/dex/${chainIdToCurveChainId(chainId)}/pools/${pool.address}`,
         zaps: [zap],
       });
     }
