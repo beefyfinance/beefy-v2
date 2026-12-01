@@ -1,5 +1,42 @@
 [
   {
+    "id": "morpho-v2-base-re7-venice-ecosystem-usdc",
+    "name": "USDC (Re7, Venice Ecosystem V2)",
+    "type": "standard",
+    "token": "USDC",
+    "tokenAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "tokenDecimals": 6,
+    "earnContractAddress": "0xbFFF0B9Db6BeC840512496836F7Ee0f50B62187c",
+    "earnedToken": "mooMorphoV2BaseRe7VeniceEcosystemUSDC",
+    "earnedTokenAddress": "0xbFFF0B9Db6BeC840512496836F7Ee0f50B62187c",
+    "oracle": "tokens",
+    "oracleId": "USDC",
+    "status": "active",
+    "createdAt": 1796137886,
+    "platformId": "morpho",
+    "curatorId": "re7",
+    "assets": ["USDC"],
+    "migrationIds": ["morpho"],
+    "risks": {
+      "complex": false,
+      "curated": true,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": false,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "single",
+    "underlyingPlatformUrl": "https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc",
+    "network": "base",
+    "zaps": [
+      {
+        "strategyId": "single"
+      }
+    ]
+  },
+  {
     "id": "stakedao-base-lcap-eusd",
     "name": "LCAP/eUSD",
     "type": "standard",
