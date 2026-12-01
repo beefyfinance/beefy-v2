@@ -14,7 +14,7 @@
     "status": "active",
     "createdAt": 1796137886,
     "platformId": "morpho",
-    "curatorId": "re7",
+    "curatorId": "re7-labs",
     "assets": ["USDC"],
     "migrationIds": ["morpho"],
     "risks": {
