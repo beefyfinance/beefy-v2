@@ -1,7 +1,7 @@
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { transactSetWithBoost } from '../../../../../data/actions/transact.ts';
+import { transactSetUnstake } from '../../../../../data/actions/transact.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import {
   selectTransactIsLocked,
@@ -29,7 +29,7 @@ const UnstakeBoostNotice = memo(function UnstakeBoostNotice({
   const locked = useAppSelector(selectTransactIsLocked);
 
   const handleToggle = useCallback(() => {
-    dispatch(transactSetWithBoost(!checked));
+    dispatch(transactSetUnstake(!checked));
   }, [dispatch, checked]);
 
   return (

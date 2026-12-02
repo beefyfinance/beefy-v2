@@ -159,7 +159,7 @@ const transactSlice = createSlice({
               sliceState.selections.bySelectionId[selectionId]?.tokens[0]?.chainId;
           }
         }
-        // a withdraw's available balance comes from the other share source now: a kept MAX would withdraw all of it
+        // a withdraw's available balance changed (transactSetUnstake restores a MAX)
         if (!keepsToken || sliceState.mode === TransactMode.Withdraw) {
           clearInputs(sliceState);
         }

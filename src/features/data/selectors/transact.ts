@@ -261,13 +261,7 @@ export const selectTransactDepositInputAmountExceedsBalance = (state: BeefyState
 };
 
 export const selectTransactWithdrawInputAmountExceedsBalance = (state: BeefyState) => {
-  const isVaultSourceWithdraw = selectTransactIsActiveSelectionVaultSourceWithdraw(state);
-  // Vault-source withdraw (cross-chain or same-chain v2v) dispatches in share-math.
-  // Composer-path withdraws still dispatch in deposit-token math.
-  const userBalance =
-    isVaultSourceWithdraw ?
-      selectTransactWithdrawAvailableInShareToken(state)
-    : selectTransactWithdrawAvailableWithToken(state).amount;
+  const userBalance = selectTransactWithdrawAvailableAsInput(state);
   const value = selectTransactInputIndexAmount(state, 0);
 
   return value.gt(userBalance);
@@ -628,14 +622,15 @@ export const selectTransactIsLocked = (state: BeefyState) =>
   selectStepperStepContent(state) === StepContent.SuccessTx ||
   selectTransactSuccessClosed(state);
 
-// what a withdraw can spend: the boost's staked shares when unstaking, else the wallet's
-export const selectTransactWithdrawAvailableInShareToken = (state: BeefyState): BigNumber => {
-  const vaultId = selectTransactVaultId(state);
-  const boostId = selectTransactBoostInEffect(state) ? selectTransactLiveBoostId(state) : undefined;
-  return boostId ?
-      selectBoostUserBalanceInToken(state, boostId)
-    : selectUserVaultBalanceInShareToken(state, vaultId);
-};
+// what a withdraw can spend: the wallet's shares, plus the boost's staked shares when unstaking
+export const selectTransactWithdrawAvailableInShareToken = createSelector(
+  (state: BeefyState) => selectUserVaultBalanceInShareToken(state, selectTransactVaultId(state)),
+  (state: BeefyState) => {
+    const boostId = selectTransactBoostInEffect(state) && selectTransactLiveBoostId(state);
+    return boostId ? selectBoostUserBalanceInToken(state, boostId) : undefined;
+  },
+  (inWallet, staked): BigNumber => (staked ? inWallet.plus(staked) : inWallet)
+);
 
 export const selectTransactWithdrawAvailableWithToken = createSelector(
   selectTransactWithdrawAvailableInShareToken,
@@ -645,6 +640,12 @@ export const selectTransactWithdrawAvailableWithToken = createSelector(
     amount: shareToken ? mooAmountToOracleAmount(shareToken, depositToken, ppfs, shares) : shares,
   })
 );
+
+// vault-source withdraws take exact shares (no round-trip wei loss), the rest take deposit tokens
+export const selectTransactWithdrawAvailableAsInput = (state: BeefyState): BigNumber =>
+  selectTransactIsActiveSelectionVaultSourceWithdraw(state) ?
+    selectTransactWithdrawAvailableInShareToken(state)
+  : selectTransactWithdrawAvailableWithToken(state).amount;
 
 /** the selection's options for the current checkbox state: the boosted counterparts, or the plain ones */
 export const selectTransactOptionsForSelectionId = createSelector(

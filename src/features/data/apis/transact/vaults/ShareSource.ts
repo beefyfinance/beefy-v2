@@ -54,3 +54,20 @@ export class BoostShareSource implements ShareSource {
     return new BigNumber(balance.toString(10));
   }
 }
+
+/** shares spread over several sources, e.g. part staked and part in the wallet */
+export class CombinedShareSource implements ShareSource {
+  constructor(private readonly sources: ShareSource[]) {}
+
+  sharesWeiFromState(state: BeefyState, userAddress?: string): BigNumber {
+    return BigNumber.sum(
+      ...this.sources.map(source => source.sharesWeiFromState(state, userAddress))
+    );
+  }
+
+  async fetchSharesWei(userAddress: string): Promise<BigNumber> {
+    return BigNumber.sum(
+      ...(await Promise.all(this.sources.map(source => source.fetchSharesWei(userAddress))))
+    );
+  }
+}
