@@ -14,6 +14,8 @@ export async function getGasPriceOptions(chain: ChainEntity) {
 const GAS_LIMIT_TIMEOUT_MS = 3_000;
 /** EIP-7825, though not every chain enforces it */
 const DEFAULT_MAX_TX_GAS = 16_777_216;
+/** matches the usual MetaMask and Rabby buffer, as MetaMask replaces its own with ours */
+const DEFAULT_GAS_LIMIT_PERCENT = 150;
 
 /** undefined = let the wallet decide */
 export async function getGasLimit(
@@ -37,6 +39,7 @@ export async function getGasLimit(
       const feePerGas = 'gasPrice' in pricing ? pricing.gasPrice : pricing.maxFeePerGas;
       return bufferGasLimit(
         estimate,
+        BigInt(chain.gasLimitPercent ?? DEFAULT_GAS_LIMIT_PERCENT),
         feePerGas,
         balance - value,
         BigInt(chain.maxTxGas ?? DEFAULT_MAX_TX_GAS)
@@ -48,14 +51,14 @@ export async function getGasLimit(
   }
 }
 
-/** 1.5x matches the usual MetaMask and Rabby buffer, as MetaMask replaces its own with ours */
 export function bufferGasLimit(
   estimate: bigint,
+  percent: bigint,
   feePerGas: bigint,
   maxFee: bigint,
   maxTxGas: bigint
 ): bigint | undefined {
-  const buffered = (estimate * 3n) / 2n;
+  const buffered = (estimate * percent) / 100n;
   const gas = buffered < maxTxGas ? buffered : maxTxGas;
   return gas >= estimate && gas * feePerGas <= maxFee ? gas : undefined;
 }

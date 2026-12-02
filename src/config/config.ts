@@ -279,6 +279,7 @@ const chainConfigInputs = {
       baseSafetyMargin: 0.2,
       priorityMinimum: '1',
     },
+    gasLimitPercent: 110, // charges the gas limit, not the gas used
   },
   optimism: {
     status: 'active',

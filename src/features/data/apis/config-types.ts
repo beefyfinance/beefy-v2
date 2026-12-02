@@ -205,6 +205,8 @@ export type ChainConfig = {
   gas: GasConfig;
   /** highest gas limit we set on a tx, defaults to 2^24 (EIP-7825) */
   maxTxGas?: number;
+  /** % of the gas estimate we set as the limit, defaults to 150 */
+  gasLimitPercent?: number;
   new?: boolean;
   brand?: {
     icon?: 'solid' | 'gradient';

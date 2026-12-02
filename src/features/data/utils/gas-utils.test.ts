@@ -23,13 +23,14 @@ function run({
   balance = 10n ** 18n,
   value = undefined as bigint | undefined,
   maxTxGas = undefined as number | undefined,
+  gasLimitPercent = undefined as number | undefined,
   pricing = { gasPrice: 10n } as GasPricing,
 } = {}) {
   client.estimateGas.mockReturnValue(estimate);
   client.getCode.mockResolvedValue(code);
   client.getBalance.mockResolvedValue(balance);
   vi.mocked(rpcClientManager.getSingleClient).mockReturnValue(client as never);
-  const chain = { id: 'base', maxTxGas } as ChainEntity;
+  const chain = { id: 'base', maxTxGas, gasLimitPercent } as ChainEntity;
   return getGasLimit(chain, ROUTER, DATA, { account: WALLET, value, ...pricing });
 }
 
@@ -48,7 +49,7 @@ describe('bufferGasLimit', () => {
     ['leaves the unaffordable', 1_000_000n, 2n, 2_999_999n, CAP, undefined],
     ['leaves a negative spendable balance', 1_000_000n, 2n, -1n, CAP, undefined],
   ])('%s', (_, estimate, fee, max, cap, expected) => {
-    expect(bufferGasLimit(estimate, fee, max, cap)).toBe(expected);
+    expect(bufferGasLimit(estimate, 150n, fee, max, cap)).toBe(expected);
   });
 });
 
@@ -85,6 +86,10 @@ describe('getGasLimit', () => {
   it('uses the chain cap, or the default', async () => {
     expect(await run({ maxTxGas: 1_200_000 })).toBe(1_200_000n);
     expect(await run({ estimate: Promise.resolve(12_000_000n) })).toBe(CAP);
+  });
+
+  it('uses the chain buffer', async () => {
+    expect(await run({ gasLimitPercent: 110 })).toBe(1_100_000n);
   });
 
   it('leaves contract accounts and reverts to the wallet', async () => {
