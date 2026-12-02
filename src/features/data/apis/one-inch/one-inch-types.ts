@@ -32,6 +32,8 @@ export type QuoteRequest = {
   connectorTokens?: string;
   /** excluded supported liquidity sources */
   excludedProtocols?: string;
+  /** exclude all PMM liquidity sources */
+  excludePMMs?: boolean;
 };
 
 export type TokenInfo = {
@@ -104,6 +106,7 @@ export type SwapRequest = Pick<
   | 'includeGas'
   | 'connectorTokens'
   | 'excludedProtocols'
+  | 'excludePMMs'
 > & {
   /** The address that calls the 1inch contract */
   from: string;

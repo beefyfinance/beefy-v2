@@ -52,6 +52,7 @@ export class OneInchSwapProvider implements ISwapProvider {
       ...(config.excludedSources?.length ?
         { excludedProtocols: config.excludedSources.join(',') }
       : {}),
+      ...(request.options?.excludeRfq ? { excludePMMs: true } : {}),
     });
 
     return {
@@ -83,8 +84,8 @@ export class OneInchSwapProvider implements ISwapProvider {
       minReturn: toWeiString(minReturn, quote.toToken.decimals),
       disableEstimate: true,
       origin: fromAddress,
-      // RFQ fills come back as swap() instead of order fills, which have no min return; with excludeRfq they stay rejected
-      ...(options?.excludeRfq ? {} : { compatibility: true }),
+      // compatibility wraps order fills in swap(); with excludeRfq they must still fail to decode
+      ...(options?.excludeRfq ? { excludePMMs: true } : { compatibility: true }),
       ...(config.excludedSources?.length ?
         { excludedProtocols: config.excludedSources.join(',') }
       : {}),

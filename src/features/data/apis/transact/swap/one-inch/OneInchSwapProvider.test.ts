@@ -2,35 +2,27 @@ import { encodeFunctionData, type Hex, zeroAddress, zeroHash } from 'viem';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { OneInchAggregationRouterV6Abi } from '../../../../../../config/abi/OneInchAggregationRouterV6Abi.ts';
 import { fromWei, toWeiString } from '../../../../../../helpers/big-number.ts';
-import type { TokenEntity } from '../../../../entities/token.ts';
 import type { BeefyState } from '../../../../store/types.ts';
 import { slipBy } from '../../helpers/amounts.ts';
+import { baseUsdc, baseWeth } from '../../helpers/same-balance.test-helper.ts';
 import type { SwapOptions } from '../ISwapProvider.ts';
 import { SwapAggregator } from '../SwapAggregator.ts';
 import { OneInchSwapProvider } from './OneInchSwapProvider.ts';
 
-const { getSwap } = vi.hoisted(() => ({ getSwap: vi.fn() }));
-vi.mock('../../../instances.ts', () => ({ getOneInchApi: async () => ({ getSwap }) }));
+const { getQuote, getSwap } = vi.hoisted(() => ({ getQuote: vi.fn(), getSwap: vi.fn() }));
+vi.mock('../../../instances.ts', () => ({ getOneInchApi: async () => ({ getQuote, getSwap }) }));
 
-const CHAIN = 'base';
 const ROUTER = '0x111111125421ca6dc452d289314280a0f8842a65';
 const SLIPPAGE = 0.01;
 
-function erc20(address: string, decimals: number): TokenEntity {
-  return { type: 'erc20', id: address, chainId: CHAIN, address, decimals } as TokenEntity;
-}
-
-const fromToken = erc20('0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', 6);
-const toToken = erc20('0xBAa5CC21fd487B8Fcc2F632f3F4E8D37262a0842', 18);
-
 const state = {
   entities: {
-    chains: { byId: { [CHAIN]: { id: CHAIN } } },
+    chains: { byId: { base: { id: 'base' } } },
     zaps: {
       aggregators: {
-        byChainId: { [CHAIN]: { byType: { 'one-inch': 'one-inch-base' } } },
+        byChainId: { base: { byType: { 'one-inch': 'one-inch-base' } } },
         byId: {
-          'one-inch-base': { type: 'one-inch', chainId: CHAIN, excludedSources: ['SOURCE_A'] },
+          'one-inch-base': { type: 'one-inch', chainId: 'base', excludedSources: ['SOURCE_A'] },
         },
       },
     },
@@ -39,24 +31,18 @@ const state = {
 
 const quote = {
   providerId: 'one-inch',
-  fromToken,
-  fromAmount: fromWei('50000000', fromToken.decimals),
-  toToken,
-  toAmount: fromWei('32044959581342224384', toToken.decimals),
+  fromToken: baseUsdc,
+  fromAmount: fromWei('50000000', baseUsdc.decimals),
+  toToken: baseWeth,
+  toAmount: fromWei('32044959581342224384', baseWeth.decimals),
   fee: { value: 0 },
 };
 const minReturn = BigInt(
-  toWeiString(slipBy(quote.toAmount, SLIPPAGE, toToken.decimals), toToken.decimals)
+  toWeiString(slipBy(quote.toAmount, SLIPPAGE, baseWeth.decimals), baseWeth.decimals)
 );
 
 /** above the requested minimum, so it can only come from the calldata */
 const calldataMin = minReturn + 1n;
-
-/** real responses, where one market maker fills the whole swap: no minimum in the calldata */
-const fillOrderData =
-  '0x9fda64bd000000000000000000000000000000000000000027a477a8dd3da582d0df162e0000000000000000000000004446adc0b8136ffc55ddb7a488ba5509ace2a5ef0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000baa5cc21fd487b8fcc2f632f3f4e8d37262a0842000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000001bcb690f5227cf8a70000000000000000000000000000000000000000000000000000000002faf0800000000000000000000000000000ebe0fa006b0ff35a9ebaa5968291a2ec6a639db688c1a36e73fad6c97cf4969b4b380ad9d7d9bebe580be7ddb003f39cf0a863f2609720d230cebf3cdf15b87ba89feeee9bd45dd7bf18ea23704aba0d36700000000000000000000000000000000000000000000000000000000002faf0802000000000000000000000000000000000000000000000000000000000000000a861f365';
-const fillContractOrderArgsData =
-  '0x56a75868f8459c37265932cfbc2f9e431439de1b44fe1b5bc52ba5ef71d4c293b3fa1e86000000000000000000000000bee3211ab312a8d065c4fef0247448e17a8da0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000514910771af9ca656af840dff83e8264ecf986ca000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb480000000000000000000000000000000000000000000000004dfe66792eb753400000000000000000000000000000000000000000000000000000000002faf08002000000000000000000000000000e96ec006b0ff3921e912f589462c3a00d1f00000000000000000000000000000000000000000000000000000000000001800000000000000000000000000000000000000000000000000000000002faf080200000d40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000041b2fcb1a4528c2655050a3007ec7f97af0b4ba1339b700dfdd32bff146c7dbcf131a39c5b92790467a4041daf52446a6bf3d972dcaaa32e4392402deb89f70c3f1c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d4000000b4000000b4000000b4000000b4000000b4000000b40000000000000000a2a5da727a880592567832910b77e8b327a7f77b000000000000000000000000000000000000000000000000000000006b0ff3920000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a861f365';
 
 function swapData(minReturnAmount: bigint): Hex {
   return encodeFunctionData({
@@ -65,8 +51,8 @@ function swapData(minReturnAmount: bigint): Hex {
     args: [
       zeroAddress,
       {
-        srcToken: fromToken.address as Hex,
-        dstToken: toToken.address as Hex,
+        srcToken: baseUsdc.address as Hex,
+        dstToken: baseWeth.address as Hex,
         srcReceiver: zeroAddress,
         dstReceiver: zeroAddress,
         amount: 50000000n,
@@ -105,10 +91,15 @@ describe('OneInchSwapProvider fetchSwap', () => {
         excludedProtocols: 'SOURCE_A',
       })
     );
+    expect(getSwap.mock.calls[0][0]).not.toHaveProperty('excludePMMs');
   });
 
-  it('omits compatibility when RFQ is excluded', async () => {
+  it('asks to exclude RFQ instead of sending compatibility', async () => {
     await fetchSwap(swapData(minReturn), { excludeRfq: true });
+    expect(getSwap.mock.calls[0][0]).toMatchObject({
+      excludePMMs: true,
+      excludedProtocols: 'SOURCE_A',
+    });
     expect(getSwap.mock.calls[0][0]).not.toHaveProperty('compatibility');
   });
 
@@ -132,7 +123,7 @@ describe('OneInchSwapProvider fetchSwap', () => {
     ],
   ])('reads the minimum from %s calldata', async (_, data) => {
     const swap = await fetchSwap(data);
-    expect(toWeiString(swap.toAmountMin, toToken.decimals)).toBe(calldataMin.toString());
+    expect(toWeiString(swap.toAmountMin, baseWeth.decimals)).toBe(calldataMin.toString());
   });
 
   it('rejects a minimum below the requested one', async () => {
@@ -140,9 +131,30 @@ describe('OneInchSwapProvider fetchSwap', () => {
   });
 
   it.each([
-    ['fillOrder', fillOrderData],
-    ['fillContractOrderArgs', fillContractOrderArgsData],
+    ['fillOrder', '0x9fda64bd'],
+    ['fillContractOrderArgs', '0x56a75868'],
   ])('rejects %s calldata', async (_, data) => {
     await expect(fetchSwap(data)).rejects.toThrow('not found on ABI');
+  });
+});
+
+describe('OneInchSwapProvider fetchQuote', () => {
+  it('asks to exclude RFQ only when the option is set', async () => {
+    getQuote.mockReset();
+    getQuote.mockResolvedValue({ dstAmount: '1', extra: { fee: { value: 0 } } });
+    const provider = new OneInchSwapProvider();
+    vi.spyOn(provider, 'getSupportedChains').mockResolvedValue(['base']);
+    vi.spyOn(provider, 'getSupportedTokens').mockResolvedValue([baseUsdc, baseWeth]);
+    const aggregator = new SwapAggregator([provider]);
+    const request = { fromToken: baseUsdc, fromAmount: quote.fromAmount, toToken: baseWeth };
+
+    await aggregator.withOptions({ excludeRfq: true }).fetchQuotes(request, state);
+    await aggregator.fetchQuotes(request, state);
+
+    expect(getQuote.mock.calls[0][0]).toMatchObject({
+      excludePMMs: true,
+      excludedProtocols: 'SOURCE_A',
+    });
+    expect(getQuote.mock.calls[1][0]).not.toHaveProperty('excludePMMs');
   });
 });
