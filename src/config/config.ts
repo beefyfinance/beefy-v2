@@ -578,7 +578,7 @@ const chainConfigInputs = {
     },
   },
   lisk: {
-    status: 'eol',
+    status: 'disabled',
     retiredAt: 1782156394,
     name: 'Lisk',
     chainId: 1135,
