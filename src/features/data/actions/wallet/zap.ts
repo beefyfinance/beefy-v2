@@ -1,4 +1,4 @@
-import type { Address } from 'viem';
+import { encodeFunctionData, type Address } from 'viem';
 import { uniqBy } from 'lodash-es';
 import { BeefyZapRouterAbi } from '../../../../config/abi/BeefyZapRouterAbi.ts';
 import { ZERO_ADDRESS } from '../../../../helpers/addresses.ts';
@@ -16,7 +16,7 @@ import { selectVaultById } from '../../selectors/vaults.ts';
 import { selectWalletAddress } from '../../selectors/wallet.ts';
 import { selectZapByChainId } from '../../selectors/zap.ts';
 import type { BeefyState } from '../../store/types.ts';
-import { getGasPriceOptions } from '../../utils/gas-utils.ts';
+import { getGasLimit, getGasPriceOptions } from '../../utils/gas-utils.ts';
 import {
   captureWalletErrors,
   selectVaultTokensToRefresh,
@@ -106,13 +106,23 @@ export const zapExecuteOrder = (
       chain: publicClient.chain,
       value: nativeInput ? nativeInput.amount : undefined,
     };
+    const gas = await getGasLimit(
+      chain,
+      zap.router as Address,
+      encodeFunctionData({
+        abi: BeefyZapRouterAbi,
+        functionName: 'executeOrder',
+        args: [castedOrder, castedSteps],
+      }),
+      options
+    );
 
     console.debug('executeOrder', { order: castedOrder, steps: castedSteps, options });
     sendTransaction({
       dispatch,
       chainId: vault.chainId,
       walletClient,
-      builder: () => contract.write.executeOrder([castedOrder, castedSteps], options),
+      builder: () => contract.write.executeOrder([castedOrder, castedSteps], { ...options, gas }),
       additionalData: {
         type: 'zap',
         amount: BIG_ZERO,

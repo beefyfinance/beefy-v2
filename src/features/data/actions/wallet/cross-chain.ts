@@ -1,4 +1,4 @@
-import type { Address, Hash, PublicClient } from 'viem';
+import { encodeFunctionData, type Address, type Hash, type PublicClient } from 'viem';
 import { waitForTransactionReceipt } from 'viem/actions';
 import BigNumber from 'bignumber.js';
 import { groupBy, uniqBy } from 'lodash-es';
@@ -30,7 +30,7 @@ import { selectVaultById } from '../../selectors/vaults.ts';
 import { selectCurrentChainId, selectWalletAddress } from '../../selectors/wallet.ts';
 import { selectZapByChainId } from '../../selectors/zap.ts';
 import type { BeefyState, BeefyThunk } from '../../store/types.ts';
-import { getGasPriceOptions } from '../../utils/gas-utils.ts';
+import { getGasLimit, getGasPriceOptions } from '../../utils/gas-utils.ts';
 import type {
   CrossChainOpStatus,
   CrossChainRecoveryParams,
@@ -205,6 +205,16 @@ export const crossChainZapExecuteOrder = (
       chain: publicClient.chain,
       value: nativeInput ? nativeInput.amount : undefined,
     };
+    const gas = await getGasLimit(
+      chain,
+      zap.router as Address,
+      encodeFunctionData({
+        abi: BeefyZapRouterAbi,
+        functionName: 'executeOrder',
+        args: [castedOrder, castedSteps],
+      }),
+      options
+    );
 
     // Dispatch cross-chain op tracking before wallet prompt
     const now = Date.now();
@@ -232,7 +242,7 @@ export const crossChainZapExecuteOrder = (
       dispatch,
       chainId: sourceChainId,
       walletClient,
-      builder: () => contract.write.executeOrder([castedOrder, castedSteps], options),
+      builder: () => contract.write.executeOrder([castedOrder, castedSteps], { ...options, gas }),
       additionalData: {
         type: 'zap',
         amount: BIG_ZERO,
@@ -349,6 +359,16 @@ export const crossChainRecoveryExecuteOrder = (
       chain: publicClient.chain,
       value: nativeInput ? nativeInput.amount : undefined,
     };
+    const gas = await getGasLimit(
+      chain,
+      zap.router as Address,
+      encodeFunctionData({
+        abi: BeefyZapRouterAbi,
+        functionName: 'executeOrder',
+        args: [castedOrder, castedSteps],
+      }),
+      options
+    );
 
     dispatch(crossChainOpStatusUpdate({ id: opId, status: 'dest-pending' }));
 
@@ -361,7 +381,7 @@ export const crossChainRecoveryExecuteOrder = (
       dispatch,
       chainId: destChainId,
       walletClient,
-      builder: () => contract.write.executeOrder([castedOrder, castedSteps], options),
+      builder: () => contract.write.executeOrder([castedOrder, castedSteps], { ...options, gas }),
       additionalData: {
         type: 'zap',
         amount: BIG_ZERO,

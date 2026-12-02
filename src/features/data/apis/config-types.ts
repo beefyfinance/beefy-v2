@@ -203,6 +203,8 @@ export type ChainConfig = {
     balanceSharedWithWrapped?: boolean;
   };
   gas: GasConfig;
+  /** highest gas limit we set on a tx, defaults to 2^24 (EIP-7825) */
+  maxTxGas?: number;
   new?: boolean;
   brand?: {
     icon?: 'solid' | 'gradient';

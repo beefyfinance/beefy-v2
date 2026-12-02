@@ -251,6 +251,7 @@ const chainConfigInputs = {
       baseSafetyMargin: 0.2,
       priorityMinimum: '1',
     },
+    maxTxGas: 2_700_000, // 90% of a small block
   },
   monad: {
     status: 'active',

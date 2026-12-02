@@ -1,8 +1,61 @@
+import type { Address, Hex } from 'viem';
 import type { ChainEntity } from '../entities/chain.ts';
+import type { GasPricing } from '../apis/gas-prices/gas-prices.ts';
 import { getGasPricer } from '../apis/instances.ts';
+import { rpcClientManager } from '../apis/rpc-contract/rpc-manager.ts';
+import { withTimeoutSignal } from './async-utils.ts';
 
 export async function getGasPriceOptions(chain: ChainEntity) {
   const api = await getGasPricer(chain);
   const result = await api.getGasPrice();
   return result;
+}
+
+const GAS_LIMIT_TIMEOUT_MS = 3_000;
+/** EIP-7825, though not every chain enforces it */
+const DEFAULT_MAX_TX_GAS = 16_777_216;
+
+/** undefined = let the wallet decide */
+export async function getGasLimit(
+  chain: ChainEntity,
+  to: Address,
+  data: Hex,
+  { account, value = 0n, ...pricing }: GasPricing & { account: Address; value?: bigint }
+): Promise<bigint | undefined> {
+  const client = rpcClientManager.getSingleClient(chain.id);
+  try {
+    return await withTimeoutSignal(GAS_LIMIT_TIMEOUT_MS, async () => {
+      const [estimate, code, balance] = await Promise.all([
+        client.estimateGas({ account, to, data, value }), // no fee, else the balance caps it
+        client.getCode({ address: account }),
+        client.getBalance({ address: account }),
+      ]);
+      // contract accounts don't set the gas of the outer tx (0xef0100 = 7702 EOA, which does)
+      if (code && !code.startsWith('0xef0100')) {
+        return undefined;
+      }
+      const feePerGas = 'gasPrice' in pricing ? pricing.gasPrice : pricing.maxFeePerGas;
+      return bufferGasLimit(
+        estimate,
+        feePerGas,
+        balance - value,
+        BigInt(chain.maxTxGas ?? DEFAULT_MAX_TX_GAS)
+      );
+    });
+  } catch (error) {
+    console.warn('getGasLimit', error);
+    return undefined;
+  }
+}
+
+/** 1.5x matches the usual MetaMask and Rabby buffer, as MetaMask replaces its own with ours */
+export function bufferGasLimit(
+  estimate: bigint,
+  feePerGas: bigint,
+  maxFee: bigint,
+  maxTxGas: bigint
+): bigint | undefined {
+  const buffered = (estimate * 3n) / 2n;
+  const gas = buffered < maxTxGas ? buffered : maxTxGas;
+  return gas >= estimate && gas * feePerGas <= maxFee ? gas : undefined;
 }
