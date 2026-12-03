@@ -11,7 +11,6 @@ export type SwapOptions = {
 };
 
 export type QuoteOptions = Pick<SwapOptions, 'excludeRfq'>;
-export type SwapBuildOptions = Pick<SwapOptions, 'deadlineSeconds'>;
 
 export type QuoteRequest = {
   fromToken: TokenEntity;
@@ -35,7 +34,7 @@ export type SwapRequest<T = unknown> = {
   quote: QuoteResponse<T>;
   fromAddress: string;
   slippage: number;
-  options?: SwapBuildOptions;
+  options?: SwapOptions;
 };
 
 export type SwapTx = {
