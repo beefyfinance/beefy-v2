@@ -25,6 +25,7 @@ import {
   selectTokenByAddress,
 } from '../../../../features/data/selectors/tokens.ts';
 import {
+  selectCrossChainRecoveryQuoteIsStale,
   selectCrossChainRecoveryQuoteOpId,
   selectCrossChainRecoveryQuoteStatus,
   selectTransactExecuting,
@@ -52,6 +53,7 @@ export const RecoveryContent = memo(function RecoveryContent() {
   const isTxInProgress = useAppSelector(selectIsStepperStepping);
   const recoveryQuoteStatus = useAppSelector(selectCrossChainRecoveryQuoteStatus);
   const recoveryQuoteOpId = useAppSelector(selectCrossChainRecoveryQuoteOpId);
+  const recoveryQuoteIsStale = useAppSelector(selectCrossChainRecoveryQuoteIsStale);
   const isExecuting = useAppSelector(selectTransactExecuting);
   const walletActionsState = useAppSelector(state => state.user.walletActions);
   const hasError = isWalletActionError(walletActionsState);
@@ -117,7 +119,10 @@ export const RecoveryContent = memo(function RecoveryContent() {
     (destNativeBalance.isZero() || refundLeavesNoGas);
 
   const hasValidQuote =
-    opId != null && recoveryQuoteOpId === opId && recoveryQuoteStatus === TransactStatus.Fulfilled;
+    opId != null &&
+    recoveryQuoteOpId === opId &&
+    recoveryQuoteStatus === TransactStatus.Fulfilled &&
+    !recoveryQuoteIsStale;
   const needsNewQuote = !isExecuting && !hasValidQuote;
 
   const titleKey =

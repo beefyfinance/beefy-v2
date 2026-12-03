@@ -15,7 +15,7 @@ import type { BoostPromoEntity } from '../../entities/promo.ts';
 import { isTokenErc20, type TokenEntity } from '../../entities/token.ts';
 import type { VaultEntity } from '../../entities/vault.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
-import type { Step } from '../../reducers/wallet/stepper-types.ts';
+import { type Step, StepContent } from '../../reducers/wallet/stepper-types.ts';
 import { selectAllowanceByTokenAddress } from '../../selectors/allowances.ts';
 import { selectChainById } from '../../selectors/chains.ts';
 import {
@@ -51,6 +51,7 @@ import { approve } from './approval.ts';
 import {
   stepperSetBridgeStatus,
   stepperSetRecoveryExecution,
+  stepperSetStepContent,
   stepperStartWithSteps,
 } from './stepper.ts';
 
@@ -210,10 +211,10 @@ export const crossChainZapExecuteOrder = (
           ),
         onMined: () => dispatch(crossChainOpStatusUpdate({ id: opId, status: 'source-done' })),
         onError: ({ stage }) => {
-          if (stage === 'send') {
-            dispatch(crossChainOpDismiss({ id: opId }));
-          } else if (stage === 'reverted') {
+          if (stage === 'reverted') {
             dispatch(crossChainOpStatusUpdate({ id: opId, status: 'source-failed' }));
+          } else {
+            dispatch(crossChainOpDismiss({ id: opId }));
           }
         },
       },
@@ -359,9 +360,13 @@ export const crossChainRecoveryExecuteOrder = (
             })
           );
         },
-        // a failed receipt lookup leaves the op dest-pending, for retry
         onError: ({ stage }) => {
-          if (stage !== 'receipt') {
+          if (stage === 'receipt') {
+            // unknown if tx succeeded or failed: show normal error and don't offer recovery
+            dispatch(crossChainOpDismiss({ id: opId }));
+            dispatch(stepperSetRecoveryExecution(false));
+            dispatch(stepperSetStepContent({ stepContent: StepContent.ErrorTx }));
+          } else {
             markFailed();
           }
         },
