@@ -120,7 +120,7 @@ export type SwapRequest = Pick<
   referrer?: string;
   /** By default set to false */
   allowPartialFill?: boolean;
-  /** Allows to swap tokens with internal transfer fee */
+  /** Allows to swap tokens with internal transfer fee (forces use of `swap()` interface) */
   compatibility?: boolean;
   /** Enable this flag to disable onchain simulation */
   disableEstimate?: boolean;
