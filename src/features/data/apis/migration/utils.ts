@@ -14,7 +14,6 @@ import type {
   BuildUpdateOptions,
   FetchBalanceFn,
 } from './utils-types.ts';
-import { getWalletConnectionApi } from '../instances.ts';
 
 export function buildUpdate<TId extends string = string>(
   id: TId,
@@ -56,12 +55,7 @@ export function buildExecute<
     const steps: Step[] = [];
     const state = getState();
     const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
-    const walletApi = await getWalletConnectionApi();
-    const walletClient = await walletApi.getConnectedViemClient();
-    const unstakeCall = await buildUnstakeCall({
-      ...params,
-      walletClient,
-    });
+    const unstakeCall = await buildUnstakeCall(params);
 
     steps.push({
       step: 'migration',

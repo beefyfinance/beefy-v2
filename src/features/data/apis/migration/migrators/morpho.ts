@@ -1,10 +1,10 @@
 import icon from '../../../../../images/platforms/morpho.svg?url';
-import type { Abi, Address, Hash } from 'viem';
+import type { Abi, Address } from 'viem';
 import { fromWei } from '../../../../../helpers/big-number.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';
-import { fetchContract, fetchWalletContract } from '../../rpc-contract/viem-contract.ts';
-import type { BaseUserData, Migrator, MigratorUnstakeProps } from '../migration-types.ts';
+import { contractCall, fetchContract } from '../../rpc-contract/viem-contract.ts';
+import type { BaseUserData, Migrator } from '../migration-types.ts';
 import { isTokenErc20, type TokenErc20 } from '../../../entities/token.ts';
 import { buildExecute } from '../utils.ts';
 
@@ -54,14 +54,13 @@ export const migrator: Migrator<typeof id, UserData> = {
       },
     };
   },
-  execute: buildExecute(
-    id,
-    async ({ walletAddress, walletClient, data: { morphoVault, shares } }) => {
-      return async (args: MigratorUnstakeProps): Promise<Hash> => {
-        const morphoVaultContract = fetchWalletContract(morphoVault, MorphoMetaAbi, walletClient);
-        return morphoVaultContract.write.redeem([shares, walletAddress, walletAddress], args);
-      };
-    }
+  execute: buildExecute(id, async ({ walletAddress, data: { morphoVault, shares } }) =>
+    contractCall({
+      address: morphoVault,
+      abi: MorphoMetaAbi,
+      functionName: 'redeem',
+      args: [shares, walletAddress, walletAddress],
+    })
   ),
 };
 

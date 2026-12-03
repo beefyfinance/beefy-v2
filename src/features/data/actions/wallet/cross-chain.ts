@@ -1,5 +1,4 @@
-import { encodeFunctionData, type Address, type Hash, type PublicClient } from 'viem';
-import { waitForTransactionReceipt } from 'viem/actions';
+import type { Address } from 'viem';
 import BigNumber from 'bignumber.js';
 import { groupBy, uniqBy } from 'lodash-es';
 import { createAction } from '@reduxjs/toolkit';
@@ -7,17 +6,15 @@ import type { Namespace, TFunction } from 'react-i18next';
 import { BeefyZapRouterAbi } from '../../../../config/abi/BeefyZapRouterAbi.ts';
 import { ZERO_ADDRESS } from '../../../../helpers/addresses.ts';
 import { BIG_ZERO } from '../../../../helpers/big-number.ts';
-import { getTransactApi, getWalletConnectionApi } from '../../apis/instances.ts';
+import { getTransactApi } from '../../apis/instances.ts';
 import type { SerializedError } from '../../apis/transact/strategies/error-types.ts';
 import { isSerializableError } from '../../apis/transact/strategies/error.ts';
-import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
-import { fetchWalletContract } from '../../apis/rpc-contract/viem-contract.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
 import type { UserlessZapRequest, ZapOrder, ZapStep } from '../../apis/transact/zap/types.ts';
 import type { BoostPromoEntity } from '../../entities/promo.ts';
 import { isTokenErc20, type TokenEntity } from '../../entities/token.ts';
 import type { VaultEntity } from '../../entities/vault.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
-import type { GasPricing } from '../../apis/gas-prices/gas-prices.ts';
 import type { Step } from '../../reducers/wallet/stepper-types.ts';
 import { selectAllowanceByTokenAddress } from '../../selectors/allowances.ts';
 import { selectChainById } from '../../selectors/chains.ts';
@@ -30,7 +27,6 @@ import { selectVaultById } from '../../selectors/vaults.ts';
 import { selectCurrentChainId, selectWalletAddress } from '../../selectors/wallet.ts';
 import { selectZapByChainId } from '../../selectors/zap.ts';
 import type { BeefyState, BeefyThunk } from '../../store/types.ts';
-import { getGasLimit, getGasPriceOptions } from '../../utils/gas-utils.ts';
 import type {
   CrossChainOpStatus,
   CrossChainRecoveryParams,
@@ -57,42 +53,6 @@ import {
   stepperSetRecoveryExecution,
   stepperStartWithSteps,
 } from './stepper.ts';
-
-type GasPriceCache = {
-  chainId: ChainEntity['id'];
-  promise: Promise<GasPricing>;
-  timestamp: number;
-};
-
-const GAS_PRICE_TTL_MS = 30_000;
-let gasPriceCache: GasPriceCache | null = null;
-
-/** Kick off a gas price fetch that can be consumed later by crossChainZapExecuteOrder */
-export function prefetchGasPrice(chain: ChainEntity): void {
-  gasPriceCache = {
-    chainId: chain.id,
-    promise: getGasPriceOptions(chain),
-    timestamp: Date.now(),
-  };
-  // Suppress unhandled rejection if nobody consumes this
-  gasPriceCache.promise.catch(() => {});
-}
-
-async function getPrefetchedOrFreshGasPrice(chain: ChainEntity): Promise<GasPricing> {
-  const cached = gasPriceCache;
-  gasPriceCache = null; // consume once
-
-  if (cached && cached.chainId === chain.id && Date.now() - cached.timestamp < GAS_PRICE_TTL_MS) {
-    try {
-      return await cached.promise;
-    } catch (err) {
-      // Prefetch failed — fall back to fresh
-      console.warn('[cross-chain] Gas price prefetch failed, fetching fresh', err);
-    }
-  }
-
-  return getGasPriceOptions(chain);
-}
 
 export type CrossChainExecuteMetadata = {
   opId: string;
@@ -192,35 +152,14 @@ export const crossChainZapExecuteOrder = (
       })),
     }));
 
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(sourceChainId);
-    const walletClient = await walletApi.getConnectedViemClient();
-    const gasPrices = await getPrefetchedOrFreshGasPrice(chain);
     const nativeInput = castedOrder.inputs.find(input => input.token === ZERO_ADDRESS);
-
-    const contract = fetchWalletContract(zap.router, BeefyZapRouterAbi, walletClient);
-    const options = {
-      ...gasPrices,
-      account: castedOrder.user,
-      chain: publicClient.chain,
-      value: nativeInput ? nativeInput.amount : undefined,
-    };
-    const gas = await getGasLimit(
-      chain,
-      zap.router as Address,
-      encodeFunctionData({
-        abi: BeefyZapRouterAbi,
-        functionName: 'executeOrder',
-        args: [castedOrder, castedSteps],
-      }),
-      options
-    );
+    const opId = metadata.opId;
 
     // Dispatch cross-chain op tracking before wallet prompt
     const now = Date.now();
     dispatch(
       crossChainOpInitiated({
-        id: metadata.opId,
+        id: opId,
         status: 'source-pending',
         direction: metadata.direction,
         sourceChainId: metadata.sourceChainId,
@@ -238,11 +177,17 @@ export const crossChainZapExecuteOrder = (
       })
     );
 
-    const { hashPromise: transaction } = sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: sourceChainId,
-      walletClient,
-      builder: () => contract.write.executeOrder([castedOrder, castedSteps], { ...options, gas }),
+      chain,
+      account: castedOrder.user,
+      call: contractCall({
+        address: zap.router as Address,
+        abi: BeefyZapRouterAbi,
+        functionName: 'executeOrder',
+        args: [castedOrder, castedSteps],
+        value: nativeInput?.amount,
+      }),
       additionalData: {
         type: 'zap',
         amount: BIG_ZERO,
@@ -258,10 +203,21 @@ export const crossChainZapExecuteOrder = (
         clearInput: false,
         boostId,
       },
+      hooks: {
+        onSent: hash =>
+          dispatch(
+            crossChainOpStatusUpdate({ id: opId, status: 'source-pending', sourceTxHash: hash })
+          ),
+        onMined: () => dispatch(crossChainOpStatusUpdate({ id: opId, status: 'source-done' })),
+        onError: ({ stage }) => {
+          if (stage === 'send') {
+            dispatch(crossChainOpDismiss({ id: opId }));
+          } else if (stage === 'reverted') {
+            dispatch(crossChainOpStatusUpdate({ id: opId, status: 'source-failed' }));
+          }
+        },
+      },
     });
-
-    // Track cross-chain op lifecycle alongside sendTransaction
-    bindCrossChainOpTracking(dispatch, transaction, publicClient, metadata.opId);
   });
 };
 
@@ -346,42 +302,30 @@ export const crossChainRecoveryExecuteOrder = (
       })),
     }));
 
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(destChainId);
-    const walletClient = await walletApi.getConnectedViemClient();
-    const gasPrices = await getGasPriceOptions(chain);
     const nativeInput = castedOrder.inputs.find(input => input.token === ZERO_ADDRESS);
 
-    const contract = fetchWalletContract(zap.router, BeefyZapRouterAbi, walletClient);
-    const options = {
-      ...gasPrices,
-      account: castedOrder.user,
-      chain: publicClient.chain,
-      value: nativeInput ? nativeInput.amount : undefined,
-    };
-    const gas = await getGasLimit(
-      chain,
-      zap.router as Address,
-      encodeFunctionData({
-        abi: BeefyZapRouterAbi,
-        functionName: 'executeOrder',
-        args: [castedOrder, castedSteps],
-      }),
-      options
-    );
-
     dispatch(crossChainOpStatusUpdate({ id: opId, status: 'dest-pending' }));
+    const markFailed = () => {
+      dispatch(crossChainOpStatusUpdate({ id: opId, status: 'dest-failed' }));
+      dispatch(crossChainMarkRecoveryQuoteStale());
+    };
 
     const refreshTokens = uniqBy(
       [...selectVaultTokensToRefresh(state, vault), ...expectedTokens],
       'id'
     );
 
-    const { hashPromise: transaction } = sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: destChainId,
-      walletClient,
-      builder: () => contract.write.executeOrder([castedOrder, castedSteps], { ...options, gas }),
+      chain,
+      account: castedOrder.user,
+      call: contractCall({
+        address: zap.router as Address,
+        abi: BeefyZapRouterAbi,
+        functionName: 'executeOrder',
+        args: [castedOrder, castedSteps],
+        value: nativeInput?.amount,
+      }),
       additionalData: {
         type: 'zap',
         amount: BIG_ZERO,
@@ -398,80 +342,33 @@ export const crossChainRecoveryExecuteOrder = (
         clearInput: false,
         boostId,
       },
+      hooks: {
+        onMined: ({ transactionHash }) => {
+          dispatch(
+            crossChainOpStatusUpdate({
+              id: opId,
+              status: 'dest-recovered',
+              destTxHash: transactionHash,
+            })
+          );
+          dispatch(
+            fetchCCTPDstTokensReturned({
+              destChainId,
+              dstTxHash: transactionHash,
+              srcTxHash: state.ui.transact.crossChain.pendingOps[opId].sourceTxHash,
+            })
+          );
+        },
+        // a failed receipt lookup leaves the op dest-pending, for retry
+        onError: ({ stage }) => {
+          if (stage !== 'receipt') {
+            markFailed();
+          }
+        },
+      },
     });
-
-    // Track recovery outcome
-    transaction
-      .then(hash => {
-        waitForTransactionReceipt(publicClient, { hash })
-          .then(receipt => {
-            if (receipt.status === 'success') {
-              dispatch(
-                crossChainOpStatusUpdate({
-                  id: opId,
-                  status: 'dest-recovered',
-                  destTxHash: hash,
-                })
-              );
-              dispatch(
-                fetchCCTPDstTokensReturned({
-                  destChainId,
-                  dstTxHash: hash,
-                  srcTxHash: state.ui.transact.crossChain.pendingOps[opId].sourceTxHash,
-                })
-              );
-            } else {
-              dispatch(crossChainOpStatusUpdate({ id: opId, status: 'dest-failed' }));
-              dispatch(crossChainMarkRecoveryQuoteStale());
-            }
-          })
-          .catch(err => {
-            // Receipt fetch failed — leave status as dest-pending for retry
-            console.warn(`[cross-chain] Recovery receipt fetch failed for op ${opId} `, err);
-          });
-      })
-      .catch(() => {
-        dispatch(crossChainOpStatusUpdate({ id: opId, status: 'dest-failed' }));
-        dispatch(crossChainMarkRecoveryQuoteStale());
-      });
   });
 };
-
-/**
- * Track cross-chain op lifecycle: capture tx hash on submission,
- * transition to source-done on successful mining, dismiss on rejection.
- */
-function bindCrossChainOpTracking(
-  dispatch: (action: unknown) => void,
-  transactionHashPromise: Promise<Hash>,
-  client: PublicClient,
-  opId: string
-) {
-  transactionHashPromise
-    .then(hash => {
-      dispatch(
-        crossChainOpStatusUpdate({ id: opId, status: 'source-pending', sourceTxHash: hash })
-      );
-      waitForTransactionReceipt(client, { hash })
-        .then(receipt => {
-          if (receipt.status === 'success') {
-            dispatch(crossChainOpStatusUpdate({ id: opId, status: 'source-done' }));
-          } else {
-            dispatch(crossChainOpStatusUpdate({ id: opId, status: 'source-failed' }));
-          }
-        })
-        .catch(err => {
-          console.warn(
-            `[cross-chain] Receipt fetch failed for op ${opId}, status may be stale`,
-            err
-          );
-        });
-    })
-    .catch(err => {
-      console.warn(`[cross-chain] Transaction rejected/failed for op ${opId}`, err);
-      dispatch(crossChainOpDismiss({ id: opId }));
-    });
-}
 
 /** Source-chain tokens whose balances should be refreshed after the source tx is mined.
  * Dest-chain token refresh is handled separately by cross-chain operation polling. */

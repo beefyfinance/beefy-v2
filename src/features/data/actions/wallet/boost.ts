@@ -3,9 +3,7 @@ import BigNumber from 'bignumber.js';
 import type { TFunction } from 'react-i18next';
 import { BoostAbi } from '../../../../config/abi/BoostAbi.ts';
 import { BIG_ZERO, bigNumberToBigInt } from '../../../../helpers/big-number.ts';
-import { getWalletConnectionApi } from '../../apis/instances.ts';
-import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
-import { fetchWalletContract } from '../../apis/rpc-contract/viem-contract.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
 import type { BoostPromoEntity } from '../../entities/promo.ts';
 import type { Step } from '../../reducers/wallet/stepper-types.ts';
 import { selectBoostUserBalanceInToken } from '../../selectors/balance.ts';
@@ -15,7 +13,6 @@ import { selectErc20TokenByAddress, selectTokenByAddress } from '../../selectors
 import { selectVaultByIdWithReceipt } from '../../selectors/vaults.ts';
 import { selectIsApprovalNeededForBoostStaking } from '../../selectors/wallet-actions.ts';
 import { selectWalletAddress } from '../../selectors/wallet.ts';
-import { getGasPriceOptions } from '../../utils/gas-utils.ts';
 import { stepperStartWithSteps } from './stepper.ts';
 import { approve } from './approval.ts';
 import {
@@ -37,25 +34,17 @@ export const claimBoost = (boostId: BoostPromoEntity['id']) => {
     const vault = selectVaultByIdWithReceipt(state, boost.vaultId);
     const mooToken = selectTokenByAddress(state, vault.chainId, vault.receiptTokenAddress);
 
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(vault.chainId);
-    const walletClient = await walletApi.getConnectedViemClient();
     const contractAddr = boost.contractAddress;
 
-    const contract = fetchWalletContract(contractAddr, BoostAbi, walletClient);
-    const chain = selectChainById(state, vault.chainId);
-    const gasPrices = await getGasPriceOptions(chain);
-
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: vault.chainId,
-      walletClient,
-      builder: () =>
-        contract.write.getReward({
-          account: address as Address,
-          ...gasPrices,
-          chain: publicClient.chain,
-        }),
+      chain: selectChainById(state, vault.chainId),
+      account: address,
+      call: contractCall({
+        address: contractAddr as Address,
+        abi: BoostAbi,
+        functionName: 'getReward',
+      }),
       additionalData: {
         type: 'boost',
         boostId: boost.id,
@@ -88,36 +77,21 @@ export const exitBoost = (boostId: BoostPromoEntity['id']) => {
     const vault = selectVaultByIdWithReceipt(state, boost.vaultId);
     const mooToken = selectTokenByAddress(state, vault.chainId, vault.receiptTokenAddress);
 
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(vault.chainId);
-    const walletClient = await walletApi.getConnectedViemClient();
     const contractAddr = boost.contractAddress;
-
-    const contract = fetchWalletContract(contractAddr, BoostAbi, walletClient);
 
     /**
      * withdraw() and by extension exit() will fail if already withdrawn (Cannot withdraw 0),
      * so if there is only rewards left getReward() should be called instead of exit()
      */
-    const chain = selectChainById(state, vault.chainId);
-    const gasPrices = await getGasPriceOptions(chain);
-
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: vault.chainId,
-      walletClient,
-      builder: () =>
-        boostAmount.gt(0) ?
-          contract.write.exit({
-            account: address as Address,
-            ...gasPrices,
-            chain: publicClient.chain,
-          })
-        : contract.write.getReward({
-            account: address as Address,
-            ...gasPrices,
-            chain: publicClient.chain,
-          }),
+      chain: selectChainById(state, vault.chainId),
+      account: address,
+      call: contractCall({
+        address: contractAddr as Address,
+        abi: BoostAbi,
+        functionName: boostAmount.gt(0) ? 'exit' : 'getReward',
+      }),
       additionalData: {
         type: 'boost',
         boostId: boost.id,
@@ -182,26 +156,19 @@ export const stakeBoost = (boostId: BoostPromoEntity['id'], amount: BigNumber) =
     const vault = selectVaultByIdWithReceipt(state, boost.vaultId);
     const mooToken = selectTokenByAddress(state, vault.chainId, vault.receiptTokenAddress);
 
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(boost.chainId);
-    const walletClient = await walletApi.getConnectedViemClient();
-
     const contractAddr = boost.contractAddress;
-    const contract = fetchWalletContract(contractAddr, BoostAbi, walletClient);
     const rawAmount = amount.shiftedBy(mooToken.decimals).decimalPlaces(0, BigNumber.ROUND_FLOOR);
-    const chain = selectChainById(state, vault.chainId);
-    const gasPrices = await getGasPriceOptions(chain);
 
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: boost.chainId,
-      walletClient,
-      builder: () =>
-        contract.write.stake([bigNumberToBigInt(rawAmount)], {
-          account: address as Address,
-          ...gasPrices,
-          chain: publicClient.chain,
-        }),
+      chain: selectChainById(state, boost.chainId),
+      account: address,
+      call: contractCall({
+        address: contractAddr as Address,
+        abi: BoostAbi,
+        functionName: 'stake',
+        args: [bigNumberToBigInt(rawAmount)],
+      }),
       additionalData: {
         type: 'boost',
         boostId: boost.id,
@@ -264,26 +231,19 @@ export const unstakeBoost = (boostId: BoostPromoEntity['id'], amount: BigNumber)
     const vault = selectVaultByIdWithReceipt(state, boost.vaultId);
     const mooToken = selectTokenByAddress(state, vault.chainId, vault.receiptTokenAddress);
 
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(boost.chainId);
-    const walletClient = await walletApi.getConnectedViemClient();
-
     const contractAddr = boost.contractAddress;
-    const contract = fetchWalletContract(contractAddr, BoostAbi, walletClient);
     const rawAmount = amount.shiftedBy(mooToken.decimals).decimalPlaces(0, BigNumber.ROUND_FLOOR);
-    const chain = selectChainById(state, vault.chainId);
-    const gasPrices = await getGasPriceOptions(chain);
 
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: boost.chainId,
-      walletClient,
-      builder: () =>
-        contract.write.withdraw([bigNumberToBigInt(rawAmount)], {
-          account: address as Address,
-          ...gasPrices,
-          chain: publicClient.chain,
-        }),
+      chain: selectChainById(state, boost.chainId),
+      account: address,
+      call: contractCall({
+        address: contractAddr as Address,
+        abi: BoostAbi,
+        functionName: 'withdraw',
+        args: [bigNumberToBigInt(rawAmount)],
+      }),
       additionalData: {
         type: 'boost',
         boostId: boost.id,

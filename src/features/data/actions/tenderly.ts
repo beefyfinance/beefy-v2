@@ -135,7 +135,7 @@ export async function captureTransactionsFromSteps(steps: Step[], dispatch: Beef
     api.withProviderWrapper(wrapper, async () => {
       for (const step of steps) {
         const callsCompleted = calls.length;
-        await dispatch(step.action);
+        void dispatch(step.action);
         while (calls.length <= callsCompleted) {
           signal.throwIfAborted();
           await sleep(100);

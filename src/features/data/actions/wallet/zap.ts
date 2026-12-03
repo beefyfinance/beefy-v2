@@ -1,11 +1,9 @@
-import { encodeFunctionData, type Address } from 'viem';
+import type { Address } from 'viem';
 import { uniqBy } from 'lodash-es';
 import { BeefyZapRouterAbi } from '../../../../config/abi/BeefyZapRouterAbi.ts';
 import { ZERO_ADDRESS } from '../../../../helpers/addresses.ts';
 import { BIG_ZERO } from '../../../../helpers/big-number.ts';
-import { getWalletConnectionApi } from '../../apis/instances.ts';
-import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
-import { fetchWalletContract } from '../../apis/rpc-contract/viem-contract.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
 import type { UserlessZapRequest, ZapOrder, ZapStep } from '../../apis/transact/zap/types.ts';
 import type { BoostPromoEntity } from '../../entities/promo.ts';
 import type { TokenEntity } from '../../entities/token.ts';
@@ -16,7 +14,6 @@ import { selectVaultById } from '../../selectors/vaults.ts';
 import { selectWalletAddress } from '../../selectors/wallet.ts';
 import { selectZapByChainId } from '../../selectors/zap.ts';
 import type { BeefyState } from '../../store/types.ts';
-import { getGasLimit, getGasPriceOptions } from '../../utils/gas-utils.ts';
 import {
   captureWalletErrors,
   selectVaultTokensToRefresh,
@@ -93,36 +90,19 @@ export const zapExecuteOrder = (
       })),
     }));
 
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(vault.chainId);
-    const walletClient = await walletApi.getConnectedViemClient();
-    const gasPrices = await getGasPriceOptions(chain);
     const nativeInput = castedOrder.inputs.find(input => input.token === ZERO_ADDRESS);
 
-    const contract = fetchWalletContract(zap.router, BeefyZapRouterAbi, walletClient);
-    const options = {
-      ...gasPrices,
-      account: castedOrder.user,
-      chain: publicClient.chain,
-      value: nativeInput ? nativeInput.amount : undefined,
-    };
-    const gas = await getGasLimit(
+    await sendTransaction({
+      dispatch,
       chain,
-      zap.router as Address,
-      encodeFunctionData({
+      account: castedOrder.user,
+      call: contractCall({
+        address: zap.router as Address,
         abi: BeefyZapRouterAbi,
         functionName: 'executeOrder',
         args: [castedOrder, castedSteps],
+        value: nativeInput?.amount,
       }),
-      options
-    );
-
-    console.debug('executeOrder', { order: castedOrder, steps: castedSteps, options });
-    sendTransaction({
-      dispatch,
-      chainId: vault.chainId,
-      walletClient,
-      builder: () => contract.write.executeOrder([castedOrder, castedSteps], { ...options, gas }),
       additionalData: {
         type: 'zap',
         amount: BIG_ZERO,

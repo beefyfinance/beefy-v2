@@ -42,7 +42,7 @@ import {
 } from '../transact.ts';
 import { approve } from './approval.ts';
 import { claimBoost } from './boost.ts';
-import { prefetchGasPrice } from './cross-chain.ts';
+import { prefetchGasPrice } from '../../utils/gas-utils.ts';
 import { claimGovVault } from './gov.ts';
 import { stepperReset, stepperStartWithSteps } from './stepper.ts';
 
@@ -135,7 +135,7 @@ export async function getTransactSteps(
     isCrossChain,
   });
 
-  // Prefetch gas price for cross-chain options (runs in background, consumed by crossChainZapExecuteOrder)
+  // Prefetch gas price for cross-chain options (runs in background, consumed by the next tx on the chain)
   if (isCrossChainOption(quote.option)) {
     const sourceChain = selectChainById(state, quote.option.sourceChainId);
     prefetchGasPrice(sourceChain);

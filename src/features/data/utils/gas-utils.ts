@@ -5,10 +5,46 @@ import { getGasPricer } from '../apis/instances.ts';
 import { rpcClientManager } from '../apis/rpc-contract/rpc-manager.ts';
 import { withTimeoutSignal } from './async-utils.ts';
 
-export async function getGasPriceOptions(chain: ChainEntity) {
+type GasPriceCache = {
+  chainId: ChainEntity['id'];
+  promise: Promise<GasPricing>;
+  timestamp: number;
+};
+
+const GAS_PRICE_TTL_MS = 30_000;
+let gasPriceCache: GasPriceCache | null = null;
+
+async function fetchGasPrice(chain: ChainEntity) {
   const api = await getGasPricer(chain);
-  const result = await api.getGasPrice();
-  return result;
+  return api.getGasPrice();
+}
+
+/** Kick off a gas price fetch that the next getGasPriceOptions for the chain will use */
+export function prefetchGasPrice(chain: ChainEntity): void {
+  gasPriceCache = {
+    chainId: chain.id,
+    promise: fetchGasPrice(chain),
+    timestamp: Date.now(),
+  };
+  // Suppress unhandled rejection if nobody consumes this
+  gasPriceCache.promise.catch(() => {});
+}
+
+export async function getGasPriceOptions(chain: ChainEntity): Promise<GasPricing> {
+  const cached = gasPriceCache?.chainId === chain.id ? gasPriceCache : null;
+  if (cached) {
+    gasPriceCache = null; // consume once
+  }
+
+  if (cached && Date.now() - cached.timestamp < GAS_PRICE_TTL_MS) {
+    try {
+      return await cached.promise;
+    } catch (err) {
+      console.warn('Gas price prefetch failed, fetching fresh', err);
+    }
+  }
+
+  return fetchGasPrice(chain);
 }
 
 const GAS_LIMIT_TIMEOUT_MS = 3_000;
