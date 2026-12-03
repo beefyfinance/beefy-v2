@@ -96,9 +96,9 @@ export const getWalletConnectionApi = createDependencyInitializerFactory(
   () => import('./wallet/wallet-connection.ts')
 );
 
-export const getGasPricer = createDependencyFactoryWithCacheByChain(
-  async (chain, { createGasPricer }) => createGasPricer(chain),
-  () => import('./gas-prices/gas-prices.ts')
+export const getGasApi = createDependencyFactoryWithCacheByChain(
+  async (chain, { GasApi }) => new GasApi(chain),
+  () => import('./gas/gas-api.ts')
 );
 
 export const getContractDataApi = createDependencyFactoryWithCacheByChain(

@@ -10,7 +10,7 @@ import {
 } from 'viem';
 import { getChainId, getTransaction, waitForTransactionReceipt } from 'viem/actions';
 import { errorToString } from '../../../../helpers/format.ts';
-import { getWalletConnectionApi } from '../../apis/instances.ts';
+import { getGasApi, getWalletConnectionApi } from '../../apis/instances.ts';
 import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
 import type { TxCall } from '../../apis/rpc-contract/viem-contract.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
@@ -42,7 +42,6 @@ import type { BeefyDispatchFn, BeefyState, BeefyThunk } from '../../store/types.
 import { isDefined } from '../../utils/array-utils.ts';
 import { sleep } from '../../utils/async-utils.ts';
 import { FriendlyError } from '../../utils/error-utils.ts';
-import { getGasLimit, getGasPriceOptions } from '../../utils/gas-utils.ts';
 import { migratorUpdate } from '../migrator.ts';
 import { reloadReserves } from '../minters.ts';
 import { transactClearInput } from '../transact.ts';
@@ -321,7 +320,13 @@ async function runTransaction(
   try {
     const walletApi = await getWalletConnectionApi();
     walletClient = await walletApi.getConnectedViemClient();
-    const gasOptions = await getTxGasOptions(chain, from, call);
+    const gasApi = await getGasApi(chain);
+    const gasOptions = await gasApi.getTxGasOptions({
+      account: from,
+      to: call.address,
+      data: encodeFunctionData(call),
+      value: call.value,
+    });
     console.debug('sendTransaction', { call, gasOptions });
     txWallet(dispatch);
     hash = await walletClient.writeContract({
@@ -360,16 +365,6 @@ function runHook(name: keyof TxHooks, hook: () => void) {
   } catch (error) {
     console.error(`sendTransaction::${name}`, error);
   }
-}
-
-async function getTxGasOptions(chain: ChainEntity, account: Address, call: TxCall) {
-  const gasPrices = await getGasPriceOptions(chain);
-  const gas = await getGasLimit(chain, call.address, encodeFunctionData(call), {
-    ...gasPrices,
-    account,
-    value: call.value,
-  });
-  return { ...gasPrices, gas };
 }
 
 export function selectVaultTokensToRefresh(state: BeefyState, vault: VaultEntity) {

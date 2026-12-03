@@ -9,8 +9,7 @@ import { sendTransaction, type TxHooks, waitForWalletToSeeMined } from './common
 
 const mocks = vi.hoisted(() => ({
   writeContract: vi.fn(),
-  getGasPriceOptions: vi.fn(),
-  getGasLimit: vi.fn(),
+  getTxGasOptions: vi.fn(),
   waitForTransactionReceipt: vi.fn(),
 }));
 
@@ -19,11 +18,7 @@ vi.mock('../../apis/instances.ts', async importOriginal => ({
   getWalletConnectionApi: async () => ({
     getConnectedViemClient: async () => ({ writeContract: mocks.writeContract }),
   }),
-}));
-
-vi.mock('../../utils/gas-utils.ts', () => ({
-  getGasPriceOptions: mocks.getGasPriceOptions,
-  getGasLimit: mocks.getGasLimit,
+  getGasApi: async () => ({ getTxGasOptions: mocks.getTxGasOptions }),
 }));
 
 vi.mock('../../apis/rpc-contract/rpc-manager.ts', async importOriginal => ({
@@ -201,8 +196,7 @@ describe('sendTransaction', () => {
     vi.clearAllMocks();
     vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.spyOn(console, 'debug').mockImplementation(() => {});
-    mocks.getGasPriceOptions.mockResolvedValue({ gasPrice: 7n });
-    mocks.getGasLimit.mockResolvedValue(21_000n);
+    mocks.getTxGasOptions.mockResolvedValue({ gasPrice: 7n, gas: 21_000n });
     mocks.writeContract.mockImplementation(async () => {
       log.push('writeContract');
       return hash;
@@ -214,12 +208,12 @@ describe('sendTransaction', () => {
 
   it('asks the wallet with the gas options once they are ready', async () => {
     await send();
-    expect(mocks.getGasLimit).toHaveBeenCalledWith(
-      { id: 'base', networkChainId: chainId },
-      call.address,
-      encodeFunctionData(call),
-      { gasPrice: 7n, account, value: 5n }
-    );
+    expect(mocks.getTxGasOptions).toHaveBeenCalledWith({
+      account,
+      to: call.address,
+      data: encodeFunctionData(call),
+      value: 5n,
+    });
     expect(mocks.writeContract).toHaveBeenCalledWith(
       expect.objectContaining({ ...call, gasPrice: 7n, gas: 21_000n, account, chain: { id: 8453 } })
     );
@@ -263,7 +257,7 @@ describe('sendTransaction', () => {
 
   it('reports a failure before the wallet without opening it', async () => {
     const error = new Error('rpc');
-    mocks.getGasPriceOptions.mockRejectedValue(error);
+    mocks.getTxGasOptions.mockRejectedValue(error);
     await expect(send()).resolves.toBeUndefined();
     expect(mocks.writeContract).not.toHaveBeenCalled();
     expect(log).toEqual(['wallet:error', 'step:ErrorTx', 'onError:send']);

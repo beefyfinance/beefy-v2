@@ -25,11 +25,7 @@ vi.mock('../apis/instances.ts', async importOriginal => ({
   getCCTPApi: async () => cctp,
   getTransactApi: async () => transactApi,
   getWalletConnectionApi: async () => ({ getConnectedViemClient: async () => wallet }),
-}));
-
-vi.mock('../utils/gas-utils.ts', () => ({
-  getGasPriceOptions: async () => ({ gasPrice: 0n }),
-  getGasLimit: async () => undefined,
+  getGasApi: async () => ({ getTxGasOptions: async () => ({ gasPrice: 0n }) }),
 }));
 
 vi.mock('../apis/rpc-contract/rpc-manager.ts', async importOriginal => {

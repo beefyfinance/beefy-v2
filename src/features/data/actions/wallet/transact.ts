@@ -2,7 +2,7 @@ import { nanoid } from '@reduxjs/toolkit';
 import BigNumber from 'bignumber.js';
 import type { Namespace, TFunction } from 'react-i18next';
 import { BIG_ZERO } from '../../../../helpers/big-number.ts';
-import { getTransactApi } from '../../apis/instances.ts';
+import { getGasApi, getTransactApi } from '../../apis/instances.ts';
 import { toDepositTokenIfVaultShare } from '../../apis/transact/helpers/quotes.ts';
 import { serializeError } from '../../apis/transact/strategies/error.ts';
 import {
@@ -42,7 +42,6 @@ import {
 } from '../transact.ts';
 import { approve } from './approval.ts';
 import { claimBoost } from './boost.ts';
-import { prefetchGasPrice } from '../../utils/gas-utils.ts';
 import { claimGovVault } from './gov.ts';
 import { stepperReset, stepperStartWithSteps } from './stepper.ts';
 
@@ -138,7 +137,9 @@ export async function getTransactSteps(
   // Prefetch gas price for cross-chain options (runs in background, consumed by the next tx on the chain)
   if (isCrossChainOption(quote.option)) {
     const sourceChain = selectChainById(state, quote.option.sourceChainId);
-    prefetchGasPrice(sourceChain);
+    getGasApi(sourceChain)
+      .then(gasApi => gasApi.prefetchPrice())
+      .catch(() => {});
   }
 
   const claimStep = maybeClaimStep(quote, state, t);

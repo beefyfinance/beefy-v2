@@ -137,7 +137,14 @@ export interface BoostConfig {
   tokenAddress: string;
 }
 
-export interface StandardGasConfig {
+export interface GasLimitConfig {
+  /** add this % on top of the gas estimate (0-1), defaults to 0.5 */
+  limitSafetyMargin?: number;
+  /** set gas limit to at most this, defaults to 2^24 (EIP-7825) */
+  limitMaximum?: number;
+}
+
+export interface StandardGasConfig extends GasLimitConfig {
   type: 'standard';
   /** add this % on top of gas price from RPC (0-1) */
   safetyMargin?: number;
@@ -147,7 +154,7 @@ export interface StandardGasConfig {
   maximum?: string;
 }
 
-export interface EIP1559GasConfig {
+export interface EIP1559GasConfig extends GasLimitConfig {
   type: 'eip1559';
   /** how many past blocks should we look at when calculating fee */
   blocks: number;
@@ -167,11 +174,11 @@ export interface EIP1559GasConfig {
   priorityMaximum?: string;
 }
 
-export interface CeloGasConfig {
+export interface CeloGasConfig extends GasLimitConfig {
   type: 'celo';
 }
 
-export interface GaslessGasConfig {
+export interface GaslessGasConfig extends GasLimitConfig {
   type: 'gasless';
 }
 
@@ -203,10 +210,6 @@ export type ChainConfig = {
     balanceSharedWithWrapped?: boolean;
   };
   gas: GasConfig;
-  /** highest gas limit we set on a tx, defaults to 2^24 (EIP-7825) */
-  maxTxGas?: number;
-  /** % of the gas estimate we set as the limit, defaults to 150 */
-  gasLimitPercent?: number;
   new?: boolean;
   brand?: {
     icon?: 'solid' | 'gradient';

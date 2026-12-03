@@ -250,8 +250,8 @@ const chainConfigInputs = {
       percentile: 60,
       baseSafetyMargin: 0.2,
       priorityMinimum: '1',
+      limitMaximum: 2_700_000, // 90% of a small block
     },
-    maxTxGas: 2_700_000, // 90% of a small block
   },
   monad: {
     status: 'active',
@@ -278,8 +278,8 @@ const chainConfigInputs = {
       percentile: 60,
       baseSafetyMargin: 0.2,
       priorityMinimum: '1',
+      limitSafetyMargin: 0.1, // charges the gas limit, not the gas used
     },
-    gasLimitPercent: 110, // charges the gas limit, not the gas used
   },
   optimism: {
     status: 'active',
