@@ -40,7 +40,7 @@ import {
   selectTransactSelectedChainId,
   selectTransactSelectedQuoteOrUndefined,
   selectTransactSelectedSelectionId,
-  selectTransactBoostInEffect,
+  selectTransactRouteUsesBoost,
   selectTransactWithdrawAvailableAsInput,
   selectTransactSelectionById,
   selectTransactVaultId,
@@ -403,7 +403,7 @@ export const transactFetchQuotesIfNeeded = createAppAsyncThunk(
         // vaultId never matches selectionId/inputs already capture any real change
         (!isVaultSourceDepositOption(option) && option.vaultId !== vaultId) ||
         option.selectionId !== selectionId ||
-        !!option.boostId !== selectTransactBoostInEffect(state) ||
+        !!option.boostId !== selectTransactRouteUsesBoost(state) ||
         !matchingInputs;
     }
 

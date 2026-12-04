@@ -9,6 +9,7 @@ import {
   selectTransactInputMaxes,
   selectTransactBoostAvailable,
   selectTransactOptionsForSelectionId,
+  selectTransactRouteUsesBoost,
   selectTransactVisibleSelectionIds,
   selectTransactWithdrawAvailableInShareToken,
 } from './transact.ts';
@@ -84,7 +85,7 @@ describe('selectTransactBoostAvailable', () => {
 const moo = erc20Token('base', 'moo', 'moo', '0x000000000000000000000000000000000000d001', 18);
 
 /** 4 shares in the wallet and 10 staked in the boost, each worth 2 WETH */
-function makeWithdrawState(withBoost: boolean, inWallet = '4'): BeefyState {
+function makeWithdrawState(withBoost: boolean | undefined, inWallet = '4'): BeefyState {
   const state = makeState(withBoost);
   const usdc = { id: 'usdc', tokens: [baseWeth] };
   Object.assign(state.ui.transact, {
@@ -148,6 +149,28 @@ describe('selectTransactWithdrawAvailableInShareToken', () => {
   it('adds the staked shares to the wallet shares when unstaking', () => {
     expect(selectTransactWithdrawAvailableInShareToken(makeWithdrawState(false))).toEqual(bn('4'));
     expect(selectTransactWithdrawAvailableInShareToken(makeWithdrawState(true))).toEqual(bn('14'));
+  });
+
+  it('unstakes by default, even with shares in the wallet', () => {
+    expect(selectTransactWithdrawAvailableInShareToken(makeWithdrawState(undefined))).toEqual(
+      bn('14')
+    );
+  });
+});
+
+describe('selectTransactRouteUsesBoost', () => {
+  const withInput = (state: BeefyState, amount: string, max = false) => {
+    Object.assign(state.ui.transact, { inputAmounts: [bn(amount)], inputMaxes: [max] });
+    return state;
+  };
+
+  it('unstakes only when the wallet shares (8 WETH) do not cover the amount', () => {
+    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(true), '8'))).toBe(false);
+    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(true), '8.01'))).toBe(true);
+    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(true), '28', true))).toBe(true);
+    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(false), '28', true))).toBe(
+      false
+    );
   });
 });
 

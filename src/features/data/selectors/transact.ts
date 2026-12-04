@@ -39,6 +39,7 @@ import {
   selectBalanceKeyForToken,
   selectPastBoostIdsWithUserBalance,
   selectUserBalanceOfToken,
+  selectUserVaultBalanceInDepositToken,
   selectUserVaultBalanceInDepositTokenWithToken,
   selectUserVaultBalanceInShareToken,
   selectUserVaultBalanceInShareTokenIncludingDisplaced,
@@ -235,11 +236,12 @@ export const selectTransactSelected = createSelector(
 export const selectTransactIsActiveSelectionVaultSourceWithdraw = (state: BeefyState): boolean => {
   const selectionId = state.ui.transact.selectedSelectionId;
   if (!selectionId) return false;
-  const options = selectTransactOptionsForSelectionId(state, selectionId);
-  if (options.length === 0) return false;
-  return options.every(
-    o => o.strategyId === 'cross-chain' || o.strategyId === 'vault-to-vault-single-token'
-  );
+  const optionIds = selectTransactOptionIdsForSelectionId(state, selectionId) ?? [];
+  if (optionIds.length === 0) return false;
+  return optionIds.every(id => {
+    const strategyId = state.ui.transact.options.byOptionId[id]?.strategyId;
+    return strategyId === 'cross-chain' || strategyId === 'vault-to-vault-single-token';
+  });
 };
 
 export const selectTransactDepositInputAmountExceedsBalance = (state: BeefyState) => {
@@ -577,17 +579,9 @@ export const selectTransactOptionIdsForSelectionId = createSelector(
 
 export const selectTransactWithBoostChoice = (state: BeefyState) => state.ui.transact.withBoost;
 
-// deposit: boost by default; withdraw: unstake by default only when the wallet holds no shares
-const selectTransactWithBoostDefault = (state: BeefyState) => {
-  if (state.ui.transact.mode !== TransactMode.Withdraw) {
-    return true;
-  }
-  const vaultId = selectTransactVaultIdOrUndefined(state);
-  return !!vaultId && selectUserVaultBalanceInShareToken(state, vaultId).isZero();
-};
-
+// on by default: a deposit stakes, a withdraw unstakes only what the wallet's shares can't cover
 export const selectTransactWithBoost = (state: BeefyState) =>
-  selectTransactWithBoostChoice(state) ?? selectTransactWithBoostDefault(state);
+  selectTransactWithBoostChoice(state) ?? true;
 
 // the vault's one boost a route can stake into (deposit) or unstake from (withdraw), if any fetched option does
 export const selectTransactLiveBoostId = createSelector(
@@ -647,12 +641,28 @@ export const selectTransactWithdrawAvailableAsInput = (state: BeefyState): BigNu
     selectTransactWithdrawAvailableInShareToken(state)
   : selectTransactWithdrawAvailableWithToken(state).amount;
 
-/** the selection's options for the current checkbox state: the boosted counterparts, or the plain ones */
+// a withdraw unstakes only what the wallet's shares can't cover
+export const selectTransactRouteUsesBoost = (state: BeefyState): boolean => {
+  if (!selectTransactBoostInEffect(state)) {
+    return false;
+  }
+  if (state.ui.transact.mode !== TransactMode.Withdraw || selectTransactInputMaxes(state)[0]) {
+    return true;
+  }
+  const vaultId = selectTransactVaultId(state);
+  const inWallet =
+    selectTransactIsActiveSelectionVaultSourceWithdraw(state) ?
+      selectUserVaultBalanceInShareToken(state, vaultId)
+    : selectUserVaultBalanceInDepositToken(state, vaultId);
+  return selectTransactInputIndexAmount(state, 0).gt(inWallet);
+};
+
+/** the selection's options for the current route: the boosted counterparts, or the plain ones */
 export const selectTransactOptionsForSelectionId = createSelector(
   (state: BeefyState, selectionId: string) =>
     selectTransactOptionIdsForSelectionId(state, selectionId),
   (state: BeefyState) => state.ui.transact.options.byOptionId,
-  selectTransactBoostInEffect,
+  selectTransactRouteUsesBoost,
   (optionIds, byOptionId, withBoost) =>
     optionIds.map(id => byOptionId[id]).filter(option => !!option.boostId === withBoost)
 );

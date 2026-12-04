@@ -245,7 +245,7 @@ describe('BoostStrategy withdraw', () => {
     expect(zapRequest.steps.map(step => step.target)).toEqual([BOOST, mooWeth.address]);
   });
 
-  it('spills a partial withdraw larger than the stake into the wallet shares', async () => {
+  it('takes a partial withdraw from the wallet first and unstakes only the rest', async () => {
     walletShares = 4;
     const boosted = makeBoosted();
     const partial = { token: baseWeth, amount: bn('24'), max: false };
@@ -253,8 +253,8 @@ describe('BoostStrategy withdraw', () => {
 
     const { zapRequest } = await boosted.fetchWithdrawUserlessZapBreakdown(quote);
     expect(zapRequest.order.inputs).toEqual([
-      { token: BOOST, amount: '10000000000000000000' },
-      { token: mooWeth.address, amount: '2000000000000000000' },
+      { token: BOOST, amount: '8000000000000000000' },
+      { token: mooWeth.address, amount: '4000000000000000000' },
     ]);
   });
 });
