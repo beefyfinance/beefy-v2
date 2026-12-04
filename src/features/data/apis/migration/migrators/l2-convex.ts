@@ -5,10 +5,10 @@ import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
 import type { ChainEntity } from '../../../entities/chain.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import type { BeefyState } from '../../../store/types.ts';
-import { fetchContract, fetchWalletContract } from '../../rpc-contract/viem-contract.ts';
-import type { Migrator, MigratorUnstakeProps } from '../migration-types.ts';
+import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
-import type { BuildUnstakeCallParams, UnstakeCallFn } from '../utils-types.ts';
+import type { BuildUnstakeCallParams } from '../utils-types.ts';
 
 const id = 'l2-convex';
 
@@ -40,14 +40,14 @@ async function getBalance(
   return walletBalance.toString(10);
 }
 
-async function unstakeCall({
-  vault,
-  getState,
-  walletClient,
-}: BuildUnstakeCallParams): Promise<UnstakeCallFn> {
+async function unstakeCall({ vault, getState }: BuildUnstakeCallParams): Promise<TxCall> {
   const stakingAddress = await getStakingAddress(vault, getState());
-  const contract = fetchWalletContract(stakingAddress, ConvexAbi, walletClient);
-  return (args: MigratorUnstakeProps) => contract.write.withdrawAll([true], args);
+  return contractCall({
+    address: stakingAddress as Address,
+    abi: ConvexAbi,
+    functionName: 'withdrawAll',
+    args: [true],
+  });
 }
 
 const CurveAbi = [

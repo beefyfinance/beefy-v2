@@ -11,22 +11,12 @@ import {
   txStart,
 } from './common.ts';
 import { selectWalletAddress } from '../../selectors/wallet.ts';
-import { getWalletConnectionApi } from '../../apis/instances.ts';
 import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
 import { selectChainById } from '../../selectors/chains.ts';
 import { selectErc20TokenByAddress, selectTokenByAddress } from '../../selectors/tokens.ts';
-import { fetchWalletContract } from '../../apis/rpc-contract/viem-contract.ts';
-import { getGasPriceOptions } from '../../utils/gas-utils.ts';
+import { contractCall, fetchContract } from '../../apis/rpc-contract/viem-contract.ts';
 import { fromWei, toWeiBigInt } from '../../../../helpers/big-number.ts';
-import {
-  type Address,
-  getAddress,
-  type getContract,
-  parseAbiItem,
-  type PublicClient,
-  type Transport,
-  type WalletClient,
-} from 'viem';
+import { getAddress, parseAbiItem, type PublicClient } from 'viem';
 import { isTokenErc20 } from '../../entities/token.ts';
 import { Erc4626VaultAbi } from '../../../../config/abi/Erc4626VaultAbi.ts';
 import { selectUserVaultPendingWithdrawal } from '../../selectors/balance.ts';
@@ -49,31 +39,24 @@ export const deposit = (vault: VaultEntity, amount: BigNumber) => {
     }
 
     const account = getAddress(address);
-    const walletApi = await getWalletConnectionApi();
-    const walletClient = await walletApi.getConnectedViemClient();
-    const publicClient = rpcClientManager.getBatchClient(vault.chainId);
-
     const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
     if (!isTokenErc20(depositToken)) {
       throw new Error('Deposit token is not an ERC20 token');
     }
 
     const contractAddress = getAddress(vault.contractAddress);
-    const contract = fetchWalletContract(contractAddress, Erc4626VaultAbi, walletClient);
     const uint256Amount = toWeiBigInt(amount, depositToken.decimals);
-    const chain = selectChainById(state, vault.chainId);
-    const gasPrices = await getGasPriceOptions(chain);
 
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: vault.chainId,
-      walletClient,
-      builder: () =>
-        contract.write.deposit([uint256Amount, account], {
-          account,
-          ...gasPrices,
-          chain: publicClient.chain,
-        }),
+      chain: selectChainById(state, vault.chainId),
+      account,
+      call: contractCall({
+        address: contractAddress,
+        abi: Erc4626VaultAbi,
+        functionName: 'deposit',
+        args: [uint256Amount, account],
+      }),
       additionalData: { spender: contractAddress, amount, token: depositToken },
       refreshOnSuccess: {
         walletAddress: account,
@@ -87,14 +70,7 @@ export const deposit = (vault: VaultEntity, amount: BigNumber) => {
 };
 
 async function checkSlashedNotRealized(
-  contract: ReturnType<
-    typeof getContract<
-      Transport,
-      Address,
-      typeof Erc4626VaultAbi,
-      { public: PublicClient; wallet: WalletClient }
-    >
-  >,
+  contract: ReturnType<typeof fetchContract<typeof Erc4626VaultAbi>>,
   publicClient: PublicClient
 ) {
   const numValidators = await contract.read.validatorsLength();
@@ -142,16 +118,9 @@ export const requestRedeem = (vault: VaultEntity, oracleAmount: BigNumber, max: 
     }
 
     const account = getAddress(address);
-    const walletApi = await getWalletConnectionApi();
-    const walletClient = await walletApi.getConnectedViemClient();
     const publicClient = rpcClientManager.getBatchClient(vault.chainId);
     const contractAddress = getAddress(vault.contractAddress);
-    const contract = fetchWalletContract(
-      contractAddress,
-      Erc4626VaultAbi,
-      walletClient,
-      publicClient
-    );
+    const contract = fetchContract(contractAddress, Erc4626VaultAbi, vault.chainId);
 
     await checkSlashedNotRealized(contract, publicClient);
 
@@ -165,19 +134,16 @@ export const requestRedeem = (vault: VaultEntity, oracleAmount: BigNumber, max: 
       : wantedShares > maxShares ? maxShares
       : wantedShares;
 
-    const chain = selectChainById(state, vault.chainId);
-    const gasPrices = await getGasPriceOptions(chain);
-
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: vault.chainId,
-      walletClient,
-      builder: () =>
-        contract.write.requestRedeem([redeemShares, account, account], {
-          account,
-          ...gasPrices,
-          chain: publicClient.chain,
-        }),
+      chain: selectChainById(state, vault.chainId),
+      account,
+      call: contractCall({
+        address: contractAddress,
+        abi: Erc4626VaultAbi,
+        functionName: 'requestRedeem',
+        args: [redeemShares, account, account],
+      }),
       additionalData: { spender: vault.contractAddress, amount: oracleAmount, token: depositToken },
       refreshOnSuccess: {
         vaultId: vault.id,
@@ -215,48 +181,32 @@ export const fulfillRedeem = (vaultId: VaultEntity['id'], requestId: bigint) => 
     const depositToken = selectErc20TokenByAddress(state, vault.chainId, vault.depositTokenAddress);
     const expectedAssets = toWeiBigInt(request.assets, depositToken.decimals);
     const account = getAddress(address);
-    const walletApi = await getWalletConnectionApi();
-    const walletClient = await walletApi.getConnectedViemClient();
-    const publicClient = rpcClientManager.getBatchClient(vault.chainId);
     const contractAddress = getAddress(vault.contractAddress);
-    const contract = fetchWalletContract(
-      contractAddress,
-      Erc4626VaultAbi,
-      walletClient,
-      publicClient
-    );
-    const chain = selectChainById(state, vault.chainId);
-    const gasPrices = await getGasPriceOptions(chain);
-    const buildTx = async () => {
-      /*
-       * check if less wS is returned than when the request was created (e.g. if a validator was slashed)
-       *
-       * @dev this simulates the redeem via eth_call which may not work for some contract wallets,
-       *      in which case we'll need a different approach
-       */
-      const { result, request: tx } = await contract.simulate.redeem(
-        [requestId, account, account],
-        {
-          account,
-          ...gasPrices,
-          chain: publicClient.chain,
-        }
+    const contract = fetchContract(contractAddress, Erc4626VaultAbi, vault.chainId);
+
+    /*
+     * check if less wS is returned than when the request was created (e.g. if a validator was slashed)
+     *
+     * @dev this simulates the redeem via eth_call which may not work for some contract wallets,
+     *      in which case we'll need a different approach
+     */
+    const { result } = await contract.simulate.redeem([requestId, account, account], { account });
+    if (result < expectedAssets) {
+      throw new Error(
+        `Simulation resulted in ${formatTokenDisplay(fromWei(result, depositToken.decimals), depositToken.decimals)} wS, expected ${formatTokenDisplay(request.assets, depositToken.decimals)}`
       );
+    }
 
-      if (result < expectedAssets) {
-        throw new Error(
-          `Simulation resulted in ${formatTokenDisplay(fromWei(result, depositToken.decimals), depositToken.decimals)} wS, expected ${formatTokenDisplay(request.assets, depositToken.decimals)}`
-        );
-      }
-
-      return walletClient.writeContract(tx);
-    };
-
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: vault.chainId,
-      walletClient,
-      builder: buildTx,
+      chain: selectChainById(state, vault.chainId),
+      account,
+      call: contractCall({
+        address: contractAddress,
+        abi: Erc4626VaultAbi,
+        functionName: 'redeem',
+        args: [requestId, account, account],
+      }),
       additionalData: { spender: contractAddress, amount: request.assets, token: depositToken },
       refreshOnSuccess: {
         vaultId: vault.id,

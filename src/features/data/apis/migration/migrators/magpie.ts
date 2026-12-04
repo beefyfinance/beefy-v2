@@ -5,10 +5,10 @@ import type { ChainEntity } from '../../../entities/chain.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import type { BeefyState } from '../../../store/types.ts';
-import { fetchContract, fetchWalletContract } from '../../rpc-contract/viem-contract.ts';
-import type { Migrator, MigratorUnstakeProps } from '../migration-types.ts';
+import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
-import type { BuildUnstakeCallParams, UnstakeCallFn } from '../utils-types.ts';
+import type { BuildUnstakeCallParams } from '../utils-types.ts';
 
 const id = 'magpie';
 
@@ -35,19 +35,18 @@ async function unstakeCall({
   vault,
   data: { balance },
   getState,
-  walletClient,
-}: BuildUnstakeCallParams): Promise<UnstakeCallFn> {
+}: BuildUnstakeCallParams): Promise<TxCall> {
   const state = getState();
   const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
   const amountInWei = toWei(balance, depositToken.decimals);
   const poolHelper = poolHelpers[vault.chainId];
   if (!poolHelper) throw new Error('No pool helper found for chain');
-  const contract = fetchWalletContract(poolHelper, PoolHelperAbi, walletClient);
-  return (args: MigratorUnstakeProps) =>
-    contract.write.withdrawMarketWithClaim(
-      [vault.depositTokenAddress as Address, bigNumberToBigInt(amountInWei), true],
-      args
-    );
+  return contractCall({
+    address: poolHelper as Address,
+    abi: PoolHelperAbi,
+    functionName: 'withdrawMarketWithClaim',
+    args: [vault.depositTokenAddress as Address, bigNumberToBigInt(amountInWei), true],
+  });
 }
 
 const PoolHelperAbi = [

@@ -5,10 +5,10 @@ import { bigNumberToBigInt, toWei } from '../../../../../helpers/big-number.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import type { BeefyState } from '../../../store/types.ts';
-import { fetchContract, fetchWalletContract } from '../../rpc-contract/viem-contract.ts';
-import type { Migrator, MigratorUnstakeProps } from '../migration-types.ts';
+import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
-import type { BuildUnstakeCallParams, UnstakeCallFn } from '../utils-types.ts';
+import type { BuildUnstakeCallParams } from '../utils-types.ts';
 
 const id = 'ethereum-conic';
 const CONIC_LP_TOKEN_STAKER = '0xA5241560306298efb9ed80b87427e664FFff0CF9';
@@ -39,19 +39,21 @@ async function unstakeCall({
   vault,
   data: { balance },
   getState,
-  walletClient,
-}: BuildUnstakeCallParams): Promise<UnstakeCallFn> {
+}: BuildUnstakeCallParams): Promise<TxCall> {
   const state = getState();
   const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
 
   const lpContract = fetchContract(depositToken.address, ConicLpTokenStakerAbi, vault.chainId);
   const conicPoolAddress = await lpContract.read.minter();
 
-  const lpStaker = fetchWalletContract(CONIC_LP_TOKEN_STAKER, ConicLpTokenStakerAbi, walletClient);
   const amountInWei = toWei(balance, depositToken.decimals);
 
-  return (args: MigratorUnstakeProps) =>
-    lpStaker.write.unstake([bigNumberToBigInt(amountInWei), conicPoolAddress], args);
+  return contractCall({
+    address: CONIC_LP_TOKEN_STAKER as Address,
+    abi: ConicLpTokenStakerAbi,
+    functionName: 'unstake',
+    args: [bigNumberToBigInt(amountInWei), conicPoolAddress],
+  });
 }
 
 export const migrator: Migrator<typeof id> = {
