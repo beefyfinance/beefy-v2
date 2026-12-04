@@ -7,10 +7,10 @@ import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';
 import type { BeefyState } from '../../../store/types.ts';
-import { fetchContract, fetchWalletContract } from '../../rpc-contract/viem-contract.ts';
-import type { Migrator, MigratorUnstakeProps } from '../migration-types.ts';
+import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
-import type { BuildUnstakeCallParams, UnstakeCallFn } from '../utils-types.ts';
+import type { BuildUnstakeCallParams } from '../utils-types.ts';
 
 const id = 'ethereum-curve';
 
@@ -51,15 +51,17 @@ async function unstakeCall({
   vault,
   data: { balance },
   getState,
-  walletClient,
-}: BuildUnstakeCallParams): Promise<UnstakeCallFn> {
+}: BuildUnstakeCallParams): Promise<TxCall> {
   const state = getState();
   const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
   const amountInWei = toWei(balance, depositToken.decimals);
   const stakingAddress = await getStakingAddress(vault, state);
-  const contract = fetchWalletContract(stakingAddress, abi, walletClient);
-  return (args: MigratorUnstakeProps) =>
-    contract.write.withdraw([bigNumberToBigInt(amountInWei)], args);
+  return contractCall({
+    address: stakingAddress as Address,
+    abi,
+    functionName: 'withdraw',
+    args: [bigNumberToBigInt(amountInWei)],
+  });
 }
 
 const abi = [

@@ -5,10 +5,10 @@ import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectWalletAddress } from '../../../selectors/wallet.ts';
 import type { BeefyState } from '../../../store/types.ts';
-import { fetchContract, fetchWalletContract } from '../../rpc-contract/viem-contract.ts';
-import type { Migrator, MigratorUnstakeProps } from '../migration-types.ts';
+import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
-import type { BuildUnstakeCallParams, UnstakeCallFn } from '../utils-types.ts';
+import type { BuildUnstakeCallParams } from '../utils-types.ts';
 
 const id = 'bera-kodiak';
 
@@ -31,17 +31,16 @@ async function getBalance(
   return balance.toString(10);
 }
 
-async function unstakeCall({
-  vault,
-  getState,
-  walletClient,
-}: BuildUnstakeCallParams): Promise<UnstakeCallFn> {
+async function unstakeCall({ vault, getState }: BuildUnstakeCallParams): Promise<TxCall> {
   const state = getState();
   const stakingAddress = await getStakingAddress(vault, state);
   const walletAddress = selectWalletAddress(state);
-  const walletContract = fetchWalletContract(stakingAddress, abi, walletClient);
-  return (args: MigratorUnstakeProps) =>
-    walletContract.write.exit([walletAddress as Address], args);
+  return contractCall({
+    address: stakingAddress,
+    abi,
+    functionName: 'exit',
+    args: [walletAddress as Address],
+  });
 }
 
 const abi = [

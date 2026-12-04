@@ -6,10 +6,10 @@ import { bigNumberToBigInt, toWei } from '../../../../../helpers/big-number.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import type { BeefyState } from '../../../store/types.ts';
-import { fetchContract, fetchWalletContract } from '../../rpc-contract/viem-contract.ts';
-import type { Migrator, MigratorUnstakeProps } from '../migration-types.ts';
+import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
-import type { BuildUnstakeCallParams, UnstakeCallFn } from '../utils-types.ts';
+import type { BuildUnstakeCallParams } from '../utils-types.ts';
 
 const id = 'polygon-pearl';
 const PEARL_VOTER = '0xa26C2A6BfeC5512c13Ae9EacF41Cb4319d30cCF0';
@@ -31,19 +31,21 @@ async function unstakeCall({
   vault,
   data: { balance },
   getState,
-  walletClient,
-}: BuildUnstakeCallParams): Promise<UnstakeCallFn> {
+}: BuildUnstakeCallParams): Promise<TxCall> {
   const state = getState();
   const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
 
   const voterContract = fetchContract(PEARL_VOTER, SolidlyVoterAbi, vault.chainId);
   const gaugeAddress = await voterContract.read.gauges([depositToken.address as Address]);
 
-  const gaugeContract = fetchWalletContract(gaugeAddress, SolidlyGaugeAbi, walletClient);
   const amountInWei = toWei(balance, depositToken.decimals);
 
-  return (args: MigratorUnstakeProps) =>
-    gaugeContract.write.withdraw([bigNumberToBigInt(amountInWei)], args);
+  return contractCall({
+    address: gaugeAddress,
+    abi: SolidlyGaugeAbi,
+    functionName: 'withdraw',
+    args: [bigNumberToBigInt(amountInWei)],
+  });
 }
 
 export const migrator: Migrator<typeof id> = {

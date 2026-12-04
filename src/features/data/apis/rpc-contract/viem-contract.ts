@@ -1,7 +1,14 @@
-import type { Address } from 'viem';
+import {
+  type Abi,
+  type Address,
+  type ContractFunctionArgs,
+  type ContractFunctionName,
+  type ContractFunctionParameters,
+  type GetMutabilityAwareValue,
+  getContract,
+} from 'viem';
 import type { ChainId } from '../../entities/chain.ts';
 import { rpcClientManager } from './rpc-manager.ts';
-import { type Abi, getContract, type PublicClient, type WalletClient } from 'viem';
 
 export const fetchContract = <TAbi extends Abi>(
   address: string,
@@ -14,19 +21,23 @@ export const fetchContract = <TAbi extends Abi>(
   return getContract({ address: address as Address, abi, client: publicClient });
 };
 
-export const fetchWalletContract = <TAbi extends Abi>(
-  address: string,
-  abi: TAbi,
-  walletClient: WalletClient,
-  publicClient?: PublicClient
-) => {
-  const client =
-    publicClient ?
-      {
-        wallet: walletClient,
-        public: publicClient,
-      }
-    : walletClient;
+type WriteMutability = 'nonpayable' | 'payable';
 
-  return getContract({ address: address as Address, abi, client });
+export type TxCall = {
+  address: Address;
+  abi: Abi;
+  functionName: string;
+  args?: readonly unknown[];
+  value?: bigint;
 };
+
+export function contractCall<
+  const TAbi extends Abi,
+  TFunctionName extends ContractFunctionName<TAbi, WriteMutability>,
+  const TArgs extends ContractFunctionArgs<TAbi, WriteMutability, TFunctionName>,
+>(
+  call: ContractFunctionParameters<TAbi, WriteMutability, TFunctionName, TArgs> &
+    GetMutabilityAwareValue<TAbi, WriteMutability, TFunctionName, bigint, TArgs>
+): TxCall {
+  return call as TxCall;
+}

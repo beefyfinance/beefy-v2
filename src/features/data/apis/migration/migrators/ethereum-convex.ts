@@ -6,10 +6,10 @@ import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';
 import type { BeefyState } from '../../../store/types.ts';
-import { fetchContract, fetchWalletContract } from '../../rpc-contract/viem-contract.ts';
-import type { Migrator, MigratorUnstakeProps } from '../migration-types.ts';
+import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
-import type { BuildUnstakeCallParams, UnstakeCallFn } from '../utils-types.ts';
+import type { BuildUnstakeCallParams } from '../utils-types.ts';
 
 const id = 'ethereum-convex';
 
@@ -42,23 +42,28 @@ async function unstakeCall({
   vault,
   data: { balance },
   getState,
-  walletClient,
-}: BuildUnstakeCallParams): Promise<UnstakeCallFn> {
+}: BuildUnstakeCallParams): Promise<TxCall> {
   const state = getState();
   const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
   const amountInWei = toWei(balance, depositToken.decimals);
   const stakingAddress = await getStakingAddress(vault, state);
-  const contract = fetchWalletContract(stakingAddress, ConvexAbi, walletClient);
+  const contract = { address: stakingAddress as Address, abi: ConvexAbi } as const;
 
   if (vault.assetIds.length === 1) {
     if (vault.assetIds[0] === 'CVX') {
-      return (args: MigratorUnstakeProps) =>
-        contract.write.withdraw([bigNumberToBigInt(amountInWei), false], args);
+      return contractCall({
+        ...contract,
+        functionName: 'withdraw',
+        args: [bigNumberToBigInt(amountInWei), false],
+      });
     }
-    return (args: MigratorUnstakeProps) =>
-      contract.write.withdraw([bigNumberToBigInt(amountInWei)], args);
+    return contractCall({
+      ...contract,
+      functionName: 'withdraw',
+      args: [bigNumberToBigInt(amountInWei)],
+    });
   } else {
-    return (args: MigratorUnstakeProps) => contract.write.withdrawAllAndUnwrap([true], args);
+    return contractCall({ ...contract, functionName: 'withdrawAllAndUnwrap', args: [true] });
   }
 }
 

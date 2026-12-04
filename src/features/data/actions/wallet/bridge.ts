@@ -6,11 +6,8 @@ import { selectChainById } from '../../selectors/chains.ts';
 import { selectChainNativeToken } from '../../selectors/tokens.ts';
 import { toWeiString } from '../../../../helpers/big-number.ts';
 import { isTokenEqual } from '../../entities/token.ts';
-import { getWalletConnectionApi } from '../../apis/instances.ts';
-import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
-import { fetchWalletContract } from '../../apis/rpc-contract/viem-contract.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
 import { BeefyCommonBridgeAbi } from '../../../../config/abi/BeefyCommonBridgeAbi.ts';
-import { getGasPriceOptions } from '../../utils/gas-utils.ts';
 import type { Address } from 'viem';
 import { uniqBy } from 'lodash-es';
 
@@ -43,26 +40,17 @@ export const bridgeViaCommonInterface = (quote: IBridgeQuote<BeefyAnyBridgeConfi
       throw new Error(`Only native fee token is supported`);
     }
 
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(fromChainId);
-    const walletClient = await walletApi.getConnectedViemClient();
-    const contract = fetchWalletContract(viaBeefyBridgeAddress, BeefyCommonBridgeAbi, walletClient);
-    const gasPrices = await getGasPriceOptions(fromChain);
-
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: fromChainId,
-      walletClient,
-      builder: () =>
-        contract.write.bridge(
-          [BigInt(toChain.networkChainId), BigInt(inputWei), receiverAddress as Address],
-          {
-            ...gasPrices,
-            account: fromAddress as Address,
-            value: BigInt(feeWei),
-            chain: publicClient.chain,
-          }
-        ),
+      chain: fromChain,
+      account: fromAddress,
+      call: contractCall({
+        address: viaBeefyBridgeAddress as Address,
+        abi: BeefyCommonBridgeAbi,
+        functionName: 'bridge',
+        args: [BigInt(toChain.networkChainId), BigInt(inputWei), receiverAddress as Address],
+        value: BigInt(feeWei),
+      }),
       additionalData: {
         type: 'bridge',
         amount: input.amount,
