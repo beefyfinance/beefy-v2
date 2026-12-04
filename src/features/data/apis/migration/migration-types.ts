@@ -1,9 +1,8 @@
 import type BigNumber from 'bignumber.js';
 import type { Namespace, TFunction } from 'react-i18next';
-import type { Address, Chain } from 'viem';
+import type { Address } from 'viem';
 import type { VaultEntity } from '../../entities/vault.ts';
 import type { BeefyDispatchFn, BeefyStateFn } from '../../store/types.ts';
-import type { GasPricing } from '../gas-prices/gas-prices.ts';
 import type { Step } from '../../reducers/wallet/stepper-types.ts';
 
 export interface IMigrationApi {
@@ -25,11 +24,6 @@ export type MigratorUpdateParams = {
 export type MigratorExecuteParams = MigratorUpdateParams & {
   readonly t: TFunction<Namespace>;
 };
-
-export type MigratorUnstakeProps = {
-  account: Address;
-  chain: Chain | undefined;
-} & GasPricing;
 
 export type UpdateParams<TId extends string = string> = {
   migrationId: TId;

@@ -13,7 +13,7 @@
     "oracle": "lps",
     "oracleId": "aero-cow-base-usdc-inj",
     "status": "active",
-    "createdAt": 1795709989,
+    "createdAt": 1796406498,
     "platformId": "aero",
     "assets": ["INJ", "USDC"],
     "risks": {
@@ -53,7 +53,7 @@
     "oracle": "lps",
     "oracleId": "aero-cow-base-usdc-inj",
     "status": "active",
-    "createdAt": 1795709988,
+    "createdAt": 1796406497,
     "platformId": "aero",
     "assets": ["INJ", "USDC"],
     "risks": {
@@ -95,7 +95,7 @@
     "oracle": "lps",
     "oracleId": "aero-cow-base-usdc-inj",
     "status": "active",
-    "createdAt": 1795709988,
+    "createdAt": 1796406497,
     "platformId": "beefy",
     "feeTier": "0.3",
     "tickSpacing": 50,
@@ -115,6 +115,43 @@
     "zaps": [
       {
         "strategyId": "cowcentrated"
+      }
+    ]
+  },
+  {
+    "id": "morpho-v2-base-re7-venice-ecosystem-usdc",
+    "name": "USDC (Re7, Venice Ecosystem V2)",
+    "type": "standard",
+    "token": "USDC",
+    "tokenAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "tokenDecimals": 6,
+    "earnContractAddress": "0xbFFF0B9Db6BeC840512496836F7Ee0f50B62187c",
+    "earnedToken": "mooMorphoV2BaseRe7VeniceEcosystemUSDC",
+    "earnedTokenAddress": "0xbFFF0B9Db6BeC840512496836F7Ee0f50B62187c",
+    "oracle": "tokens",
+    "oracleId": "USDC",
+    "status": "active",
+    "createdAt": 1796137886,
+    "platformId": "morpho",
+    "curatorId": "re7-labs",
+    "assets": ["USDC"],
+    "migrationIds": ["morpho"],
+    "risks": {
+      "complex": false,
+      "curated": true,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": false,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "single",
+    "underlyingPlatformUrl": "https://app.morpho.org/base/vault/0xcC4e96a59599A121014CB3351eaAc44020ACeD29/re7-venice-ecosystem-usdc",
+    "network": "base",
+    "zaps": [
+      {
+        "strategyId": "single"
       }
     ]
   },

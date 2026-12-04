@@ -8,11 +8,8 @@ import {
 import { selectChainById } from '../../selectors/chains.ts';
 import { selectChainNativeToken, selectTokenByAddressOrUndefined } from '../../selectors/tokens.ts';
 import { BIG_ZERO, toWeiString } from '../../../../helpers/big-number.ts';
-import { getWalletConnectionApi } from '../../apis/instances.ts';
-import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
-import { fetchWalletContract } from '../../apis/rpc-contract/viem-contract.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
 import { AngleMerklDistributorAbi } from '../../../../config/abi/AngleMerklDistributor.ts';
-import { getGasPriceOptions } from '../../utils/gas-utils.ts';
 import type { Address } from 'viem';
 import { isDefined } from '../../utils/array-utils.ts';
 
@@ -49,34 +46,21 @@ export const claimMerkl = (chainId: ChainEntity['id']) => {
     const amounts = unclaimedRewards.map(reward => reward.amount);
     const proofs = unclaimedRewards.map(reward => reward.proof);
 
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(chainId);
-    const walletClient = await walletApi.getConnectedViemClient();
-    const contract = fetchWalletContract(
-      distributorAddress,
-      AngleMerklDistributorAbi,
-      walletClient
-    );
-    const gasPrices = await getGasPriceOptions(chain);
-
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId,
-      walletClient,
-      builder: () =>
-        contract.write.claim(
-          [
-            users as Address[],
-            tokens,
-            amounts.map(amount => BigInt(amount)),
-            proofs.map(proof => proof as Address[]),
-          ],
-          {
-            account: address as Address,
-            ...gasPrices,
-            chain: publicClient.chain,
-          }
-        ),
+      chain,
+      account: address,
+      call: contractCall({
+        address: distributorAddress,
+        abi: AngleMerklDistributorAbi,
+        functionName: 'claim',
+        args: [
+          users as Address[],
+          tokens,
+          amounts.map(amount => BigInt(amount)),
+          proofs.map(proof => proof as Address[]),
+        ],
+      }),
       additionalData: { amount: BIG_ZERO, token: native }, // TODO fix so these are not required
       refreshOnSuccess: {
         walletAddress: address,

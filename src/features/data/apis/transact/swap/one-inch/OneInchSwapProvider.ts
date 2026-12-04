@@ -52,6 +52,7 @@ export class OneInchSwapProvider implements ISwapProvider {
       ...(config.excludedSources?.length ?
         { excludedProtocols: config.excludedSources.join(',') }
       : {}),
+      ...(request.options?.excludeRfq ? { excludePMMs: true } : {}),
     });
 
     return {
@@ -65,7 +66,7 @@ export class OneInchSwapProvider implements ISwapProvider {
   }
 
   async fetchSwap(request: SwapRequest, state: BeefyState): Promise<SwapResponse> {
-    const { quote, fromAddress, slippage } = request;
+    const { quote, fromAddress, slippage, options } = request;
     const chain = selectChainById(state, quote.fromToken.chainId);
     const config = this.getConfigForChain(chain.id, state);
     if (!config) {
@@ -83,6 +84,8 @@ export class OneInchSwapProvider implements ISwapProvider {
       minReturn: toWeiString(minReturn, quote.toToken.decimals),
       disableEstimate: true,
       origin: fromAddress,
+      // compatibility wraps order fills in swap(); with excludeRfq they must still fail to decode
+      ...(options?.excludeRfq ? { excludePMMs: true } : { compatibility: true }),
       ...(config.excludedSources?.length ?
         { excludedProtocols: config.excludedSources.join(',') }
       : {}),

@@ -1,5 +1,3 @@
-import type { MigratorUnstakeProps } from '../../apis/migration/migration-types.ts';
-import { getAddress, type Hash } from 'viem';
 import type { VaultEntity } from '../../entities/vault.ts';
 import type BigNumber from 'bignumber.js';
 import {
@@ -9,13 +7,12 @@ import {
   txStart,
 } from './common.ts';
 import { selectWalletAddress } from '../../selectors/wallet.ts';
-import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
 import { selectTokenByAddress } from '../../selectors/tokens.ts';
 import { selectChainById } from '../../selectors/chains.ts';
-import { getGasPriceOptions } from '../../utils/gas-utils.ts';
+import type { TxCall } from '../../apis/rpc-contract/viem-contract.ts';
 
 export const migrateUnstake = (
-  unstakeCall: (args: MigratorUnstakeProps) => Promise<Hash>,
+  unstakeCall: TxCall,
   vault: VaultEntity,
   amount: BigNumber,
   migrationId: string
@@ -28,19 +25,12 @@ export const migrateUnstake = (
       return;
     }
 
-    const publicClient = rpcClientManager.getBatchClient(vault.chainId);
     const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
-    const chain = selectChainById(state, vault.chainId);
-    const gasPrices = await getGasPriceOptions(chain);
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId: vault.chainId,
-      builder: () =>
-        unstakeCall({
-          account: getAddress(address),
-          ...gasPrices,
-          chain: publicClient.chain,
-        }),
+      chain: selectChainById(state, vault.chainId),
+      account: address,
+      call: unstakeCall,
       additionalData: { spender: vault.contractAddress, amount, token: depositToken },
       refreshOnSuccess: {
         walletAddress: address,

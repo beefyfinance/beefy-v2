@@ -1,10 +1,12 @@
 import BigNumber from 'bignumber.js';
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import type { Namespace, TFunction } from 'react-i18next';
-import type { Client, Hash } from 'viem';
+import type { Hash } from 'viem';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MessageListResponse } from '../apis/cctp/cctp-api-types.ts';
+import { contractCall } from '../apis/rpc-contract/viem-contract.ts';
 import type { RecoveryQuote } from '../apis/transact/transact-types.ts';
+import type { ChainEntity } from '../entities/chain.ts';
 import type { TokenEntity } from '../entities/token.ts';
 import { StepContent, type Step } from '../reducers/wallet/stepper-types.ts';
 import type { PendingCrossChainOp } from '../reducers/wallet/transact-types.ts';
@@ -16,11 +18,14 @@ const transactApi = vi.hoisted(() => ({
   fetchRecoveryQuote: vi.fn(),
   fetchRecoveryStep: vi.fn(),
 }));
+const wallet = vi.hoisted(() => ({ writeContract: vi.fn() }));
 
 vi.mock('../apis/instances.ts', async importOriginal => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getCCTPApi: async () => cctp,
   getTransactApi: async () => transactApi,
+  getWalletConnectionApi: async () => ({ getConnectedViemClient: async () => wallet }),
+  getGasApi: async () => ({ getTxGasOptions: async () => ({ gasPrice: 0n }) }),
 }));
 
 vi.mock('../apis/rpc-contract/rpc-manager.ts', async importOriginal => {
@@ -119,6 +124,14 @@ function makeOp(id: string, sourceTxHash: Hash, twoStep?: boolean): PendingCross
 }
 
 const zapData = { type: 'zap', amount: new BigNumber(0), token: {}, expectedTokens: [] } as never;
+const zapCall = contractCall({
+  address: DEST_USDC,
+  abi: [
+    { type: 'function', name: 'executeOrder', inputs: [], outputs: [], stateMutability: 'payable' },
+  ],
+  functionName: 'executeOrder',
+});
+const base = chains.byId.base as ChainEntity;
 
 /** a cross-chain zap whose source tx is signed and mined at once */
 function crossChainStep(op: PendingCrossChainOp): Step {
@@ -130,11 +143,12 @@ function crossChainStep(op: PendingCrossChainOp): Step {
     action: captureWalletErrors(async dispatch => {
       txStart(dispatch);
       dispatch(crossChainOpInitiated(op));
-      sendTransaction({
+      wallet.writeContract.mockResolvedValueOnce(op.sourceTxHash);
+      await sendTransaction({
         dispatch,
-        chainId: 'base',
-        walletClient: {} as Client,
-        builder: () => Promise.resolve(op.sourceTxHash as Hash),
+        chain: base,
+        account: DEST_USDC,
+        call: zapCall,
         additionalData: zapData,
       });
     }),
@@ -149,11 +163,12 @@ const sameChainStep: Step = {
   extraInfo: { zap: true },
   action: captureWalletErrors(async dispatch => {
     txStart(dispatch);
-    sendTransaction({
+    wallet.writeContract.mockReturnValueOnce(new Promise<Hash>(() => {}));
+    void sendTransaction({
       dispatch,
-      chainId: 'base',
-      walletClient: {} as Client,
-      builder: () => new Promise<Hash>(() => {}),
+      chain: base,
+      account: DEST_USDC,
+      call: zapCall,
       additionalData: zapData,
     });
   }),
@@ -229,6 +244,7 @@ beforeEach(() => {
   transactApi.fetchRecoveryQuote.mockResolvedValue({ allowances: [] } as unknown as RecoveryQuote);
   transactApi.fetchRecoveryStep.mockReset();
   transactApi.fetchRecoveryStep.mockResolvedValue({ ...sameChainStep, message: 'recovery' });
+  wallet.writeContract.mockReset();
 });
 
 afterEach(() => {
