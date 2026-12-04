@@ -64,6 +64,7 @@
     "@floating-ui/react": "^0.27.16",
     "@reduxjs/toolkit": "^2.9.0",
     "@rive-app/react-canvas": "^4.27.3",
+    "@wagmi/core": "3.6.10",
     "@web3-onboard/coinbase": "^2.4.2",
     "@web3-onboard/core": "^2.24.1",
     "@web3-onboard/injected-wallets": "^2.11.3",
@@ -92,14 +93,13 @@
     "redux-thunk": "^3.1.0",
     "utf-8-validate": "^5.0.10",
     "valibot": "^1.4.2",
-    "viem": "^2.37.6"
+    "viem": "^2.58.10"
   },
   "overrides": {
     "@coinbase/wallet-sdk": "^4.3.7",
     "browserslist": "^4.28.8",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "viem": "^2.37.6",
     "@types/react": "^18.3.24",
     "@types/react-dom": "^18.3.7",
     "esbuild": "^0.25.9",
@@ -142,7 +142,7 @@
     "rollup-plugin-polyfill-node": "^0.13.0",
     "rollup-plugin-visualizer": "^5.14.0",
     "ts-command-line-args": "^2.5.1",
-    "typescript": "5.9.2",
+    "typescript": "5.9.3",
     "vite": "^6.3.6",
     "vite-node": "^3.2.4",
     "vite-plugin-svgr": "^4.5.0",

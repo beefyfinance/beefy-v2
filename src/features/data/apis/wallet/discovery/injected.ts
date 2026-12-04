@@ -170,6 +170,11 @@ const INJECTED_WALLET_MATCHERS: InjectedWalletMatcher[] = [
   },
 ];
 
+export const INJECTED_WALLET_ORDER: readonly string[] = [
+  ...INJECTED_WALLET_MATCHERS.map(({ wallet }) => wallet.id),
+  BROWSER_WALLET.id,
+];
+
 function ethereumCandidates(ethereum: unknown): unknown[] {
   if (
     typeof ethereum === 'object' &&
