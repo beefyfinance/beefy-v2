@@ -40,7 +40,8 @@ import {
   selectTransactSelectedChainId,
   selectTransactSelectedQuoteOrUndefined,
   selectTransactSelectedSelectionId,
-  selectTransactBoostInEffect,
+  selectTransactRouteUsesBoost,
+  selectTransactWithdrawAvailableAsInput,
   selectTransactSelectionById,
   selectTransactVaultId,
 } from '../selectors/transact.ts';
@@ -65,6 +66,19 @@ export const transactInitReady = createAction<TransactInitReadyArgs>('transact/i
 export const transactSwitchMode = createAction<TransactMode>('transact/switchMode');
 export const transactSwitchStep = createAction<TransactStep>('transact/switchStep');
 export const transactSetWithBoost = createAction<boolean>('transact/setWithBoost');
+
+/** sets unstaking on withdraw; a MAX withdraw stays MAX of what the new choice can spend */
+export function transactSetUnstake(unstake: boolean): BeefyThunk {
+  return (dispatch, getState) => {
+    const wasMax = selectTransactInputMaxes(getState()).some(Boolean);
+    dispatch(transactSetWithBoost(unstake));
+    if (wasMax) {
+      const amount = selectTransactWithdrawAvailableAsInput(getState());
+      dispatch(transactSetInputAmount({ index: 0, amount, max: true }));
+    }
+  };
+}
+
 export const transactSelectSelection = createAction<{
   selectionId: string;
   resetInput: boolean;
@@ -389,7 +403,7 @@ export const transactFetchQuotesIfNeeded = createAppAsyncThunk(
         // vaultId never matches selectionId/inputs already capture any real change
         (!isVaultSourceDepositOption(option) && option.vaultId !== vaultId) ||
         option.selectionId !== selectionId ||
-        !!option.boostId !== selectTransactBoostInEffect(state) ||
+        !!option.boostId !== selectTransactRouteUsesBoost(state) ||
         !matchingInputs;
     }
 

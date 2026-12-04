@@ -13,11 +13,10 @@ import { transactSetInputAmount } from '../../../../../data/actions/transact.ts'
 import { TransactStatus } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
   selectTransactForceSelection,
-  selectTransactIsActiveSelectionVaultSourceWithdraw,
   selectTransactOptionsError,
   selectTransactOptionsStatus,
   selectTransactVaultId,
-  selectTransactWithdrawAvailableInShareToken,
+  selectTransactWithdrawAvailableAsInput,
   selectTransactWithdrawAvailableWithToken,
 } from '../../../../../data/selectors/transact.ts';
 import { Actions } from '../Actions/Actions.tsx';
@@ -35,28 +34,25 @@ const useStyles = legacyMakeStyles(styles);
 
 const DepositedInVault = memo(function DepositedInVault() {
   const vaultId = useAppSelector(selectTransactVaultId);
-  const isVaultSourceWithdraw = useAppSelector(selectTransactIsActiveSelectionVaultSourceWithdraw);
   const dispatch = useDispatch();
   const depositTokenAmount = useAppSelector(state =>
     vaultId ? selectTransactWithdrawAvailableWithToken(state) : undefined
   );
-  const shareBalance = useAppSelector(state =>
-    vaultId ? selectTransactWithdrawAvailableInShareToken(state) : undefined
+  const maxInput = useAppSelector(state =>
+    vaultId ? selectTransactWithdrawAvailableAsInput(state) : undefined
   );
   const forceSelection = useAppSelector(selectTransactForceSelection);
 
   const handleMax = useCallback(() => {
-    if (!depositTokenAmount) return;
-    // store-of-record is share-math for vault-source withdraws; dispatch exact share-balance to avoid round-trip wei loss
-    const amount = isVaultSourceWithdraw && shareBalance ? shareBalance : depositTokenAmount.amount;
+    if (!maxInput) return;
     dispatch(
       transactSetInputAmount({
         index: 0,
-        amount,
+        amount: maxInput,
         max: true,
       })
     );
-  }, [dispatch, depositTokenAmount, isVaultSourceWithdraw, shareBalance]);
+  }, [dispatch, maxInput]);
 
   if (!vaultId || !depositTokenAmount) {
     return <TextLoader placeholder="0.0000000 BNB-BIFI" />;

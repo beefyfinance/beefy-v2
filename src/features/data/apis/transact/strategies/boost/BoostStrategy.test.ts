@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as walletSelectors from '../../../../selectors/wallet.ts';
 import type { BoostPromoEntity } from '../../../../entities/promo.ts';
 import type { VaultStandard } from '../../../../entities/vault.ts';
@@ -9,7 +9,6 @@ import type {
   VaultIdentityDepositOption,
   VaultIdentityWithdrawOption,
 } from '../../transact-types.ts';
-import { BoostShareSource } from '../../vaults/ShareSource.ts';
 import { StandardVaultType } from '../../vaults/StandardVaultType.ts';
 import type { ZapTransactHelpers } from '../IStrategy.ts';
 import { VaultIdentityStrategy } from '../vault/VaultIdentityStrategy.ts';
@@ -22,14 +21,16 @@ vi.mock('../../../../selectors/wallet.ts', async importOriginal => ({
   selectWalletAddressOrThrow: () => USER,
 }));
 
-// a vault holding 20 WETH against 10 shares: 1 share is worth 2 WETH; the user holds 10 receipts
+// a vault holding 40 WETH against 20 shares: 1 share is worth 2 WETH; the user holds 10 receipts and `walletShares`
+let walletShares = 0;
 vi.mock('../../../rpc-contract/viem-contract.ts', () => ({
-  fetchContract: () => ({
+  fetchContract: (address: string) => ({
     read: {
       getPricePerFullShare: async () => 2_000000000000000000n,
-      balance: async () => 20_000000000000000000n,
-      totalSupply: async () => 10_000000000000000000n,
-      balanceOf: async () => 10_000000000000000000n,
+      balance: async () => 40_000000000000000000n,
+      totalSupply: async () => 20_000000000000000000n,
+      balanceOf: async () =>
+        address === BOOST ? 10_000000000000000000n : BigInt(walletShares) * 10n ** 18n,
     },
   }),
 }));
@@ -75,7 +76,14 @@ function makeBaseState(): BeefyState {
       balance: {
         byAddress: {
           [USER]: {
-            tokenAmount: { byChainId: {}, byBoostId: { [boost.id]: { balance: bn('10') } } },
+            tokenAmount: {
+              byChainId: {
+                base: {
+                  byTokenAddress: { [mooWeth.address]: { balance: bn(String(walletShares)) } },
+                },
+              },
+              byBoostId: { [boost.id]: { balance: bn('10') } },
+            },
           },
         },
       },
@@ -100,14 +108,16 @@ function makeBaseState(): BeefyState {
 function makeBoosted() {
   const state = makeBaseState();
   const getState = () => state;
-  const helpers = {
+  Object.assign(state.entities, { promos: { byId: { [boost.id]: boost } } });
+  const plainHelpers = {
     vault,
-    // what getStrategyForOption builds for a boosted route: shares are sourced from the boost
-    vaultType: new StandardVaultType(vault, getState, new BoostShareSource(boost, mooWeth)),
+    vaultType: new StandardVaultType(vault, getState),
     zap: { manager: MANAGER, router: ROUTER },
     swapAggregator: new SwapAggregator([]),
     getState,
   } as unknown as ZapTransactHelpers;
+  // what getStrategyForOption builds for a boosted route
+  const helpers = withBoostShares(plainHelpers, boost.id);
 
   return new BoostStrategy(
     new VaultIdentityStrategy({ strategyId: 'vault-identity' }, helpers),
@@ -176,6 +186,10 @@ describe('BoostStrategy deposit', () => {
 });
 
 describe('BoostStrategy withdraw', () => {
+  beforeEach(() => {
+    walletShares = 0;
+  });
+
   it('quotes MAX from the staked balance and prepends the unstake, pulling the receipt', async () => {
     const quote = await makeBoosted().fetchWithdrawQuote([allWeth], withdrawOption);
 
@@ -206,6 +220,42 @@ describe('BoostStrategy withdraw', () => {
     });
     expect(zapRequest.order.outputs).toContainEqual({ token: BOOST, minOutputAmount: '0' });
     expect(expectedTokens.map(token => token.address)).toEqual([baseWeth.address]);
+  });
+
+  it('MAX withdraws the wallet shares along with the staked ones', async () => {
+    walletShares = 4;
+    const boosted = makeBoosted();
+    const quote = await boosted.fetchWithdrawQuote(
+      [{ ...allWeth, amount: bn('28') }],
+      withdrawOption
+    );
+
+    expect(quote.outputs).toEqual([{ token: baseWeth, amount: bn('28') }]);
+    expect(quote.steps[0]).toMatchObject({ outputs: [{ token: mooWeth, amount: bn('10') }] });
+    expect(quote.allowances).toEqual([
+      { token: receipt, amount: bn('10'), spenderAddress: MANAGER },
+      { token: mooWeth, amount: bn('4'), spenderAddress: MANAGER },
+    ]);
+
+    const { zapRequest } = await boosted.fetchWithdrawUserlessZapBreakdown(quote);
+    expect(zapRequest.order.inputs).toEqual([
+      { token: BOOST, amount: '10000000000000000000' },
+      { token: mooWeth.address, amount: '4000000000000000000' },
+    ]);
+    expect(zapRequest.steps.map(step => step.target)).toEqual([BOOST, mooWeth.address]);
+  });
+
+  it('takes a partial withdraw from the wallet first and unstakes only the rest', async () => {
+    walletShares = 4;
+    const boosted = makeBoosted();
+    const partial = { token: baseWeth, amount: bn('24'), max: false };
+    const quote = await boosted.fetchWithdrawQuote([partial], withdrawOption);
+
+    const { zapRequest } = await boosted.fetchWithdrawUserlessZapBreakdown(quote);
+    expect(zapRequest.order.inputs).toEqual([
+      { token: BOOST, amount: '8000000000000000000' },
+      { token: mooWeth.address, amount: '4000000000000000000' },
+    ]);
   });
 });
 
