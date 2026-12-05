@@ -5,6 +5,7 @@ import {
   connect as wagmiConnect,
   switchChain as wagmiSwitchChain,
   watchConnections,
+  watchConnectors,
 } from '@wagmi/core';
 import { isEqual } from 'lodash-es';
 import type { EIP1193Provider, WalletClient } from 'viem';
@@ -13,6 +14,7 @@ import { safeStorage } from '../../../../helpers/storage.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
 import { formatAppLink } from './app-links.ts';
 import type {
+  AutoConnect,
   ConnectStage,
   IWalletConnectionApi,
   WalletConnectionOptions,
@@ -21,13 +23,24 @@ import type {
 import { WALLET_DEFINITIONS } from './definitions/index.ts';
 import type { Discovery } from './discovery/discovery.ts';
 import { createDiscovery } from './discovery/discovery.ts';
-import { removePendingConnect, writePendingConnect } from './pending-connect.ts';
+import {
+  readPendingConnect,
+  removePendingConnect,
+  writePendingConnect,
+} from './pending-connect.ts';
 import { detectPlatform } from './platform.ts';
+import { isEligible } from './policy.ts';
 import type { Registry } from './registry.ts';
 import { createRegistry } from './registry.ts';
 import type { PlatformBehaviour } from './registry-types.ts';
 import { createWagmiConfig } from './wagmi/config.ts';
-import { pendingReconnect, removeConnection, walletIdForUid } from './wagmi/connectors.ts';
+import type { ReconnectResult } from './wagmi/connectors.ts';
+import {
+  pendingReconnect,
+  reconnectConnector,
+  removeConnection,
+  walletIdForUid,
+} from './wagmi/connectors.ts';
 import { walletKeyValueStorage } from './wagmi/storage.ts';
 import { isUserRejection, toWalletError } from './wallet-errors.ts';
 
@@ -35,6 +48,19 @@ const DEEP_LINK_KEY = 'WALLETCONNECT_DEEPLINK_CHOICE';
 const WAIT_TIMEOUT_MS = 10_000;
 const LOAD_TIMEOUT_MS = 20_000;
 const DISCONNECT_TIMEOUT_MS = 3_000;
+const RECONNECT_DEADLINE_MS = 20_000;
+const RECONNECT_TIMEOUT_MS = 10_000;
+const SESSION_CHECK_TIMEOUT_MS = 3_000;
+const LISTING_TIMEOUT_MS = 3_000;
+
+type FallbackReason = 'unknown-wallet' | 'not-found' | 'hidden' | 'no-session' | 'no-connection';
+
+type ReconnectRun = {
+  readonly from: AutoConnect;
+  readonly ended: Promise<void>;
+  stopped: boolean;
+  stop(): void;
+};
 
 type AttemptKind = 'injected' | 'popup' | 'walletconnect';
 
@@ -66,19 +92,47 @@ export class WalletConnectionApi implements IWalletConnectionApi {
   private attemptCount = 0;
   private summaries: WalletConnectionSummary[] = [];
   private wrapProvider: ProviderWrapper | undefined;
+  private readonly listingWaiters = new Set<() => void>();
+  private readonly loggedReconnects = new WeakSet<Promise<ReconnectResult>>();
+  private reconnectRun: ReconnectRun | undefined;
+  private reconnectStarted = false;
 
   constructor(private readonly options: WalletConnectionOptions) {
     this.config = createWagmiConfig(options.chains);
     this.chainIds = new Map(options.chains.map(({ id, networkChainId }) => [networkChainId, id]));
     const discovery = createDiscovery();
     this.registry = this.createRegistry(discovery);
-    this.registry?.subscribe(list => options.onOptionsChanged('ready', list));
+    this.registry?.subscribe(list => {
+      options.onOptionsChanged('ready', list);
+      for (const check of this.listingWaiters) {
+        check();
+      }
+    });
     discovery.start();
     safeStorage.removeItem(DEEP_LINK_KEY);
     watchConnections(this.config, { onChange: () => this.emitSummaries() });
+    watchConnectors(this.config, {
+      onChange: (connectors, previous) => this.reconnectAddedConnectors(connectors, previous),
+    });
+  }
+
+  async reconnect(): Promise<void> {
+    this.reconnectStarted = true;
+    const run = createReconnectRun(this.options.getAutoConnect());
+    this.reconnectRun = run;
+    const deadline = setTimeout(() => run.stop(), RECONNECT_DEADLINE_MS);
+    this.options.onReconnectStatus({ status: 'pending' });
+    try {
+      await Promise.race([this.runReconnect(run), run.ended]);
+    } finally {
+      clearTimeout(deadline);
+      run.stop();
+      this.options.onReconnectStatus({ status: 'idle' });
+    }
   }
 
   connect(walletId: string, requestId: string): void {
+    this.reconnectRun?.stop();
     const behaviour = this.registry?.behaviour(walletId);
     const kind = attemptKind(behaviour);
     const inFlight = kind === 'popup' ? this.latestInFlight(walletId) : undefined;
@@ -114,17 +168,8 @@ export class WalletConnectionApi implements IWalletConnectionApi {
   }
 
   disconnect(walletId: string): Promise<void> {
-    const inFlight = this.disconnects.get(walletId);
-    if (inFlight !== undefined) {
-      return inFlight;
-    }
-    const disconnecting = this.disconnectWallet(walletId).finally(() => {
-      if (this.disconnects.get(walletId) === disconnecting) {
-        this.disconnects.delete(walletId);
-      }
-    });
-    this.disconnects.set(walletId, disconnecting);
-    return disconnecting;
+    this.reconnectRun?.stop();
+    return this.disconnectOnce(walletId);
   }
 
   async switchChain(chainId: ChainEntity['id']): Promise<void> {
@@ -174,6 +219,185 @@ export class WalletConnectionApi implements IWalletConnectionApi {
     }
   }
 
+  private async runReconnect(run: ReconnectRun): Promise<void> {
+    const registry = this.registry;
+    if (!registry) {
+      return;
+    }
+    try {
+      await this.restorePendingConnect(run);
+      if (run.stopped) {
+        return;
+      }
+      if (run.from.mode === 'wallet') {
+        await this.reconnectSaved(run, registry, run.from.walletId);
+      } else if (run.from.mode === 'environment') {
+        await this.reconnectEnvironment(run);
+      }
+    } catch (error) {
+      console.warn('[wallet] reconnect-error', { error });
+    }
+  }
+
+  private async restorePendingConnect(run: ReconnectRun): Promise<void> {
+    const pending = readPendingConnect();
+    removePendingConnect();
+    if (!pending) {
+      return;
+    }
+    const { walletId } = pending;
+    if ((await this.storedSession(walletId)) !== true || run.stopped) {
+      return;
+    }
+    const result = await this.reconnectWallet(walletId, run);
+    if (result === 'connected' && !run.stopped) {
+      this.options.onPendingConnectRestored(walletId);
+      this.writeDeepLink(walletId, this.registry?.behaviour(walletId)?.appLink);
+    }
+  }
+
+  private async reconnectSaved(
+    run: ReconnectRun,
+    registry: Registry,
+    walletId: string
+  ): Promise<void> {
+    if (registry.isProvidedByEnvironment(walletId)) {
+      const listed = await this.waitUntilListed(walletId);
+      if (run.stopped) {
+        return;
+      }
+      if (!listed) {
+        return this.fallBack(run, 'not-found');
+      }
+      await this.reconnectWallet(walletId, run);
+      return;
+    }
+    if (!registry.getWallet(walletId)) {
+      return this.fallBack(run, 'unknown-wallet');
+    }
+    if (!this.isListed(walletId)) {
+      return this.fallBack(run, 'hidden');
+    }
+    const session = await this.storedSession(walletId);
+    if (run.stopped || session === undefined) {
+      return;
+    }
+    if (!session) {
+      return this.fallBack(run, 'no-session');
+    }
+    this.options.onReconnectStatus({ status: 'pending', walletId });
+    const result = await this.reconnectWallet(walletId, run);
+    if (!run.stopped && result === 'none') {
+      return this.fallBack(run, 'no-connection');
+    }
+  }
+
+  private async fallBack(run: ReconnectRun, reason: FallbackReason): Promise<void> {
+    console.warn('[wallet] reconnect-fallback', { from: run.from, reason });
+    this.options.onReconnectFallback(run.from);
+    await this.reconnectEnvironment(run);
+  }
+
+  private async reconnectEnvironment(run: ReconnectRun): Promise<void> {
+    const found = (this.registry?.options() ?? []).filter(
+      ({ providedByEnvironment }) => providedByEnvironment
+    );
+    await Promise.all(found.map(({ id }) => this.reconnectWallet(id, run)));
+  }
+
+  private async reconnectWallet(
+    walletId: string,
+    run?: ReconnectRun
+  ): Promise<ReconnectResult | undefined> {
+    let connector: Connector;
+    try {
+      connector = await this.connectorFor(walletId);
+    } catch (error) {
+      console.warn('[wallet] reconnect-load-failed', { walletId, error });
+      return 'error';
+    }
+    if (run?.stopped) {
+      return undefined;
+    }
+    return this.reconnectAndLog(walletId, connector);
+  }
+
+  private reconnectAndLog(walletId: string, connector: Connector): Promise<ReconnectResult> {
+    const call = reconnectConnector(this.config, connector, RECONNECT_TIMEOUT_MS);
+    if (!this.loggedReconnects.has(call)) {
+      this.loggedReconnects.add(call);
+      void call.then(result => logReconnectResult(walletId, result));
+    }
+    return call;
+  }
+
+  private async storedSession(walletId: string): Promise<boolean | undefined> {
+    const wallet = this.registry?.getWallet(walletId);
+    if (!wallet) {
+      return false;
+    }
+    if (!wallet.hasStoredSession) {
+      return true;
+    }
+    try {
+      return await withTimeout(wallet.hasStoredSession(), SESSION_CHECK_TIMEOUT_MS);
+    } catch (error) {
+      if (error instanceof StepTimeoutError) {
+        console.warn('[wallet] session-check-timeout', { walletId });
+      } else {
+        console.warn('[wallet] session-check-failed', { walletId, error });
+      }
+      return undefined;
+    }
+  }
+
+  private async waitUntilListed(walletId: string): Promise<boolean> {
+    let stopWaiting = () => {};
+    const listed = new Promise<void>(resolve => {
+      const check = () => {
+        if (this.isListed(walletId)) {
+          resolve();
+        }
+      };
+      this.listingWaiters.add(check);
+      stopWaiting = () => this.listingWaiters.delete(check);
+      check();
+    });
+    try {
+      return await settlesWithin(listed, LISTING_TIMEOUT_MS);
+    } finally {
+      stopWaiting();
+    }
+  }
+
+  private isListed(walletId: string): boolean {
+    return this.registry?.options().some(({ id }) => id === walletId) ?? false;
+  }
+
+  private reconnectAddedConnectors(
+    connectors: readonly Connector[],
+    previous: readonly Connector[]
+  ) {
+    if (!this.reconnectStarted) {
+      return;
+    }
+    const known = new Set(previous.map(({ uid }) => uid));
+    for (const connector of connectors) {
+      const walletId = walletIdForUid(connector.uid);
+      if (!known.has(connector.uid) && walletId !== undefined && this.isReconnectable(walletId)) {
+        void this.reconnectAndLog(walletId, connector);
+      }
+    }
+  }
+
+  private isReconnectable(walletId: string): boolean {
+    return (
+      !!this.registry?.isProvidedByEnvironment(walletId) &&
+      this.options.getActiveWalletId() === undefined &&
+      isEligible({ walletId, providedByEnvironment: true }, this.options.getAutoConnect())
+    );
+  }
+
   private async run(attempt: Attempt): Promise<void> {
     await this.waitForWallet(attempt.walletId);
     if (!this.isAttached(attempt)) {
@@ -213,7 +437,7 @@ export class WalletConnectionApi implements IWalletConnectionApi {
         : { stage: 'error', ...toWalletError(error) };
     }
     if (result.stage === 'error' && result.error === 'no-accounts') {
-      await this.disconnect(attempt.walletId);
+      await this.disconnectOnce(attempt.walletId);
     }
     this.end(attempt, result);
   }
@@ -231,12 +455,15 @@ export class WalletConnectionApi implements IWalletConnectionApi {
   }
 
   private async loadConnector(walletId: string): Promise<Connector> {
-    if (!this.registry) {
-      throw new Error('Wallet list unavailable');
-    }
-    const connector = await this.registry.getConnector(walletId);
+    const connector = await this.connectorFor(walletId);
     await connector.getProvider();
     return connector;
+  }
+
+  private connectorFor(walletId: string): Promise<Connector> {
+    return this.registry
+      ? this.registry.getConnector(walletId)
+      : Promise.reject(new Error('Wallet list unavailable'));
   }
 
   private isAdoptable({ uid }: Connector): boolean {
@@ -326,7 +553,7 @@ export class WalletConnectionApi implements IWalletConnectionApi {
   private async discard({ walletId, connector }: Attempt) {
     const uid = connector!.uid;
     this.discarding.add(uid);
-    await this.disconnect(walletId);
+    await this.disconnectOnce(walletId);
     this.discarding.delete(uid);
     this.emitSummaries();
   }
@@ -384,6 +611,20 @@ export class WalletConnectionApi implements IWalletConnectionApi {
       }
     }
     return latest;
+  }
+
+  private disconnectOnce(walletId: string): Promise<void> {
+    const inFlight = this.disconnects.get(walletId);
+    if (inFlight !== undefined) {
+      return inFlight;
+    }
+    const disconnecting = this.disconnectWallet(walletId).finally(() => {
+      if (this.disconnects.get(walletId) === disconnecting) {
+        this.disconnects.delete(walletId);
+      }
+    });
+    this.disconnects.set(walletId, disconnecting);
+    return disconnecting;
   }
 
   private async disconnectWallet(walletId: string): Promise<void> {
@@ -490,6 +731,31 @@ function loadFailure(error: unknown): ConnectStage {
   return detail === undefined
     ? { stage: 'error', error: 'load-failed' }
     : { stage: 'error', error: 'load-failed', detail };
+}
+
+function logReconnectResult(walletId: string, result: ReconnectResult) {
+  if (result === 'none') {
+    console.warn('[wallet] reconnect-none', { walletId });
+  } else if (result === 'timeout') {
+    console.warn('[wallet] reconnect-timeout', { walletId });
+  }
+}
+
+function createReconnectRun(from: AutoConnect): ReconnectRun {
+  let end = () => {};
+  const ended = new Promise<void>(resolve => {
+    end = resolve;
+  });
+  const run: ReconnectRun = {
+    from,
+    ended,
+    stopped: false,
+    stop() {
+      run.stopped = true;
+      end();
+    },
+  };
+  return run;
 }
 
 function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {

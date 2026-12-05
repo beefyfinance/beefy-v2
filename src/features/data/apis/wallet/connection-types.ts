@@ -47,6 +47,7 @@ export type WalletConnectionOptions = {
 };
 
 export interface IWalletConnectionApi {
+  reconnect(): Promise<void>;
   connect(walletId: string, requestId: string): void;
   cancel(requestId: string): void;
   disconnect(walletId: string): Promise<void>;
