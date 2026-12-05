@@ -10,6 +10,7 @@ import { createWagmiConfig } from './config.ts';
 const sdk = vi.hoisted(() => ({
   loaded: vi.fn(),
   createCoinbaseWalletSDK: vi.fn(),
+  createBaseAccountSDK: vi.fn(),
   ethereumProviderInit: vi.fn(),
 }));
 
@@ -21,6 +22,11 @@ vi.mock('../../viem/transports/transports.ts', async importOriginal => {
 vi.mock('@coinbase/wallet-sdk', () => {
   sdk.loaded('@coinbase/wallet-sdk');
   return { createCoinbaseWalletSDK: sdk.createCoinbaseWalletSDK };
+});
+
+vi.mock('@base-org/account', () => {
+  sdk.loaded('@base-org/account');
+  return { createBaseAccountSDK: sdk.createBaseAccountSDK };
 });
 
 vi.mock('@walletconnect/ethereum-provider', () => {
@@ -136,6 +142,7 @@ describe('createWagmiConfig', () => {
 
     expect(sdk.loaded).not.toHaveBeenCalled();
     expect(sdk.createCoinbaseWalletSDK).not.toHaveBeenCalled();
+    expect(sdk.createBaseAccountSDK).not.toHaveBeenCalled();
     expect(sdk.ethereumProviderInit).not.toHaveBeenCalled();
   });
 });

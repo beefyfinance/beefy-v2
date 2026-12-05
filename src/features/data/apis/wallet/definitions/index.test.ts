@@ -47,6 +47,8 @@ describe('WALLET_DEFINITIONS', () => {
   it('lists the wallets in display order', () => {
     expect(WALLET_DEFINITIONS.map(({ id }) => id)).toEqual([
       'wc:generic',
+      'baseAccount',
+      'coinbaseWallet',
       'wc:fireblocks',
       'wc:metamask',
       'wc:trust',

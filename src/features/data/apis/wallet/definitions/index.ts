@@ -1,4 +1,5 @@
 import type { WalletDefinition } from '../registry-types.ts';
+import { BASE_ACCOUNT, COINBASE_WALLET } from './popup.ts';
 import {
   WC_BINANCE,
   WC_BITGET,
@@ -15,6 +16,8 @@ import {
 
 export const WALLET_DEFINITIONS: readonly WalletDefinition[] = [
   WC_GENERIC,
+  BASE_ACCOUNT,
+  COINBASE_WALLET,
   WC_FIREBLOCKS,
   WC_METAMASK,
   WC_TRUST,
