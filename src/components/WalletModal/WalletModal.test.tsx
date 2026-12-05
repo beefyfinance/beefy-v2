@@ -8,7 +8,10 @@ import {
   walletModalClose,
 } from '../../features/data/actions/wallet.ts';
 import type { IWalletConnectionApi } from '../../features/data/apis/wallet/connection-types.ts';
-import { walletConnectProgress } from '../../features/data/reducers/wallet/wallet.ts';
+import {
+  walletConnectProgress,
+  walletModalOpened,
+} from '../../features/data/reducers/wallet/wallet.ts';
 import type { WalletState } from '../../features/data/reducers/wallet/wallet-types.ts';
 import WalletModal from './WalletModal.tsx';
 import {
@@ -162,6 +165,43 @@ describe('WalletModal', () => {
     });
   });
 
+  describe('groups', () => {
+    const GROUPED_OPTIONS: WalletState['options'] = {
+      status: 'ready',
+      list: [{ ...RAINBOW, group: 'more' }],
+    };
+
+    it('keeps a group open after picking a wallet in it and coming back to the list', async () => {
+      const test = await open({ modal: { step: 'list' }, options: GROUPED_OPTIONS });
+      await click(buttonNamed(dialog(), 'More wallets'));
+      await click(optionButton('Rainbow'));
+
+      const current = modal(test);
+      const requestId = 'requestId' in current ? current.requestId : '';
+      await act(async () => {
+        test.store.dispatch(walletConnectProgress({ requestId, stage: { stage: 'rejected' } }));
+      });
+      await flush();
+
+      expect(modal(test).step).toBe('list');
+      expect(buttonNamed(dialog(), 'More wallets')?.getAttribute('aria-expanded')).toBe('true');
+      expect(optionButton('Rainbow')).toBeDefined();
+    });
+
+    it('closes the group when the modal closes', async () => {
+      const test = await open({ modal: { step: 'list' }, options: GROUPED_OPTIONS });
+      await click(buttonNamed(dialog(), 'More wallets'));
+
+      await click(buttonNamed(dialog(), 'Close'));
+      await act(async () => {
+        test.store.dispatch(walletModalOpened());
+      });
+      await flush();
+
+      expect(buttonNamed(dialog(), 'More wallets')?.getAttribute('aria-expanded')).toBe('false');
+    });
+  });
+
   describe('keyboard', () => {
     it('Escape from a focused button inside dispatches walletModalClose once', async () => {
       const test = await open({ modal: { step: 'list' } });
@@ -207,7 +247,17 @@ describe('WalletModal', () => {
         test.store.dispatch(walletConnectProgress({ requestId, stage: { stage: 'connecting' } }));
       });
       await flush();
-      expect(text(document.activeElement)).toBe('Approve the connection in Rainbow');
+      expect(document.activeElement?.tagName).toMatch(/^H\d$/);
+      expect(text(document.activeElement)).toBe('Preparing QR code…');
+
+      await act(async () => {
+        test.store.dispatch(
+          walletConnectProgress({ requestId, stage: { stage: 'qr', uri: 'wc:abc@2' } })
+        );
+      });
+      await flush();
+      expect(document.activeElement?.tagName).toMatch(/^H\d$/);
+      expect(text(document.activeElement)).toBe('Scan with Rainbow');
 
       await act(async () => {
         test.store.dispatch(walletConnectProgress({ requestId, stage: { stage: 'rejected' } }));
@@ -215,6 +265,33 @@ describe('WalletModal', () => {
       await flush();
       expect(document.activeElement).toBe(title());
     });
+
+    it.each([
+      { stage: { stage: 'qr', uri: 'wc:abc@2' }, heading: 'Scan with Rainbow' },
+      {
+        stage: { stage: 'app-link', uri: 'wc:abc@2', link: 'rainbow://wc?uri=wc%3Aabc%402' },
+        heading: 'Approve the connection in Rainbow',
+      },
+    ] as const)(
+      'moves focus to the step heading on entering $stage.stage',
+      async ({ stage, heading }) => {
+        const test = await open({
+          modal: { step: 'loading', requestId: 'r1', wallet: RAINBOW_REF },
+        });
+        expect(text(document.activeElement)).toBe('Loading Rainbow…');
+
+        await act(async () => {
+          test.store.dispatch(walletConnectProgress({ requestId: 'r1', stage }));
+        });
+        await flush();
+
+        expect(modal(test).step).toBe(stage.stage);
+        expect(dialog().contains(document.activeElement)).toBe(true);
+        expect(document.activeElement?.tagName).toMatch(/^H\d$/);
+        expect(text(document.activeElement)).toBe(heading);
+        expect(text(dialog().querySelector('[aria-live="polite"]'))).toBe(heading);
+      }
+    );
 
     it('returns focus to the element that had it before opening when it closes', async () => {
       const opener = document.createElement('button');

@@ -15,6 +15,7 @@ import {
   selectWalletAddress,
   selectWalletAddressIfKnown,
   selectWalletAddressOrThrow,
+  selectWalletListSections,
   selectWalletModal,
   selectWalletOptions,
   selectWalletOptionsStatus,
@@ -145,6 +146,45 @@ describe('selectWalletOptions', () => {
   it('returns the same array for the same list and saved wallet', () => {
     const state = stateWith({ autoConnect: { mode: 'wallet', walletId: RABBY } });
     expect(selectWalletOptions(state)).toBe(selectWalletOptions({ ...state }));
+  });
+});
+
+describe('selectWalletListSections', () => {
+  const TRUST: WalletOption = { ...OPTIONS[2], id: 'wc:trust', name: 'Trust', group: 'more' };
+  const SAFE: WalletOption = { ...OPTIONS[2], id: 'wc:safe', name: 'Safe', group: 'more' };
+  const LIST = [OPTIONS[0], TRUST, OPTIONS[2], SAFE];
+
+  function sections(wallet: Partial<WalletState>) {
+    const { options, groups } = selectWalletListSections(
+      stateWith({ options: { status: 'ready', list: LIST }, ...wallet })
+    );
+    return {
+      options: options.map(({ id }) => id),
+      groups: groups.map(group => ({ ...group, options: group.options.map(({ id }) => id) })),
+    };
+  }
+
+  it('lists the ungrouped options, then each group with its options, in list order', () => {
+    expect(sections({})).toStrictEqual({
+      options: [METAMASK, WALLETCONNECT],
+      groups: [{ id: 'more', label: 'WalletModal-Group-More', options: ['wc:trust', 'wc:safe'] }],
+    });
+  });
+
+  it('lists the saved wallet first, outside its group', () => {
+    expect(sections({ autoConnect: { mode: 'wallet', walletId: 'wc:safe' } })).toStrictEqual({
+      options: ['wc:safe', METAMASK, WALLETCONNECT],
+      groups: [{ id: 'more', label: 'WalletModal-Group-More', options: ['wc:trust'] }],
+    });
+  });
+
+  it('leaves out a group with no options', () => {
+    expect(sections({ options: { status: 'ready', list: OPTIONS } }).groups).toStrictEqual([]);
+  });
+
+  it('returns the same sections for the same list and saved wallet', () => {
+    const state = stateWith({ options: { status: 'ready', list: LIST } });
+    expect(selectWalletListSections(state)).toBe(selectWalletListSections({ ...state }));
   });
 });
 

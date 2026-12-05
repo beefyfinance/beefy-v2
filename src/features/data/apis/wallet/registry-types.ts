@@ -1,4 +1,5 @@
 import type { CreateConnectorFn } from '@wagmi/core';
+import type { WalletGroupId } from './definitions/groups.ts';
 
 export type InstallLink = { store: 'chrome' | 'app-store' | 'play-store' | 'web'; url: string };
 
@@ -19,6 +20,7 @@ export type WalletDefinition = {
   loadConnector: () => Promise<CreateConnectorFn>;
   hasStoredSession?: () => Promise<boolean>;
   platforms: Record<'desktop' | 'mobile', PlatformBehaviour>;
+  group?: WalletGroupId;
 };
 
 export type WalletEntry = WalletDefinition & { providedByEnvironment: boolean; installed: boolean };
@@ -31,4 +33,5 @@ export type WalletOption = {
   installed: boolean;
   install: readonly InstallLink[];
   providedByEnvironment: boolean;
+  group?: WalletGroupId;
 };

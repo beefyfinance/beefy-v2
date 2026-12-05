@@ -43,4 +43,29 @@ describe('WALLET_DEFINITIONS', () => {
   it('has unique ids without reserved substrings', () => {
     expect(walletIdProblems(WALLET_DEFINITIONS)).toEqual([]);
   });
+
+  it('lists the wallets in display order', () => {
+    expect(WALLET_DEFINITIONS.map(({ id }) => id)).toEqual([
+      'wc:generic',
+      'wc:fireblocks',
+      'wc:metamask',
+      'wc:trust',
+      'wc:cdc',
+      'wc:okx',
+      'wc:binance',
+      'wc:bitget',
+      'wc:rabby',
+      'wc:core',
+      'wc:safe',
+    ]);
+  });
+
+  it('puts every WalletConnect wallet but the generic one in the more group, and nothing else', () => {
+    const walletConnect = WALLET_DEFINITIONS.filter(
+      ({ id, platforms }) => platforms.desktop.connect === 'qr' && id !== 'wc:generic'
+    );
+
+    expect(WALLET_DEFINITIONS.filter(({ group }) => group !== undefined)).toEqual(walletConnect);
+    expect(walletConnect.every(({ group }) => group === 'more')).toBe(true);
+  });
 });

@@ -230,7 +230,7 @@ function foundWalletOption({ id, name, icon }: DiscoveredWallet): WalletOption {
 }
 
 function definitionOption(
-  { id, name, icon, platforms }: WalletDefinition,
+  { id, name, icon, platforms, group }: WalletDefinition,
   platform: Platform
 ): WalletOption {
   const behaviour = platforms[platform.mobile ? 'mobile' : 'desktop'];
@@ -243,5 +243,6 @@ function definitionOption(
     installed: false,
     install: (behaviour.install ?? []).filter(({ store }) => stores.includes(store)),
     providedByEnvironment: false,
+    ...(group && { group }),
   };
 }

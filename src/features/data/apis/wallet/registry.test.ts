@@ -312,6 +312,31 @@ describe('options', () => {
     expect(optionIds(registry)).toEqual(['injected:browser', 'wc:generic', 'popup']);
   });
 
+  it("gives a static definition's option its group, and found wallets none", () => {
+    const { registry } = setup({
+      definitions: [GENERIC, { ...POPUP, group: 'more' }],
+      found: [injectedWallet('injected:browser', 'Browser Wallet')],
+    });
+
+    expect(registry.options().map(({ id, group }) => ({ id, group }))).toEqual([
+      { id: 'injected:browser', group: undefined },
+      { id: 'wc:generic', group: undefined },
+      { id: 'popup', group: 'more' },
+    ]);
+  });
+
+  it('lists a found wallet outside the group of the static definition it hides', () => {
+    const { registry } = setup({
+      definitions: [GENERIC, { ...METAMASK, group: 'more' }],
+      found: [announced('io.metamask', 'MetaMask')],
+    });
+
+    expect(registry.options().map(({ id, group }) => ({ id, group }))).toEqual([
+      { id: 'eip6963:io.metamask', group: undefined },
+      { id: 'wc:generic', group: undefined },
+    ]);
+  });
+
   it.each([
     { name: 'desktop', platform: DESKTOP, connect: 'qr', install: [CHROME] },
     { name: 'iOS', platform: IOS, connect: 'app-link', install: [APP_STORE, WEB] },

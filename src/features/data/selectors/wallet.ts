@@ -1,4 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
+import { WALLET_GROUPS } from '../apis/wallet/definitions/groups.ts';
+import type { WalletOption } from '../apis/wallet/registry-types.ts';
 import type { BeefyState } from '../store/types.ts';
 import { featureFlag_walletAddressOverride } from '../utils/feature-flags.ts';
 import { createBoundedSelector } from '../utils/selector-utils.ts';
@@ -41,6 +43,23 @@ export const selectWalletOptions = createSelector(
   (list, savedWalletId) => {
     const saved = list.findIndex(({ id }) => id === savedWalletId);
     return saved > 0 ? [list[saved], ...list.slice(0, saved), ...list.slice(saved + 1)] : list;
+  }
+);
+
+export const selectWalletListSections = createSelector(
+  selectWalletOptions,
+  selectSavedWalletId,
+  (options, savedWalletId) => {
+    const grouped = (option: WalletOption) =>
+      option.group !== undefined && option.id !== savedWalletId;
+    return {
+      options: options.filter(option => !grouped(option)),
+      groups: WALLET_GROUPS.map(({ id, label }) => ({
+        id,
+        label,
+        options: options.filter(option => grouped(option) && option.group === id),
+      })).filter(group => group.options.length > 0),
+    };
   }
 );
 

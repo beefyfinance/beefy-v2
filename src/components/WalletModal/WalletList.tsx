@@ -1,26 +1,34 @@
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { styled } from '#styles/jsx';
 import { doDisconnectWallet, walletConnectTo } from '../../features/data/actions/wallet.ts';
+import type { WalletGroupId } from '../../features/data/apis/wallet/definitions/groups.ts';
 import type { WalletOption } from '../../features/data/apis/wallet/registry-types.ts';
 import {
   selectIsWalletConnected,
   selectSavedWalletId,
   selectWalletAddress,
-  selectWalletOptions,
+  selectWalletListSections,
   selectWalletOptionsStatus,
 } from '../../features/data/selectors/wallet.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
+import ExpandLess from '../../images/icons/mui/ExpandLess.svg?react';
+import ExpandMore from '../../images/icons/mui/ExpandMore.svg?react';
 import { Button } from '../Button/Button.tsx';
 import { CircularProgress } from '../CircularProgress/CircularProgress.tsx';
 import { Scrollable } from '../Scrollable/Scrollable.tsx';
 import { WalletInstallLinks } from './WalletInstallLinks.tsx';
 
-export const WalletList = memo(function WalletList() {
+type WalletListProps = {
+  openGroups: ReadonlySet<WalletGroupId>;
+  onToggleGroup: (id: WalletGroupId) => void;
+};
+
+export const WalletList = memo(function WalletList({ openGroups, onToggleGroup }: WalletListProps) {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectWalletOptionsStatus);
-  const options = useAppSelector(selectWalletOptions);
+  const sections = useAppSelector(selectWalletListSections);
   const savedWalletId = useAppSelector(selectSavedWalletId);
   const canForget = useAppSelector(
     state => !!selectWalletAddress(state) && !selectIsWalletConnected(state)
@@ -49,15 +57,27 @@ export const WalletList = memo(function WalletList() {
         </Centered>
       ) : (
         <Scrollable sizing="content">
-          <Options>
-            {options.map(option => (
-              <WalletListItem
-                key={option.id}
-                option={option}
-                lastUsed={option.id === savedWalletId}
+          <Content>
+            <Options>
+              {sections.options.map(option => (
+                <WalletListItem
+                  key={option.id}
+                  option={option}
+                  lastUsed={option.id === savedWalletId}
+                />
+              ))}
+            </Options>
+            {sections.groups.map(group => (
+              <WalletListGroup
+                key={group.id}
+                id={group.id}
+                label={t(group.label)}
+                options={group.options}
+                open={openGroups.has(group.id)}
+                onToggle={onToggleGroup}
               />
             ))}
-          </Options>
+          </Content>
         </Scrollable>
       )}
       {canForget && (
@@ -68,6 +88,45 @@ export const WalletList = memo(function WalletList() {
         </Footer>
       )}
     </>
+  );
+});
+
+type WalletListGroupProps = {
+  id: WalletGroupId;
+  label: string;
+  options: WalletOption[];
+  open: boolean;
+  onToggle: (id: WalletGroupId) => void;
+};
+
+const WalletListGroup = memo(function WalletListGroup({
+  id,
+  label,
+  options,
+  open,
+  onToggle,
+}: WalletListGroupProps) {
+  const listId = useId();
+  const Icon = open ? ExpandLess : ExpandMore;
+
+  const handleClick = useCallback(() => {
+    onToggle(id);
+  }, [onToggle, id]);
+
+  return (
+    <Group>
+      <GroupButton type="button" aria-expanded={open} aria-controls={listId} onClick={handleClick}>
+        {label}
+        <Icon aria-hidden={true} />
+      </GroupButton>
+      {open && (
+        <Options id={listId}>
+          {options.map(option => (
+            <WalletListItem key={option.id} option={option} lastUsed={false} />
+          ))}
+        </Options>
+      )}
+    </Group>
   );
 });
 
@@ -116,16 +175,57 @@ const Message = styled('p', {
   },
 });
 
+const Content = styled('div', {
+  base: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+    padding: '16px',
+    sm: {
+      paddingInline: '24px',
+    },
+  },
+});
+
 const Options = styled('ul', {
   base: {
     display: 'flex',
     flexDirection: 'column',
     gap: '8px',
     margin: 0,
-    padding: '16px',
+    padding: 0,
     listStyle: 'none',
-    sm: {
-      paddingInline: '24px',
+  },
+});
+
+const Group = styled('div', {
+  base: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+  },
+});
+
+const GroupButton = styled('button', {
+  base: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '12px',
+    width: '100%',
+    padding: '12px',
+    borderRadius: '8px',
+    textStyle: 'body.medium',
+    color: 'text.middle',
+    cursor: 'pointer',
+    _hover: {
+      color: 'text.light',
+      backgroundColor: 'background.content.dark',
+    },
+    '& svg': {
+      flexShrink: 0,
+      width: '20px',
+      height: '20px',
     },
   },
 });

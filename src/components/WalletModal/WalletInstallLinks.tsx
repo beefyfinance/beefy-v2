@@ -5,10 +5,12 @@ import type { WalletOption } from '../../features/data/apis/wallet/registry-type
 
 export type WalletInstallLinksProps = {
   option: WalletOption | undefined;
+  centered?: boolean;
 };
 
 export const WalletInstallLinks = memo(function WalletInstallLinks({
   option,
+  centered = false,
 }: WalletInstallLinksProps) {
   const { t } = useTranslation();
 
@@ -17,7 +19,11 @@ export const WalletInstallLinks = memo(function WalletInstallLinks({
   }
 
   return (
-    <Links role="group" aria-label={t('WalletModal-Get', { wallet: option.name })}>
+    <Links
+      role="group"
+      aria-label={t('WalletModal-Get', { wallet: option.name })}
+      centered={centered}
+    >
       {option.install.map(link => (
         <InstallLink key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
           {t(`WalletModal-Store-${link.store}`)}
@@ -34,6 +40,14 @@ const Links = styled('div', {
     gap: '4px 12px',
     padding: '4px 12px 0',
     textStyle: 'body.sm',
+  },
+  variants: {
+    centered: {
+      true: {
+        justifyContent: 'center',
+      },
+      false: {},
+    },
   },
 });
 

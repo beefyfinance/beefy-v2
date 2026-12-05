@@ -63,6 +63,16 @@ export const BROWSER_WALLET: WalletOption = {
   providedByEnvironment: true,
 };
 
+export const BASE_ACCOUNT: WalletOption = {
+  id: 'baseAccount',
+  name: 'Base Account',
+  icon: '/wallets/base-account.svg',
+  connect: 'popup',
+  installed: false,
+  install: [],
+  providedByEnvironment: false,
+};
+
 export function walletRef({ id, name, icon }: WalletOption): WalletRef {
   return { id, name, icon };
 }
@@ -221,4 +231,17 @@ export function buttonNamed(root: ParentNode, name: string): HTMLButtonElement |
   return Array.from(root.querySelectorAll('button')).find(
     button => button.getAttribute('aria-label') === name || text(button) === name
   );
+}
+
+export function linkNamed(root: ParentNode, name: string): HTMLAnchorElement | undefined {
+  return Array.from(root.querySelectorAll('a')).find(link => text(link) === name);
+}
+
+const SVG_DATA_URL = 'data:image/svg+xml,';
+
+export function svgOf(image: Element | null | undefined): string | undefined {
+  const src = image?.getAttribute('src');
+  return src?.startsWith(SVG_DATA_URL)
+    ? decodeURIComponent(src.slice(SVG_DATA_URL.length))
+    : undefined;
 }

@@ -6,6 +6,7 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { styled } from '#styles/jsx';
@@ -15,21 +16,31 @@ import {
   walletModalClose,
 } from '../../features/data/actions/wallet.ts';
 import type { WalletErrorKind } from '../../features/data/apis/wallet/connection-types.ts';
+import type { WalletGroupId } from '../../features/data/apis/wallet/definitions/groups.ts';
 import type { WalletRef } from '../../features/data/reducers/wallet/wallet-types.ts';
-import { selectWalletModal } from '../../features/data/selectors/wallet.ts';
+import { selectWalletModal, selectWalletOptions } from '../../features/data/selectors/wallet.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import BackArrowIcon from '../../images/back-arrow.svg?react';
 import CloseIcon from '../../images/icons/mui/Close.svg?react';
 import { Button } from '../Button/Button.tsx';
 import { CircularProgress } from '../CircularProgress/CircularProgress.tsx';
 import { WalletList } from './WalletList.tsx';
+import { WalletAppLinkStep, WalletPreparingUriStep, WalletQrStep } from './WalletUriSteps.tsx';
 
 export const WalletDialog = memo(function WalletDialog() {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const modal = useAppSelector(selectWalletModal);
+  const preparing = useAppSelector(state => {
+    if (modal.step !== 'connecting') {
+      return undefined;
+    }
+    const connect = selectWalletOptions(state).find(({ id }) => id === modal.wallet.id)?.connect;
+    return connect === 'qr' || connect === 'app-link' ? connect : undefined;
+  });
   const titleId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [openGroups, setOpenGroups] = useState<ReadonlySet<WalletGroupId>>(() => new Set());
 
   useEffect(() => {
     const opener = document.activeElement;
@@ -52,6 +63,16 @@ export const WalletDialog = memo(function WalletDialog() {
   const handleBack = useCallback(() => {
     dispatch(walletModalBack());
   }, [dispatch]);
+
+  const handleToggleGroup = useCallback((id: WalletGroupId) => {
+    setOpenGroups(open => {
+      const next = new Set(open);
+      if (!next.delete(id)) {
+        next.add(id);
+      }
+      return next;
+    });
+  }, []);
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
@@ -97,21 +118,33 @@ export const WalletDialog = memo(function WalletDialog() {
             heading={
               modal.step === 'loading'
                 ? t('WalletModal-Loading', { wallet: modal.wallet.name })
-                : modal.step === 'error' || modal.step === 'switch-chain-error'
-                  ? t(`WalletModal-Error-${modal.error}`, { wallet: modal.wallet.name })
-                  : t('WalletModal-Connecting', { wallet: modal.wallet.name })
+                : modal.step === 'qr'
+                  ? t('WalletModal-Scan', { wallet: modal.wallet.name })
+                  : modal.step === 'error' || modal.step === 'switch-chain-error'
+                    ? t(`WalletModal-Error-${modal.error}`, { wallet: modal.wallet.name })
+                    : preparing === 'qr'
+                      ? t('WalletModal-PreparingQr')
+                      : preparing === 'app-link'
+                        ? t('WalletModal-PreparingLink')
+                        : t('WalletModal-Connecting', { wallet: modal.wallet.name })
             }
             detail={'detail' in modal ? modal.detail : undefined}
           />
         )}
       </div>
       {modal.step === 'list' ? (
-        <WalletList />
+        <WalletList openGroups={openGroups} onToggleGroup={handleToggleGroup} />
       ) : modal.step === 'error' || modal.step === 'switch-chain-error' ? (
         <ErrorActions
           retryWalletId={modal.step === 'error' ? modal.wallet.id : undefined}
           error={modal.error}
         />
+      ) : modal.step === 'qr' ? (
+        <WalletQrStep wallet={modal.wallet} uri={modal.uri} webLink={modal.webLink} />
+      ) : modal.step === 'app-link' ? (
+        <WalletAppLinkStep wallet={modal.wallet} uri={modal.uri} link={modal.link} />
+      ) : preparing ? (
+        <WalletPreparingUriStep />
       ) : (
         <Progress aria-hidden={true}>
           <CircularProgress size={32} />
