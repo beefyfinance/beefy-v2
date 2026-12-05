@@ -1,10 +1,16 @@
+import type { Config, Connector } from '@wagmi/core';
 import { injected } from '@wagmi/core';
 import { isEqual } from 'lodash-es';
+import type { EIP1193Provider } from 'viem';
 import type { Discovery } from './discovery/discovery.ts';
 import type { DiscoveredWallet } from './discovery/discovery-types.ts';
 import { INJECTED_WALLET_ORDER } from './discovery/injected.ts';
 import type { Platform } from './platform.ts';
 import type { InstallLink, WalletDefinition, WalletEntry, WalletOption } from './registry-types.ts';
+import {
+  createWalletConnector,
+  evictConnector as evictWalletConnector,
+} from './wagmi/connectors.ts';
 
 type RegistryListener = (options: WalletOption[]) => void;
 
@@ -13,6 +19,8 @@ export type Registry = {
   getWallet(walletId: string): WalletEntry | undefined;
   isProvidedByEnvironment(walletId: string): boolean;
   subscribe(listener: RegistryListener): void;
+  getConnector(walletId: string): Promise<Connector>;
+  evictConnector(walletId: string): Promise<void>;
 };
 
 const ENVIRONMENT_ID_PREFIXES = ['eip6963:', 'injected:'];
@@ -27,18 +35,71 @@ export function createRegistry({
   definitions,
   discovery,
   platform,
+  config,
 }: {
   definitions: readonly WalletDefinition[];
   discovery: Pick<Discovery, 'subscribe'>;
   platform: Platform;
+  config: Config;
 }): Registry {
   const listeners: RegistryListener[] = [];
   let found: DiscoveredWallet[] = [];
   let options = listOptions(definitions, found, platform);
+  let listedFoundProviders = new Map<string, EIP1193Provider>();
+
+  const getWallet = (walletId: string): WalletEntry | undefined => {
+    const definition = definitions.find(({ id }) => id === walletId);
+    if (definition) {
+      return { ...definition, providedByEnvironment: false, installed: false };
+    }
+    const wallet = found.find(({ id }) => id === walletId);
+    return wallet && foundWalletEntry(wallet);
+  };
+
+  const createListedConnector = (walletId: string) => {
+    const wallet = getWallet(walletId);
+    if (!wallet) {
+      return;
+    }
+    void createWalletConnector(config, wallet).catch((error: unknown) => {
+      console.warn('[wallet] connector-create-failed', { walletId, error });
+      return evictWalletConnector(config, walletId, { clearStorage: false });
+    });
+  };
+
+  const replaceListedConnector = (walletId: string) => {
+    void evictWalletConnector(config, walletId, { clearStorage: false }).then(() =>
+      createListedConnector(walletId)
+    );
+  };
+
+  const syncFoundConnectors = (listed: WalletOption[]) => {
+    const listedIds = new Set(
+      listed.filter(({ providedByEnvironment }) => providedByEnvironment).map(({ id }) => id)
+    );
+    const next = new Map(
+      found.filter(({ id }) => listedIds.has(id)).map(({ id, provider }) => [id, provider] as const)
+    );
+    for (const [walletId, provider] of next) {
+      const listedProvider = listedFoundProviders.get(walletId);
+      if (!listedProvider) {
+        createListedConnector(walletId);
+      } else if (listedProvider !== provider) {
+        replaceListedConnector(walletId);
+      }
+    }
+    for (const walletId of listedFoundProviders.keys()) {
+      if (!next.has(walletId)) {
+        void evictWalletConnector(config, walletId, { clearStorage: false });
+      }
+    }
+    listedFoundProviders = next;
+  };
 
   discovery.subscribe(wallets => {
     found = wallets;
     const next = listOptions(definitions, found, platform);
+    syncFoundConnectors(next);
     if (!isEqual(options, next)) {
       options = next;
       for (const listener of listeners) {
@@ -49,14 +110,7 @@ export function createRegistry({
 
   return {
     options: () => options,
-    getWallet(walletId) {
-      const definition = definitions.find(({ id }) => id === walletId);
-      if (definition) {
-        return { ...definition, providedByEnvironment: false, installed: false };
-      }
-      const wallet = found.find(({ id }) => id === walletId);
-      return wallet && foundWalletEntry(wallet);
-    },
+    getWallet,
     isProvidedByEnvironment(walletId) {
       return (
         found.some(({ id }) => id === walletId) ||
@@ -66,6 +120,17 @@ export function createRegistry({
     subscribe(listener) {
       listeners.push(listener);
       listener(options);
+    },
+    getConnector(walletId) {
+      const wallet = getWallet(walletId);
+      if (!wallet) {
+        return Promise.reject(new Error(`Unknown wallet ${walletId}`));
+      }
+      return createWalletConnector(config, wallet);
+    },
+    evictConnector(walletId) {
+      const clearStorage = getWallet(walletId)?.platforms.desktop.connect === 'qr';
+      return evictWalletConnector(config, walletId, { clearStorage });
     },
   };
 }

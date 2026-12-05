@@ -1,16 +1,32 @@
 // @vitest-environment happy-dom
-import type { ConnectorEventMap } from '@wagmi/core';
+
+import type { Config, Connector, ConnectorEventMap } from '@wagmi/core';
+import { createConfig, mock } from '@wagmi/core';
 import { createEmitter } from '@wagmi/core/internal';
-import type { EIP1193Provider } from 'viem';
+import type { Address, EIP1193Provider } from 'viem';
+import { http } from 'viem';
 import { mainnet } from 'viem/chains';
-import { describe, expect, it, vi } from 'vitest';
+import type { MockInstance } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DiscoveredWallet } from './discovery/discovery-types.ts';
 import type { Platform } from './platform.ts';
 import type { Registry } from './registry.ts';
 import { createRegistry } from './registry.ts';
 import type { InstallLink, WalletDefinition, WalletOption } from './registry-types.ts';
+import type * as StorageModule from './wagmi/storage.ts';
 
 type DiscoveryListener = (wallets: DiscoveredWallet[]) => void;
+
+const storage = vi.hoisted(() => ({
+  clearKeyValue: vi.fn<(walletId: string) => Promise<void>>(),
+}));
+
+vi.mock('./wagmi/storage.ts', async importOriginal => {
+  const actual = await importOriginal<typeof StorageModule>();
+  return { ...actual, clearWalletKeyValueStorage: storage.clearKeyValue };
+});
+
+const ADDRESS: Address = '0x1111111111111111111111111111111111111111';
 
 const ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg"/>')}`;
 
@@ -83,8 +99,39 @@ const MATCHING_ORDER = [
   'injected:browser',
 ];
 
+let warn: MockInstance<typeof console.warn>;
+
 function fakeProvider(): EIP1193Provider {
   return { request: vi.fn(), on: vi.fn() } as unknown as EIP1193Provider;
+}
+
+function respondingProvider() {
+  const on = vi.fn<(event: string, listener: (...args: unknown[]) => void) => void>();
+  const request = vi.fn(async ({ method }: { method: string }) =>
+    method === 'eth_chainId' ? '0x1' : [ADDRESS]
+  );
+  const provider = { request, on, removeListener: vi.fn() } as unknown as EIP1193Provider;
+  const accountsChangedListener = () =>
+    vi.waitFor(() => {
+      const listener = on.mock.calls.find(([event]) => event === 'accountsChanged')?.[1];
+      expect(listener).toBeDefined();
+      return listener!;
+    });
+  return { provider, accountsChangedListener };
+}
+
+function testConfig(): Config {
+  return createConfig({
+    chains: [mainnet],
+    transports: { [mainnet.id]: http() },
+    connectors: [],
+    multiInjectedProviderDiscovery: false,
+    storage: null,
+  });
+}
+
+function withMockConnector(definition: WalletDefinition) {
+  return { ...definition, loadConnector: vi.fn(async () => mock({ accounts: [ADDRESS] })) };
 }
 
 function announced(rdns: string, name: string, provider = fakeProvider()): DiscoveredWallet {
@@ -122,8 +169,33 @@ function setup({
   definitions?: WalletDefinition[];
 } = {}) {
   const discovery = fakeDiscovery(found);
-  const registry = createRegistry({ definitions, discovery, platform });
-  return { discovery, registry };
+  const config = testConfig();
+  const registry = createRegistry({ definitions, discovery, platform, config });
+  return { config, discovery, registry };
+}
+
+function connectorIds(config: Config) {
+  return config.connectors.map(({ id }) => id);
+}
+
+function replacementFor(config: Config, old: Connector) {
+  return vi.waitFor(() => {
+    expect(config.connectors).toHaveLength(1);
+    expect(config.connectors[0].uid).not.toBe(old.uid);
+    return config.connectors[0];
+  });
+}
+
+function selfConnect(connector: Connector, accounts: readonly Address[] = [ADDRESS]) {
+  connector.emitter.emit('connect', { accounts, chainId: mainnet.id });
+}
+
+function nextTask() {
+  return new Promise(resolve => setTimeout(resolve, 0));
+}
+
+function localStorageKeys() {
+  return Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)).sort();
 }
 
 function optionIds(registry: Registry) {
@@ -148,11 +220,26 @@ async function loadConnector(registry: Registry, walletId: string) {
   });
 }
 
+beforeEach(() => {
+  localStorage.clear();
+  storage.clearKeyValue.mockReset().mockResolvedValue(undefined);
+  warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 describe('createRegistry', () => {
   it('subscribes to discovery without starting it', () => {
     const discovery = { start: vi.fn(), subscribe: vi.fn() };
 
-    createRegistry({ definitions: DEFINITIONS, discovery, platform: DESKTOP });
+    createRegistry({
+      definitions: DEFINITIONS,
+      discovery,
+      platform: DESKTOP,
+      config: testConfig(),
+    });
 
     expect(discovery.subscribe).toHaveBeenCalledOnce();
     expect(discovery.start).not.toHaveBeenCalled();
@@ -480,13 +567,261 @@ describe('subscribe', () => {
     }
   });
 
-  it('does not call subscribers when a discovery update leaves the options unchanged', () => {
-    const { discovery, registry } = setup({ found: [announced('io.rabby', 'Rabby')] });
+  it("does not call subscribers when only a found wallet's provider changes", async () => {
+    const { config, discovery, registry } = setup({ found: [announced('io.rabby', 'Rabby')] });
+    const old = await registry.getConnector('eip6963:io.rabby');
     const listener = vi.fn<(options: WalletOption[]) => void>();
     registry.subscribe(listener);
 
-    discovery.emit([announced('io.rabby', 'Rabby')]);
+    discovery.emit([announced('io.rabby', 'Rabby', fakeProvider())]);
+    await replacementFor(config, old);
 
     expect(listener).toHaveBeenCalledOnce();
   });
+});
+
+describe('connectors', () => {
+  it('creates a connector for each found wallet when it becomes listed', async () => {
+    const rabby = announced('io.rabby', 'Rabby');
+    const { config, discovery } = setup({ found: [rabby] });
+    await vi.waitFor(() => expect(connectorIds(config)).toEqual(['eip6963:io.rabby']));
+
+    discovery.emit([rabby, injectedWallet('injected:okx', 'OKX Wallet')]);
+
+    await vi.waitFor(() =>
+      expect(connectorIds(config)).toEqual(['eip6963:io.rabby', 'injected:okx'])
+    );
+  });
+
+  it('creates no connector for a static definition when it is listed', async () => {
+    const popup = withMockConnector(POPUP);
+    const { config } = setup({ definitions: [popup], found: [announced('io.rabby', 'Rabby')] });
+
+    await vi.waitFor(() => expect(connectorIds(config)).toEqual(['eip6963:io.rabby']));
+    expect(popup.loadConnector).not.toHaveBeenCalled();
+  });
+
+  it('records a connection when a listed found wallet connects itself', async () => {
+    const { provider, accountsChangedListener } = respondingProvider();
+    const { config } = setup({ found: [announced('io.rabby', 'Rabby', provider)] });
+    const accountsChanged = await accountsChangedListener();
+
+    accountsChanged([ADDRESS]);
+
+    await vi.waitFor(() => expect(config.state.connections.size).toBe(1));
+    const [connection] = config.state.connections.values();
+    expect(connection?.connector.id).toBe('eip6963:io.rabby');
+    expect(connection?.accounts).toEqual([ADDRESS]);
+    expect(connection?.chainId).toBe(mainnet.id);
+  });
+
+  it("evicts a found wallet's connector when it stops being listed", async () => {
+    const { config, discovery } = setup({ found: [announced('io.rabby', 'Rabby')] });
+    await vi.waitFor(() => expect(connectorIds(config)).toEqual(['eip6963:io.rabby']));
+
+    discovery.emit([]);
+
+    await vi.waitFor(() => expect(config.connectors).toEqual([]));
+    expect(warn).toHaveBeenCalledWith('[wallet] connector-evicted', {
+      walletId: 'eip6963:io.rabby',
+    });
+  });
+
+  it("replaces a listed found wallet's connector and connection when its provider changes", async () => {
+    const latest = fakeProvider();
+    const { config, discovery, registry } = setup({ found: [announced('io.rabby', 'Rabby')] });
+    const old = await registry.getConnector('eip6963:io.rabby');
+    selfConnect(old);
+
+    discovery.emit([announced('io.rabby', 'Rabby', latest)]);
+    const connector = await replacementFor(config, old);
+
+    expect(connector.id).toBe('eip6963:io.rabby');
+    await expect(connector.getProvider()).resolves.toBe(latest);
+    expect(config.state.connections.size).toBe(0);
+  });
+
+  it("adds a found wallet's new connector only after its old one is removed", async () => {
+    const { config, discovery, registry } = setup({ found: [announced('io.rabby', 'Rabby')] });
+    const old = await registry.getConnector('eip6963:io.rabby');
+    const states: string[][] = [];
+    config._internal.connectors.subscribe(connectors => {
+      states.push(connectors.map(({ uid }) => uid));
+    });
+
+    discovery.emit([announced('io.rabby', 'Rabby', fakeProvider())]);
+    const connector = await replacementFor(config, old);
+
+    expect(states).toEqual([[], [connector.uid]]);
+  });
+
+  it('creates no connector for a found wallet that stops being listed as its provider changes', async () => {
+    const { config, discovery, registry } = setup({ found: [announced('io.rabby', 'Rabby')] });
+    await registry.getConnector('eip6963:io.rabby');
+    const setUp = vi.spyOn(config._internal.connectors, 'setup');
+
+    discovery.emit([announced('io.rabby', 'Rabby', fakeProvider())]);
+    discovery.emit([]);
+    await vi.waitFor(() => expect(config.connectors).toEqual([]));
+    await nextTask();
+
+    expect(config.connectors).toEqual([]);
+    expect(setUp).not.toHaveBeenCalled();
+  });
+
+  it("records a self-connect through a found wallet's new provider but not its old one", async () => {
+    const old = respondingProvider();
+    const latest = respondingProvider();
+    const { config, discovery, registry } = setup({
+      found: [announced('io.rabby', 'Rabby', old.provider)],
+    });
+    const oldConnector = await registry.getConnector('eip6963:io.rabby');
+    const oldAccountsChanged = await old.accountsChangedListener();
+
+    discovery.emit([announced('io.rabby', 'Rabby', latest.provider)]);
+    const connector = await replacementFor(config, oldConnector);
+    const accountsChanged = await latest.accountsChangedListener();
+
+    oldAccountsChanged([ADDRESS]);
+    await nextTask();
+    expect(config.state.connections.size).toBe(0);
+
+    accountsChanged([ADDRESS]);
+    await vi.waitFor(() => expect(config.state.connections.size).toBe(1));
+    expect(config.state.connections.get(connector.uid)?.connector).toBe(connector);
+  });
+
+  it('never evicts a static definition hidden by the rdns collapse and listed again', async () => {
+    const metamask = withMockConnector(METAMASK);
+    const { config, discovery, registry } = setup({ definitions: [metamask] });
+    const connector = await registry.getConnector('wc:metamask');
+
+    discovery.emit([announced('io.metamask', 'MetaMask')]);
+    await vi.waitFor(() =>
+      expect(connectorIds(config)).toEqual(['wc:metamask', 'eip6963:io.metamask'])
+    );
+    discovery.emit([]);
+    await vi.waitFor(() => expect(connectorIds(config)).toEqual(['wc:metamask']));
+
+    expect(await registry.getConnector('wc:metamask')).toBe(connector);
+    expect(metamask.loadConnector).toHaveBeenCalledOnce();
+    expect(warn).not.toHaveBeenCalledWith('[wallet] connector-evicted', {
+      walletId: 'wc:metamask',
+    });
+  });
+
+  it("logs a found wallet's failed connector creation without throwing out of discovery", async () => {
+    const { config, discovery } = setup();
+    const error = new Error('setup failed');
+    vi.spyOn(config._internal.connectors, 'setup').mockImplementationOnce(() => {
+      throw error;
+    });
+
+    expect(() => discovery.emit([announced('io.rabby', 'Rabby')])).not.toThrow();
+
+    await vi.waitFor(() => expect(warn).toHaveBeenCalledTimes(2));
+    expect(warn.mock.calls).toEqual([
+      ['[wallet] connector-create-failed', { walletId: 'eip6963:io.rabby', error }],
+      ['[wallet] connector-evicted', { walletId: 'eip6963:io.rabby' }],
+    ]);
+    expect(config.connectors).toEqual([]);
+  });
+});
+
+describe('getConnector', () => {
+  it("creates a static definition's connector on first use and shares it after", async () => {
+    const popup = withMockConnector(POPUP);
+    const { config, registry } = setup({ definitions: [popup] });
+
+    const [first, second] = await Promise.all([
+      registry.getConnector('popup'),
+      registry.getConnector('popup'),
+    ]);
+    const later = await registry.getConnector('popup');
+
+    expect(second).toBe(first);
+    expect(later).toBe(first);
+    expect(first.id).toBe('popup');
+    expect(popup.loadConnector).toHaveBeenCalledOnce();
+    expect(config.connectors).toEqual([first]);
+  });
+
+  it('creates a connector for a static definition hidden by the rdns collapse', async () => {
+    const metamask = withMockConnector(METAMASK);
+    const { registry } = setup({
+      definitions: [metamask],
+      found: [announced('io.metamask', 'MetaMask')],
+    });
+
+    const connector = await registry.getConnector('wc:metamask');
+
+    expect(connector.id).toBe('wc:metamask');
+  });
+
+  it("returns a found wallet's connector created when it was listed", async () => {
+    const { config, discovery, registry } = setup();
+    const setUp = vi.spyOn(config._internal.connectors, 'setup');
+    discovery.emit([announced('io.rabby', 'Rabby')]);
+    await vi.waitFor(() => expect(config.connectors).toHaveLength(1));
+
+    const connector = await registry.getConnector('eip6963:io.rabby');
+
+    expect(connector).toBe(config.connectors[0]);
+    expect(connector.id).toBe('eip6963:io.rabby');
+    expect(setUp).toHaveBeenCalledOnce();
+  });
+
+  it("returns a found wallet's connector for its current provider after the provider changes", async () => {
+    const latest = fakeProvider();
+    const { config, discovery, registry } = setup({ found: [announced('io.rabby', 'Rabby')] });
+    const old = await registry.getConnector('eip6963:io.rabby');
+
+    discovery.emit([announced('io.rabby', 'Rabby', latest)]);
+    const connector = await registry.getConnector('eip6963:io.rabby');
+
+    expect(connector).not.toBe(old);
+    await expect(connector.getProvider()).resolves.toBe(latest);
+    await vi.waitFor(() => expect(config.connectors).toEqual([connector]));
+  });
+
+  it.each(['wc:unknown', 'eip6963:io.zerion'])(
+    'rejects for %s, which is unknown',
+    async walletId => {
+      const { config, registry } = setup({ found: [announced('io.rabby', 'Rabby')] });
+
+      await expect(registry.getConnector(walletId)).rejects.toThrow(walletId);
+      expect(connectorIds(config)).not.toContain(walletId);
+    }
+  );
+});
+
+describe('evictConnector', () => {
+  it("removes a WalletConnect wallet's connector and clears its storage", async () => {
+    localStorage.setItem('wagmi.wc:generic.wc:generic.requestedChains', '[1]');
+    const { config, registry } = setup({ definitions: [withMockConnector(GENERIC)] });
+    await registry.getConnector('wc:generic');
+
+    await registry.evictConnector('wc:generic');
+
+    expect(config.connectors).toEqual([]);
+    expect(localStorageKeys()).toEqual([]);
+    expect(storage.clearKeyValue).toHaveBeenCalledExactlyOnceWith('wc:generic');
+  });
+
+  it.each(['popup', 'eip6963:io.rabby', 'wc:unknown'])(
+    'evicts %s without clearing its storage',
+    async walletId => {
+      localStorage.setItem(`wagmi.${walletId}.key`, '1');
+      const { registry } = setup({
+        definitions: [withMockConnector(POPUP)],
+        found: [announced('io.rabby', 'Rabby')],
+      });
+
+      await registry.evictConnector(walletId);
+
+      expect(localStorageKeys()).toEqual([`wagmi.${walletId}.key`]);
+      expect(storage.clearKeyValue).not.toHaveBeenCalled();
+      expect(warn).toHaveBeenCalledWith('[wallet] connector-evicted', { walletId });
+    }
+  );
 });
