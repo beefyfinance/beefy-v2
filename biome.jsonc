@@ -201,6 +201,10 @@
       "includes": ["**/*.test.{ts,tsx}", "**/*.spec.{ts,tsx}", "**/*.test-helper.{ts,tsx}"],
       "linter": {
         "rules": {
+          "nursery": {
+            // Biome reads the void overload of React's act(), so every awaited act() is flagged
+            "useAwaitThenable": "off"
+          },
           "style": {
             "noRestrictedImports": {
               "level": "error",

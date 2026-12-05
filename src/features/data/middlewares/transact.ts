@@ -1,4 +1,3 @@
-import { isAnyOf } from '@reduxjs/toolkit';
 import type { UnknownAction } from 'redux';
 import { fetchUserGeoCountry } from '../actions/restrictions.ts';
 import { reloadBalanceAndAllowanceAndGovRewardsAndBoostData } from '../actions/tokens.ts';
@@ -22,13 +21,6 @@ import { getV2VRelevantChainsFor } from '../apis/transact/strategies/cross-chain
 import type { VaultEntity } from '../entities/vault.ts';
 import { isVaultActive } from '../entities/vault.ts';
 import { TransactMode, TransactStatus, TransactStep } from '../reducers/wallet/transact-types.ts';
-import {
-  accountHasChanged,
-  chainHasChanged,
-  chainHasChangedToUnsupported,
-  userDidConnect,
-  walletHasDisconnected,
-} from '../reducers/wallet/wallet.ts';
 import { selectUserVaultBalanceInShareTokenInBoosts } from '../selectors/balance.ts';
 import { selectBoostById, selectIsVaultPreStakedOrBoosted } from '../selectors/boosts.ts';
 import { selectAllChainIds } from '../selectors/chains.ts';
@@ -63,6 +55,7 @@ import { selectVaultById } from '../selectors/vaults.ts';
 import { selectWalletAddress } from '../selectors/wallet.ts';
 import type { BeefyState } from '../store/types.ts';
 import { startAppListening } from './listener-middleware.ts';
+import { hasWalletAddressChanged } from './wallet.ts';
 
 /**
  * Vault-source options enumerate deposited-vault-ids, which are recalculated on
@@ -219,24 +212,9 @@ export function addTransactListeners() {
 
   /** refetch options when the connected wallet changes after they were computed, so vault-source options are included */
   startAppListening({
-    // connects/account switches arrive as chainHasChanged: match broadly and diff the address
-    matcher: isAnyOf(
-      userDidConnect,
-      accountHasChanged,
-      walletHasDisconnected,
-      chainHasChanged,
-      chainHasChangedToUnsupported
-    ),
-    effect: async (
-      _,
-      { dispatch, condition, delay, getState, getOriginalState, cancelActiveListeners }
-    ) => {
+    predicate: hasWalletAddressChanged,
+    effect: async (_, { dispatch, condition, delay, getState, cancelActiveListeners }) => {
       const walletAddress = selectWalletAddress(getState());
-      const previousAddress = selectWalletAddress(getOriginalState());
-      if (walletAddress === previousAddress) {
-        return;
-      }
-
       const vaultId = selectTransactVaultIdOrUndefined(getState());
       if (!vaultId) {
         return;

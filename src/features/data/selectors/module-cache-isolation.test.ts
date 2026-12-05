@@ -44,6 +44,12 @@ const FIXTURE_VAULTS: FixtureVault[] = [
   },
 ];
 
+function activeFor(wallet: { address: string } | undefined) {
+  return wallet
+    ? { walletId: 'fixture', address: wallet.address, networkChainId: 8453, chainId: 'base' }
+    : null;
+}
+
 function makeState(filters: FilterValues, wallet?: { address: string; deposited: string[] }) {
   const chainIds = [...new Set([...FIXTURE_VAULTS.map(v => v.chainId), ...filters.chainIds])];
   const platformIds = [...new Set(FIXTURE_VAULTS.map(v => v.platformId))];
@@ -88,7 +94,7 @@ function makeState(filters: FilterValues, wallet?: { address: string; deposited:
       tokens: { byChainId: {} },
     },
     user: {
-      wallet: { address: wallet?.address, connectedAddress: wallet?.address },
+      wallet: { address: wallet?.address, active: activeFor(wallet) },
       balance: {
         byAddress: wallet
           ? { [wallet.address.toLowerCase()]: { depositedVaultIds: wallet.deposited } }
@@ -118,7 +124,7 @@ function withWallet(
     ...state,
     user: {
       ...state.user,
-      wallet: { ...state.user.wallet, address: wallet?.address, connectedAddress: wallet?.address },
+      wallet: { ...state.user.wallet, address: wallet?.address, active: activeFor(wallet) },
       balance: {
         ...state.user.balance,
         byAddress: wallet

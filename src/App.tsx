@@ -13,6 +13,7 @@ import { Router } from './components/Router/Router.tsx';
 import { ScrollRestorer } from './components/ScrollToTop/ScrollRestorer.tsx';
 import { Stepper } from './components/Stepper/Stepper.tsx';
 import { Tenderly } from './components/Tenderly/Tenderly.tsx';
+import { WalletModalLoader } from './components/WalletModal/WalletModalLoader.tsx';
 
 const HomePage = lazy(() => import('./features/home/HomePage.tsx'));
 const VaultPage = lazy(() => import('./features/vault/VaultPage.tsx'));
@@ -21,6 +22,7 @@ const SignMessagePage = lazy(() => import('./features/sign-message/SignMessagePa
 const DashboardPage = lazy(() => import('./features/dashboard/DashboardPage.tsx'));
 const TreasuryPage = lazy(() => import('./features/treasury/TreasuryPage.tsx'));
 const NotFoundPage = lazy(() => import('./features/pagenotfound/NotFoundPage.tsx'));
+const WalletModal = lazy(() => import('./components/WalletModal/WalletModal.tsx'));
 
 export const App = memo(function App() {
   return (
@@ -45,6 +47,7 @@ export const App = memo(function App() {
           </Routes>
           <Stepper />
           <AddTokenToWallet />
+          <WalletModalLoader component={WalletModal} />
         </Router>
       </HelmetProvider>
       <AppVersionCheck />
