@@ -27,6 +27,7 @@ vi.mock('./wagmi/storage.ts', async importOriginal => {
 });
 
 const ADDRESS: Address = '0x1111111111111111111111111111111111111111';
+const SECOND: Address = '0x2222222222222222222222222222222222222222';
 
 const ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg"/>')}`;
 
@@ -793,6 +794,130 @@ describe('getConnector', () => {
       expect(connectorIds(config)).not.toContain(walletId);
     }
   );
+});
+
+describe('behaviour', () => {
+  it.each([
+    { name: 'desktop', platform: DESKTOP, behaviour: METAMASK.platforms.desktop },
+    { name: 'iOS', platform: IOS, behaviour: METAMASK.platforms.mobile },
+    { name: 'Android', platform: ANDROID, behaviour: METAMASK.platforms.mobile },
+  ])("returns a static definition's behaviour on $name", ({ platform, behaviour }) => {
+    const { registry } = setup({ platform });
+
+    expect(registry.behaviour('wc:metamask')).toEqual(behaviour);
+  });
+
+  it('returns the behaviour of a static definition hidden by the rdns collapse', () => {
+    const { registry } = setup({ found: [announced('io.metamask', 'MetaMask')] });
+
+    expect(registry.behaviour('wc:metamask')).toEqual(METAMASK.platforms.desktop);
+  });
+
+  it.each([
+    { name: 'desktop', platform: DESKTOP },
+    { name: 'mobile', platform: IOS },
+  ])('returns external for a found wallet on $name', ({ platform }) => {
+    const { registry } = setup({ platform, found: [announced('io.rabby', 'Rabby')] });
+
+    expect(registry.behaviour('eip6963:io.rabby')).toEqual({ connect: 'external' });
+  });
+
+  it.each(['wc:unknown', 'eip6963:io.zerion'])('returns undefined for %s, which is unknown', id => {
+    const { registry } = setup({ found: [announced('io.rabby', 'Rabby')] });
+
+    expect(registry.behaviour(id)).toBeUndefined();
+  });
+});
+
+describe('dropConnection', () => {
+  it("removes a popup wallet's connection, keeping its connector and the other connections", async () => {
+    const popup = withMockConnector(POPUP);
+    const generic = withMockConnector(GENERIC);
+    const { config, registry } = setup({ definitions: [popup, generic] });
+    const connector = await registry.getConnector('popup');
+    const other = await registry.getConnector('wc:generic');
+    selfConnect(other);
+    selfConnect(connector);
+
+    await registry.dropConnection('popup');
+
+    expect([...config.state.connections.keys()]).toEqual([other.uid]);
+    expect(config.connectors).toEqual([connector, other]);
+    expect(await registry.getConnector('popup')).toBe(connector);
+    expect(popup.loadConnector).toHaveBeenCalledOnce();
+    expect(storage.clearKeyValue).not.toHaveBeenCalled();
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("removes a found wallet's connection without evicting its connector", async () => {
+    const { config, registry } = setup({ found: [announced('io.rabby', 'Rabby')] });
+    const connector = await registry.getConnector('eip6963:io.rabby');
+    selfConnect(connector);
+
+    await registry.dropConnection('eip6963:io.rabby');
+
+    expect(config.state.connections.size).toBe(0);
+    expect(config.connectors).toEqual([connector]);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('lets the wallet connect itself again after its connection is dropped', async () => {
+    const { config, registry } = setup({ definitions: [withMockConnector(POPUP)] });
+    const connector = await registry.getConnector('popup');
+    selfConnect(connector);
+
+    await registry.dropConnection('popup');
+    selfConnect(connector, [SECOND]);
+
+    expect(config.state.connections.get(connector.uid)?.accounts).toEqual([SECOND]);
+  });
+
+  it("evicts a WalletConnect wallet's connector and clears its storage", async () => {
+    localStorage.setItem('wagmi.wc:generic.wc:generic.requestedChains', '[1]');
+    const generic = withMockConnector(GENERIC);
+    const { config, registry } = setup({ definitions: [generic] });
+    const connector = await registry.getConnector('wc:generic');
+    selfConnect(connector);
+
+    await registry.dropConnection('wc:generic');
+
+    expect(config.state.connections.size).toBe(0);
+    expect(config.connectors).toEqual([]);
+    expect(localStorageKeys()).toEqual([]);
+    expect(storage.clearKeyValue).toHaveBeenCalledExactlyOnceWith('wc:generic');
+    expect(await registry.getConnector('wc:generic')).not.toBe(connector);
+    expect(generic.loadConnector).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(['popup', 'wc:generic', 'wc:unknown'])(
+    'does nothing for %s, which has no connector, and creates none',
+    async walletId => {
+      localStorage.setItem(`wagmi.${walletId}.key`, '1');
+      const popup = withMockConnector(POPUP);
+      const generic = withMockConnector(GENERIC);
+      const { config, registry } = setup({ definitions: [popup, generic] });
+
+      await registry.dropConnection(walletId);
+
+      expect(config.connectors).toEqual([]);
+      expect(popup.loadConnector).not.toHaveBeenCalled();
+      expect(generic.loadConnector).not.toHaveBeenCalled();
+      expect(localStorageKeys()).toEqual([`wagmi.${walletId}.key`]);
+      expect(storage.clearKeyValue).not.toHaveBeenCalled();
+      expect(warn).not.toHaveBeenCalled();
+    }
+  );
+
+  it('never throws, even when clearing storage rejects', async () => {
+    storage.clearKeyValue.mockRejectedValueOnce(new Error('clear failed'));
+    const { config, registry } = setup({ definitions: [withMockConnector(GENERIC)] });
+    selfConnect(await registry.getConnector('wc:generic'));
+
+    await expect(registry.dropConnection('wc:generic')).resolves.toBeUndefined();
+
+    expect(config.state.connections.size).toBe(0);
+    expect(config.connectors).toEqual([]);
+  });
 });
 
 describe('evictConnector', () => {

@@ -11,6 +11,7 @@ import type { ConnectorWallet } from './connectors.ts';
 import {
   createWalletConnector,
   evictConnector,
+  pendingReconnect,
   reconnectConnector,
   removeConnection,
   walletIdForUid,
@@ -651,5 +652,57 @@ describe('reconnectConnector', () => {
     expect(connection?.chainId).toBe(10);
     connector.emitter.emit('disconnect');
     expect(config.state.connections.size).toBe(0);
+  });
+});
+
+describe('pendingReconnect', () => {
+  function setup() {
+    const config = testConfig();
+    const methods = fakeMethods();
+    const connector = addConnector(config, fakeConnectorFn(methods));
+    return { config, methods, connector };
+  }
+
+  it('returns the reconnect call in flight for the connector, and nothing once it settles', async () => {
+    const { config, methods, connector } = setup();
+    const other = addConnector(config);
+    const provider = deferred<unknown>();
+    methods.getProvider.mockReturnValueOnce(provider.promise);
+
+    const call = reconnectConnector(config, connector, 1000);
+
+    expect(pendingReconnect(connector)).toBe(call);
+    expect(pendingReconnect(other)).toBeUndefined();
+    provider.resolve(fakeProvider());
+    await call;
+    expect(pendingReconnect(connector)).toBeUndefined();
+  });
+
+  it('returns nothing for a connector that was never reconnected', () => {
+    const { connector } = setup();
+
+    expect(pendingReconnect(connector)).toBeUndefined();
+  });
+
+  it('returns nothing for a connector that already has a connection', () => {
+    const { config, connector } = setup();
+    selfConnect(connector);
+
+    void reconnectConnector(config, connector, 1000);
+
+    expect(pendingReconnect(connector)).toBeUndefined();
+  });
+
+  it('returns nothing once the call has timed out, while the attempt is still running', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const { config, methods, connector } = setup();
+    const connect = deferred<ConnectResult>();
+    methods.connect.mockReturnValueOnce(connect.promise);
+
+    const call = reconnectConnector(config, connector, 1000);
+    await vi.advanceTimersByTimeAsync(1000);
+
+    await expect(call).resolves.toBe('timeout');
+    expect(pendingReconnect(connector)).toBeUndefined();
   });
 });

@@ -6,10 +6,18 @@ import type { Discovery } from './discovery/discovery.ts';
 import type { DiscoveredWallet } from './discovery/discovery-types.ts';
 import { INJECTED_WALLET_ORDER } from './discovery/injected.ts';
 import type { Platform } from './platform.ts';
-import type { InstallLink, WalletDefinition, WalletEntry, WalletOption } from './registry-types.ts';
+import type {
+  InstallLink,
+  PlatformBehaviour,
+  WalletDefinition,
+  WalletEntry,
+  WalletOption,
+} from './registry-types.ts';
 import {
   createWalletConnector,
   evictConnector as evictWalletConnector,
+  removeConnection,
+  walletIdForUid,
 } from './wagmi/connectors.ts';
 
 type RegistryListener = (options: WalletOption[]) => void;
@@ -21,6 +29,8 @@ export type Registry = {
   subscribe(listener: RegistryListener): void;
   getConnector(walletId: string): Promise<Connector>;
   evictConnector(walletId: string): Promise<void>;
+  behaviour(walletId: string): PlatformBehaviour | undefined;
+  dropConnection(walletId: string): Promise<void>;
 };
 
 const ENVIRONMENT_ID_PREFIXES = ['eip6963:', 'injected:'];
@@ -55,6 +65,9 @@ export function createRegistry({
     const wallet = found.find(({ id }) => id === walletId);
     return wallet && foundWalletEntry(wallet);
   };
+
+  const isWalletConnect = (walletId: string) =>
+    getWallet(walletId)?.platforms.desktop.connect === 'qr';
 
   const createListedConnector = (walletId: string) => {
     const wallet = getWallet(walletId);
@@ -129,8 +142,20 @@ export function createRegistry({
       return createWalletConnector(config, wallet);
     },
     evictConnector(walletId) {
-      const clearStorage = getWallet(walletId)?.platforms.desktop.connect === 'qr';
-      return evictWalletConnector(config, walletId, { clearStorage });
+      return evictWalletConnector(config, walletId, { clearStorage: isWalletConnect(walletId) });
+    },
+    behaviour(walletId) {
+      return getWallet(walletId)?.platforms[platform.mobile ? 'mobile' : 'desktop'];
+    },
+    async dropConnection(walletId) {
+      const connector = config.connectors.find(({ uid }) => walletIdForUid(uid) === walletId);
+      if (!connector) {
+        return;
+      }
+      removeConnection(config, connector.uid);
+      if (isWalletConnect(walletId)) {
+        await evictWalletConnector(config, walletId, { clearStorage: true });
+      }
     },
   };
 }

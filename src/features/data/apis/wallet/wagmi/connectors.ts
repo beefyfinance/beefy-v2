@@ -103,6 +103,10 @@ export function reconnectConnector(
   return call;
 }
 
+export function pendingReconnect(connector: Connector): Promise<ReconnectResult> | undefined {
+  return reconnectCalls.get(connector);
+}
+
 function creationsFor(config: Config): Map<string, Promise<Connector>> {
   let creations = creationsByConfig.get(config);
   if (!creations) {
