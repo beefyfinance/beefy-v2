@@ -17,7 +17,7 @@ import { createWalletClient, custom, isHex, numberToHex } from 'viem';
 import { isEip6963AnnounceProviderEvent } from '../../../../helpers/eip6963.ts';
 import { maybeHexToNumber } from '../../../../helpers/format.ts';
 import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
-import { storageGet, storageRemove, storageSet } from '../../../../helpers/storage.ts';
+import { safeStorage } from '../../../../helpers/storage.ts';
 import appLogo from '../../../../images/bifi-logos/header-logo.svg';
 import appIcon from '../../../../images/bifi-logos/header-logo-notext.svg';
 import fireblocksLogo from '../../../../images/wallets/fireblocks.svg?url';
@@ -214,14 +214,14 @@ export class WalletConnectionApi implements IWalletConnectionApi {
 
   private static setLastConnectedWallet(wallet: string | undefined) {
     if (wallet) {
-      storageSet('lastConnectedWallet', wallet);
+      safeStorage.setItem('lastConnectedWallet', wallet);
     } else {
-      storageRemove('lastConnectedWallet');
+      safeStorage.removeItem('lastConnectedWallet');
     }
   }
 
   private static getLastConnectedWallet(): string | undefined {
-    return storageGet('lastConnectedWallet') || undefined;
+    return safeStorage.getItem('lastConnectedWallet') || undefined;
   }
 
   private static async connect(onboard: OnboardAPI, options?: ConnectOptions) {
