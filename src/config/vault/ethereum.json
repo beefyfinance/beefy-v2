@@ -1,5 +1,86 @@
 [
   {
+    "id": "pendle-reusde-20may27",
+    "name": "reUSDe 20May27",
+    "type": "standard",
+    "token": "reUSDe-20MAY27",
+    "tokenAddress": "0x899B60ae42AE741644bfAd6040b4D26042fFaa68",
+    "tokenDecimals": 18,
+    "tokenProviderId": "pendle",
+    "earnContractAddress": "0x4155159d7A8e2A1CD550D614111cc3f573023C62",
+    "earnedToken": "mooPendle-reUSDe-20MAY27",
+    "earnedTokenAddress": "0x4155159d7A8e2A1CD550D614111cc3f573023C62",
+    "oracle": "lps",
+    "oracleId": "pendle-reusde-20may27",
+    "status": "active",
+    "createdAt": 1796621087,
+    "platformId": "pendle",
+    "assets": ["reUSDe"],
+    "pointStructureIds": ["re.xyz"],
+    "migrationIds": [],
+    "risks": {
+      "complex": false,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": false,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "multi-lp",
+    "addLiquidityUrl": "https://app.pendle.finance/trade/pools/0x899B60ae42AE741644bfAd6040b4D26042fFaa68/zap/in?chain=ethereum",
+    "removeLiquidityUrl": "https://app.pendle.finance/trade/pools/0x899B60ae42AE741644bfAd6040b4D26042fFaa68/zap/out?chain=ethereum",
+    "network": "ethereum",
+    "zaps": [
+      {
+        "strategyId": "pendle-v2",
+        "depositTokens": ["0xdDC0f880ff6e4e22E4B74632fBb43Ce4DF6cCC5a"]
+      }
+    ]
+  },
+  {
+    "id": "pendle-reusd-20may27",
+    "name": "reUSD 20May27",
+    "type": "standard",
+    "token": "reUSD-20MAY27",
+    "tokenAddress": "0x081e16e607D66C87066Ec56aa82dc98844BCB411",
+    "tokenDecimals": 18,
+    "tokenProviderId": "pendle",
+    "earnContractAddress": "0x09b6b0Fb1a32AeF9582d1E3444091b88a1878e61",
+    "earnedToken": "mooPendle-reUSD-20MAY27",
+    "earnedTokenAddress": "0x09b6b0Fb1a32AeF9582d1E3444091b88a1878e61",
+    "oracle": "lps",
+    "oracleId": "pendle-reusd-20may27",
+    "status": "active",
+    "createdAt": 1796621063,
+    "platformId": "pendle",
+    "assets": ["reUSDxyz"],
+    "icons": ["reUSDxyz"],
+    "pointStructureIds": ["re.xyz"],
+    "migrationIds": [],
+    "risks": {
+      "complex": false,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": false,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "multi-lp",
+    "addLiquidityUrl": "https://app.pendle.finance/trade/pools/0x081e16e607D66C87066Ec56aa82dc98844BCB411/zap/in?chain=ethereum",
+    "removeLiquidityUrl": "https://app.pendle.finance/trade/pools/0x081e16e607D66C87066Ec56aa82dc98844BCB411/zap/out?chain=ethereum",
+    "network": "ethereum",
+    "zaps": [
+      {
+        "strategyId": "pendle-v2",
+        "depositTokens": ["0x5086bf358635B81D8C47C66d1C8b9E567Db70c72"]
+      }
+    ]
+  },
+  {
     "id": "stakedao-eth+",
     "name": "ETH+/WETH",
     "type": "standard",
