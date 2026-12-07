@@ -1,7 +1,7 @@
 import type { VaultEntity } from '../../entities/vault.ts';
 import type { BeefyState } from '../../store/types.ts';
-import type { BaseUserData, ExecuteParams, MigratorUnstakeProps } from './migration-types.ts';
-import type { Hash, WalletClient } from 'viem';
+import type { BaseUserData, ExecuteParams } from './migration-types.ts';
+import type { TxCall } from '../rpc-contract/viem-contract.ts';
 
 /** return balance of beefy's vault's deposit token, in wei */
 export type FetchBalanceFn = (
@@ -15,19 +15,15 @@ export type BuildUpdateOptions = {
   useDepositTokenSymbol?: boolean;
 };
 
-export type UnstakeCallFn = (args: MigratorUnstakeProps) => Promise<Hash>;
-
 export type BuildUnstakeCallParams<
   TId extends string = string,
   TData extends BaseUserData = BaseUserData,
-> = ExecuteParams<TId, TData> & {
-  walletClient: WalletClient;
-};
+> = ExecuteParams<TId, TData>;
 
 export type BuildUnstakeCallFn<
   TId extends string = string,
   TData extends BaseUserData = BaseUserData,
-> = (params: BuildUnstakeCallParams<TId, TData>) => Promise<UnstakeCallFn>;
+> = (params: BuildUnstakeCallParams<TId, TData>) => Promise<TxCall>;
 
 export type BuildExecuteOptions = {
   /** deposit the user's current balance, not the balance we queried at the update stage */

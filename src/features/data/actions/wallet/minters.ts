@@ -2,15 +2,12 @@ import type { ChainEntity } from '../../entities/chain.ts';
 import { isTokenNative, type TokenEntity } from '../../entities/token.ts';
 import type BigNumber from 'bignumber.js';
 import type { MinterEntity } from '../../entities/minter.ts';
-import { captureWalletErrors, sendTransaction, txStart, type TxWriteProps } from './common.ts';
+import { captureWalletErrors, sendTransaction, txStart } from './common.ts';
 import { selectWalletAddress } from '../../selectors/wallet.ts';
 import { selectChainNativeToken } from '../../selectors/tokens.ts';
-import { getWalletConnectionApi } from '../../apis/instances.ts';
-import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
-import { fetchWalletContract } from '../../apis/rpc-contract/viem-contract.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
 import { MinterAbi } from '../../../../config/abi/MinterAbi.ts';
 import { selectChainById } from '../../selectors/chains.ts';
-import { getGasPriceOptions } from '../../utils/gas-utils.ts';
 import { convertAmountToRawNumber } from '../../../../helpers/format.ts';
 import type { Address } from 'viem';
 import { uniqBy } from 'lodash-es';
@@ -34,41 +31,28 @@ export const mintDeposit = (
 
     const { minterAddress, chainId } = minter;
     const gasToken = selectChainNativeToken(state, chainId);
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(chainId);
-    const walletClient = await walletApi.getConnectedViemClient();
-    const contract = fetchWalletContract(minterAddress, MinterAbi, walletClient);
-    const chain = selectChainById(state, chainId);
-    const gasPrices = await getGasPriceOptions(chain);
     const amountInWei = toWei(amount, payToken.decimals);
     const amountInWeiString = amountInWei.toString(10);
     const isNative = isTokenNative(payToken);
-    const txProps: TxWriteProps = {
-      account: address as Address,
-      ...gasPrices,
-      chain: publicClient.chain,
-    };
+    const contract = { address: minterAddress as Address, abi: MinterAbi } as const;
 
-    const buildCall = async (args: TxWriteProps) => {
-      // non-zap
-      if (isNative) {
-        return contract.write.depositNative({
-          ...args,
-          value: BigInt(amountInWeiString),
-        });
-      }
-
-      if (max) {
-        return contract.write.depositAll(args);
-      }
-
-      return contract.write.deposit([BigInt(amountInWeiString)], args);
-    };
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId,
-      walletClient,
-      builder: () => buildCall(txProps),
+      chain: selectChainById(state, chainId),
+      account: address,
+      call:
+        isNative ?
+          contractCall({
+            ...contract,
+            functionName: 'depositNative',
+            value: BigInt(amountInWeiString),
+          })
+        : max ? contractCall({ ...contract, functionName: 'depositAll' })
+        : contractCall({
+            ...contract,
+            functionName: 'deposit',
+            args: [BigInt(amountInWeiString)],
+          }),
       additionalData: {
         amount: amount,
         token: mintedToken,
@@ -101,25 +85,18 @@ export const burnWithdraw = (
     }
 
     const gasToken = selectChainNativeToken(state, chainId);
-    const walletApi = await getWalletConnectionApi();
-    const publicClient = rpcClientManager.getBatchClient(chainId);
-    const walletClient = await walletApi.getConnectedViemClient();
-    const contract = fetchWalletContract(contractAddr, MinterAbi, walletClient);
-    const chain = selectChainById(state, chainId);
-    const gasPrices = await getGasPriceOptions(chain);
+    const rawAmount = convertAmountToRawNumber(amount, burnedToken.decimals);
 
-    sendTransaction({
+    await sendTransaction({
       dispatch,
-      chainId,
-      walletClient,
-      builder: () => {
-        const rawAmount = convertAmountToRawNumber(amount, burnedToken.decimals);
-        return contract.write.withdraw([BigInt(rawAmount)], {
-          account: address as Address,
-          ...gasPrices,
-          chain: publicClient.chain,
-        });
-      },
+      chain: selectChainById(state, chainId),
+      account: address,
+      call: contractCall({
+        address: contractAddr as Address,
+        abi: MinterAbi,
+        functionName: 'withdraw',
+        args: [BigInt(rawAmount)],
+      }),
       additionalData: {
         amount: amount,
         token: burnedToken,

@@ -1,11 +1,18 @@
-import type { Address } from 'viem';
 import { uniqBy } from 'lodash-es';
-import { BaseError, type Chain, type Client, type Hash, type TransactionReceipt } from 'viem';
+import {
+  type Address,
+  BaseError,
+  type Client,
+  encodeFunctionData,
+  type Hash,
+  type TransactionReceipt,
+  type WalletClient,
+} from 'viem';
 import { getChainId, getTransaction, waitForTransactionReceipt } from 'viem/actions';
 import { errorToString } from '../../../../helpers/format.ts';
-import type { GasPricing } from '../../apis/gas-prices/gas-prices.ts';
-import { getWalletConnectionApi } from '../../apis/instances.ts';
+import { getGasApi, getWalletConnectionApi } from '../../apis/instances.ts';
 import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
+import type { TxCall } from '../../apis/rpc-contract/viem-contract.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
 import type { MinterEntity } from '../../entities/minter.ts';
 import type { BoostPromoEntity } from '../../entities/promo.ts';
@@ -65,10 +72,6 @@ type TxContext = {
   additionalData?: TxAdditionalData;
   refreshOnSuccess?: TxRefreshOnSuccess;
 };
-export type TxWriteProps = {
-  account: Address;
-  chain: Chain | undefined;
-} & GasPricing;
 
 /**
  * Called before building a transaction
@@ -263,70 +266,105 @@ export async function waitForWalletToSeeMined(
   }
 }
 
-type BindTransactionEventsParams = {
+export type TxFailure =
+  | { stage: 'send'; error: unknown }
+  | { stage: 'receipt'; hash: Hash; error: unknown }
+  | { stage: 'reverted'; hash: Hash; receipt: TransactionReceipt };
+
+export type TxHooks = {
+  onSent?: (hash: Hash) => void;
+  onMined?: (receipt: TransactionReceipt) => void;
+  onError?: (failure: TxFailure) => void;
+};
+
+type SendTransactionParams = {
   dispatch: BeefyDispatchFn;
-  chainId: ChainEntity['id'];
-  hashPromise: Promise<Hash>;
+  chain: ChainEntity;
+  account: string;
+  call: TxCall;
   additionalData: TxAdditionalData;
   refreshOnSuccess?: TxRefreshOnSuccess;
-  walletClient?: Client;
+  hooks?: TxHooks;
 };
 
-function bindTransactionEvents({
-  dispatch,
-  chainId,
-  hashPromise,
-  additionalData,
-  refreshOnSuccess,
-  walletClient,
-}: BindTransactionEventsParams) {
+/** resolves once the tx is mined or has failed; each hook runs after the app's own handling */
+export async function sendTransaction(params: SendTransactionParams): Promise<void> {
+  const { dispatch, additionalData, refreshOnSuccess } = params;
   const context: TxContext = { additionalData, refreshOnSuccess };
-  const publicClient = rpcClientManager.getBatchClient(chainId);
-  const waitForWallet = async (hash: Hash) => {
-    const client =
-      walletClient ?? (await (await getWalletConnectionApi()).getConnectedViemClient());
-    await waitForWalletToSeeMined(client, publicClient.chain!.id, hash);
-  };
-
-  hashPromise
-    .then(hash => {
-      txSubmitted(dispatch, context, hash);
-      waitForTransactionReceipt(publicClient, { hash })
-        .then(async receipt => {
-          const success = receipt.status === 'success';
-          if (success) {
-            await waitForWallet(hash).catch(() => undefined);
-            txMined(dispatch, context, receipt);
-          } else {
-            txError(
-              dispatch,
-              context,
-              'Transaction failed.',
-              hash,
-              'bindTransactionEvents::reverted'
-            );
-          }
-        })
-        .catch(error => {
-          // error mining transaction
-          txError(dispatch, context, error, hash, 'bindTransactionEvents::receipt');
-        });
-    })
-    .catch(error => {
-      // error submitting transaction
-      txError(dispatch, context, error, undefined, 'bindTransactionEvents::submit');
-    });
+  try {
+    await runTransaction(params, context);
+  } catch (error) {
+    txError(dispatch, context, error, undefined, 'sendTransaction');
+  }
 }
 
-type SendTransactionParams = Omit<BindTransactionEventsParams, 'hashPromise'> & {
-  builder: () => Promise<Hash>;
-};
+async function runTransaction(
+  { dispatch, chain, account, call, hooks = {} }: SendTransactionParams,
+  context: TxContext
+): Promise<void> {
+  const from = account as Address;
+  const publicClient = rpcClientManager.getBatchClient(chain.id);
+  const fail = (failure: TxFailure) => {
+    txError(
+      dispatch,
+      context,
+      failure.stage === 'reverted' ? 'Transaction failed.' : failure.error,
+      failure.stage === 'send' ? undefined : failure.hash,
+      `sendTransaction::${failure.stage}`
+    );
+    runHook('onError', () => hooks.onError?.(failure));
+  };
 
-export function sendTransaction({ builder, ...params }: SendTransactionParams) {
-  txWallet(params.dispatch);
-  const hashPromise = builder();
-  bindTransactionEvents({ ...params, hashPromise });
-  return { hashPromise };
+  let walletClient: WalletClient;
+  let hash: Hash;
+  try {
+    const walletApi = await getWalletConnectionApi();
+    walletClient = await walletApi.getConnectedViemClient();
+    const gasApi = await getGasApi(chain);
+    const gasOptions = await gasApi.getTxGasOptions({
+      account: from,
+      to: call.address,
+      data: encodeFunctionData(call),
+      value: call.value,
+    });
+    console.debug('sendTransaction', { call, gasOptions });
+    txWallet(dispatch);
+    hash = await walletClient.writeContract({
+      ...call,
+      ...gasOptions,
+      account: from,
+      chain: publicClient.chain,
+    });
+  } catch (error) {
+    fail({ stage: 'send', error });
+    return;
+  }
+  txSubmitted(dispatch, context, hash);
+  runHook('onSent', () => hooks.onSent?.(hash));
+
+  let receipt: TransactionReceipt;
+  try {
+    receipt = await waitForTransactionReceipt(publicClient, { hash });
+  } catch (error) {
+    fail({ stage: 'receipt', hash, error });
+    return;
+  }
+  if (receipt.status !== 'success') {
+    fail({ stage: 'reverted', hash, receipt });
+    return;
+  }
+
+  await waitForWalletToSeeMined(walletClient, chain.networkChainId, hash).catch(() => undefined);
+  txMined(dispatch, context, receipt);
+  runHook('onMined', () => hooks.onMined?.(receipt));
+}
+
+function runHook(name: keyof TxHooks, hook: () => void) {
+  try {
+    hook();
+  } catch (error) {
+    console.error(`sendTransaction::${name}`, error);
+  }
 }
 
 export function selectVaultTokensToRefresh(state: BeefyState, vault: VaultEntity) {
