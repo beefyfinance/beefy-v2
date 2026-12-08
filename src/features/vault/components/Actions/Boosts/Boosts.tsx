@@ -7,7 +7,7 @@ import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { ActiveBoost } from './ActiveBoost.tsx';
 import { PastBoosts } from './PastBoosts.tsx';
 
-export const Boosts = memo(function Boosts() {
+const Boosts = memo(function Boosts() {
   const vaultId = useAppSelector(selectTransactVaultId);
   const boostId = useAppSelector(state => selectVaultCurrentBoostId(state, vaultId));
   const hasPast = useAppSelector(

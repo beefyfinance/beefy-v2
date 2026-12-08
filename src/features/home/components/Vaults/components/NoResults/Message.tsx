@@ -33,6 +33,7 @@ export const Message = memo(function Message({
   );
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const MessageContainer = styled('div', {
   base: {
     padding: '24px',

@@ -75,6 +75,7 @@ export const ScrollableDrawer = memo<ScrollabeDrawerProps>(function ScrollableDr
   );
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const Layout = styled('div', {
   base: {
     backgroundColor: 'background.content.darkest',
@@ -89,6 +90,7 @@ export const Layout = styled('div', {
   },
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const Main = styled('div', {
   base: {
     flex: '1 1 auto',
@@ -97,6 +99,7 @@ export const Main = styled('div', {
   },
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const Footer = styled('div', {
   base: {
     display: 'flex',

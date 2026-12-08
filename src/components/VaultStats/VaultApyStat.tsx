@@ -97,6 +97,7 @@ export const VaultApyStat = memo(function VaultApyStat({
   );
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const Container = styled('div', {
   base: {
     display: 'flex',

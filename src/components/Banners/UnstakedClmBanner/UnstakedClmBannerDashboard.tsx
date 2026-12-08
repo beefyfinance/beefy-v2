@@ -26,6 +26,7 @@ export const UnstakedClmBannerDashboard = memo<UnstakedClmBannerDashboardProps>(
   }
 );
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const BannerWrapper = styled('div', {
   base: {
     backgroundColor: 'background.header',
@@ -33,6 +34,7 @@ export const BannerWrapper = styled('div', {
   },
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const BannerContainer = styled(Container, {
   base: {
     lg: {

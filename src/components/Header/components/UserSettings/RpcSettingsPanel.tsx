@@ -46,6 +46,7 @@ const Container = styled('div', {
   },
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const PanelContent = styled('div', {
   base: {
     flex: '1 1 auto',

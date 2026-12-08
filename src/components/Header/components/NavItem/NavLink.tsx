@@ -6,8 +6,10 @@ import { DropdownTrigger } from '../../../Dropdown/DropdownTrigger.tsx';
 import { ExternalLink } from '../../../Links/ExternalLink.tsx';
 import { navItemRecipe, navLinkRecipe } from './styles.ts';
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const NavItem = styled('div', navItemRecipe);
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const DropdownNavButton = styled(DropdownTrigger.button, navLinkRecipe, {
   defaultProps: {
     type: 'button',

@@ -89,6 +89,7 @@ const BifiPricesMobileContainer = styled('div', {
   },
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const BridgeNavButton = styled(RouterNavLink, {
   base: {
     display: 'flex',

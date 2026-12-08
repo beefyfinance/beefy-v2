@@ -3,6 +3,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { BadgeComponentProps } from './types.ts';
 
+// biome-ignore lint/style/useComponentExportOnlyModules: only rendered through the exported styled() component
 const NewText = memo<BadgeComponentProps>(function NewText({ className }) {
   const { t } = useTranslation();
   return <div className={className}>{t('Header-Badge-New')}</div>;

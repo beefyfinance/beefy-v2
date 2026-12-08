@@ -22,17 +22,14 @@ export const Alert = memo(function Alert({
   );
 });
 
-function makeAlertVariant(staticProps: Pick<AlertProps, 'IconComponent' | 'variant'>) {
-  const component = function AlertVariant(props: AlertVariantProps) {
-    return <Alert {...staticProps} {...props} />;
-  };
-  component.displayName = `Alert.${staticProps.variant}`;
-  return memo(component);
-}
+export const AlertInfo = memo(function AlertInfo(props: AlertVariantProps) {
+  return <Alert variant="info" IconComponent={InfoOutlined} {...props} />;
+});
 
-export const AlertInfo = makeAlertVariant({ variant: 'info', IconComponent: InfoOutlined });
-export const AlertWarning = makeAlertVariant({ variant: 'warning', IconComponent: ErrorOutline });
-export const AlertError = makeAlertVariant({
-  variant: 'error',
-  IconComponent: ReportProblemOutlined,
+export const AlertWarning = memo(function AlertWarning(props: AlertVariantProps) {
+  return <Alert variant="warning" IconComponent={ErrorOutline} {...props} />;
+});
+
+export const AlertError = memo(function AlertError(props: AlertVariantProps) {
+  return <Alert variant="error" IconComponent={ReportProblemOutlined} {...props} />;
 });

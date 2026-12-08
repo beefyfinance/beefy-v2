@@ -119,6 +119,7 @@
         },
         "useArrayLiterals": "error",
         "useAsConstAssertion": "error",
+        "useComponentExportOnlyModules": "error",
         "useConst": "error",
         "useImportType": "error",
         "useSpreadOverApply": "error",
@@ -160,7 +161,7 @@
   },
   "overrides": [
     {
-      // test files may import *.test-helper.*
+      // test files may import *.test-helper.* and are not fast refreshed
       "includes": ["**/*.test.{ts,tsx}", "**/*.spec.{ts,tsx}", "**/*.test-helper.{ts,tsx}"],
       "linter": {
         "rules": {
@@ -190,7 +191,8 @@
                 },
                 "patterns": [{ "group": ["lodash/*"], "message": "Use lodash-es instead" }]
               }
-            }
+            },
+            "useComponentExportOnlyModules": "off"
           }
         }
       }

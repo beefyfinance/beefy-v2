@@ -30,6 +30,7 @@ export const PlatformTag = memo(function PlatformTag({ vaultId }: { vaultId: Vau
   );
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const Tag = styled('div', {
   base: {
     textStyle: 'subline.sm',

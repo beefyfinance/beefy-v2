@@ -31,6 +31,7 @@ export const DropdownContent = memo(function DropdownContent(innerProps: Dropdow
   );
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const DropdownOuter = styled('div', {
   base: {
     colorPalette: 'dropdown.base',
@@ -72,6 +73,7 @@ const DropdownArrow = styled(FloatingArrow, {
   },
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const DropdownInner = styled('div', {
   base: {
     background: 'colorPalette.background',
