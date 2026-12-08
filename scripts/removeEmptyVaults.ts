@@ -210,7 +210,9 @@ async function main() {
     }
 
     if (args['dry-run']) {
-      chainRemoved.forEach(vault => console.log(`[DRY RUN] ${appChainId} ${vault.id}`));
+      chainRemoved.forEach(vault => {
+        console.log(`[DRY RUN] ${appChainId} ${vault.id}`);
+      });
       continue;
     }
 

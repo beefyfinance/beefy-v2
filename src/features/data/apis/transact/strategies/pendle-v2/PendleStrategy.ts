@@ -511,7 +511,9 @@ class PendleStrategyImpl implements IComposableStrategy<StrategyId> {
     if (swapQuotes.length) {
       const swapQuote = swapQuotes[0];
       const swap = await this.fetchZapSwap(swapQuote, zapHelpers, true);
-      swap.zaps.forEach(zap => steps.push(zap));
+      swap.zaps.forEach(zap => {
+        steps.push(zap);
+      });
       minBalances.subtractMany(swap.inputs);
       minBalances.addMany(swap.minOutputs);
     }
@@ -524,7 +526,9 @@ class PendleStrategyImpl implements IComposableStrategy<StrategyId> {
       zapHelpers,
       true
     );
-    buildZap.zaps.forEach(step => steps.push(step));
+    buildZap.zaps.forEach(step => {
+      steps.push(step);
+    });
     minBalances.subtractMany(buildZap.inputs);
     minBalances.addMany(buildZap.minOutputs);
 
@@ -924,7 +928,9 @@ class PendleStrategyImpl implements IComposableStrategy<StrategyId> {
       zapHelpers,
       true
     );
-    splitZap.zaps.forEach(step => steps.push(step));
+    splitZap.zaps.forEach(step => {
+      steps.push(step);
+    });
 
     // Step 3. Swap to wanted token (if needed)
     if (swapQuotes.length > 0) {
@@ -935,7 +941,9 @@ class PendleStrategyImpl implements IComposableStrategy<StrategyId> {
       }
       // last (only) swap can use 100% of balance
       const swapZap = await this.fetchZapSwap(swapQuote, zapHelpers, true);
-      swapZap.zaps.forEach(step => steps.push(step));
+      swapZap.zaps.forEach(step => {
+        steps.push(step);
+      });
     }
 
     // Build order

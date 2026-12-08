@@ -9,7 +9,9 @@ export async function getVaultsIntegrity(chainId: string) {
     }[];
     const addresses = vaults.map(vault => vault.earnContractAddress).sort();
     const hasher = createHash('sha256');
-    addresses.forEach(address => hasher.update(address));
+    addresses.forEach(address => {
+      hasher.update(address);
+    });
     const hash = hasher.digest('hex');
     return {
       count: addresses.length,

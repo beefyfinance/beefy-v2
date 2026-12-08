@@ -203,9 +203,9 @@ export async function getTokensForChain(chainId: string): Promise<TokensByChainI
       token.address.toLowerCase()
     );
 
-    [...vaultTokens, ...boostTokens, ...minterTokens].forEach(token =>
-      addToken(token, byId, byAddress)
-    );
+    [...vaultTokens, ...boostTokens, ...minterTokens].forEach(token => {
+      addToken(token, byId, byAddress);
+    });
 
     for (const [abId, token] of Object.entries(abTokens)) {
       addToken(token, byId, byAddress);

@@ -188,7 +188,9 @@ async function getVaultsByIds(
     const chainVaults = existingVaultsByChainId[chainId];
     const filtered = chainVaults.filter(vault => remainingVaultIds.has(vault.id));
     if (filtered.length > 0) {
-      filtered.forEach(vault => remainingVaultIds.delete(vault.id));
+      filtered.forEach(vault => {
+        remainingVaultIds.delete(vault.id);
+      });
       res[chainId] =
         includeRelated ?
           uniqBy(

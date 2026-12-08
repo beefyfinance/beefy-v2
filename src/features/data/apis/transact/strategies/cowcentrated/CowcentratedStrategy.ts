@@ -199,7 +199,9 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
     );
     swapZaps.forEach(swap => {
       // add step to order
-      swap.zaps.forEach(step => steps.push(step));
+      swap.zaps.forEach(step => {
+        steps.push(step);
+      });
       // track the minimum balances for use in further steps
       minBalances.subtractMany(swap.inputs);
       minBalances.addMany(swap.minOutputs);
@@ -214,7 +216,9 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
       })),
       zapHelpers
     );
-    depositZap.zaps.forEach(step => steps.push(step));
+    depositZap.zaps.forEach(step => {
+      steps.push(step);
+    });
     minBalances.subtractMany(depositZap.inputs);
     minBalances.addMany(depositZap.minOutputs);
 
@@ -473,7 +477,11 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
           this.fetchZapSwap(quoteStep, zapHelpers, insertBalance || lastSwapIndex === i)
         )
       );
-      swapZaps.forEach(swap => swap.zaps.forEach(step => steps.push(step)));
+      swapZaps.forEach(swap => {
+        swap.zaps.forEach(step => {
+          steps.push(step);
+        });
+      });
     }
 
     // Build order

@@ -770,7 +770,9 @@ export abstract class UniswapLikeStrategy<
     );
     swapZaps.forEach(swap => {
       // add step to order
-      swap.zaps.forEach(step => steps.push(step));
+      swap.zaps.forEach(step => {
+        steps.push(step);
+      });
       // track the minimum balances for use in further steps
       minBalances.subtractMany(swap.inputs);
       minBalances.addMany(swap.minOutputs);
@@ -785,7 +787,9 @@ export abstract class UniswapLikeStrategy<
       })),
       zapHelpers
     );
-    buildZap.zaps.forEach(step => steps.push(step));
+    buildZap.zaps.forEach(step => {
+      steps.push(step);
+    });
     minBalances.subtractMany(buildZap.inputs);
     minBalances.addMany(buildZap.minOutputs);
 
@@ -1248,7 +1252,9 @@ export abstract class UniswapLikeStrategy<
 
     // Step 2. Split lp
     const splitZap = await this.fetchZapSplit(splitQuote, [withdrawOutput], zapHelpers);
-    splitZap.zaps.forEach(step => steps.push(step));
+    splitZap.zaps.forEach(step => {
+      steps.push(step);
+    });
 
     // Step 3. Swaps
     // 0 swaps is valid when we break only
@@ -1265,7 +1271,11 @@ export abstract class UniswapLikeStrategy<
           this.fetchZapSwap(quoteStep, zapHelpers, insertBalance || lastSwapIndex === i)
         )
       );
-      swapZaps.forEach(swap => swap.zaps.forEach(step => steps.push(step)));
+      swapZaps.forEach(swap => {
+        swap.zaps.forEach(step => {
+          steps.push(step);
+        });
+      });
     }
 
     // Build order

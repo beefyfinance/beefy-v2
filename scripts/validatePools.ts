@@ -450,7 +450,9 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
       console.error(
         `Error: ${pool.id} : These fields are no longer needed: ${fieldsToDelete.join(', ')}`
       );
-      fieldsToDelete.forEach(field => console.log(`\t${field}: '${oldFields[field]}',`));
+      fieldsToDelete.forEach(field => {
+        console.log(`\t${field}: '${oldFields[field]}',`);
+      });
       exitCode = 1;
     }
 
@@ -886,7 +888,9 @@ const getNativeTokenFields = (pool: VaultConfig) => {
     }
   };
   const checkAddresses = (field: string, addresses: string[] | undefined) => {
-    addresses?.forEach((address, i) => checkAddress(`${field}[${i}]`, address));
+    addresses?.forEach((address, i) => {
+      checkAddress(`${field}[${i}]`, address);
+    });
   };
 
   if (!pool.tokenAddress) {
@@ -902,9 +906,9 @@ const getNativeTokenFields = (pool: VaultConfig) => {
         checkAddresses(`zaps[${i}].tokens`, zap.tokens);
         break;
       case 'curve':
-        zap.methods.forEach((method, j) =>
-          checkAddresses(`zaps[${i}].methods[${j}].coins`, method.coins)
-        );
+        zap.methods.forEach((method, j) => {
+          checkAddresses(`zaps[${i}].methods[${j}].coins`, method.coins);
+        });
         break;
       case 'pendle-v2':
         checkAddresses(`zaps[${i}].depositTokens`, zap.depositTokens);

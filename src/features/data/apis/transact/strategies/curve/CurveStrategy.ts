@@ -527,7 +527,9 @@ class CurveStrategyImpl implements IComposableStrategy<StrategyId> {
       const swapQuote = swapQuotes[0];
       const swap = await this.fetchZapSwap(swapQuote, zapHelpers, true);
       // add step to order
-      swap.zaps.forEach(zap => steps.push(zap));
+      swap.zaps.forEach(zap => {
+        steps.push(zap);
+      });
       // track minimum balances for use in further steps
       minBalances.subtractMany(swap.inputs);
       minBalances.addMany(swap.minOutputs);
@@ -542,7 +544,9 @@ class CurveStrategyImpl implements IComposableStrategy<StrategyId> {
       true
     );
     console.debug('fetchDepositStep::buildZap', bigNumberToStringDeep(buildZap));
-    buildZap.zaps.forEach(step => steps.push(step));
+    buildZap.zaps.forEach(step => {
+      steps.push(step);
+    });
     minBalances.subtractMany(buildZap.inputs);
     minBalances.addMany(buildZap.minOutputs);
 
@@ -964,7 +968,9 @@ class CurveStrategyImpl implements IComposableStrategy<StrategyId> {
       zapHelpers,
       true
     );
-    splitZap.zaps.forEach(step => steps.push(step));
+    splitZap.zaps.forEach(step => {
+      steps.push(step);
+    });
 
     // Step 3. Swaps
     // 0 swaps is valid when we break only
@@ -986,7 +992,11 @@ class CurveStrategyImpl implements IComposableStrategy<StrategyId> {
           return this.fetchZapSwap(quoteStep, zapHelpers, insertBalance || lastSwapIndex === i);
         })
       );
-      swapZaps.forEach(swap => swap.zaps.forEach(step => steps.push(step)));
+      swapZaps.forEach(swap => {
+        swap.zaps.forEach(step => {
+          steps.push(step);
+        });
+      });
     }
 
     // Build order

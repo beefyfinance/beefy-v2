@@ -532,9 +532,9 @@ function addByAddressAsyncThunkActions<
         );
       }
 
-      globalKeys?.forEach(globalKey =>
-        setGlobalPending(sliceState, globalKey, action.meta.requestId)
-      );
+      globalKeys?.forEach(globalKey => {
+        setGlobalPending(sliceState, globalKey, action.meta.requestId);
+      });
     })
     .addCase(action.rejected, (sliceState, action) => {
       const addressState = getOrCreateAddressState(sliceState, action.meta.arg.walletAddress);
@@ -548,9 +548,9 @@ function addByAddressAsyncThunkActions<
         );
       }
 
-      globalKeys?.forEach(globalKey =>
-        setGlobalRejected(sliceState, globalKey, action.meta.requestId, action.error)
-      );
+      globalKeys?.forEach(globalKey => {
+        setGlobalRejected(sliceState, globalKey, action.meta.requestId, action.error);
+      });
 
       recalculateNotifications(sliceState, action.meta.arg.walletAddress);
     })
@@ -564,9 +564,9 @@ function addByAddressAsyncThunkActions<
         );
       }
 
-      globalKeys?.forEach(globalKey =>
-        setGlobalFulfilled(sliceState, globalKey, action.meta.requestId)
-      );
+      globalKeys?.forEach(globalKey => {
+        setGlobalFulfilled(sliceState, globalKey, action.meta.requestId);
+      });
 
       recalculateNotifications(sliceState, action.meta.arg.walletAddress);
     });

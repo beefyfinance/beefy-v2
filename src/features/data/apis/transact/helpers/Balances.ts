@@ -23,7 +23,9 @@ export class Balances {
   }
 
   public addMany(amounts: TokenAmount[]): this {
-    amounts.forEach(amount => this.add(amount));
+    amounts.forEach(amount => {
+      this.add(amount);
+    });
     return this;
   }
 
@@ -40,7 +42,9 @@ export class Balances {
   }
 
   public subtractMany(amounts: TokenAmount[]): this {
-    amounts.forEach(amount => this.subtract(amount));
+    amounts.forEach(amount => {
+      this.subtract(amount);
+    });
     return this;
   }
 

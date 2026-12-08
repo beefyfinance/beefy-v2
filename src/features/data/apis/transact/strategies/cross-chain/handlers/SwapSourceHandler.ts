@@ -144,7 +144,9 @@ export class SwapSourceHandler implements ISourceHandler<SwapSourceState> {
         swapAggregator,
         state
       );
-      swapZap.zaps.forEach(s => zapSteps.push(s));
+      swapZap.zaps.forEach(s => {
+        zapSteps.push(s);
+      });
       minBalances.subtractMany(swapZap.inputs);
       minBalances.addMany(swapZap.minOutputs);
     }

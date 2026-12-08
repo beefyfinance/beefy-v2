@@ -504,7 +504,9 @@ class ConicStrategyImp implements IZapStrategy<StrategyId> {
           swapAggregator,
           state
         );
-        swapZapStep.zaps.forEach(step => steps.push(step));
+        swapZapStep.zaps.forEach(step => {
+          steps.push(step);
+        });
         extraDustOutputs.push({ token: swapQuoteStep.quote.fromToken, amount: BIG_ZERO });
       }
 

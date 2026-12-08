@@ -652,7 +652,11 @@ class SingleStrategyImpl implements IComposableStrategy<StrategyId> {
     const swapZaps = await Promise.all(
       swapQuotes.map(quoteStep => this.fetchZapSwapAggregator(quoteStep, zapHelpers, true))
     );
-    swapZaps.forEach(swap => swap.zaps.forEach(step => steps.push(step)));
+    swapZaps.forEach(swap => {
+      swap.zaps.forEach(step => {
+        steps.push(step);
+      });
+    });
 
     // Build order (note: input to order is shares, but quote inputs are the deposit token)
     const inputs: OrderInput[] = vaultWithdraw.inputs.map(input => ({

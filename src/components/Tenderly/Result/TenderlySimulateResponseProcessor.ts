@@ -37,13 +37,13 @@ export class TenderlySimulateResponseProcessor {
         }
 
         if (trace.calls?.length) {
-          trace.calls.forEach((call, i) =>
+          trace.calls.forEach((call, i) => {
             walk(
               call,
               [...stack, new StackEntry(`${lastStack.id}.${i}`, call, this.contracts)],
               reverts
-            )
-          );
+            );
+          });
         }
 
         return reverts;

@@ -164,7 +164,6 @@
         "noUselessEscapeInString": "error",
         "noUselessRegexBackrefs": "error",
         "noVar": "error",
-        "useIterableCallbackReturn": "warn",
         "useNamespaceKeyword": "error"
       }
     }

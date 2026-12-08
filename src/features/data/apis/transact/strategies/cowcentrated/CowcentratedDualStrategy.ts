@@ -320,7 +320,9 @@ class CowcentratedDualStrategyImpl implements IComposableStrategy<StrategyId> {
       swapQuotes.map(quoteStep => this.fetchZapSwap(quoteStep, zapHelpers, insertBalance))
     );
     swapZaps.forEach(swap => {
-      swap.zaps.forEach(step => steps.push(step));
+      swap.zaps.forEach(step => {
+        steps.push(step);
+      });
       minBalances.subtractMany(swap.inputs);
       minBalances.addMany(swap.minOutputs);
     });
@@ -334,7 +336,9 @@ class CowcentratedDualStrategyImpl implements IComposableStrategy<StrategyId> {
       })),
       zapHelpers
     );
-    depositZap.zaps.forEach(step => steps.push(step));
+    depositZap.zaps.forEach(step => {
+      steps.push(step);
+    });
     minBalances.subtractMany(depositZap.inputs);
     minBalances.addMany(depositZap.minOutputs);
 

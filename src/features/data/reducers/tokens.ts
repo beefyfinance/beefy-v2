@@ -453,9 +453,9 @@ function addVaultToState(sliceState: Draft<TokensState>, config: VaultConfig, en
       }
     }
     if (config.type === 'cowcentrated' && config.depositTokenAddresses) {
-      config.depositTokenAddresses.forEach(address =>
-        ensureInterestingToken(address, chainId, sliceState)
-      );
+      config.depositTokenAddresses.forEach(address => {
+        ensureInterestingToken(address, chainId, sliceState);
+      });
     }
   }
 

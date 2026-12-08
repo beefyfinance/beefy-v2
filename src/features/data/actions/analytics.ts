@@ -1494,6 +1494,7 @@ export const initDashboardByAddress = createAppAsyncThunk<
       if (selectDashboardShouldLoadBalanceForChainUser(state, chainId, lowerCaseAddress)) {
         return dispatch(fetchAllBalanceAction({ chainId, walletAddress: lowerCaseAddress }));
       }
+      return undefined;
     })
     .filter(isDefined);
 

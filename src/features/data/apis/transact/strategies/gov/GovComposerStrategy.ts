@@ -364,7 +364,9 @@ class GovComposerStrategyImpl implements IComposerStrategy<StrategyId> {
         zapHelpers
       );
 
-      stakeZap.zaps.forEach(zap => zapRequest.steps.push(zap));
+      stakeZap.zaps.forEach(zap => {
+        zapRequest.steps.push(zap);
+      });
       minBalances.subtractMany(stakeZap.inputs);
       minBalances.addMany(stakeZap.minOutputs);
 
@@ -691,7 +693,9 @@ class GovComposerStrategyImpl implements IComposerStrategy<StrategyId> {
       const { zapRequest, expectedTokens } =
         await this.underlyingStrategy.fetchWithdrawUserlessZapBreakdown(underlyingQuote);
 
-      unstakeZap.zaps.forEach(zap => zapRequest.steps.unshift(zap));
+      unstakeZap.zaps.forEach(zap => {
+        zapRequest.steps.unshift(zap);
+      });
 
       zapRequest.order.inputs = unstakeZap.inputs.map(input => ({
         token: input.token.address,

@@ -393,10 +393,14 @@ export function selectVaultTokensToRefresh(state: BeefyState, vault: VaultEntity
     vault.assetIds
       .map(assetId => selectTokenByIdOrUndefined(state, vault.chainId, assetId))
       .filter(isDefined)
-      .forEach(token => tokens.push(token));
+      .forEach(token => {
+        tokens.push(token);
+      });
   } else if (isGovVault(vault)) {
     // any earned token user may have claimed
-    selectGovVaultEarnedTokens(state, vault.chainId, vault.id).forEach(token => tokens.push(token));
+    selectGovVaultEarnedTokens(state, vault.chainId, vault.id).forEach(token => {
+      tokens.push(token);
+    });
   }
 
   // and native token because we spent gas

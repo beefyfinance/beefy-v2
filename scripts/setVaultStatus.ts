@@ -216,7 +216,9 @@ async function getVaultsByIds(vaultIds: string[], chain?: string) {
     const filtered = existingVaultsByChainId[chainId].filter(vault => notFound.has(vault.id));
     if (filtered.length > 0) {
       res[chainId] = filtered;
-      filtered.forEach(vault => notFound.delete(vault.id));
+      filtered.forEach(vault => {
+        notFound.delete(vault.id);
+      });
     }
   }
 

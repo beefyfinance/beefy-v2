@@ -257,7 +257,9 @@ export class SwapAggregator implements ISwapAggregator {
       console.warn(
         `Some quotes failed for ${request.fromToken.symbol} -> ${request.toToken.symbol}`
       );
-      failure.forEach(failedQuote => console.warn(failedQuote.reason));
+      failure.forEach(failedQuote => {
+        console.warn(failedQuote.reason);
+      });
     }
 
     if (success.length === 0) {

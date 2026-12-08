@@ -30,9 +30,9 @@ export const BreakpointProvider = memo<{ children: ReactNode }>(function Breakpo
     });
 
     return () => {
-      listeners.forEach(({ matchMedia, listener }) =>
-        matchMedia.removeEventListener('change', listener)
-      );
+      listeners.forEach(({ matchMedia, listener }) => {
+        matchMedia.removeEventListener('change', listener);
+      });
     };
   }, []);
 
