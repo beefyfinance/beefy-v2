@@ -35,7 +35,7 @@ async function getStakingAddress(vault: VaultEntity, state: BeefyState): Promise
   return gauge;
 }
 
-async function getBalance(
+export async function getBalance(
   vault: VaultEntity,
   walletAddress: string,
   state: BeefyState
@@ -47,7 +47,7 @@ async function getBalance(
   return walletBalance.toString(10);
 }
 
-async function unstakeCall({
+export async function unstakeCall({
   vault,
   data: { balance },
   getState,
