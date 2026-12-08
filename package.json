@@ -117,6 +117,7 @@
     }
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@esbuild-plugins/node-globals-polyfill": "^0.2.3",
     "@eslint/js": "^9.35.0",
     "@inquirer/prompts": "^8.0.2",
