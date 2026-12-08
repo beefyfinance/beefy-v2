@@ -139,12 +139,12 @@ function getBoostAprById(state: BeefyState, contractData: FetchAllContractDataRe
 
         // return isNaN(apr) ? acc : acc + apr;
         return {
-          apr: isNaN(apr) ? acc.apr : acc.apr + apr,
+          apr: Number.isNaN(apr) ? acc.apr : acc.apr + apr,
           aprByRewardToken: [
             ...acc.aprByRewardToken,
             {
               rewardToken: reward.token.address,
-              apr: isNaN(apr) ? 0 : apr,
+              apr: Number.isNaN(apr) ? 0 : apr,
             },
           ],
         };

@@ -151,8 +151,6 @@
         "noExtraNonNullAssertion": "error",
         "noFallthroughSwitchClause": "error",
         "noGlobalAssign": "error",
-        "noGlobalIsFinite": "warn",
-        "noGlobalIsNan": "warn",
         "noIrregularWhitespace": "error",
         "noMisleadingCharacterClass": "error",
         "noMisleadingInstantiator": "error",

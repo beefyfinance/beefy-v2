@@ -62,7 +62,7 @@ async function getModifiedConfig(chainId: AppChainId) {
       }
       const existing = vault.tokenDecimals;
       const expected = decimalsByAddress[vault.tokenAddress.toLowerCase()];
-      if (!expected || isNaN(expected)) {
+      if (!expected || Number.isNaN(expected)) {
         console.error(`Failed to fetch decimals for token ${vault.tokenAddress} on ${chainId}`);
         return vault;
       }

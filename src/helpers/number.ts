@@ -44,13 +44,13 @@ export class MovingAverage {
 }
 
 export function isFiniteNumber(x: unknown): x is number {
-  return typeof x === 'number' && isFinite(x) && !isNaN(x);
+  return typeof x === 'number' && Number.isFinite(x) && !Number.isNaN(x);
 }
 
 export const yearlyToDaily = (apy: number) => {
   const g = 10 ** (Math.log10(apy + 1) / 365) - 1;
 
-  if (isNaN(g)) {
+  if (Number.isNaN(g)) {
     return 0;
   }
 
@@ -58,7 +58,7 @@ export const yearlyToDaily = (apy: number) => {
 };
 
 export const clamp = (value: number, min: number, max: number): number => {
-  if (isNaN(value)) {
+  if (Number.isNaN(value)) {
     return min;
   }
   return Math.min(Math.max(value, min), max);

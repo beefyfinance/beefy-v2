@@ -384,7 +384,7 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
         `Error: ${pool.id} : Pool createdAt timestamp missing - required for UI: vault sorting`
       );
       exitCode = 1;
-    } else if (isNaN(pool.createdAt)) {
+    } else if (typeof pool.createdAt !== 'number' || Number.isNaN(pool.createdAt)) {
       console.error(`Error: ${pool.id} : Pool createdAt timestamp wrong type, should be a number`);
       exitCode = 1;
     }
@@ -395,8 +395,8 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
         exitCode = 1;
       } else if (
         typeof pool.retiredAt !== 'number' ||
-        isNaN(pool.retiredAt) ||
-        !isFinite(pool.retiredAt)
+        Number.isNaN(pool.retiredAt) ||
+        !Number.isFinite(pool.retiredAt)
       ) {
         console.error(
           `Error: ${pool.id} : Pool retiredAt timestamp wrong type, should be a number`
@@ -411,8 +411,8 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
         exitCode = 1;
       } else if (
         typeof pool.pausedAt !== 'number' ||
-        isNaN(pool.pausedAt) ||
-        !isFinite(pool.pausedAt)
+        Number.isNaN(pool.pausedAt) ||
+        !Number.isFinite(pool.pausedAt)
       ) {
         console.error(`Error: ${pool.id} : Pool pausedAt timestamp wrong type, should be a number`);
         exitCode = 1;

@@ -46,7 +46,7 @@ function numberInputStringToNumber(value: string): number {
 }
 
 function clampRangeDecimals(value: number, min: number, max: number, decimals: number): number {
-  if (isNaN(value) || !isFinite(value)) {
+  if (Number.isNaN(value) || !Number.isFinite(value)) {
     value = min;
   } else {
     const multiplier = 10 ** decimals;
@@ -113,7 +113,7 @@ const CustomSlippageInput = memo(function CustomSlippageInput({
     }
 
     const parsedNumber = numberInputStringToNumber(rawInput);
-    if (isNaN(parsedNumber) || !isFinite(parsedNumber) || parsedNumber < 0) {
+    if (Number.isNaN(parsedNumber) || !Number.isFinite(parsedNumber) || parsedNumber < 0) {
       setInput('');
       return;
     }
