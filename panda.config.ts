@@ -33,7 +33,6 @@ const sansSerifFontStack = [
 
 // We only want to use (some of) the utilities and conditions from the base preset
 const {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- removing backdropFilter
   utilities: { backdropFilter, ...baseUtilities },
   conditions: baseConditions,
 } = basePreset;

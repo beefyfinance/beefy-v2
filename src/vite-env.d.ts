@@ -7,5 +7,5 @@ declare module '*.riv' {
   export default src;
 }
 
-// eslint-disable-next-line no-var -- required to augment `globalThis`
+// biome-ignore lint/suspicious/noVar: required to augment `globalThis`
 declare var scheduler: { yield?: () => Promise<void> } | undefined;

@@ -254,7 +254,6 @@ export function createFulfilledActionCapturer(dispatch: BeefyDispatchFn, getStat
               // we reject to avoid being stuck on awaiting the returned promise
               console.error(`Rejected action: ${action.type}`);
               dispatch(action);
-              // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
               return reject(action);
             } else if (action.type.endsWith('/pending')) {
               // dispatch the action to the store reducers as normal
@@ -270,7 +269,6 @@ export function createFulfilledActionCapturer(dispatch: BeefyDispatchFn, getStat
           extra
         );
       } catch (e) {
-        // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
         reject(e);
       }
     });

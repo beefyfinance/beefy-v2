@@ -87,7 +87,6 @@ export const Chart = memo(function Chart({ assets, isUnderlying }: ChartProps) {
   const dataKey = isUnderlying ? 'underlyingPercent' : 'percent';
 
   const ActiveShapeConstructor = useCallback(
-    // eslint-disable-next-line react-x/no-nested-component-definitions
     (props: PieSectorDataItem): ReactElement<SVGProps<SVGElement>> => {
       return <ActiveShapeComponent {...props} dataKey={dataKey} />;
     },

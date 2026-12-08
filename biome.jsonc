@@ -19,12 +19,163 @@
     },
     "rules": {
       "preset": "none",
+      "a11y": {
+        "useButtonType": "error"
+      },
+      "complexity": {
+        "noAdjacentSpacesInRegex": "error",
+        "noArguments": "error",
+        "noBannedTypes": "error",
+        "noUselessCatch": "error",
+        "noUselessEscapeInRegex": "error",
+        "noUselessThisAlias": "error",
+        "noUselessTypeConstraint": "error"
+      },
+      "correctness": {
+        "noEmptyCharacterClassInRegex": "error",
+        "noEmptyPattern": "error",
+        "noNestedComponentDefinitions": "error",
+        "noNonoctalDecimalEscape": "error",
+        "noPrecisionLoss": "error",
+        "noSelfAssign": "error",
+        "noSwitchDeclarations": "error",
+        "noUnsafeFinally": "error",
+        "noUnsafeOptionalChaining": "error",
+        "noUnusedFunctionParameters": "error",
+        "noUnusedImports": "error",
+        "noUnusedLabels": "error",
+        "noUnusedPrivateClassMembers": "error",
+        "noUnusedVariables": "error",
+        "noVoidElementsWithChildren": "error",
+        "useIsNan": "error",
+        "useValidForDirection": "error",
+        "useValidTypeof": "error",
+        "useYield": "error"
+      },
+      "nursery": {
+        "noArrayDelete": "error",
+        "noBaseToString": "error",
+        "noDuplicateTypeConstituents": "error",
+        "noImpliedEval": "error",
+        "noMisusedPromises": "error",
+        "noOctal": "error",
+        "noReactDirectStateMutation": "error",
+        "noReactObjectTypeAsDefaultProp": "error",
+        "noRedundantTypeConstituents": "error",
+        "noTripleSlashReference": "error",
+        "noUnsafeIframeSandbox": "error",
+        "noUnsafeUnaryMinus": "error",
+        "noUselessTypeAssertion": "error",
+        "useAwaitThenable": "error",
+        "usePromiseRejectErrors": "error"
+      },
+      "performance": {
+        "noReExportAll": "error"
+      },
+      "security": {
+        "noScriptUrl": "error"
+      },
+      "style": {
+        "noCommonJs": "error",
+        "noNamespace": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "lodash": "Use lodash-es instead",
+              "react": {
+                "importNames": ["default"],
+                "message": "Use named imports only for React"
+              },
+              "bignumber.js": {
+                "allowImportNames": ["default"],
+                "message": "There is only a default export for bignumber.js now"
+              },
+              "@floating-ui/react-dom": "Use @floating-ui/react instead",
+              "react-redux": {
+                "importNames": ["connect"],
+                "message": "Use useAppSelector hook, not connect"
+              }
+            },
+            "patterns": [
+              { "group": ["lodash/*"], "message": "Use lodash-es instead" },
+              {
+                "group": ["**/*.test-helper", "**/*.test-helper.ts", "**/*.test-helper.tsx"],
+                "message": "Test helpers are test-only: import them from a *.test.*, *.spec.* or *.test-helper.* file, or move the shared code into src proper"
+              }
+            ]
+          }
+        },
+        "useArrayLiterals": "error",
+        "useAsConstAssertion": "error",
+        "useConst": "error",
+        "useSpreadOverApply": "error",
+        "useThrowOnlyError": "error"
+      },
       "suspicious": {
         // no unique id per item; index keys are fine as they are never reordered
-        "noArrayIndexKey": "off"
+        "noArrayIndexKey": "off",
+        "noAsyncPromiseExecutor": "error",
+        "noCatchAssign": "error",
+        "noCommentText": "error",
+        "noCompareNegZero": "error",
+        "noConstantBinaryExpressions": "error",
+        "noDebugger": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateElseIf": "error",
+        "noDuplicateEnumValues": "error",
+        "noExtraNonNullAssertion": "error",
+        "noFallthroughSwitchClause": "error",
+        "noGlobalAssign": "error",
+        "noIrregularWhitespace": "error",
+        "noMisleadingCharacterClass": "error",
+        "noMisleadingInstantiator": "error",
+        "noNonNullAssertedOptionalChain": "error",
+        "noReactForwardRef": "error",
+        "noSparseArray": "error",
+        "noUnsafeDeclarationMerging": "error",
+        "noUnusedExpressions": "error",
+        "noUselessEscapeInString": "error",
+        "noUselessRegexBackrefs": "error",
+        "noVar": "error",
+        "useNamespaceKeyword": "error"
       }
     },
   },
+  "overrides": [
+    {
+      // test files may import *.test-helper.*
+      "includes": ["**/*.test.{ts,tsx}", "**/*.spec.{ts,tsx}", "**/*.test-helper.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lodash": "Use lodash-es instead",
+                  "react": {
+                    "importNames": ["default"],
+                    "message": "Use named imports only for React"
+                  },
+                  "bignumber.js": {
+                    "allowImportNames": ["default"],
+                    "message": "There is only a default export for bignumber.js now"
+                  },
+                  "@floating-ui/react-dom": "Use @floating-ui/react instead",
+                  "react-redux": {
+                    "importNames": ["connect"],
+                    "message": "Use useAppSelector hook, not connect"
+                  }
+                },
+                "patterns": [{ "group": ["lodash/*"], "message": "Use lodash-es instead" }]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "assist": {
     "actions": {
       "source": {

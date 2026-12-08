@@ -388,7 +388,6 @@ export function errorToString(error: unknown, fallbackMessage: string = 'Unknown
       ('message' in error && error.message) ||
       ('name' in error && error.name) ||
       ('code' in error && error.code) ||
-      // eslint-disable-next-line @typescript-eslint/no-base-to-string
       String(error);
 
     return maybeString && typeof maybeString === 'string' ? maybeString : fallbackMessage;
