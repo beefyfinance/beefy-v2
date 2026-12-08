@@ -18,8 +18,12 @@
       "types": "recommended"
     },
     "rules": {
-      "preset": "none"
-    }
+      "preset": "none",
+      "suspicious": {
+        // no unique id per item; index keys are fine as they are never reordered
+        "noArrayIndexKey": "off"
+      }
+    },
   },
   "assist": {
     "actions": {
