@@ -6,9 +6,9 @@ import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
 import { bigNumberToBigInt } from '../../../../../helpers/big-number.ts';
 import type { ChainEntity } from '../../../entities/chain.ts';
 import type { TokenEntity } from '../../../entities/token.ts';
+import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 import { getInsertIndex } from '../../transact/helpers/zap.ts';
 import type { ZapStep } from '../../transact/zap/types.ts';
-import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 
 /** Canonical Pendle Router V4 address — identical on every chain. */
 export const PENDLE_ROUTER_V4 = '0x888888888889758F76e7103c6CbF23ABbF58F946';

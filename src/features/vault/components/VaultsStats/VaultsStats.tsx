@@ -6,13 +6,13 @@ import { LastHarvest } from '../../../../components/LastHarvest/LastHarvest.tsx'
 import { VaultDeposited } from '../../../../components/VaultDeposited/VaultDeposited.tsx';
 import { VaultTvl } from '../../../../components/VaultTvl/VaultTvl.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import {
   isGovVault,
   isGovVaultCowcentrated,
   type VaultEntity,
 } from '../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

@@ -77,7 +77,7 @@ import {
   type ZapQuoteStepSwapAggregator,
   type ZapQuoteStepSwapPool,
 } from '../transact-types.ts';
-import { isStandardVaultType, type IStandardVaultType } from '../vaults/IVaultType.ts';
+import { type IStandardVaultType, isStandardVaultType } from '../vaults/IVaultType.ts';
 import { fetchZapAggregatorSwap } from '../zap/swap.ts';
 import type {
   OrderInput,

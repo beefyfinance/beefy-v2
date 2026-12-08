@@ -1,5 +1,6 @@
 import BigNumber from 'bignumber.js';
 import { uniqBy } from 'lodash-es';
+import type { Namespace, TFunction } from 'react-i18next';
 import { encodeFunctionData } from 'viem';
 import { BoostAbi } from '../../../../../../config/abi/BoostAbi.ts';
 import {
@@ -8,7 +9,6 @@ import {
   fromWei,
   toWei,
 } from '../../../../../../helpers/big-number.ts';
-import type { Namespace, TFunction } from 'react-i18next';
 import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
 import type { BoostPromoEntity } from '../../../../entities/promo.ts';
 import { isTokenEqual, type TokenEntity, type TokenErc20 } from '../../../../entities/token.ts';
@@ -32,6 +32,12 @@ import type {
   ZapStrategyIdToWithdrawOption,
   ZapStrategyIdToWithdrawQuote,
 } from '../../transact-types.ts';
+import { isStandardVaultType } from '../../vaults/IVaultType.ts';
+import {
+  BoostShareSource,
+  CombinedShareSource,
+  WalletShareSource,
+} from '../../vaults/ShareSource.ts';
 import type { ZapStep } from '../../zap/types.ts';
 import type {
   IComposableStrategy,
@@ -41,12 +47,6 @@ import type {
   ZapTransactHelpers,
 } from '../IStrategy.ts';
 import type { ZapStrategyId } from '../strategy-configs.ts';
-import { isStandardVaultType } from '../../vaults/IVaultType.ts';
-import {
-  BoostShareSource,
-  CombinedShareSource,
-  WalletShareSource,
-} from '../../vaults/ShareSource.ts';
 
 const quotePulls = (allowances: AllowanceTokenAmount[], token: TokenEntity) =>
   allowances.some(allowance => isTokenEqual(allowance.token, token));

@@ -1,13 +1,13 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { shallowEqual } from 'react-redux';
 import { formatLargePercent, formatLargeUsd } from '../../../../../helpers/format.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { selectUserGlobalStats } from '../../../../data/selectors/apy.ts';
 import { selectIsBalanceHidden } from '../../../../data/selectors/wallet.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { Stat } from './Stat.tsx';
 import { PortfolioStatsContainer } from './Stats.tsx';
-import { styled } from '@repo/styles/jsx';
 
 type YieldStats = {
   daily: number;

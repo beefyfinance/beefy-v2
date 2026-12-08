@@ -1,7 +1,7 @@
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
-import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
 import { defaultSize } from '../AssetsImage/config.ts';
+import { styles } from './styles.ts';
 
 export type IconLoaderProps = {
   size?: number;

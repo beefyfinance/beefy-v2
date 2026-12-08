@@ -1,13 +1,13 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ExternalLink } from '../../../../../components/Links/ExternalLink.tsx';
 import { legacyMakeStyles } from '../../../../../helpers/mui.ts';
 import { explorerAddressUrl } from '../../../../../helpers/url.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { isStandardVault, type VaultEntity } from '../../../../data/entities/vault.ts';
 import { selectChainById } from '../../../../data/selectors/chains.ts';
 import { selectVaultById } from '../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
-import { ExternalLink } from '../../../../../components/Links/ExternalLink.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 

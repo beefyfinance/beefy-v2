@@ -1,6 +1,5 @@
 import { memo, useCallback } from 'react';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { transactSetWithBoost, transactSwitchMode } from '../../../../../data/actions/transact.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { TransactMode } from '../../../../../data/reducers/wallet/transact-types.ts';
@@ -11,6 +10,7 @@ import {
   selectTransactIsLocked,
   selectTransactWithBoost,
 } from '../../../../../data/selectors/transact.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { DepositTokensNotice } from './DepositTokensNotice.tsx';
 
 export type BoostDepositNoticeProps = {

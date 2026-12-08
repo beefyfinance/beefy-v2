@@ -2,11 +2,10 @@ import type BigNumber from 'bignumber.js';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../../components/Button/Button.tsx';
-import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
 import { BIG_ONE, BIG_ZERO } from '../../../../../helpers/big-number.ts';
 import { formatTokenDisplayCondensed } from '../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
+import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
 import SwapIcon from '../../../../../images/icons/swap.svg?react';
 import type { CurrentCowcentratedRangeData } from '../../../../data/entities/token.ts';
 import type { VaultEntity } from '../../../../data/entities/vault.ts';
@@ -14,6 +13,7 @@ import {
   selectCowcentratedLikeVaultDepositTokens,
   selectCurrentCowcentratedRangesByVaultId,
 } from '../../../../data/selectors/tokens.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

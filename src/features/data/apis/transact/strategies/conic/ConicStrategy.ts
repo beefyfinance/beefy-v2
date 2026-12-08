@@ -1,6 +1,6 @@
-import type { Abi, Address } from 'viem';
 import { first, uniqBy } from 'lodash-es';
 import type { Namespace, TFunction } from 'react-i18next';
+import type { Abi, Address } from 'viem';
 import { encodeFunctionData, getAbiItem } from 'viem';
 import { ZapAbi } from '../../../../../../config/abi/ZapAbi.ts';
 import {
@@ -21,6 +21,7 @@ import {
 import { isStandardVault, type VaultStandard } from '../../../../entities/vault.ts';
 import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
 import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
+import { selectIsChainNativeSharedWithWrapped } from '../../../../selectors/chains.ts';
 import {
   selectChainNativeToken,
   selectChainWrappedNativeToken,
@@ -29,7 +30,6 @@ import {
   selectTokenByAddress,
   selectTokenById,
 } from '../../../../selectors/tokens.ts';
-import { selectIsChainNativeSharedWithWrapped } from '../../../../selectors/chains.ts';
 import { selectTransactSlippage } from '../../../../selectors/transact.ts';
 import type { BeefyThunk } from '../../../../store/types.ts';
 import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
@@ -64,7 +64,7 @@ import {
   type TokenAmount,
   type ZapQuoteStep,
 } from '../../transact-types.ts';
-import { isStandardVaultType, type IStandardVaultType } from '../../vaults/IVaultType.ts';
+import { type IStandardVaultType, isStandardVaultType } from '../../vaults/IVaultType.ts';
 import { fetchZapAggregatorSwap } from '../../zap/swap.ts';
 import type { OrderInput, OrderOutput, UserlessZapRequest, ZapStep } from '../../zap/types.ts';
 import type { IZapStrategy, IZapStrategyStatic, ZapTransactHelpers } from '../IStrategy.ts';

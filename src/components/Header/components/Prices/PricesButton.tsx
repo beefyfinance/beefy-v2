@@ -1,10 +1,10 @@
-import { memo, useEffect, useState } from 'react';
-import { TokenPrice } from './TokenPrice.tsx';
 import { styled } from '@repo/styles/jsx';
-import { tokens } from './config.ts';
-import { DropdownTrigger } from '../../../Dropdown/DropdownTrigger.tsx';
+import { memo, useEffect, useState } from 'react';
 import ArrowIconImage from '../../../../images/icons/arrow.svg?react';
 import { Button } from '../../../Button/Button.tsx';
+import { DropdownTrigger } from '../../../Dropdown/DropdownTrigger.tsx';
+import { tokens } from './config.ts';
+import { TokenPrice } from './TokenPrice.tsx';
 
 export const PricesButtonDesktop = memo(function PricesButton({ isOpen }: { isOpen: boolean }) {
   return (

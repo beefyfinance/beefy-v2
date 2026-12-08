@@ -1,9 +1,9 @@
-import { styles } from './styles.ts';
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
+import { type CssStyles, css } from '@repo/styles/css';
 import type { ReactNode } from 'react';
 import { forwardRef, memo } from 'react';
-import { css, type CssStyles } from '@repo/styles/css';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { DivWithTooltip, type DivWithTooltipProps } from '../../../Tooltip/DivWithTooltip.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

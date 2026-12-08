@@ -44,10 +44,10 @@ import { sleep } from '../../utils/async-utils.ts';
 import { FriendlyError } from '../../utils/error-utils.ts';
 import { migratorUpdate } from '../migrator.ts';
 import { reloadReserves } from '../minters.ts';
-import { transactClearInput } from '../transact.ts';
-import { stepperSetStepContent, stepperUpdate } from './stepper.ts';
 import { reloadBalanceAndAllowanceAndGovRewardsAndBoostData } from '../tokens.ts';
+import { transactClearInput } from '../transact.ts';
 import { fetchUserMerklRewardsAction } from '../user-rewards/merkl-user-rewards.ts';
+import { stepperSetStepContent, stepperUpdate } from './stepper.ts';
 import {
   createWalletActionErrorAction,
   createWalletActionPendingAction,

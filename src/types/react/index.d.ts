@@ -1,4 +1,4 @@
-import type { ComponentProps, ComponentType, Ref, ReactElement, RefAttributes } from 'react';
+import type { ComponentProps, ComponentType, ReactElement, Ref, RefAttributes } from 'react';
 
 declare module 'react' {
   function forwardRef<T, P = object>(

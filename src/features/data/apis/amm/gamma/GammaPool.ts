@@ -1,11 +1,7 @@
-import type { GammaHypervisorData, IGammaPool } from '../types.ts';
-import type { ChainEntity } from '../../../entities/chain.ts';
-import type { AmmConfigGamma } from '../../config-types.ts';
 import BigNumber from 'bignumber.js';
+import { type Abi, type Address, encodeFunctionData } from 'viem';
 import { GammaHypervisorAbi } from '../../../../../config/abi/GammaHypervisorAbi.ts';
 import { GammaProxyAbi } from '../../../../../config/abi/GammaProxyAbi.ts';
-import { TickMath } from './TickMath.ts';
-import type { TokenAmount } from '../../transact/transact-types.ts';
 import {
   BIG_ZERO,
   bigNumberToBigInt,
@@ -14,13 +10,17 @@ import {
   toWei,
   toWeiString,
 } from '../../../../../helpers/big-number.ts';
-import type { ZapStep, ZapStepRequest, ZapStepResponse } from '../../transact/zap/types.ts';
-import { slipAllBy } from '../../transact/helpers/amounts.ts';
-import { getInsertIndex } from '../../transact/helpers/zap.ts';
 import { isFulfilledResult } from '../../../../../helpers/promises.ts';
-import { onlyOneTokenAmount } from '../../transact/helpers/options.ts';
-import { encodeFunctionData, type Abi, type Address } from 'viem';
+import type { ChainEntity } from '../../../entities/chain.ts';
+import type { AmmConfigGamma } from '../../config-types.ts';
 import { fetchContract } from '../../rpc-contract/viem-contract.ts';
+import { slipAllBy } from '../../transact/helpers/amounts.ts';
+import { onlyOneTokenAmount } from '../../transact/helpers/options.ts';
+import { getInsertIndex } from '../../transact/helpers/zap.ts';
+import type { TokenAmount } from '../../transact/transact-types.ts';
+import type { ZapStep, ZapStepRequest, ZapStepResponse } from '../../transact/zap/types.ts';
+import type { GammaHypervisorData, IGammaPool } from '../types.ts';
+import { TickMath } from './TickMath.ts';
 
 export class GammaPool implements IGammaPool {
   public readonly type = 'gamma';

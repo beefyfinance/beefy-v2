@@ -1,4 +1,4 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { AlertError, AlertWarning } from '../../../../../../components/Alerts/Alerts.tsx';
@@ -6,17 +6,17 @@ import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { errorToString, formatLargeUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import type { QuoteOutputTokenAmountChange } from '../../../../../data/apis/transact/transact-types.ts';
 import { TransactStatus } from '../../../../../data/reducers/wallet/transact-types.ts';
+import { selectTokenPriceByAddress } from '../../../../../data/selectors/tokens.ts';
 import {
   selectTransactConfirmChanges,
   selectTransactConfirmError,
   selectTransactConfirmStatus,
 } from '../../../../../data/selectors/transact.ts';
-import type { QuoteOutputTokenAmountChange } from '../../../../../data/apis/transact/transact-types.ts';
-import { selectTokenPriceByAddress } from '../../../../../data/selectors/tokens.ts';
-import { QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { quoteRetryOf } from '../hooks/useQuoteAutoRefresh.ts';
+import { QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

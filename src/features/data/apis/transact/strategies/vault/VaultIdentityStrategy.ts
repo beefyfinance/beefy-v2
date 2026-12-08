@@ -28,7 +28,7 @@ import {
   type VaultIdentityWithdrawOption,
   type VaultIdentityWithdrawQuote,
 } from '../../transact-types.ts';
-import { isStandardVaultType, type IStandardVaultType } from '../../vaults/IVaultType.ts';
+import { type IStandardVaultType, isStandardVaultType } from '../../vaults/IVaultType.ts';
 import type { OrderInput, OrderOutput, UserlessZapRequest } from '../../zap/types.ts';
 import type {
   IComposableStrategy,

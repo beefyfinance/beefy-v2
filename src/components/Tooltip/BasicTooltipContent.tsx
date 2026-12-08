@@ -1,6 +1,6 @@
+import { styled } from '@repo/styles/jsx';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
-import { styled } from '@repo/styles/jsx';
 
 export type BasicTooltipContentProps = {
   title: string;

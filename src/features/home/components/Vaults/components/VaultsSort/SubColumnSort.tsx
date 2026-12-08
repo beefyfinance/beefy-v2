@@ -1,7 +1,7 @@
 import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
-import { type SortWithSubSort } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { useSubSort } from '../../../../../../hooks/useSubSort.ts';
+import { type SortWithSubSort } from '../../../../../data/reducers/filtered-vaults-types.ts';
 
 export type SubColumnSortProps<T extends SortWithSubSort> = {
   columnKey: T;

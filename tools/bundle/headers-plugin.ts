@@ -1,7 +1,7 @@
-import type { Plugin, ResolvedConfig } from 'vite';
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import type { Plugin, ResolvedConfig } from 'vite';
 
 /** Path pattern (e.g. "/*") to header name to header value */
 type HeaderRules = Map<string, Map<string, string>>;

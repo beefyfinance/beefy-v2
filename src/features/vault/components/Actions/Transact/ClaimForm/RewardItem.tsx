@@ -7,10 +7,10 @@ import { TokenImageFromEntity } from '../../../../../../components/TokenImage/To
 import { DivWithTooltip } from '../../../../../../components/Tooltip/DivWithTooltip.tsx';
 import { formatLargePercent, formatUsd } from '../../../../../../helpers/format.ts';
 import { getNetworkSrc } from '../../../../../../helpers/networkSrc.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import { selectChainById } from '../../../../../data/selectors/chains.ts';
 import type { UnifiedRewardToken } from '../../../../../data/selectors/rewards.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export type RewardItemProps = {
   chainId: ChainEntity['id'];

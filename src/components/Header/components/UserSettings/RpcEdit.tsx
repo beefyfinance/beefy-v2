@@ -1,8 +1,8 @@
 import { styled } from '@repo/styles/jsx';
 import {
   type ChangeEvent,
-  memo,
   type MouseEventHandler,
+  memo,
   useCallback,
   useMemo,
   useState,
@@ -19,10 +19,10 @@ import {
   selectChainHasModifiedRpc,
 } from '../../../../features/data/selectors/chains.ts';
 import { useAppDispatch, useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { Button } from '../../../Button/Button.tsx';
 import { ChainIcon } from '../../../ChainIcon/ChainIcon.tsx';
 import { BaseInput } from '../../../Form/Input/BaseInput.tsx';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 
 const URL_REGX = /^https:\/\//;
 

@@ -1,15 +1,16 @@
 // To run: npm run clm ethereum 0xclm 0xpool 0xvault clm-id
-import { type AppChainId, addressBookToAppId } from './common/config.ts';
-import { BeefyCowcentratedLiquidityVaultAbi } from '../src/config/abi/BeefyCowcentratedLiquidityVaultAbi.ts';
-import { StratAbi } from '../src/config/abi/StrategyAbi.ts';
-import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
-import { sortVaultKeys } from './common/vault-fields.ts';
-import { isValidChecksumAddress } from './common/utils.ts';
+
 import { join as pathJoin } from 'node:path';
-import type { VaultConfig, VaultRisksConfig } from '../src/features/data/apis/config-types.ts';
-import { loadJson, saveJson } from './common/files.ts';
-import { getViemClient } from './common/viem.ts';
 import { type Abi, type Address, getContract } from 'viem';
+import { BeefyCowcentratedLiquidityVaultAbi } from '../src/config/abi/BeefyCowcentratedLiquidityVaultAbi.ts';
+import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
+import { StratAbi } from '../src/config/abi/StrategyAbi.ts';
+import type { VaultConfig, VaultRisksConfig } from '../src/features/data/apis/config-types.ts';
+import { type AppChainId, addressBookToAppId } from './common/config.ts';
+import { loadJson, saveJson } from './common/files.ts';
+import { isValidChecksumAddress } from './common/utils.ts';
+import { sortVaultKeys } from './common/vault-fields.ts';
+import { getViemClient } from './common/viem.ts';
 
 const tickSpacingAbi = [
   {

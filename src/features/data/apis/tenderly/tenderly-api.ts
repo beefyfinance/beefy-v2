@@ -1,4 +1,7 @@
+import { getJson, postJson } from '../../../../helpers/http/http.ts';
+import type { FetchParams } from '../../../../helpers/http/types.ts';
 import type { TenderlyCredentials } from '../../actions/tenderly.ts';
+import { errorToTenderlyError, TenderlyInvalidResponseFormatError } from './errors.ts';
 import type {
   TenderlySimulateBundleResponse,
   TenderlySimulateRequest,
@@ -7,9 +10,6 @@ import type {
   TenderlySimulationsRequest,
   TenderlySimulationsResult,
 } from './types.ts';
-import { getJson, postJson } from '../../../../helpers/http/http.ts';
-import type { FetchParams } from '../../../../helpers/http/types.ts';
-import { errorToTenderlyError, TenderlyInvalidResponseFormatError } from './errors.ts';
 
 export class TenderlyApi {
   private readonly baseUrl: string;

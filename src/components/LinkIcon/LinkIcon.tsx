@@ -1,7 +1,7 @@
 import type { FC, SVGProps } from 'react';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { styles } from './styles.ts';
 import { ExternalLink } from '../Links/ExternalLink.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import type { GraphBucket } from '../../../helpers/graph/types.ts';
-import { useAppDispatch, useAppSelector } from '../store/hooks.ts';
 import type { ChartStat } from '../../vault/components/HistoricGraph/types.ts';
 import { fetchHistoricalPrices, fetchHistoricalStat } from '../actions/historical.ts';
 import type { ApiTimeBucket } from '../apis/beefy/beefy-data-api-types.ts';
@@ -17,6 +16,7 @@ import {
 } from '../selectors/historical.ts';
 import { selectTokenByAddress } from '../selectors/tokens.ts';
 import { selectVaultById } from '../selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../store/hooks.ts';
 
 export function useOracleIdToUsdPrices(oracleId: TokenEntity['oracleId'], bucket: GraphBucket) {
   const dispatch = useAppDispatch();

@@ -4,7 +4,7 @@ import { shallowEqual } from 'react-redux';
 import type { TokenEntity } from '../../features/data/entities/token.ts';
 import type { VaultGov } from '../../features/data/entities/vault.ts';
 import { selectGovVaultPendingRewardsWithPrice } from '../../features/data/selectors/balance.ts';
-
+import { selectIsBalanceAvailableForChainUser } from '../../features/data/selectors/data-loader/balance.ts';
 import { selectIsPricesAvailable } from '../../features/data/selectors/data-loader/prices.ts';
 import { selectTokenByAddress } from '../../features/data/selectors/tokens.ts';
 import { selectGovVaultById } from '../../features/data/selectors/vaults.ts';
@@ -12,11 +12,10 @@ import {
   selectIsBalanceHidden,
   selectWalletAddress,
 } from '../../features/data/selectors/wallet.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import type { BeefyState } from '../../features/data/store/types.ts';
 import { formatLargeUsd, formatTokenDisplayCondensed } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { ValueBlock } from '../ValueBlock/ValueBlock.tsx';
-import { selectIsBalanceAvailableForChainUser } from '../../features/data/selectors/data-loader/balance.ts';
 
 type GovVaultRewardsProps = {
   vaultId: string;

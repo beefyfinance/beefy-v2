@@ -1,5 +1,5 @@
-import svgrPlugin from 'vite-plugin-svgr';
 import { types as t } from '@babel/core';
+import svgrPlugin from 'vite-plugin-svgr';
 
 export function standardSvgrPlugin() {
   return svgrPlugin({

@@ -1,6 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { isEqual } from 'lodash-es';
 import type BigNumber from 'bignumber.js';
+import { isEqual } from 'lodash-es';
 import { createCachedSelector } from 're-reselect';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
 import {

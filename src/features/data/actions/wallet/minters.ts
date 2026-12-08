@@ -1,17 +1,17 @@
-import type { ChainEntity } from '../../entities/chain.ts';
-import { isTokenNative, type TokenEntity } from '../../entities/token.ts';
 import type BigNumber from 'bignumber.js';
-import type { MinterEntity } from '../../entities/minter.ts';
-import { captureWalletErrors, sendTransaction, txStart } from './common.ts';
-import { selectWalletAddress } from '../../selectors/wallet.ts';
-import { selectChainNativeToken } from '../../selectors/tokens.ts';
-import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
-import { MinterAbi } from '../../../../config/abi/MinterAbi.ts';
-import { selectChainById } from '../../selectors/chains.ts';
-import { convertAmountToRawNumber } from '../../../../helpers/format.ts';
-import type { Address } from 'viem';
 import { uniqBy } from 'lodash-es';
+import type { Address } from 'viem';
+import { MinterAbi } from '../../../../config/abi/MinterAbi.ts';
 import { toWei } from '../../../../helpers/big-number.ts';
+import { convertAmountToRawNumber } from '../../../../helpers/format.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
+import type { ChainEntity } from '../../entities/chain.ts';
+import type { MinterEntity } from '../../entities/minter.ts';
+import { isTokenNative, type TokenEntity } from '../../entities/token.ts';
+import { selectChainById } from '../../selectors/chains.ts';
+import { selectChainNativeToken } from '../../selectors/tokens.ts';
+import { selectWalletAddress } from '../../selectors/wallet.ts';
+import { captureWalletErrors, sendTransaction, txStart } from './common.ts';
 
 export const mintDeposit = (
   minter: MinterEntity,

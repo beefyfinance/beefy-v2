@@ -1,3 +1,4 @@
+import { type CssStyles } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
 import {
   type FC,
@@ -10,7 +11,6 @@ import {
   useState,
 } from 'react';
 import { Drawer } from '../Modal/Drawer.tsx';
-import { type CssStyles } from '@repo/styles/css';
 
 interface ContentComponents {
   css?: CssStyles;

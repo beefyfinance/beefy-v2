@@ -1,17 +1,17 @@
-import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AssetsImage } from '../AssetsImage/AssetsImage.tsx';
 import { BIG_ZERO } from '../../helpers/big-number.ts';
 import { formatLargePercent, formatLargeUsd } from '../../helpers/format.ts';
-import { styles } from './styles.ts';
+import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { getNetworkSrc } from '../../helpers/networkSrc.ts';
+import { AssetsImage } from '../AssetsImage/AssetsImage.tsx';
 import type {
   ChainExposurePayloadData,
   GenericExposurePayloadData,
   PieChartType,
   TokenExposurePayloadData,
 } from '../PieChart/types.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

@@ -1,7 +1,7 @@
 import { memo } from 'react';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import type { BoostPromoEntity } from '../../../data/entities/promo.ts';
 import { selectBoostActiveRewardTokens } from '../../../data/selectors/boosts.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { CampaignPromoCard, PartnersPromoCard } from './PromoCard.tsx';
 import type { PromoCardProps } from './types.ts';
 

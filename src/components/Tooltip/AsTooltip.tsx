@@ -1,9 +1,9 @@
-import type { TooltipOptions } from './types.ts';
-import { cloneElement, memo, type ReactElement, type ReactNode, type Ref } from 'react';
-import { TooltipProvider } from './TooltipProvider.tsx';
-import { TooltipContent } from './TooltipContent.tsx';
-import { useTooltipContext } from './useTooltipContext.ts';
 import { useMergeRefs } from '@floating-ui/react';
+import { cloneElement, memo, type ReactElement, type ReactNode, type Ref } from 'react';
+import { TooltipContent } from './TooltipContent.tsx';
+import { TooltipProvider } from './TooltipProvider.tsx';
+import type { TooltipOptions } from './types.ts';
+import { useTooltipContext } from './useTooltipContext.ts';
 
 export type AsTooltipProps = TooltipOptions & {
   content: ReactNode;

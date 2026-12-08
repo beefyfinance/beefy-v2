@@ -1,10 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { readFile, readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
-import { type ArgumentConfig, parse } from 'ts-command-line-args';
 import { isEqual, isPlainObject } from 'lodash-es';
-import { saveString } from './common/files.ts';
+import { type ArgumentConfig, parse } from 'ts-command-line-args';
 import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { saveString } from './common/files.ts';
 
 /** Marker so CI can find and update its own comment rather than posting a new one */
 const commentMarker = '<!-- vault-config-diff -->';

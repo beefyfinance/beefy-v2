@@ -1,7 +1,7 @@
 import { type ComponentType, lazy, memo, Suspense, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CowAnimationProvider } from '../../../../../../components/Button/AnimatedButton.tsx';
 import { LoadingIndicator } from '../../../../../../components/LoadingIndicator/LoadingIndicator.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { transactFetchOptions, transactSwitchMode } from '../../../../../data/actions/transact.ts';
 import { TransactMode } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
@@ -14,13 +14,13 @@ import {
   selectTransactShouldShowWithdrawNotification,
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { BeefyState } from '../../../../../data/store/types.ts';
 import { CardHeaderTabs } from '../../../Card/CardHeaderTabs.tsx';
 import {
   HighlightableTab,
   type HighlightableTabOption,
 } from '../../../Card/CardHighlightableTab.tsx';
-import { CowAnimationProvider } from '../../../../../../components/Button/AnimatedButton.tsx';
 import { FormStepFooter } from '../FormStepFooter/FormStepFooter.tsx';
 
 const DepositFormLoader = lazy(() => import('../DepositForm/DepositForm.tsx'));

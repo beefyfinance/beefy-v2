@@ -64,7 +64,17 @@ import {
   selectUserHasCurrentDepositTimelineByVaultId,
 } from '../selectors/analytics.ts';
 import { selectUserDepositedVaultIds } from '../selectors/balance.ts';
+import {
+  selectBoostByContractAddressOrUndefined,
+  selectBoostByIdOrUndefined,
+} from '../selectors/boosts.ts';
 import { selectAllChainIds, selectChainById } from '../selectors/chains.ts';
+import {
+  selectDashboardShouldLoadBalanceForChainUser,
+  selectIsClmHarvestsForUserChainPending,
+  selectIsClmHarvestsForUserPending,
+  selectIsWalletTimelineForUserPending,
+} from '../selectors/data-loader/dashboard.ts';
 import { selectCowcentratedLikeVaultDepositTokens } from '../selectors/tokens.ts';
 import {
   selectAllVaultsWithBridgedVersion,
@@ -77,21 +87,11 @@ import {
 } from '../selectors/vaults.ts';
 import type { BeefyMetaThunkConfig, BeefyState } from '../store/types.ts';
 import { isDefined, isNonEmptyArray } from '../utils/array-utils.ts';
+import { featureFlag_simulateMissingTransactions } from '../utils/feature-flags.ts';
 import { createAppAsyncThunk } from '../utils/store-utils.ts';
 import { getCowcentratedAddressFromCowcentratedLikeVault } from '../utils/vault-utils.ts';
 import { fetchAllBalanceAction } from './balance.ts';
 import { fetchUserOffChainRewardsForDepositedVaultsAction } from './user-rewards/user-rewards.ts';
-import { featureFlag_simulateMissingTransactions } from '../utils/feature-flags.ts';
-import {
-  selectDashboardShouldLoadBalanceForChainUser,
-  selectIsClmHarvestsForUserChainPending,
-  selectIsClmHarvestsForUserPending,
-  selectIsWalletTimelineForUserPending,
-} from '../selectors/data-loader/dashboard.ts';
-import {
-  selectBoostByContractAddressOrUndefined,
-  selectBoostByIdOrUndefined,
-} from '../selectors/boosts.ts';
 
 export interface FetchWalletTimelineFulfilled {
   timelines: Record<VaultEntity['id'], AnyTimelineEntity>;

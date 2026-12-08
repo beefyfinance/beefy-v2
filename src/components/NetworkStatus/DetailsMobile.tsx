@@ -1,10 +1,10 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Footer, Layout, Main, ScrollableDrawer } from '../ScrollableDrawer/ScrollableDrawer.tsx';
-import { styled } from '@repo/styles/jsx';
-import { ChainRpcReset } from '../Header/components/UserSettings/RpcEdit.tsx';
-import { Button } from '../Button/Button.tsx';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
+import { Button } from '../Button/Button.tsx';
+import { ChainRpcReset } from '../Header/components/UserSettings/RpcEdit.tsx';
+import { Footer, Layout, Main, ScrollableDrawer } from '../ScrollableDrawer/ScrollableDrawer.tsx';
 
 type DetailsMobileProps = {
   header: ReactNode;

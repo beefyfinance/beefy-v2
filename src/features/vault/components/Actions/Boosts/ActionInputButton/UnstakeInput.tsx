@@ -1,7 +1,7 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { startUnstakeBoostSteps } from '../../../../../data/actions/wallet/boost.ts';
+import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { ActionInputButton, type ActionInputButtonProps } from './ActionInputButton.tsx';
 import type { StakeInputProps } from './StakeInput.tsx';
 

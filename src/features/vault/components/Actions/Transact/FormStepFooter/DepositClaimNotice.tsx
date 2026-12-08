@@ -1,8 +1,8 @@
 import { memo, useCallback } from 'react';
-import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { transactSwitchMode } from '../../../../../data/actions/transact.ts';
 import { TransactMode } from '../../../../../data/reducers/wallet/transact-types.ts';
 import type { UnifiedRewardToken } from '../../../../../data/selectors/rewards.ts';
+import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { DepositTokensNotice } from './DepositTokensNotice.tsx';
 
 export type DepositClaimNoticeProps = {

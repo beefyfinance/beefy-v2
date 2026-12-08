@@ -1,6 +1,6 @@
-import type { Plugin } from 'vite';
-import type { OutputAsset } from 'rollup';
 import { createHash } from 'node:crypto';
+import type { OutputAsset } from 'rollup';
+import type { Plugin } from 'vite';
 import { getHeadersApi, type HeadersPluginApi } from './headers-plugin.ts';
 
 /** Directive name to source list; `true` for valueless directives like upgrade-insecure-requests */

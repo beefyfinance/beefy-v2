@@ -4,17 +4,18 @@ import { Navigate, useParams } from 'react-router';
 import { Container } from '../../components/Container/Container.tsx';
 import { Hidden } from '../../components/MediaQueries/Hidden.tsx';
 import { VaultMeta } from '../../components/Meta/VaultMeta.tsx';
+import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 import { FullscreenTechLoader } from '../../components/TechLoader/TechLoader.tsx';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { useAppSelector } from '../data/store/hooks.ts';
 import { type VaultEntity } from '../data/entities/vault.ts';
 import { selectVaultIdForVaultPage } from '../data/selectors/vaults.ts';
+import { useAppSelector } from '../data/store/hooks.ts';
 import { Actions } from './components/Actions/Actions.tsx';
 import { VaultBanners } from './components/Banners/VaultBanners.tsx';
 import { PromoCardLoader } from './components/BoostCard/PromoCardLoader.tsx';
-import { FreeZapPromotionCardLoader } from './components/FreeZapCard/FreeZapPromotionCardLoader.tsx';
 import { Details } from './components/Details/Details.tsx';
 import { Explainer } from './components/Explainer/Explainer.tsx';
+import { FreeZapPromotionCardLoader } from './components/FreeZapCard/FreeZapPromotionCardLoader.tsx';
 import { GamingCards } from './components/GamingCards/GamingCards.tsx';
 import { HistoricGraphsLoader } from './components/HistoricGraph/HistoricGraphsLoader.tsx';
 import { InsuranceCards } from './components/InsuranceCards/InsuranceCards.tsx';
@@ -26,7 +27,6 @@ import { RiskChecklistCard } from './components/RiskChecklistCard/RiskChecklistC
 import { VaultHeader } from './components/VaultHeader/VaultHeader.tsx';
 import { VaultsStats } from './components/VaultsStats/VaultsStats.tsx';
 import { styles } from './styles.ts';
-import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 const NotFoundPage = lazy(() => import('../../features/pagenotfound/NotFoundPage.tsx'));

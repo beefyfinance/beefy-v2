@@ -1,10 +1,10 @@
 import { type Address } from 'viem';
-import { getAllChainsFromTldToChain, normalizeAddress } from './utils.ts';
-import type { ChainId } from '../../entities/chain.ts';
-import type { Resolver } from './types.ts';
-import { resolvers } from './resolvers/resolvers.ts';
 import { isFulfilledResult } from '../../../../helpers/promises.ts';
+import type { ChainId } from '../../entities/chain.ts';
 import { isDefined } from '../../utils/array-utils.ts';
+import { resolvers } from './resolvers/resolvers.ts';
+import type { Resolver } from './types.ts';
+import { getAllChainsFromTldToChain, normalizeAddress } from './utils.ts';
 
 export class NameServicesApi {
   /** Get the domain for an address */

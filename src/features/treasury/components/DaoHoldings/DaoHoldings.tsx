@@ -1,11 +1,11 @@
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMediaQuery } from '../../../../hooks/useMediaQuery.ts';
 import { Section } from '../../../../components/Section/Section.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
+import { useMediaQuery } from '../../../../hooks/useMediaQuery.ts';
 import type { ChainId } from '../../../data/entities/chain.ts';
 import { selectTreasurySorted } from '../../../data/selectors/treasury.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { ChainHolding } from './components/ChainHolding/ChainHolding.tsx';
 import { styles } from './styles.ts';
 

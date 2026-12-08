@@ -1,10 +1,10 @@
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { selectTokenPriceByTokenOracleId } from '../../../../features/data/selectors/tokens.ts';
-import { formatLargeUsd } from '../../../../helpers/format.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { formatLargeUsd } from '../../../../helpers/format.ts';
 import type { Token } from './config.ts';
 import { Icon } from './Icon.tsx';
-import { styled } from '@repo/styles/jsx';
 
 type TokenPriceProps = {
   token: Token;

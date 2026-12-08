@@ -1,17 +1,17 @@
+import { styled } from '@repo/styles/jsx';
+import { format, fromUnixTime } from 'date-fns';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppSelector } from '../../../data/store/hooks.ts';
+import { Banner } from '../../../../components/Banners/Banner/Banner.tsx';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
+import { selectVaultRiskChecklist } from '../../../data/selectors/risks.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { Card } from '../Card/Card.tsx';
 import { CardContent } from '../Card/CardContent.tsx';
 import { CardHeader } from '../Card/CardHeader.tsx';
-import { selectVaultRiskChecklist } from '../../../data/selectors/risks.ts';
-import { format, fromUnixTime } from 'date-fns';
 import { CardTitle } from '../Card/CardTitle.tsx';
-import { Banner } from '../../../../components/Banners/Banner/Banner.tsx';
-import { styled } from '@repo/styles/jsx';
-import { RiskList } from './RiskList.tsx';
 import { Other } from './Other.tsx';
+import { RiskList } from './RiskList.tsx';
 
 type RiskChecklistProps = {
   vaultId: VaultEntity['id'];

@@ -1,3 +1,5 @@
+import { type CssStyles, css } from '@repo/styles/css';
+import BigNumber from 'bignumber.js';
 import {
   type ChangeEventHandler,
   type FocusEventHandler,
@@ -8,12 +10,10 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
-import BigNumber from 'bignumber.js';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatLargeUsd, formatTokenInput } from '../../../../../../helpers/format.ts';
+import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

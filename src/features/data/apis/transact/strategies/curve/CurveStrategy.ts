@@ -68,7 +68,7 @@ import {
   type ZapQuoteStepSwap,
   type ZapQuoteStepSwapAggregator,
 } from '../../transact-types.ts';
-import { isStandardVaultType, type IStandardVaultType } from '../../vaults/IVaultType.ts';
+import { type IStandardVaultType, isStandardVaultType } from '../../vaults/IVaultType.ts';
 import { buildTokenApproveTx } from '../../zap/approve.ts';
 import { fetchZapAggregatorSwap } from '../../zap/swap.ts';
 import type {

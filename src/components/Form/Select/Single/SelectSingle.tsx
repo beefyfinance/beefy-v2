@@ -1,10 +1,8 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { SelectItem, SelectSingleProps } from '../types.ts';
 import {
   autoUpdate,
-  flip as flipMiddleware,
   FloatingFocusManager,
   FloatingPortal,
+  flip as flipMiddleware,
   size as sizeMiddleware,
   useClick,
   useDismiss,
@@ -14,16 +12,18 @@ import {
   useRole,
   useTypeahead,
 } from '@floating-ui/react';
-import { SelectDropdown } from '../SelectDropdown.tsx';
-import { SelectButton } from '../SelectButton.tsx';
-import { SelectLabelPrefix } from '../SelectLabelPrefix.tsx';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Option } from '../Option.tsx';
+import { OptionBadge } from '../OptionBadge.tsx';
 import { OptionButton } from '../OptionButton.tsx';
+import { OptionLabel } from '../OptionLabel.tsx';
+import { SelectButton } from '../SelectButton.tsx';
+import { SelectDropdown } from '../SelectDropdown.tsx';
+import { SelectLabel } from '../SelectLabel.tsx';
+import { SelectLabelPrefix } from '../SelectLabelPrefix.tsx';
+import type { SelectItem, SelectSingleProps } from '../types.ts';
 import { indexOrNull } from './helpers.ts';
 import { Selected } from './Selected.tsx';
-import { Option } from '../Option.tsx';
-import { OptionLabel } from '../OptionLabel.tsx';
-import { SelectLabel } from '../SelectLabel.tsx';
-import { OptionBadge } from '../OptionBadge.tsx';
 import { SelectSingleContent } from './SelectSingleContent.tsx';
 
 export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem = SelectItem>({

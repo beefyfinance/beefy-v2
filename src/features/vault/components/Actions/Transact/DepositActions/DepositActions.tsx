@@ -5,14 +5,13 @@ import { Button } from '../../../../../../components/Button/Button.tsx';
 import { TenderlyTransactButton } from '../../../../../../components/Tenderly/Buttons/TenderlyTransactButton.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { getExecutionChainId } from '../../../../../../helpers/transactUtils.ts';
 import {
   transactClearInput,
   transactSetSuccessClosed,
 } from '../../../../../data/actions/transact.ts';
+import { stepperReset } from '../../../../../data/actions/wallet/stepper.ts';
 import { transactSteps } from '../../../../../data/actions/wallet/transact.ts';
-import { ActionRecovery } from '../CommonActions/ActionRecovery.tsx';
-import { RecoveryQuoteErrorAlert } from '../RecoveryQuoteErrorAlert/RecoveryQuoteErrorAlert.tsx';
 import {
   isCowcentratedDepositQuote,
   type TransactOption,
@@ -41,22 +40,23 @@ import {
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { ActionRecovery } from '../CommonActions/ActionRecovery.tsx';
 import { ActionConnectSwitch } from '../CommonActions/CommonActions.tsx';
 import { ConfirmNotice } from '../ConfirmNotice/ConfirmNotice.tsx';
+import {
+  useConfirmDisabled,
+  useIsMaxGasTokenQuote,
+  useNotEnoughDisabled,
+} from '../hooks/useActionGates.ts';
+import { usePriceImpactState } from '../hooks/usePriceImpactState.ts';
+import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
 import { MaxNativeNotice } from '../MaxNativeNotice/MaxNativeNotice.tsx';
 import { NotEnoughNotice } from '../NotEnoughNotice/NotEnoughNotice.tsx';
 import { PriceImpactNotice } from '../PriceImpactNotice/PriceImpactNotice.tsx';
-import { usePriceImpactState } from '../hooks/usePriceImpactState.ts';
-import {
-  useIsMaxGasTokenQuote,
-  useConfirmDisabled,
-  useNotEnoughDisabled,
-} from '../hooks/useActionGates.ts';
+import { RecoveryQuoteErrorAlert } from '../RecoveryQuoteErrorAlert/RecoveryQuoteErrorAlert.tsx';
 import { VaultFees } from '../VaultFees/VaultFees.tsx';
 import { styles } from './styles.ts';
-import { getExecutionChainId } from '../../../../../../helpers/transactUtils.ts';
-import { stepperReset } from '../../../../../data/actions/wallet/stepper.ts';
-import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

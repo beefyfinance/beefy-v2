@@ -1,3 +1,4 @@
+import { defineTextStyles } from '@pandacss/dev';
 import type {
   Config,
   Recursive,
@@ -7,7 +8,6 @@ import type {
   Token,
   Tokens,
 } from '@pandacss/types';
-import { defineTextStyles } from '@pandacss/dev';
 import { defaults, mapValues } from 'lodash-es';
 import { setColorOpacity } from './utils/color.ts';
 

@@ -1,18 +1,18 @@
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
+import { type CssStyles, css } from '@repo/styles/css';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { forwardRef, memo, useCallback } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import type { BridgeEntity } from '../../../data/entities/bridge.ts';
-import { css, type CssStyles } from '@repo/styles/css';
-import { getAssetBridgeIcon } from '../../../../helpers/assetBridgeSrc.ts';
-import type { ChainEntity } from '../../../data/entities/chain.ts';
-import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
-import { styles } from './styles.ts';
+import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
 import {
   DivWithTooltip,
   type DivWithTooltipProps,
 } from '../../../../components/Tooltip/DivWithTooltip.tsx';
-import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
+import { getAssetBridgeIcon } from '../../../../helpers/assetBridgeSrc.ts';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
+import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
+import type { BridgeEntity } from '../../../data/entities/bridge.ts';
+import type { ChainEntity } from '../../../data/entities/chain.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

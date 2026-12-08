@@ -4,7 +4,6 @@ import { ErrorBoundary } from '../../../../../components/ErrorBoundary/ErrorBoun
 import { GraphNoData } from '../../../../../components/GraphNoData/GraphNoData.tsx';
 import type { ToggleButtonItem } from '../../../../../components/ToggleButtons/ToggleButtons.tsx';
 import { legacyMakeStyles } from '../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../data/store/hooks.ts';
 import {
   fetchClmHarvestsForUserVault,
   fetchClmPendingRewards,
@@ -15,8 +14,10 @@ import {
   selectHasDataToShowGraphByVaultId,
 } from '../../../../data/selectors/analytics.ts';
 import { selectIsContractDataLoadedOnChain } from '../../../../data/selectors/data-loader/contract-data.ts';
+import { selectIsAddressBookLoaded } from '../../../../data/selectors/data-loader/tokens.ts';
 import { selectHasBreakdownDataForVaultId } from '../../../../data/selectors/tokens.ts';
 import { selectCowcentratedLikeVaultById } from '../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../data/store/hooks.ts';
 import { Card } from '../../Card/Card.tsx';
 import { CardContent } from '../../Card/CardContent.tsx';
 import { CardHeader } from '../../Card/CardHeader.tsx';
@@ -30,7 +31,6 @@ import { useVaultPeriodsOverviewGraph } from './components/OverviewGraph/hooks.t
 import { CLMOverviewGraph } from './components/OverviewGraph/OverviewGraph.tsx';
 import { OverviewGraphHeader } from './components/OverviewGraphHeader/OverviewGraphHeader.tsx';
 import { styles } from './styles.ts';
-import { selectIsAddressBookLoaded } from '../../../../data/selectors/data-loader/tokens.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

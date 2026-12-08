@@ -10,14 +10,14 @@ import {
   formatTokenDisplayCondensed,
 } from '../../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import HelpOutline from '../../../../../../../images/icons/mui/HelpOutline.svg?react';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { selectClmPnl } from '../../../../../../data/selectors/analytics.ts';
 import { selectCowcentratedLikeVaultById } from '../../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
+import { PendingIndexNotice } from '../../../common/PendingIndexNotice.tsx';
 import { Stat } from '../Stat/Stat.tsx';
 import { styles } from './styles.ts';
-import { PendingIndexNotice } from '../../../common/PendingIndexNotice.tsx';
 
 interface OverviewGraphHeaderProps {
   vaultId: VaultEntity['id'];

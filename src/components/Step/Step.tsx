@@ -1,8 +1,8 @@
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo, type ReactNode, useMemo } from 'react';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
 import BackArrow from '../../images/back-arrow.svg?react';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

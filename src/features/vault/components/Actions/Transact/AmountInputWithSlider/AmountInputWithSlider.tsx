@@ -2,18 +2,18 @@ import { css } from '@repo/styles/css';
 import {
   type ChangeEventHandler,
   type CSSProperties,
-  memo,
   type MouseEventHandler,
+  memo,
   type ReactNode,
   useCallback,
   useMemo,
 } from 'react';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import { selectStepperStepContent } from '../../../../../data/selectors/stepper.ts';
 import { selectTransactForceSelection } from '../../../../../data/selectors/transact.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { AmountInput, type AmountInputProps } from '../AmountInput/AmountInput.tsx';
 import { styles } from './styles.ts';
 

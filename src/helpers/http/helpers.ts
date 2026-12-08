@@ -1,3 +1,4 @@
+import { typedDefaultsDeep } from '../object.ts';
 import type {
   FetchParams,
   FetchParamsOptions,
@@ -6,7 +7,6 @@ import type {
   GetUrlSearchParamsValuesEntry,
   URLSearchParamsInit,
 } from './types.ts';
-import { typedDefaultsDeep } from '../object.ts';
 
 export const ABORT_REASON_TIMEOUT = '__timeout';
 export const DEFAULT_FETCH_TIMEOUT_MS = 60000;

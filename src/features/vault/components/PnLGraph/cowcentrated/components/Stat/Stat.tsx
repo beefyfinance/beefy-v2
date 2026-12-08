@@ -1,7 +1,7 @@
-import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo, type ReactNode } from 'react';
 import { IconWithTooltip } from '../../../../../../../components/Tooltip/IconWithTooltip.tsx';
+import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
 
 interface StatProps {
   tooltipText: string;

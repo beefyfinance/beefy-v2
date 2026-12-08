@@ -1,6 +1,6 @@
-import type { VaultEntity } from '../../../data/entities/vault.ts';
-import type { PromoEntity } from '../../../data/entities/promo.ts';
 import type { ComponentType } from 'react';
+import type { PromoEntity } from '../../../data/entities/promo.ts';
+import type { VaultEntity } from '../../../data/entities/vault.ts';
 
 export type PromoCardLoaderProps = {
   vaultId: VaultEntity['id'];

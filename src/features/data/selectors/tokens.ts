@@ -11,9 +11,9 @@ import {
 } from '../apis/beefy/beefy-data-api-helpers.ts';
 import type { ApiTimeBucket } from '../apis/beefy/beefy-data-api-types.ts';
 import type { ChainEntity } from '../entities/chain.ts';
+import { chainHasFeature } from '../entities/chain.ts';
 import type { SharedBalanceWnative, TokenEntity } from '../entities/token.ts';
 import { isTokenErc20, isTokenNative, sharedPrecisionDecimals } from '../entities/token.ts';
-import { chainHasFeature } from '../entities/chain.ts';
 import type { VaultEntity } from '../entities/vault.ts';
 import type { BeefyState } from '../store/types.ts';
 import { isDefined } from '../utils/array-utils.ts';
@@ -24,8 +24,9 @@ import {
 } from '../utils/selector-utils.ts';
 import { toSearchWords } from '../utils/vault-search.ts';
 import { selectAllChainIds, selectIsChainNativeSharedWithWrapped } from './chains.ts';
-import { selectHistoricalPriceBucketDispatchedRecently } from './historical.ts';
 import { selectIsPricesAvailable } from './data-loader/prices.ts';
+import { selectIsAddressBookLoaded } from './data-loader/tokens.ts';
+import { selectHistoricalPriceBucketDispatchedRecently } from './historical.ts';
 import {
   selectCowcentratedLikeVaultById,
   selectGovVaultById,
@@ -33,7 +34,6 @@ import {
   selectVaultByIdWithReceiptOrUndefined,
   selectVaultPricePerFullShare,
 } from './vaults.ts';
-import { selectIsAddressBookLoaded } from './data-loader/tokens.ts';
 
 export const selectIsTokenLoaded = (
   state: BeefyState,

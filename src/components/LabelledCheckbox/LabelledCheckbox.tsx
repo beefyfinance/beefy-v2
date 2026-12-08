@@ -1,11 +1,11 @@
+import { type CssStyles, css } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { memo, useCallback, useMemo } from 'react';
-import { css, type CssStyles } from '@repo/styles/css';
-import CheckBoxOutlineBlank from '../../images/icons/CheckBoxBlank.svg?react';
 import CheckBoxOutlined from '../../images/icons/CheckBox.svg?react';
-import CircleCheckBoxOutlined from '../../images/icons/CircleCheckBoxBlank.svg?react';
+import CheckBoxOutlineBlank from '../../images/icons/CheckBoxBlank.svg?react';
 import CircleCheckBox from '../../images/icons/CircleCheckBox.svg?react';
-import { styled } from '@repo/styles/jsx';
+import CircleCheckBoxOutlined from '../../images/icons/CircleCheckBoxBlank.svg?react';
 
 export type LabelledCheckboxProps = {
   checked: boolean;

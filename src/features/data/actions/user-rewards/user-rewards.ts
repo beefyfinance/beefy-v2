@@ -2,8 +2,8 @@ import { type VaultEntity } from '../../entities/vault.ts';
 import { selectUserDepositedVaultIds } from '../../selectors/balance.ts';
 import { selectVaultById } from '../../selectors/vaults.ts';
 import type { BeefyDispatchFn, BeefyStateFn, BeefyThunk } from '../../store/types.ts';
-import { fetchUserMerklRewardsAction } from './merkl-user-rewards.ts';
 import { maybeHasMerklRewards } from './helpers.ts';
+import { fetchUserMerklRewardsAction } from './merkl-user-rewards.ts';
 
 export function fetchUserOffChainRewardsForVaultAction(
   vaultId: VaultEntity['id'],

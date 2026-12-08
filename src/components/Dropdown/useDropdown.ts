@@ -1,13 +1,4 @@
 import {
-  type HTMLProps,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import {
   arrow as arrowMiddleware,
   autoUpdate,
   flip as flipMiddleware,
@@ -22,8 +13,17 @@ import {
   useInteractions,
   useRole,
 } from '@floating-ui/react';
-import type { DropdownData, DropdownOptions } from './types.ts';
+import {
+  type HTMLProps,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { isDefined } from '../../features/data/utils/array-utils.ts';
+import type { DropdownData, DropdownOptions } from './types.ts';
 
 /** @dev must be <= Container padding */
 const placementPadding = 12;

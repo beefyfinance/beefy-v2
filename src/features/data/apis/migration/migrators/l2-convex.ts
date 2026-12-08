@@ -1,7 +1,7 @@
-import icon from '../../../../../images/single-assets/CVX.png?url';
 import type { Abi, Address } from 'viem';
 import { ERC20Abi } from '../../../../../config/abi/ERC20Abi.ts';
 import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
+import icon from '../../../../../images/single-assets/CVX.png?url';
 import type { ChainEntity } from '../../../entities/chain.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import type { BeefyState } from '../../../store/types.ts';

@@ -1,3 +1,4 @@
+import { type CssStyles, css, cx } from '@repo/styles/css';
 import {
   forwardRef,
   type HTMLAttributes,
@@ -9,9 +10,8 @@ import {
 } from 'react';
 import type { ScrollbarProps } from 'react-custom-scrollbars-2';
 import { Scrollbars as ScrollContainer } from 'react-custom-scrollbars-2';
-import { styles } from './styles.ts';
-import { css, type CssStyles, cx } from '@repo/styles/css';
 import type { HtmlProps, Override } from '../../features/data/utils/types-utils.ts';
+import { styles } from './styles.ts';
 
 type DivProps = HtmlProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>;
 

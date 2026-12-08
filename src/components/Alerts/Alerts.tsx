@@ -1,8 +1,8 @@
+import { css } from '@repo/styles/css';
 import { memo } from 'react';
 import ErrorOutline from '../../images/icons/mui/ErrorOutline.svg?react';
 import InfoOutlined from '../../images/icons/mui/InfoOutlined.svg?react';
 import ReportProblemOutlined from '../../images/icons/mui/ReportProblemOutlined.svg?react';
-import { css } from '@repo/styles/css';
 import { alertRecipe } from './styles.ts';
 import type { AlertProps, AlertVariantProps } from './types.ts';
 

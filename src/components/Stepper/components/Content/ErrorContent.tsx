@@ -1,5 +1,5 @@
 import { styled } from '@repo/styles/jsx';
-import { memo, type MouseEventHandler, useCallback } from 'react';
+import { type MouseEventHandler, memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isWalletActionError } from '../../../../features/data/actions/wallet/wallet-action.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';

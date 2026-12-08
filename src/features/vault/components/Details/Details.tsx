@@ -1,15 +1,15 @@
+import { css } from '@repo/styles/css';
 import { type FC, memo, useCallback, useMemo, useState } from 'react';
-import { StatSwitcher } from '../StatSwitcher/StatSwitcher.tsx';
+import { useTranslation } from 'react-i18next';
+import type { ToggleButtonItem } from '../../../../components/ToggleButtons/ToggleButtons.tsx';
+import type { VaultEntity } from '../../../data/entities/vault.ts';
+import { AssetsCard } from '../AssetsCard/AssetsCard.tsx';
 import { Card } from '../Card/Card.tsx';
 import { CardContent } from '../Card/CardContent.tsx';
 import { CardHeader } from '../Card/CardHeader.tsx';
 import { CardTitle } from '../Card/CardTitle.tsx';
-import { useTranslation } from 'react-i18next';
-import { AssetsCard } from '../AssetsCard/AssetsCard.tsx';
-import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { PlatformsCard } from '../PlatformsCard/PlatformsCard.tsx';
-import { css } from '@repo/styles/css';
-import type { ToggleButtonItem } from '../../../../components/ToggleButtons/ToggleButtons.tsx';
+import { StatSwitcher } from '../StatSwitcher/StatSwitcher.tsx';
 
 interface DetailsProps {
   vaultId: VaultEntity['id'];

@@ -2,15 +2,15 @@ import { css } from '@repo/styles/css';
 import { memo } from 'react';
 import { type VaultEntity } from '../../features/data/entities/vault.ts';
 import { selectVaultPnl } from '../../features/data/selectors/analytics.ts';
-import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { useAppSelector } from '../../features/data/store/hooks.ts';
+import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { styles } from './styles.ts';
 import { VaultApyStat } from './VaultApyStat.tsx';
 import { VaultAtDepositStat } from './VaultAtDepositStat.tsx';
 import { VaultDailyUsdStat } from './VaultDailyUsdStat.tsx';
+import { VaultDepositNowStat } from './VaultDepositNowStat.tsx';
 import { VaultPnlStat } from './VaultPnlStat.tsx';
 import { VaultYieldRewardsStat } from './VaultYieldRewardsStat.tsx';
-import { VaultDepositNowStat } from './VaultDepositNowStat.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 

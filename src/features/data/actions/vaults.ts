@@ -1,4 +1,5 @@
 import { first, keyBy, mapValues } from 'lodash-es';
+import { isFiniteNumber } from '../../../helpers/number.ts';
 import type { VaultConfig } from '../apis/config-types.ts';
 import { getBeefyApi, getConfigApi } from '../apis/instances.ts';
 import type { ChainEntity, ChainId } from '../entities/chain.ts';
@@ -19,7 +20,6 @@ import {
 import { isDefined } from '../utils/array-utils.ts';
 import { createAppAsyncThunk } from '../utils/store-utils.ts';
 import { getVaultNames } from '../utils/vault-utils.ts';
-import { isFiniteNumber } from '../../../helpers/number.ts';
 
 export interface FulfilledAllVaultsPayload {
   byChainId: {

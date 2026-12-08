@@ -1,10 +1,10 @@
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { transactSwitchMode } from '../../../../../data/actions/transact.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { TransactMode } from '../../../../../data/reducers/wallet/transact-types.ts';
+import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { ActionTokensNotice } from './ActionTokensNotice.tsx';
 import { StakedTokenAmount } from './StakedTokenAmount.tsx';
 

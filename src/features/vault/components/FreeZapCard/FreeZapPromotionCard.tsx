@@ -1,6 +1,6 @@
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
 import FreeZapBoltIcon from '../../../../images/icons/freeZapBolt.svg?react';
 import { CardContent } from '../Card/CardContent.tsx';
 import { CardHeader } from '../Card/CardHeader.tsx';

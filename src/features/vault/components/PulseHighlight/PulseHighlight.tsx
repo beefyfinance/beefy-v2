@@ -1,6 +1,6 @@
 import { styled } from '@repo/styles/jsx';
-import { memo } from 'react';
 import type { StyledVariantProps } from '@repo/styles/types';
+import { memo } from 'react';
 
 type SizerVariantProps = StyledVariantProps<typeof Sizer>;
 type CircleVariantProps = StyledVariantProps<typeof Circle>;

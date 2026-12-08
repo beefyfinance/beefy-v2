@@ -1,7 +1,7 @@
+import { styled } from '@repo/styles/jsx';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 import BackArrow from '../../../../../../images/back-arrow.svg?react';
-import { styled } from '@repo/styles/jsx';
 
 export type StepHeaderProps = {
   onBack?: () => void;

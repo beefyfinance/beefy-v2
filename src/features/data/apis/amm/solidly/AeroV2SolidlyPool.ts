@@ -2,19 +2,19 @@ import BigNumber from 'bignumber.js';
 import {
   type Abi,
   type Address,
-  type Hex,
   encodeAbiParameters,
   encodeFunctionData,
+  type Hex,
   maxUint256,
   stringToHex,
 } from 'viem';
 import { AeroV2PoolAbi } from '../../../../../config/abi/AeroV2PoolAbi.ts';
 import { bigNumberToBigInt, toWei } from '../../../../../helpers/big-number.ts';
+import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 import { slipAllBy, slipBy } from '../../transact/helpers/amounts.ts';
 import { onlyOneTokenAmount } from '../../transact/helpers/options.ts';
 import { findInsertIndex } from '../../transact/helpers/zap.ts';
 import type { ZapStep, ZapStepRequest, ZapStepResponse } from '../../transact/zap/types.ts';
-import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 import type { SwapFeeParams } from '../types.ts';
 import { type PairData, SolidlyPool } from './SolidlyPool.ts';
 

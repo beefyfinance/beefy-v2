@@ -6,11 +6,10 @@ import {
   selectChainHasModifiedRpc,
 } from '../../../../features/data/selectors/chains.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
-import { ChainIcon } from '../../../ChainIcon/ChainIcon.tsx';
-import ForwardArrowIcon from '../../../../images/icons/forward-arrow.svg?react';
-
-import Edit from '../../../../images/icons/edit_pen.svg?react';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
+import Edit from '../../../../images/icons/edit_pen.svg?react';
+import ForwardArrowIcon from '../../../../images/icons/forward-arrow.svg?react';
+import { ChainIcon } from '../../../ChainIcon/ChainIcon.tsx';
 
 export const ChainRpcItem = memo(function ChainRpcItem({
   error = false,

@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import type { NavItemProps } from '../DropNavItem/types.ts';
-import { NavLink } from './NavLink.tsx';
 import { NavItemInner } from './NavItemInner.tsx';
+import { NavLink } from './NavLink.tsx';
 import { RightArrow } from './RightArrow.tsx';
 
 export const NavLinkItem = memo<NavItemProps>(function NavLinkItem({

@@ -1,6 +1,6 @@
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { Stat, type StatProps } from '../../features/home/components/HomeHeader/Stats/Stat.tsx';
-import { styled } from '@repo/styles/jsx';
 
 type SummaryStatsProps = {
   items: StatProps[];

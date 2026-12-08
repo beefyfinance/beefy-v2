@@ -1,16 +1,16 @@
+import { type CssStyles } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../../../components/Button/Button.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { Count } from '../../../../../../components/Count/Count.tsx';
+import Clear from '../../../../../../images/icons/clear.svg?react';
+import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import {
   selectFilterPopinFilterCount,
   selectHasActiveFilter,
 } from '../../../../../data/selectors/filtered-vaults.ts';
-import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
-import { useTranslation } from 'react-i18next';
-import Clear from '../../../../../../images/icons/clear.svg?react';
-import { type CssStyles } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
-import { Count } from '../../../../../../components/Count/Count.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export type ClearFiltersButtonProps = {
   css?: CssStyles;

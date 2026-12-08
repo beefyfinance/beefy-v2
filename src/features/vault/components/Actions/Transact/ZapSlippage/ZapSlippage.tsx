@@ -1,4 +1,4 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import type {
   ButtonHTMLAttributes,
   ChangeEventHandler,
@@ -13,14 +13,14 @@ import { IconWithBasicTooltip } from '../../../../../../components/Tooltip/IconW
 import { IconWithTooltip } from '../../../../../../components/Tooltip/IconWithTooltip.tsx';
 import { formatPercent } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import ErrorOutline from '../../../../../../images/icons/mui/ErrorOutline.svg?react';
 import ExpandLess from '../../../../../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../../../../../images/icons/mui/ExpandMore.svg?react';
 import ReportProblemOutlined from '../../../../../../images/icons/mui/ReportProblemOutlined.svg?react';
 import { transactSetSlippage } from '../../../../../data/actions/transact.ts';
-import { selectTransactSlippage } from '../../../../../data/selectors/transact.ts';
 import { selectIsStepperStepping } from '../../../../../data/selectors/stepper.ts';
+import { selectTransactSlippage } from '../../../../../data/selectors/transact.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

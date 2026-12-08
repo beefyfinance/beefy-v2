@@ -2,14 +2,16 @@ import BigNumber from 'bignumber.js';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CCTP_CONFIG } from '../../../../config/cctp/cctp-config.ts';
-import { askForNetworkChange } from '../../../../features/data/actions/wallet.ts';
 import {
   crossChainFetchRecoveryQuote,
   crossChainRecoverySteps,
 } from '../../../../features/data/actions/wallet/cross-chain.ts';
 import { isWalletActionError } from '../../../../features/data/actions/wallet/wallet-action.ts';
-import { TransactMode } from '../../../../features/data/reducers/wallet/transact-types.ts';
-import { TransactStatus } from '../../../../features/data/reducers/wallet/transact-types.ts';
+import { askForNetworkChange } from '../../../../features/data/actions/wallet.ts';
+import {
+  TransactMode,
+  TransactStatus,
+} from '../../../../features/data/reducers/wallet/transact-types.ts';
 import {
   selectSpendsWholeSharedBalance,
   selectUserBalanceOfToken,

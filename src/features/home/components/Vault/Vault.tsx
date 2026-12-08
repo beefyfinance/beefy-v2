@@ -4,7 +4,6 @@ import { Link } from 'react-router';
 import { VaultIdentity } from '../../../../components/VaultIdentity/VaultIdentity.tsx';
 import { VaultStats } from '../../../../components/VaultStats/VaultStats.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import {
   isCowcentratedGovVault,
   isCowcentratedLikeVault,
@@ -16,8 +15,9 @@ import {
 } from '../../../data/entities/vault.ts';
 import { selectUserHasBalanceToMigrate } from '../../../data/selectors/balance.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
-import { styles } from './styles.ts';
 import { selectZapCampaignByVaultId } from '../../../data/selectors/zap.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

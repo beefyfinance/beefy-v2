@@ -1,20 +1,20 @@
-import { css, type CssStyles, cx } from '@repo/styles/css';
+import { type CssStyles, css, cx } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
-import { useAppSelector } from '../../../../../../../data/store/hooks.ts';
-import type { VaultEntity } from '../../../../../../../data/entities/vault.ts';
-import { selectChainById } from '../../../../../../../data/selectors/chains.ts';
-import { selectVaultById } from '../../../../../../../data/selectors/vaults.ts';
-import { selectVaultTotalApyOrUndefined } from '../../../../../../../data/selectors/apy.ts';
 import { VaultIcon } from '../../../../../../../../components/VaultIdentity/components/VaultIcon/VaultIcon.tsx';
 import { VaultNetwork } from '../../../../../../../../components/VaultIdentity/VaultIdentity.tsx';
-import ChevronRight from '../../../../../../../../images/icons/chevron-right.svg?react';
 import {
   formatLargePercent,
   formatLargeUsd,
   formatTokenDisplayCondensed,
 } from '../../../../../../../../helpers/format.ts';
 import { punctuationWrap } from '../../../../../../../../helpers/string.ts';
+import ChevronRight from '../../../../../../../../images/icons/chevron-right.svg?react';
+import type { VaultEntity } from '../../../../../../../data/entities/vault.ts';
+import { selectVaultTotalApyOrUndefined } from '../../../../../../../data/selectors/apy.ts';
+import { selectChainById } from '../../../../../../../data/selectors/chains.ts';
+import { selectVaultById } from '../../../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../../../data/store/hooks.ts';
 import {
   ListItemBalanceAmount,
   ListItemBalanceColumn,

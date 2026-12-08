@@ -1,5 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import {
   selectDidAPIReturnValuesForVault,
@@ -7,11 +8,10 @@ import {
   selectYieldStatsByVaultId,
 } from '../../features/data/selectors/apy.ts';
 import { selectVaultShouldShowInterest } from '../../features/data/selectors/vaults.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import type { BeefyState } from '../../features/data/store/types.ts';
 import { formatLargeUsd } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { VaultValueStat, type VaultValueStatProps } from '../VaultValueStat/VaultValueStat.tsx';
-import { useTranslation } from 'react-i18next';
 
 export type VaultDailyUsdStatProps = {
   vaultId: VaultEntity['id'];

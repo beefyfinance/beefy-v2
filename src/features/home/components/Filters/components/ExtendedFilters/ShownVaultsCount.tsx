@@ -1,11 +1,11 @@
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   selectFilteredVaultCount,
   selectTotalVaultCount,
 } from '../../../../../data/selectors/filtered-vaults.ts';
-import { styled } from '@repo/styles/jsx';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export const ShownVaultsCount = memo(function ShownVaultsCount() {
   const { t } = useTranslation();

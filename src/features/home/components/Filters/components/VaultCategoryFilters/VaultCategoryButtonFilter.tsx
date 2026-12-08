@@ -8,10 +8,10 @@ import {
   MultiToggleButtons,
 } from '../../../../../../components/ToggleButtons/MultiToggleButtons.tsx';
 import { entries } from '../../../../../../helpers/object.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import type { VaultCategoryType } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
+import type { VaultCategoryType } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { selectFilterVaultCategory } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { CATEGORY_OPTIONS, type VaultCategory } from './category-options.ts';
 
 export const VaultCategoryButtonFilter = memo(function VaultCategoryButtonFilter() {

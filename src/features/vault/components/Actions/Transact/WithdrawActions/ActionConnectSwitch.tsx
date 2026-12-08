@@ -1,10 +1,10 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import { type FC, memo } from 'react';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   selectCurrentChainId,
   selectIsWalletConnected,
 } from '../../../../../data/selectors/wallet.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   ActionConnect,
   type ActionConnectSwitchProps,

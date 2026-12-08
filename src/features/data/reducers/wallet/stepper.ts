@@ -4,7 +4,6 @@ import {
   fetchCrossChainSrcTokensReturned,
 } from '../../actions/cctp.ts';
 import {
-  stepperStart,
   stepperAddStep,
   stepperReset,
   stepperSetBridgeStatus,
@@ -12,6 +11,7 @@ import {
   stepperSetModel,
   stepperSetRecoveryExecution,
   stepperSetStepContent,
+  stepperStart,
   stepperUpdateCurrentStep,
   stepperUpdateCurrentStepIndex,
 } from '../../actions/wallet/stepper.ts';

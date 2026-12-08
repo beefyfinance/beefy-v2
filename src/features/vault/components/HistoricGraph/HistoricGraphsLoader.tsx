@@ -1,14 +1,14 @@
 import { memo, useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { fetchHistoricalRanges } from '../../../data/actions/historical.ts';
 import { fetchAllCurrentCowcentratedRanges } from '../../../data/actions/tokens.ts';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
+import { selectShouldLoadAllCurrentCowcentratedRanges } from '../../../data/selectors/data-loader/historical.ts';
 import {
   selectHistoricalHasAnyChart,
   selectHistoricalRangesStatus,
 } from '../../../data/selectors/historical.ts';
+import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { HistoricGraphs } from './HistoricGraphs.tsx';
-import { selectShouldLoadAllCurrentCowcentratedRanges } from '../../../data/selectors/data-loader/historical.ts';
 
 export type HistoricGraphsLoaderProps = {
   vaultId: VaultEntity['id'];

@@ -2,25 +2,24 @@ import { css } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconButtonLink } from '../../../../components/IconButtonLink/IconButtonLink.tsx';
-import { useAppSelector } from '../../../data/store/hooks.ts';
+import { getCuratorSrc } from '../../../../helpers/curatorsSrc.ts';
 import Link from '../../../../images/icons/mui/Link.svg?react';
 import Twitter from '../../../../images/icons/mui/Twitter.svg?react';
-
+import type { CuratorEntity } from '../../../data/entities/curator.ts';
+import { selectCuratorById } from '../../../data/selectors/curators.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
+import { TagTooltip, TagWithTooltip } from '../BridgeTag/BridgeTag.tsx';
 import {
   AssetIconSymbol,
-  AssetsBridgePrice,
   AssetSymbol,
+  AssetsBridgePrice,
   Container,
   Description,
+  Image,
   Links,
   styles,
   TitleContainer,
-  Image,
 } from './styles.ts';
-import type { CuratorEntity } from '../../../data/entities/curator.ts';
-import { selectCuratorById } from '../../../data/selectors/curators.ts';
-import { TagTooltip, TagWithTooltip } from '../BridgeTag/BridgeTag.tsx';
-import { getCuratorSrc } from '../../../../helpers/curatorsSrc.ts';
 
 function CuratorCardDisplay({ curator }: { curator: CuratorEntity }) {
   const { t } = useTranslation();

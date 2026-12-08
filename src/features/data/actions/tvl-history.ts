@@ -1,11 +1,11 @@
-import { getBeefyDataApi } from '../apis/instances.ts';
 import { getBucketParams } from '../apis/beefy/beefy-data-api-helpers.ts';
 import type { ApiTimeBucket } from '../apis/beefy/beefy-data-api-types.ts';
+import { getBeefyDataApi } from '../apis/instances.ts';
 import type { ChainEntity } from '../entities/chain.ts';
-import { createAppAsyncThunk } from '../utils/store-utils.ts';
 import type { LoaderState } from '../reducers/data-loader-types.ts';
 import { hasLoaderFulfilledOnce, isLoaderPending } from '../selectors/data-loader-helpers.ts';
 import { sumChainTvl, type TimePointWithMa, withMovingAverage } from '../utils/platform-stats.ts';
+import { createAppAsyncThunk } from '../utils/store-utils.ts';
 
 export type TvlHistoryBucket = Extract<ApiTimeBucket, '1d_1M' | '1d_1Y'>;
 

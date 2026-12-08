@@ -2,8 +2,8 @@ import type BigNumber from 'bignumber.js';
 import type { Namespace, TFunction } from 'react-i18next';
 import type { Address } from 'viem';
 import type { VaultEntity } from '../../entities/vault.ts';
-import type { BeefyDispatchFn, BeefyStateFn } from '../../store/types.ts';
 import type { Step } from '../../reducers/wallet/stepper-types.ts';
+import type { BeefyDispatchFn, BeefyStateFn } from '../../store/types.ts';
 
 export interface IMigrationApi {
   getMigrator(id: string): Promise<Migrator>;

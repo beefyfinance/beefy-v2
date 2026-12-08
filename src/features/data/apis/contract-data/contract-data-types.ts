@@ -1,5 +1,5 @@
-import type { Address } from 'viem';
 import type BigNumber from 'bignumber.js';
+import type { Address } from 'viem';
 import type { BoostPromoEntity } from '../../entities/promo.ts';
 import type { ContractRewardToken } from '../../entities/token.ts';
 import {

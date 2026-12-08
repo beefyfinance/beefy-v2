@@ -1,13 +1,13 @@
-import type { EnabledChainId } from '../../../config/config.ts';
-import type { VaultEntity } from '../entities/vault.ts';
-import type { ChainEntity } from '../entities/chain.ts';
-import type { TokenEntity } from '../entities/token.ts';
-import type { PlatformEntity } from '../entities/platform.ts';
-import type { ChangeTypeOfKeys } from '../utils/types-utils.ts';
 import type BigNumber from 'bignumber.js';
 import type { Address } from 'viem';
-import type { ZapStrategyConfig } from './transact/strategies/strategy-configs.ts';
+import type { EnabledChainId } from '../../../config/config.ts';
+import type { ChainEntity } from '../entities/chain.ts';
 import type { CuratorEntity } from '../entities/curator.ts';
+import type { PlatformEntity } from '../entities/platform.ts';
+import type { TokenEntity } from '../entities/token.ts';
+import type { VaultEntity } from '../entities/vault.ts';
+import type { ChangeTypeOfKeys } from '../utils/types-utils.ts';
+import type { ZapStrategyConfig } from './transact/strategies/strategy-configs.ts';
 
 export type VaultRisksConfig = {
   /** when risks were last updated, defaults to vault.createdAt */

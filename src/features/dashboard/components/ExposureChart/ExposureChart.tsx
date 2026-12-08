@@ -1,6 +1,6 @@
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { memo } from 'react';
 import { PieChart } from '../../../../components/PieChart/PieChart.tsx';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { ChartDetails } from '../ChartDetails/ChartDetails.tsx';
 import { styles } from './styles.ts';
 import type { ExposureDashboardChartProps } from './types.ts';

@@ -1,15 +1,15 @@
 import { memo, useMemo, useState } from 'react';
-import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
 import { useTranslation } from 'react-i18next';
-import { VaultDashboardMobileStats } from './components/VaultDashboardMobileStats/VaultDashboardMobileStats.tsx';
-import { VaultTransactions } from '../../VaultTransactions/VaultTransactions.tsx';
-import type { VaultCollapseContentProps } from '../types.ts';
-import { styles } from './styles.ts';
-import { ToggleButtons } from '../../../../../../../components/ToggleButtons/ToggleButtons.tsx';
-import { useChartOptions } from '../useChartOptions.ts';
-import { useMediaQuery } from '../../../../../../../hooks/useMediaQuery.ts';
 import { SelectSingle } from '../../../../../../../components/Form/Select/Single/SelectSingle.tsx';
 import type { SelectItem } from '../../../../../../../components/Form/Select/types.ts';
+import { ToggleButtons } from '../../../../../../../components/ToggleButtons/ToggleButtons.tsx';
+import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
+import { useMediaQuery } from '../../../../../../../hooks/useMediaQuery.ts';
+import { VaultTransactions } from '../../VaultTransactions/VaultTransactions.tsx';
+import type { VaultCollapseContentProps } from '../types.ts';
+import { useChartOptions } from '../useChartOptions.ts';
+import { VaultDashboardMobileStats } from './components/VaultDashboardMobileStats/VaultDashboardMobileStats.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

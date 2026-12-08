@@ -1,19 +1,19 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 import { FullscreenTechLoader } from '../../components/TechLoader/TechLoader.tsx';
-import { useAppDispatch, useAppSelector } from '../data/store/hooks.ts';
 import { fetchTreasury } from '../data/actions/treasury.ts';
 import { selectIsVaultsAvailable } from '../data/selectors/data-loader/config.ts';
-import { DaoExposure } from './components/DaoExposure/DaoExposure.tsx';
-import { DaoHoldings } from './components/DaoHoldings/DaoHoldings.tsx';
-import { DaoSummary } from './components/DaoSummary/DaoSummary.tsx';
+import { selectIsAddressBookLoadedGlobal } from '../data/selectors/data-loader/tokens.ts';
 import {
   selectIsTreasuryLoaded,
   selectShouldInitTreasury,
 } from '../data/selectors/data-loader/treasury.ts';
-import { selectIsAddressBookLoadedGlobal } from '../data/selectors/data-loader/tokens.ts';
-import { styled } from '@repo/styles/jsx';
-import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
+import { useAppDispatch, useAppSelector } from '../data/store/hooks.ts';
+import { DaoExposure } from './components/DaoExposure/DaoExposure.tsx';
+import { DaoHoldings } from './components/DaoHoldings/DaoHoldings.tsx';
+import { DaoSummary } from './components/DaoSummary/DaoSummary.tsx';
 
 const TreasuryPage = memo(function TreasuryPage() {
   const { t } = useTranslation();

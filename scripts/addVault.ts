@@ -1,13 +1,14 @@
 // To run: npm run vault ethereum <0x12312312>
+
+import { type Abi, type Address, getAddress, getContract } from 'viem';
+import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
 import { StandardVaultAbi } from '../src/config/abi/StandardVaultAbi.ts';
 import { StratAbi } from '../src/config/abi/StrategyAbi.ts';
-import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
+import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { type AppChainId, addressBookToAppId } from './common/config.ts';
+import { loadJson, saveJson } from './common/files.ts';
 import { sortVaultKeys } from './common/vault-fields.ts';
 import { getViemClient } from './common/viem.ts';
-import { type Abi, type Address, getAddress, getContract } from 'viem';
-import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
-import { addressBookToAppId, type AppChainId } from './common/config.ts';
-import { loadJson, saveJson } from './common/files.ts';
 
 let vaultsFile = './src/config/vault/$chain.json';
 

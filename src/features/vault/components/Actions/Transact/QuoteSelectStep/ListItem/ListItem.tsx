@@ -1,11 +1,11 @@
-import { css, type CssStyles, cx } from '@repo/styles/css';
+import { type CssStyles, css, cx } from '@repo/styles/css';
 import { memo, useCallback, useMemo } from 'react';
 import { ListJoin } from '../../../../../../../components/ListJoin.tsx';
 import { TokenAmountFromEntity } from '../../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import ChevronRight from '../../../../../../../images/icons/mui/ChevronRight.svg?react';
 import { selectTransactQuoteById } from '../../../../../../data/selectors/transact.ts';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { QuoteTitle } from '../../QuoteTitle/QuoteTitle.tsx';
 import { styles } from './styles.ts';
 

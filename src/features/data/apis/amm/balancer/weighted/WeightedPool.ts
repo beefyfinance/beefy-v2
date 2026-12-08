@@ -1,16 +1,16 @@
-import { BalancerFeature, type IBalancerAllPool, type IBalancerSinglePool } from '../types.ts';
-import type { ChainEntity } from '../../../../entities/chain.ts';
-import type { PoolConfig, VaultConfig } from '../vault/types.ts';
 import BigNumber from 'bignumber.js';
-import { fromWei } from '../../../../../../helpers/big-number.ts';
 import { BalancerWeightedPoolAbi } from '../../../../../../config/abi/BalancerWeightedPoolAbi.ts';
+import { fromWei } from '../../../../../../helpers/big-number.ts';
+import type { ChainEntity } from '../../../../entities/chain.ts';
+import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
+import { SingleAllPool } from '../common/SingleAllPool.ts';
 import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
+import { BalancerFeature, type IBalancerAllPool, type IBalancerSinglePool } from '../types.ts';
+import type { PoolConfig, VaultConfig } from '../vault/types.ts';
 import {
   poolExitKindToWeightedPoolExitKind,
   poolJoinKindToWeightedPoolJoinKind,
 } from './join-exit-kinds.ts';
-import { SingleAllPool } from '../common/SingleAllPool.ts';
-import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
 
 const SUPPORTED_FEATURES = new Set<BalancerFeature>([
   BalancerFeature.AddRemoveAll,

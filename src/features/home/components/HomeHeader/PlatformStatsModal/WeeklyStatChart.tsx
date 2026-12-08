@@ -1,6 +1,6 @@
-import { memo, useCallback, useMemo } from 'react';
 import { token } from '@repo/styles/tokens';
 import { fromUnixTime } from 'date-fns';
+import { memo, useCallback, useMemo } from 'react';
 import {
   Area,
   Bar,
@@ -17,8 +17,8 @@ import { minMaxAverage } from '../../../../../helpers/collection.ts';
 import { formatUtcChartDate, formatUtcDate } from '../../../../../helpers/date.ts';
 import { useXAxis, useYAxis } from '../../../../../helpers/graph/hooks.ts';
 import type { TimePointWithMa } from '../../../../data/utils/platform-stats.ts';
-import type { LineTogglesState } from '../../../../vault/components/HistoricGraph/LineToggles/LineToggles.tsx';
 import { ChartBox } from '../../../../vault/components/HistoricGraph/Graph/styles.ts';
+import type { LineTogglesState } from '../../../../vault/components/HistoricGraph/LineToggles/LineToggles.tsx';
 import {
   type BaseTooltipProps,
   TooltipContent,

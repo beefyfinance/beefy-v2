@@ -1,9 +1,9 @@
+import { type CssStyles, css } from '@repo/styles/css';
 import { type FC, memo } from 'react';
-import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
-import { AlertError, AlertInfo, AlertWarning } from '../Alerts/Alerts.tsx';
 import { useTranslation } from 'react-i18next';
+import { AlertError, AlertInfo, AlertWarning } from '../Alerts/Alerts.tsx';
 import type { AlertProps } from '../Alerts/types.ts';
+import { styles } from './styles.ts';
 
 export type NoGraphDataReason = 'error' | 'error-retry' | 'wait-collect';
 

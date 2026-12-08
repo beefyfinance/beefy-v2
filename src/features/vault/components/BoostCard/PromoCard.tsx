@@ -1,17 +1,17 @@
 import { css } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
-import { useAppSelector } from '../../../data/store/hooks.ts';
+import { MarkdownText } from '../../../components/Markdown/MarkdownText.tsx';
 import type { PromoSocials } from '../../../data/apis/promos/types.ts';
 import type { TokenEntity } from '../../../data/entities/token.ts';
 import { selectBoostCampaignById, selectBoostPartnerById } from '../../../data/selectors/boosts.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { CardContent } from '../Card/CardContent.tsx';
 import { CardHeader } from '../Card/CardHeader.tsx';
 import { RewardTokenDetails } from '../RewardTokenDetails/RewardTokenDetails.tsx';
 import { Partner } from './Partner.tsx';
 import { Socials } from './Socials.tsx';
-import { MarkdownText } from '../../../components/Markdown/MarkdownText.tsx';
 
 const campaignTextClass = css({
   color: 'text.middle',

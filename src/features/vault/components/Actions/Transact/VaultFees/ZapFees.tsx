@@ -2,9 +2,9 @@ import { css } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { CCTP_CONFIG } from '../../../../../../config/cctp/cctp-config.ts';
 import { formatPercent, formatPercentTrim, formatUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { TransactOption, ZapFee } from '../../../../../data/apis/transact/transact-types.ts';
 import {
   isCrossChainOption,
@@ -14,7 +14,7 @@ import {
   selectedZapFeeEqual,
   selectTransactSelectedZapFee,
 } from '../../../../../data/selectors/transact.ts';
-import { CCTP_CONFIG } from '../../../../../../config/cctp/cctp-config.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { Label } from './Label.tsx';
 import { LabelCustomTooltip } from './LabelTooltip.tsx';
 import { Value } from './Value.tsx';

@@ -1,11 +1,11 @@
+import type { Token } from '@beefyfinance/blockchain-addressbook';
+import { createSelector } from '@reduxjs/toolkit';
 import { isTokenErc20 } from '../entities/token.ts';
 import type { VaultEntity } from '../entities/vault.ts';
+import { isDefined } from '../utils/array-utils.ts';
 import { selectVaultPlatformOrUndefined } from './platforms.ts';
 import { selectVaultAssetTokensOrUndefined } from './tokens.ts';
 import { selectVaultById } from './vaults.ts';
-import { isDefined } from '../utils/array-utils.ts';
-import { createSelector } from '@reduxjs/toolkit';
-import type { Token } from '@beefyfinance/blockchain-addressbook';
 
 export type RiskKeys = Exclude<keyof VaultEntity['risks'], 'updatedAt'>;
 export type RiskChange = { key: RiskKeys; value: boolean };

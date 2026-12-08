@@ -1,21 +1,21 @@
-import { memo, useCallback, useState, useEffect } from 'react';
-import { ExtendedFilters } from './ExtendedFilters.tsx';
+import { styled } from '@repo/styles/jsx';
+import { isEqual } from 'lodash-es';
+import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../../../components/Button/Button.tsx';
+import { ScrollableDrawer } from '../../../../../../components/ScrollableDrawer/ScrollableDrawer.tsx';
 import ClearIcon from '../../../../../../images/icons/clear.svg?react';
-import { styled } from '@repo/styles/jsx';
+import type { ChainId } from '../../../../../data/entities/chain.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
+import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import {
   selectFilterChainIds,
   selectFilterContent,
   selectFilteredVaultCount,
   selectFilterPlatformIds,
 } from '../../../../../data/selectors/filtered-vaults.ts';
-import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import type { ChainId } from '../../../../../data/entities/chain.ts';
-import { isEqual } from 'lodash-es';
-import { ScrollableDrawer } from '../../../../../../components/ScrollableDrawer/ScrollableDrawer.tsx';
+import { ExtendedFilters } from './ExtendedFilters.tsx';
 
 export type MobileFiltersProps = {
   open: boolean;

@@ -6,13 +6,13 @@ import { Trans, useTranslation } from 'react-i18next';
 import { AlertError, AlertWarning } from '../../../../../../components/Alerts/Alerts.tsx';
 import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
 import { TimeUntil } from '../../../../../../components/TimeUntil/TimeUntil.tsx';
-import type { SerializedError } from '../../../../../data/apis/transact/strategies/error-types.ts';
 import {
   CrossChainBridgeBelowFeeError,
   QuoteCowcentratedNoSingleSideError,
   QuoteCowcentratedNotActionableError,
   QuoteCowcentratedNotCalmError,
 } from '../../../../../data/apis/transact/strategies/error.ts';
+import type { SerializedError } from '../../../../../data/apis/transact/strategies/error-types.ts';
 import {
   NOT_CALM_REFRESH_SECONDS,
   type QuoteRetry,

@@ -1,11 +1,11 @@
+import { css } from '@repo/styles/css';
 import { Fragment, memo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { type UserClmPnl } from '../../features/data/selectors/analytics-types.ts';
+import { featureFlag_detailedTooltips } from '../../features/data/utils/feature-flags.ts';
+import { formatLargeUsd } from '../../helpers/format.ts';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { styles } from './styles.ts';
-import { type UserClmPnl } from '../../features/data/selectors/analytics-types.ts';
-import { formatLargeUsd } from '../../helpers/format.ts';
-import { featureFlag_detailedTooltips } from '../../features/data/utils/feature-flags.ts';
-import { useTranslation } from 'react-i18next';
-import { css } from '@repo/styles/css';
 
 const useStyles = legacyMakeStyles(styles);
 

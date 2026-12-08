@@ -1,5 +1,5 @@
-import type { SystemStyleObject } from '@repo/styles/types';
 import { css } from '@repo/styles/css';
+import type { SystemStyleObject } from '@repo/styles/types';
 
 type StylesRecord = Record<string, SystemStyleObject>;
 

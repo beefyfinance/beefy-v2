@@ -1,9 +1,9 @@
-import { memo, type ReactNode, useState } from 'react';
-import { Container } from '../../../components/Container/Container.tsx';
-import { ShortAddress } from './ShortAddress/ShortAddress.tsx';
-import { AddressInput } from './AddressInput/AddressInput.tsx';
-import { useTranslation } from 'react-i18next';
 import { styled } from '@repo/styles/jsx';
+import { memo, type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Container } from '../../../components/Container/Container.tsx';
+import { AddressInput } from './AddressInput/AddressInput.tsx';
+import { ShortAddress } from './ShortAddress/ShortAddress.tsx';
 
 type AddressProps = {
   address: string;

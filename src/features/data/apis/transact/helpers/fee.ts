@@ -19,6 +19,12 @@ import type {
   ZapFeeCharge,
   ZapQuoteStepFee,
 } from '../transact-types.ts';
+import {
+  isCrossChainOption,
+  isDepositOption,
+  isVaultToVaultSingleTokenOption,
+  type TransactOption,
+} from '../transact-types.ts';
 import type { UserlessZapOrder, ZapStep } from '../zap/types.ts';
 import { slipBy } from './amounts.ts';
 import {
@@ -28,15 +34,9 @@ import {
   vaultMatchesMatcher,
   type ZapFeeMatch,
 } from './fee-rules.ts';
-import { floorToSharedPrecision } from './tokens.ts';
 import { isOptionFeeable } from './options.ts';
+import { floorToSharedPrecision } from './tokens.ts';
 import { getTokenAddress } from './zap.ts';
-import {
-  isCrossChainOption,
-  isDepositOption,
-  isVaultToVaultSingleTokenOption,
-  type TransactOption,
-} from '../transact-types.ts';
 
 const BPS_DENOMINATOR = 10000;
 

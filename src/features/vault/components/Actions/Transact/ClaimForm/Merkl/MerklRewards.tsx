@@ -6,7 +6,6 @@ import { BIG_ZERO } from '../../../../../../../helpers/big-number.ts';
 import { formatUsd } from '../../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
 import { strictEntries } from '../../../../../../../helpers/object.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../../data/store/hooks.ts';
 import ExpandLess from '../../../../../../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../../../../../../images/icons/mui/ExpandMore.svg?react';
 import { fetchUserMerklRewardsAction } from '../../../../../../data/actions/user-rewards/merkl-user-rewards.ts';
@@ -20,6 +19,7 @@ import {
   type UnifiedReward,
   unifiedRewardsEqual,
 } from '../../../../../../data/selectors/user-rewards.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { isNonEmptyArray, type NonEmptyArray } from '../../../../../../data/utils/array-utils.ts';
 import { RefreshButton } from '../RefreshButton/RefreshButton.tsx';
 import { RewardList } from '../RewardList.tsx';

@@ -2,12 +2,13 @@ import type BigNumber from 'bignumber.js';
 import { BIG_ZERO, compareBigNumber } from '../../../../../helpers/big-number.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectVaultSharesToDepositTokenData } from '../../../selectors/balance.ts';
+import { selectBoostByContractAddressOrUndefined } from '../../../selectors/boosts.ts';
 import { selectChainHasFeature } from '../../../selectors/chains.ts';
 import { selectTokenPriceByAddress } from '../../../selectors/tokens.ts';
-import { selectBoostByContractAddressOrUndefined } from '../../../selectors/boosts.ts';
 import { selectVaultByIdOrUndefined } from '../../../selectors/vaults.ts';
 import type { BeefyState } from '../../../store/types.ts';
 import { mooAmountToOracleAmount } from '../../../utils/ppfs.ts';
+import { isVaultDestState } from '../handlers/types.ts';
 import type { QuoteResponse } from '../swap/ISwapProvider.ts';
 import {
   isCowcentratedDepositQuote,
@@ -17,7 +18,6 @@ import {
   type TransactQuote,
   type ZapFee,
 } from '../transact-types.ts';
-import { isVaultDestState } from '../handlers/types.ts';
 
 export const ZERO_FEE: ZapFee = { value: 0 };
 

@@ -1,13 +1,13 @@
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Hidden } from '../../../../components/MediaQueries/Hidden.tsx';
+import { Section } from '../../../../components/Section/Section.tsx';
 import { ChainExposureLoader } from '../ChainExposure/ChainExposure.tsx';
 import { PlatformExposureLoader } from '../PlatformExposure/PlatformExposure.tsx';
-import { Section } from '../../../../components/Section/Section.tsx';
 import { StablesExposure } from '../StablesExposure/StablesExposure.tsx';
 import { TokenExposureLoader } from '../TokenExposure/TokenExposure.tsx';
 import { MobileUserExposure } from './components/MobileUserExposure/MobileUserExposure.tsx';
-import { Hidden } from '../../../../components/MediaQueries/Hidden.tsx';
-import { styled } from '@repo/styles/jsx';
 
 export type UserExposureProps = {
   address: string;

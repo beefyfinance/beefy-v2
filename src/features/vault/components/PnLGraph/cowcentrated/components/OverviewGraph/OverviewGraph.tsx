@@ -1,3 +1,4 @@
+import { token } from '@repo/styles/tokens';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import {
   CartesianGrid,
@@ -8,21 +9,20 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { usePnLChartData } from './hooks.ts';
-import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { GraphLoader } from '../../../../GraphLoader/Loader.tsx';
+import { GraphNoData } from '../../../../../../../components/GraphNoData/GraphNoData.tsx';
+import { XAxisTick } from '../../../../../../../components/XAxisTick/XAxisTick.tsx';
 import {
   GRAPH_TIME_BUCKETS,
   makeUnderlyingTickFormatter,
   makeUsdTickFormatter,
 } from '../../../../../../../helpers/graph/graph.ts';
-import { styles } from './styles.ts';
-import { XAxisTick } from '../../../../../../../components/XAxisTick/XAxisTick.tsx';
-import { OverviewTooltip, type OverviewTooltipProps } from '../Tooltips/Tooltips.tsx';
 import { useXAxis, useYAxis } from '../../../../../../../helpers/graph/hooks.ts';
-import { GraphNoData } from '../../../../../../../components/GraphNoData/GraphNoData.tsx';
+import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
 import { useBreakpoint } from '../../../../../../../hooks/useBreakpoint.ts';
-import { token } from '@repo/styles/tokens';
+import { GraphLoader } from '../../../../GraphLoader/Loader.tsx';
+import { OverviewTooltip, type OverviewTooltipProps } from '../Tooltips/Tooltips.tsx';
+import { usePnLChartData } from './hooks.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

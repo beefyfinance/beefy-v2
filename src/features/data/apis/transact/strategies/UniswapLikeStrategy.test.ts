@@ -18,9 +18,9 @@ import {
 } from '../helpers/same-balance.test-helper.ts';
 import type { QuoteRequest } from '../swap/ISwapProvider.ts';
 import { SwapAggregator } from '../swap/SwapAggregator.ts';
+import { WNativeSwapProvider } from '../swap/wnative/WNativeSwapProvider.ts';
 import { SelectionOrder, type UniswapV2DepositOption } from '../transact-types.ts';
 import type { ZapTransactHelpers } from './IStrategy.ts';
-import { WNativeSwapProvider } from '../swap/wnative/WNativeSwapProvider.ts';
 import { UniswapV2StrategyImpl } from './uniswap-v2/UniswapV2Strategy.ts';
 
 const wnativeProvider = new WNativeSwapProvider();

@@ -1,3 +1,4 @@
+import { token } from '@repo/styles/tokens';
 import { memo, useCallback, useMemo } from 'react';
 import {
   CartesianGrid,
@@ -8,22 +9,21 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useFeesChartData } from './hooks.ts';
-import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { GraphLoader } from '../../../../GraphLoader/Loader.tsx';
+import { XAxisTick } from '../../../../../../../components/XAxisTick/XAxisTick.tsx';
+import { LINE_COLORS } from '../../../../../../../helpers/charts.ts';
 import {
   GRAPH_TIME_BUCKETS,
   makeUsdTickFormatter,
 } from '../../../../../../../helpers/graph/graph.ts';
-import { styles } from './styles.ts';
-import { XAxisTick } from '../../../../../../../components/XAxisTick/XAxisTick.tsx';
-import { FeesTooltip, type FeesTooltipProps } from '../Tooltips/Tooltips.tsx';
-import type { ClmInvestorFeesTimeSeriesPoint } from '../../../../../../../helpers/graph/timeseries.ts';
-import { LINE_COLORS } from '../../../../../../../helpers/charts.ts';
-import type { GraphBucket } from '../../../../../../../helpers/graph/types.ts';
 import { useXAxis, useYAxis } from '../../../../../../../helpers/graph/hooks.ts';
+import type { ClmInvestorFeesTimeSeriesPoint } from '../../../../../../../helpers/graph/timeseries.ts';
+import type { GraphBucket } from '../../../../../../../helpers/graph/types.ts';
+import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
 import { useBreakpoint } from '../../../../../../../hooks/useBreakpoint.ts';
-import { token } from '@repo/styles/tokens';
+import { GraphLoader } from '../../../../GraphLoader/Loader.tsx';
+import { FeesTooltip, type FeesTooltipProps } from '../Tooltips/Tooltips.tsx';
+import { useFeesChartData } from './hooks.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

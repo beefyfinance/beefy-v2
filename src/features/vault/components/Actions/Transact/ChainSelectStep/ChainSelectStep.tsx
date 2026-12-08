@@ -4,23 +4,22 @@ import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
-import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
 import { TokenImageFromEntity } from '../../../../../../components/TokenImage/TokenImage.tsx';
 import { formatLargeUsd } from '../../../../../../helpers/format.ts';
+import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
 import ChevronRight from '../../../../../../images/icons/chevron-right.svg?react';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   transactSetSelectedChainId,
   transactSwitchStep,
 } from '../../../../../data/actions/transact.ts';
-import type { ChainEntity } from '../../../../../data/entities/chain.ts';
-import { TransactMode, TransactStep } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
   type CrossChainChainOption,
   type CrossChainTokenOption,
 } from '../../../../../data/apis/transact/transact-types.ts';
+import type { ChainEntity } from '../../../../../data/entities/chain.ts';
+import { TransactMode, TransactStep } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
   crossChainChainsEqual,
   selectCrossChainSortedChains,
@@ -28,7 +27,7 @@ import {
   selectTransactUserHasOtherDepositedVaults,
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
-import { StepHeader } from '../StepHeader/StepHeader.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   ListItemBalance,
   ListItemName,
@@ -39,7 +38,8 @@ import {
   SelectListNoResults,
   SelectListSearch,
 } from '../common/CommonListStyles.tsx';
-import { selectListScrollable, listItemArrow } from '../common/CommonListStylesRaw.ts';
+import { listItemArrow, selectListScrollable } from '../common/CommonListStylesRaw.ts';
+import { StepHeader } from '../StepHeader/StepHeader.tsx';
 
 export const ChainSelectStep = memo(function ChainSelectStep() {
   const { t } = useTranslation();

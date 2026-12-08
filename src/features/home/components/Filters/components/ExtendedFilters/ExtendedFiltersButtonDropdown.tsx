@@ -1,29 +1,29 @@
+import {
+  autoUpdate,
+  FloatingPortal,
+  flip,
+  offset,
+  shift,
+  type UseFloatingOptions,
+  useDismiss,
+  useFloating,
+  useHover,
+  useInteractions,
+  useRole,
+} from '@floating-ui/react';
+import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useState } from 'react';
-import { ExtendedFilters } from './ExtendedFilters.tsx';
+import { Button } from '../../../../../../components/Button/Button.tsx';
 import {
   DropdownInner,
   DropdownOuter,
 } from '../../../../../../components/Dropdown/DropdownContent.tsx';
 import FilterSvg from '../../../../../../images/icons/filter.svg?react';
-import { styled } from '@repo/styles/jsx';
-import { selectAnyDesktopExtenderFilterIsActive } from '../../../../../data/selectors/filtered-vaults.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import {
-  autoUpdate,
-  flip,
-  FloatingPortal,
-  offset,
-  shift,
-  useHover,
-  useDismiss,
-  useFloating,
-  type UseFloatingOptions,
-  useInteractions,
-  useRole,
-} from '@floating-ui/react';
-import { Button } from '../../../../../../components/Button/Button.tsx';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
+import { selectAnyDesktopExtenderFilterIsActive } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { ExtendedFilters } from './ExtendedFilters.tsx';
 
 export const ExtendedFiltersButtonDropdown = memo(function ExtendedFiltersButtonDropdown() {
   const hasAnyDesktopExtenderFilterActive = useAppSelector(selectAnyDesktopExtenderFilterIsActive);

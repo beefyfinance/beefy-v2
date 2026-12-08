@@ -2,7 +2,6 @@ import { type CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { AlertWarning } from '../../../../components/Alerts/Alerts.tsx';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import { type VaultEntity } from '../../../data/entities/vault.ts';
 import {
   selectUserCountryCode,
@@ -10,6 +9,7 @@ import {
 } from '../../../data/selectors/restrictions.ts';
 import { selectTokenByAddressOrUndefined } from '../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 
 const regionNames = new Intl.DisplayNames('en', { type: 'region' });
 

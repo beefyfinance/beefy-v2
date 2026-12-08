@@ -1,12 +1,12 @@
 import { memo } from 'react';
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { styles } from './styles.ts';
 import { useTranslation } from 'react-i18next';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import logoAxelar from '../../../../images/bridge-providers/logos/axelar.svg';
-import logoLayerZero from '../../../../images/bridge-providers/logos/layer-zero.svg';
 import logoChainlink from '../../../../images/bridge-providers/logos/chainlink.svg';
-import logoOptimism from '../../../../images/bridge-providers/logos/optimism.svg';
 import logoConnext from '../../../../images/bridge-providers/logos/connext.svg';
+import logoLayerZero from '../../../../images/bridge-providers/logos/layer-zero.svg';
+import logoOptimism from '../../../../images/bridge-providers/logos/optimism.svg';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

@@ -1,18 +1,5 @@
-import type {
-  FetchCommonJsonRequest,
-  FetchGetJsonRequest,
-  FetchPostJsonRequest,
-  FetchRequestInit,
-  HttpHelper,
-} from './types.ts';
-import {
-  ABORT_REASON_TIMEOUT,
-  DEFAULT_FETCH_TIMEOUT_MS,
-  getCacheBuster,
-  getTimeoutAbortSignal,
-  getUrlSearchParams,
-  isURLSearchParamsInit,
-} from './helpers.ts';
+import PQueue from 'p-queue';
+import { isError } from '../error.ts';
 import {
   FetchAbortError,
   FetchError,
@@ -24,8 +11,21 @@ import {
   FetchTimeoutError,
   isFetchError,
 } from './errors.ts';
-import { isError } from '../error.ts';
-import PQueue from 'p-queue';
+import {
+  ABORT_REASON_TIMEOUT,
+  DEFAULT_FETCH_TIMEOUT_MS,
+  getCacheBuster,
+  getTimeoutAbortSignal,
+  getUrlSearchParams,
+  isURLSearchParamsInit,
+} from './helpers.ts';
+import type {
+  FetchCommonJsonRequest,
+  FetchGetJsonRequest,
+  FetchPostJsonRequest,
+  FetchRequestInit,
+  HttpHelper,
+} from './types.ts';
 
 /** response decoded as JSON */
 export async function getJson<TResponse>(request: FetchGetJsonRequest): Promise<TResponse> {

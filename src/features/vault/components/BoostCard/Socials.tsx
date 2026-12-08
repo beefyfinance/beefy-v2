@@ -1,12 +1,12 @@
-import { memo } from 'react';
-import { LinkIcon } from '../../../../components/LinkIcon/LinkIcon.tsx';
-import Twitter from '../../../../images/icons/twitter.svg';
-import Telegram from '../../../../images/icons/telegram.svg';
-import Discord from '../../../../images/icons/discord.svg';
-import type { PromoSocials } from '../../../data/apis/promos/types.ts';
-import { LinkButton } from '../../../../components/LinkButton/LinkButton.tsx';
-import Link from '../../../../images/icons/mui/Link.svg?react';
 import { css } from '@repo/styles/css';
+import { memo } from 'react';
+import { LinkButton } from '../../../../components/LinkButton/LinkButton.tsx';
+import { LinkIcon } from '../../../../components/LinkIcon/LinkIcon.tsx';
+import Discord from '../../../../images/icons/discord.svg';
+import Link from '../../../../images/icons/mui/Link.svg?react';
+import Telegram from '../../../../images/icons/telegram.svg';
+import Twitter from '../../../../images/icons/twitter.svg';
+import type { PromoSocials } from '../../../data/apis/promos/types.ts';
 
 const socialsCss = css({
   display: 'flex',

@@ -1,14 +1,14 @@
+import { cloneDeep, isEqual, keyBy, uniqBy } from 'lodash-es';
 import { type ArgumentConfig, parse } from 'ts-command-line-args';
+import { type VaultConfig } from '../src/features/data/apis/config-types.ts';
 import {
   addressBookToAppId,
   appToAddressBookId,
   getAllVaultConfigsByChainId,
   getVaultsForChain,
 } from './common/config.ts';
-import { sortVaultKeys } from './common/vault-fields.ts';
 import { saveJson } from './common/files.ts';
-import { type VaultConfig } from '../src/features/data/apis/config-types.ts';
-import { cloneDeep, isEqual, keyBy, uniqBy } from 'lodash-es';
+import { sortVaultKeys } from './common/vault-fields.ts';
 import i18keys from '../src/locales/en/main.json';
 
 type RunArgs = {

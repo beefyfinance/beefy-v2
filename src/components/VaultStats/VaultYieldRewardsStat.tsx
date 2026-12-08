@@ -1,14 +1,15 @@
 import { css } from '@repo/styles/css';
 import { memo, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { isGovVault, type VaultEntity } from '../../features/data/entities/vault.ts';
 import {
   DashboardDataStatus,
   selectDashboardUserRewardsOrStatusByVaultId,
 } from '../../features/data/selectors/dashboard.ts';
 import { selectVaultById } from '../../features/data/selectors/vaults.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { BIG_ZERO } from '../../helpers/big-number.ts';
 import { formatLargeUsd, formatTokenDisplayCondensed } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import {
   PendingRewardsIconWithTooltip,
   RewardsTooltipContent,
@@ -17,7 +18,6 @@ import { DivWithTooltip } from '../Tooltip/DivWithTooltip.tsx';
 import type { VaultValueStatProps } from '../VaultValueStat/VaultValueStat.tsx';
 import { VaultValueStat } from '../VaultValueStat/VaultValueStat.tsx';
 import { styles } from './styles.ts';
-import { useTranslation } from 'react-i18next';
 export type VaultYieldRewardsStatProps = {
   vaultId: VaultEntity['id'];
   walletAddress: string;

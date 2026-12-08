@@ -1,11 +1,11 @@
 import { css } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { IconWithBasicTooltip } from '../../../../components/Tooltip/IconWithBasicTooltip.tsx';
+import Cross from '../../../../images/icons/cross.svg?react';
 import InfoRoundedSquare from '../../../../images/icons/info-rounded-square.svg?react';
 import Tick from '../../../../images/icons/tick.svg?react';
-import Cross from '../../../../images/icons/cross.svg?react';
-import { styled } from '@repo/styles/jsx';
 
 type RiskItemProps = {
   risk: string;

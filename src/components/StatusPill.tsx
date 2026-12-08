@@ -1,7 +1,7 @@
 import { css, cva, type RecipeVariant } from '@repo/styles/css';
 import { type FC, memo, type SVGProps } from 'react';
-import ConfirmationIcon from '../images/icons/mark-marked.svg?react';
 import TeaserIcon from '../images/icons/clock.svg?react';
+import ConfirmationIcon from '../images/icons/mark-marked.svg?react';
 
 const pillRecipe = cva({
   base: {

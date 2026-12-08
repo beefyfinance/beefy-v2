@@ -1,11 +1,11 @@
 import { memo, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { BuildVersion } from '../../features/data/reducers/ui-version-types.ts';
 import { setUpdateAvailable } from '../../features/data/reducers/ui-version.ts';
+import type { BuildVersion } from '../../features/data/reducers/ui-version-types.ts';
 import { selectAppVersionInfo } from '../../features/data/selectors/version.ts';
+import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { featureFlag_simUpdate } from '../../features/data/utils/feature-flags.ts';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { Button } from '../Button/Button.tsx';
 import { styles } from './styles.ts';
 

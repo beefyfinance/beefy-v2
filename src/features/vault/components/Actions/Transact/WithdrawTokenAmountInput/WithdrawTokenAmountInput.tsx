@@ -1,7 +1,6 @@
 import { type CssStyles } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback } from 'react';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { transactSetInputAmount } from '../../../../../data/actions/transact.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { selectTokenPriceByAddress } from '../../../../../data/selectors/tokens.ts';
@@ -12,10 +11,11 @@ import {
   selectTransactWithdrawAvailableInShareToken,
   selectTransactWithdrawAvailableWithToken,
 } from '../../../../../data/selectors/transact.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { AmountInputProps } from '../AmountInput/AmountInput.tsx';
 import { AmountInputWithSlider } from '../AmountInputWithSlider/AmountInputWithSlider.tsx';
-import { TokenSelectButton } from '../TokenSelectButton/TokenSelectButton.tsx';
 import { useVaultSharesAmountInput } from '../hooks/useVaultSharesAmountInput.ts';
+import { TokenSelectButton } from '../TokenSelectButton/TokenSelectButton.tsx';
 
 export type WithdrawTokenAmountInputProps = {
   css?: CssStyles;

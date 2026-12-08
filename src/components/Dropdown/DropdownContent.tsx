@@ -1,7 +1,7 @@
-import { memo, type ReactNode } from 'react';
-import { useDropdownContext } from './useDropdownContext.ts';
 import { FloatingArrow, FloatingPortal } from '@floating-ui/react';
 import { type HTMLStyledProps, styled } from '@repo/styles/jsx';
+import { memo, type ReactNode } from 'react';
+import { useDropdownContext } from './useDropdownContext.ts';
 
 export type DropdownContentProps = {
   children: ReactNode;

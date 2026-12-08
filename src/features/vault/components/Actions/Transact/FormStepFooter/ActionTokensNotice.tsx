@@ -1,10 +1,10 @@
-import { memo, type ReactNode } from 'react';
 import { css } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
+import { memo, type ReactNode } from 'react';
 import { Notification } from '../../../../../../components/Notification.tsx';
-import ChevronRight from '../../../../../../images/icons/chevron-right.svg?react';
-import CheckBoxOutlineBlank from '../../../../../../images/icons/CheckBoxBlank.svg?react';
 import CheckBoxOutlined from '../../../../../../images/icons/CheckBox.svg?react';
+import CheckBoxOutlineBlank from '../../../../../../images/icons/CheckBoxBlank.svg?react';
+import ChevronRight from '../../../../../../images/icons/chevron-right.svg?react';
 
 type ActionTokensNoticeProps = {
   children: ReactNode;

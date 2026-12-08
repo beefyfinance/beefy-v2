@@ -1,7 +1,7 @@
 import { memo, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { routerMode } from '../Router/router-mode.ts';
 import { useTranslation } from 'react-i18next';
+import { routerMode } from '../Router/router-mode.ts';
 
 export type MetaProps = {
   title?: string;

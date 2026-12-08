@@ -1,4 +1,4 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import { Fragment, memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StatLoader } from '../../../../../components/StatLoader/StatLoader.tsx';

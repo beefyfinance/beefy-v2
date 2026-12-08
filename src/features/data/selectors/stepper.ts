@@ -1,6 +1,5 @@
 import { createSelector, weakMapMemoize } from '@reduxjs/toolkit';
 import BigNumber from 'bignumber.js';
-import { arrayOrStaticEmpty, EMPTY_ARRAY } from '../utils/selector-utils.ts';
 import { type Abi, parseEventLogs, type TransactionReceipt } from 'viem';
 import { ZERO_ADDRESS } from '../../../helpers/addresses.ts';
 import { BIG_ZERO, fromWei } from '../../../helpers/big-number.ts';
@@ -14,8 +13,10 @@ import type { TokenAmount } from '../apis/transact/transact-types.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import type { BoostPromoEntity } from '../entities/promo.ts';
 import { isTokenErc20, isTokenNative } from '../entities/token.ts';
+import { isErc4626Vault, isStandardVault, type VaultEntity } from '../entities/vault.ts';
 import type { DstTokenReturned } from '../reducers/wallet/stepper-types.ts';
 import { type Step, StepContent } from '../reducers/wallet/stepper-types.ts';
+import type { CrossChainRecoveryParams } from '../reducers/wallet/transact-types.ts';
 import {
   type BridgeAdditionalData,
   isBaseAdditionalData,
@@ -25,18 +26,17 @@ import {
 } from '../reducers/wallet/wallet-action-types.ts';
 import type { BeefyState } from '../store/types.ts';
 import { isDefined } from '../utils/array-utils.ts';
-import type { CrossChainRecoveryParams } from '../reducers/wallet/transact-types.ts';
+import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
+import { arrayOrStaticEmpty, EMPTY_ARRAY } from '../utils/selector-utils.ts';
 import { selectBoostById } from './boosts.ts';
 import {
   selectChainNativeToken,
   selectChainWrappedNativeToken,
+  selectTokenByAddress,
   selectTokenByAddressOrUndefined,
 } from './tokens.ts';
-import { isStandardVault, isErc4626Vault, type VaultEntity } from '../entities/vault.ts';
-import { selectTokenByAddress } from './tokens.ts';
 import { selectVaultById, selectVaultPricePerFullShare } from './vaults.ts';
 import { selectZapByChainId } from './zap.ts';
-import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
 
 const NO_TOKEN_AMOUNTS = EMPTY_ARRAY;
 

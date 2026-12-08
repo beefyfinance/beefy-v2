@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { groupBy, sortBy } from 'lodash-es';
 import { type ArgumentConfig, parse } from 'ts-command-line-args';
 import type { Address } from 'viem';
+import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
+import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
 import {
   type AddressBookChainId,
   addressBookToAppId,
@@ -12,10 +14,8 @@ import {
   excludedChainIds,
   getVaultsForChain,
 } from './common/config.ts';
-import { getViemClient } from './common/viem.ts';
 import { saveJson } from './common/files.ts';
-import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
-import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { getViemClient } from './common/viem.ts';
 
 type RunArgs = {
   help?: boolean;

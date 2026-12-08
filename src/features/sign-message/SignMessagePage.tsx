@@ -1,7 +1,7 @@
 import { memo } from 'react';
+import { PageWithIntroAndContentLayout } from '../../components/PageWithIntroAndContentLayout/PageWithIntroAndContentLayout.tsx';
 import { Introduction } from './components/Introduction/Introduction.tsx';
 import { SignMessageCard } from './components/SignMessageCard/SignMessageCard.tsx';
-import { PageWithIntroAndContentLayout } from '../../components/PageWithIntroAndContentLayout/PageWithIntroAndContentLayout.tsx';
 
 const SignMessagePage = memo(function SignMessagePage() {
   return (

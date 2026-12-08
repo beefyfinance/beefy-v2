@@ -1,10 +1,10 @@
+import { createFactory } from '../../../utils/factory-utils.ts';
+import type { OmitNever, PromiseReturnType } from '../../../utils/types-utils.ts';
 import type {
   IAnyStrategyStatic,
   IComposableStrategyStatic,
   IComposerStrategyStatic,
 } from './IStrategy.ts';
-import { createFactory } from '../../../utils/factory-utils.ts';
-import type { OmitNever, PromiseReturnType } from '../../../utils/types-utils.ts';
 import type { ZapStrategyId } from './strategy-configs.ts';
 
 type AnyLoader = {

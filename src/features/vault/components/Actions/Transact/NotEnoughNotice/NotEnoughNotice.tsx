@@ -3,7 +3,6 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertError } from '../../../../../../components/Alerts/Alerts.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { isCowcentratedDepositQuote } from '../../../../../data/apis/transact/transact-types.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import { selectStepperStepContent } from '../../../../../data/selectors/stepper.ts';
@@ -13,6 +12,7 @@ import {
   selectTransactWithdrawInputAmountExceedsBalance,
 } from '../../../../../data/selectors/transact.ts';
 import { selectIsWalletKnown } from '../../../../../data/selectors/wallet.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export type NotEnoughProps = {
   mode: 'deposit' | 'withdraw';

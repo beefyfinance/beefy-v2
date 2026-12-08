@@ -1,3 +1,12 @@
+import { css } from '@repo/styles/css';
+import {
+  Alignment,
+  Fit,
+  Layout,
+  useRive,
+  useViewModelInstanceBoolean,
+  useViewModelInstanceTrigger,
+} from '@rive-app/react-canvas';
 import {
   type ComponentProps,
   createContext,
@@ -10,15 +19,6 @@ import {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  useRive,
-  useViewModelInstanceBoolean,
-  useViewModelInstanceTrigger,
-  Layout,
-  Fit,
-  Alignment,
-} from '@rive-app/react-canvas';
-import { css } from '@repo/styles/css';
 import buttonRiv from '../../images/animations/cow_only.riv';
 import { Button } from './Button.tsx';
 

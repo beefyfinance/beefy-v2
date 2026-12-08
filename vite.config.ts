@@ -1,14 +1,14 @@
-import { defineConfig, type Plugin } from 'vite';
 import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill';
-import RollupNodePolyFillPlugin from 'rollup-plugin-polyfill-node';
 import react from '@vitejs/plugin-react';
+import RollupNodePolyFillPlugin from 'rollup-plugin-polyfill-node';
 import { visualizer } from 'rollup-plugin-visualizer';
-import versionPlugin from './tools/bundle/version-plugin.ts';
+import { defineConfig, type Plugin } from 'vite';
+import tsconfigPaths from 'vite-tsconfig-paths';
+import { chainLoadersPlugin } from './tools/bundle/chain-loaders-plugin.ts';
 import cspPlugin from './tools/bundle/csp-plugin.ts';
 import headersPlugin from './tools/bundle/headers-plugin.ts';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import { muiCompatSvgrPlugin, standardSvgrPlugin } from './tools/bundle/svgr.ts';
-import { chainLoadersPlugin } from './tools/bundle/chain-loaders-plugin.ts';
+import versionPlugin from './tools/bundle/version-plugin.ts';
 
 const optionalPlugins: Plugin[] = [];
 

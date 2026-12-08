@@ -1,12 +1,12 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styles } from './styles.ts';
 import { useNavigate } from 'react-router';
-import { legacyMakeStyles } from '../../helpers/mui.ts';
-import image from '../../images/404image.svg';
 import { Button } from '../../components/Button/Button.tsx';
 import { Container } from '../../components/Container/Container.tsx';
 import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
+import { legacyMakeStyles } from '../../helpers/mui.ts';
+import image from '../../images/404image.svg';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

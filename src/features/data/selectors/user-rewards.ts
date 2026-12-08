@@ -6,15 +6,8 @@ import { isCowcentratedLikeVault, type VaultEntity } from '../entities/vault.ts'
 import type { MerklVaultReward } from '../reducers/wallet/user-rewards-types.ts';
 import type { BeefyState } from '../store/types.ts';
 import { isNonEmptyArray } from '../utils/array-utils.ts';
-import { selectGovVaultPendingRewards, selectGovVaultPendingRewardsWithPrice } from './balance.ts';
-import {
-  selectVaultActiveGovRewards,
-  selectVaultActiveMerklCampaigns,
-  type UnifiedRewardToken,
-} from './rewards.ts';
-import { selectTokenPriceLookup, type TokenPriceLookup } from './tokens.ts';
-import { selectWalletAddress } from './wallet.ts';
 import { bigNumberEqual, numberEqual } from '../utils/selector-equality.ts';
+import { selectGovVaultPendingRewards, selectGovVaultPendingRewardsWithPrice } from './balance.ts';
 import {
   selectHasMerklRewardsDispatchedRecentlyForAnyUser,
   selectMerklRewardsForUserHasFulfilledOnce,
@@ -22,6 +15,13 @@ import {
   selectMerklRewardsForUserIsRejected,
   selectMerklRewardsForUserShouldLoad,
 } from './data-loader/user-rewards.ts';
+import {
+  selectVaultActiveGovRewards,
+  selectVaultActiveMerklCampaigns,
+  type UnifiedRewardToken,
+} from './rewards.ts';
+import { selectTokenPriceLookup, type TokenPriceLookup } from './tokens.ts';
+import { selectWalletAddress } from './wallet.ts';
 
 export type UnifiedReward = {
   active: boolean;

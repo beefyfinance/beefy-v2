@@ -1,10 +1,10 @@
 import { createAction } from '@reduxjs/toolkit';
 import { isObject, isPlainObject } from 'lodash-es';
+import { storageGet, storageSet } from '../../../helpers/storage.ts';
 import type { ChainConfig } from '../apis/config-types.ts';
 import { getConfigApi } from '../apis/instances.ts';
 import { rpcClientManager } from '../apis/rpc-contract/rpc-manager.ts';
 import type { ChainEntity, ChainId } from '../entities/chain.ts';
-import { storageGet, storageSet } from '../../../helpers/storage.ts';
 import { createAppAsyncThunk } from '../utils/store-utils.ts';
 
 export interface FulfilledPayload {

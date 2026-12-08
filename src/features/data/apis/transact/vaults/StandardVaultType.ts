@@ -40,7 +40,6 @@ import {
 } from '../helpers/options.ts';
 import { getVaultWithdrawnFromContract, getVaultWithdrawnFromState } from '../helpers/vault.ts';
 import { getInsertIndex, getTokenAddress } from '../helpers/zap.ts';
-import { type ShareSource, WalletShareSource } from './ShareSource.ts';
 import {
   type AllowanceTokenAmount,
   type InputTokenAmount,
@@ -60,6 +59,7 @@ import type {
   VaultWithdrawRequest,
   VaultWithdrawResponse,
 } from './IVaultType.ts';
+import { type ShareSource, WalletShareSource } from './ShareSource.ts';
 
 export class StandardVaultType implements IStandardVaultType {
   public readonly id = 'standard';

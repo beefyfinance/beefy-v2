@@ -1,5 +1,5 @@
 import { styled } from '@repo/styles/jsx';
-import { memo, useCallback, type MouseEvent } from 'react';
+import { type MouseEvent, memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSubSort } from '../../../../hooks/useSubSort.ts';
 

@@ -1,13 +1,13 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchHistoricalPrices } from '../../features/data/actions/historical.ts';
 import { selectPriceWithChange } from '../../features/data/selectors/tokens.ts';
+import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { BIG_ZERO, type BigNumberish, toBigNumber } from '../../helpers/big-number.ts';
 import { formatDateTime } from '../../helpers/date.ts';
 import { formatLargePercent, formatLargeUsd, formatUsd } from '../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { DivWithTooltip } from '../Tooltip/DivWithTooltip.tsx';
 import { styles } from './styles.ts';
 

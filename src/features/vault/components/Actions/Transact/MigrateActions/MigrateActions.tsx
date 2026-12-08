@@ -1,9 +1,8 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
 import { AnimatedButton } from '../../../../../../components/Button/AnimatedButton.tsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   transactClearQuotes,
   transactFetchQuotes,
@@ -11,15 +10,15 @@ import {
   transactSetSuccessClosed,
   transactSwitchMode,
 } from '../../../../../data/actions/transact.ts';
-import { transactSteps } from '../../../../../data/actions/wallet/transact.ts';
 import { stepperReset } from '../../../../../data/actions/wallet/stepper.ts';
+import { transactSteps } from '../../../../../data/actions/wallet/transact.ts';
+import { isZapQuote } from '../../../../../data/apis/transact/transact-types.ts';
+import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import {
   TransactMode,
   TransactStatus,
 } from '../../../../../data/reducers/wallet/transact-types.ts';
-import type { VaultEntity } from '../../../../../data/entities/vault.ts';
-import { isZapQuote } from '../../../../../data/apis/transact/transact-types.ts';
 import { selectUserVaultBalanceInShareToken } from '../../../../../data/selectors/balance.ts';
 import {
   selectIsStepperStepping,
@@ -37,16 +36,17 @@ import {
   selectTransactSuccessClosed,
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { ActionConnectSwitch } from '../CommonActions/CommonActions.tsx';
 import { ConfirmNotice } from '../ConfirmNotice/ConfirmNotice.tsx';
-import { PriceImpactNotice } from '../PriceImpactNotice/PriceImpactNotice.tsx';
-import { usePriceImpactState } from '../hooks/usePriceImpactState.ts';
 import { useConfirmDisabled } from '../hooks/useActionGates.ts';
-import { QuoteErrorAlert, QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
+import { usePriceImpactState } from '../hooks/usePriceImpactState.ts';
 import { quoteRetryOf, useQuoteAutoRefresh } from '../hooks/useQuoteAutoRefresh.ts';
+import { PriceImpactNotice } from '../PriceImpactNotice/PriceImpactNotice.tsx';
+import { QuoteErrorAlert, QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
+import { VaultFees } from '../VaultFees/VaultFees.tsx';
 import { ZapRoute, ZapRoutePlaceholder } from '../ZapRoute/ZapRoute.tsx';
 import { ZapSlippage } from '../ZapSlippage/ZapSlippage.tsx';
-import { VaultFees } from '../VaultFees/VaultFees.tsx';
 
 type MigrateActionsProps = {
   oldVaultId: VaultEntity['id'];

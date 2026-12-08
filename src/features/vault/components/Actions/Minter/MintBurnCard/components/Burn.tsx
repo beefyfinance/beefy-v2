@@ -1,3 +1,4 @@
+import { css } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,15 +7,14 @@ import { AssetsImage } from '../../../../../../../components/AssetsImage/AssetsI
 import { Button } from '../../../../../../../components/Button/Button.tsx';
 import { fromWei, toWei } from '../../../../../../../helpers/big-number.ts';
 import { formatTokenDisplayCondensed } from '../../../../../../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../../data/store/hooks.ts';
 import iconArrowDown from '../../../../../../../images/icons/arrowDown.svg';
-import { stepperStart, stepperAddStep } from '../../../../../../data/actions/wallet/stepper.ts';
+import { approve } from '../../../../../../data/actions/wallet/approval.ts';
+import { burnWithdraw } from '../../../../../../data/actions/wallet/minters.ts';
+import { stepperAddStep, stepperStart } from '../../../../../../data/actions/wallet/stepper.ts';
 import {
   askForNetworkChange,
   askForWalletConnection,
 } from '../../../../../../data/actions/wallet.ts';
-import { approve } from '../../../../../../data/actions/wallet/approval.ts';
-import { burnWithdraw } from '../../../../../../data/actions/wallet/minters.ts';
 import { isTokenErc20 } from '../../../../../../data/entities/token.ts';
 import { useInputForm } from '../../../../../../data/hooks/input.ts';
 import { selectAllowanceByTokenAddress } from '../../../../../../data/selectors/allowances.ts';
@@ -35,11 +35,11 @@ import {
   selectCurrentChainId,
   selectIsWalletConnected,
 } from '../../../../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { CardContent } from '../../../../Card/CardContent.tsx';
 import { AmountInput } from '../../../Transact/AmountInput/AmountInput.tsx';
 import type { MinterCardParams } from '../../MinterCard.tsx';
 import { styles } from '../styles.ts';
-import { css } from '@repo/styles/css';
 export const Burn = memo(function Burn({ vaultId, minterId }: MinterCardParams) {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();

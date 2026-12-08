@@ -1,24 +1,24 @@
-import type { VaultEntity, VaultStandard } from '../../entities/vault.ts';
 import type BigNumber from 'bignumber.js';
-import {
-  captureWalletErrors,
-  selectVaultTokensToRefresh,
-  sendTransaction,
-  txStart,
-} from './common.ts';
-import { selectWalletAddress } from '../../selectors/wallet.ts';
+import type { Address } from 'viem';
+import { StandardVaultAbi } from '../../../../config/abi/StandardVaultAbi.ts';
+import { bigNumberToBigInt, toWei } from '../../../../helpers/big-number.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
+import { getVaultWithdrawnFromContract } from '../../apis/transact/helpers/vault.ts';
+import { WalletShareSource } from '../../apis/transact/vaults/ShareSource.ts';
+import type { VaultEntity, VaultStandard } from '../../entities/vault.ts';
 import { selectChainById } from '../../selectors/chains.ts';
 import {
   selectChainNativeToken,
   selectErc20TokenByAddress,
   selectTokenByAddress,
 } from '../../selectors/tokens.ts';
-import { getVaultWithdrawnFromContract } from '../../apis/transact/helpers/vault.ts';
-import { WalletShareSource } from '../../apis/transact/vaults/ShareSource.ts';
-import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
-import { StandardVaultAbi } from '../../../../config/abi/StandardVaultAbi.ts';
-import type { Address } from 'viem';
-import { bigNumberToBigInt, toWei } from '../../../../helpers/big-number.ts';
+import { selectWalletAddress } from '../../selectors/wallet.ts';
+import {
+  captureWalletErrors,
+  selectVaultTokensToRefresh,
+  sendTransaction,
+  txStart,
+} from './common.ts';
 
 export const deposit = (vault: VaultEntity, amount: BigNumber, max: boolean) => {
   return captureWalletErrors(async (dispatch, getState) => {

@@ -2,22 +2,22 @@ import { Fragment, memo, useEffect, useState } from 'react';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatLargeUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { getSwapAggregator } from '../../../../../data/apis/instances.ts';
 import type { BalancerStrategyConfig } from '../../../../../data/apis/transact/strategies/strategy-configs.ts';
 import type { ISwapAggregator } from '../../../../../data/apis/transact/swap/ISwapAggregator.ts';
 import { isTokenEqual, type TokenEntity } from '../../../../../data/entities/token.ts';
 import { isStandardVault, type VaultStandard } from '../../../../../data/entities/vault.ts';
+import { selectIsAddressBookLoaded } from '../../../../../data/selectors/data-loader/tokens.ts';
+import { selectIsZapLoaded } from '../../../../../data/selectors/data-loader/zap.ts';
 import {
   selectTokenByAddressOrUndefined,
   selectTokenPriceByTokenOracleId,
 } from '../../../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { useAppStore } from '../../../../../data/store/store.ts';
 import { isDefined } from '../../../../../data/utils/array-utils.ts';
 import { styles } from './styles.ts';
-import { selectIsZapLoaded } from '../../../../../data/selectors/data-loader/zap.ts';
-import { selectIsAddressBookLoaded } from '../../../../../data/selectors/data-loader/tokens.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

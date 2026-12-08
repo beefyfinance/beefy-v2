@@ -1,7 +1,7 @@
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
-import { getNetworkSrc } from '../../helpers/networkSrc.ts';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
-import { css, type CssStyles } from '@repo/styles/css';
+import { getNetworkSrc } from '../../helpers/networkSrc.ts';
 
 export type ChainIconProps = {
   chainId: ChainEntity['id'];

@@ -1,10 +1,10 @@
+import { type Abi, type Address, getContract } from 'viem';
+import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { type AppChainId, allChainIds } from './common/chains.ts';
 import { getVaultsForChain } from './common/config.ts';
 import { saveJson } from './common/files.ts';
-import { allChainIds, type AppChainId } from './common/chains.ts';
 import { sortVaultKeys } from './common/vault-fields.ts';
-import { type Abi, type Address, getContract } from 'viem';
 import { getViemClient } from './common/viem.ts';
-import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
 
 const decimalsAbi = [
   {

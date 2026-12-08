@@ -64,10 +64,10 @@ import {
 import {
   type IErc4626VaultType,
   type IGovVaultType,
+  type IStandardVaultType,
   isErc4626VaultType,
   isGovVaultType,
   isStandardVaultType,
-  type IStandardVaultType,
 } from '../../vaults/IVaultType.ts';
 import { fetchZapAggregatorSwap } from '../../zap/swap.ts';
 import type {

@@ -1,4 +1,4 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import type { ReactNode } from 'react';
@@ -8,12 +8,12 @@ import { TextLoader } from '../../../../../../components/TextLoader/TextLoader.t
 import { TokenAmount } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { TokensImageWithChain } from '../../../../../../components/TokenImage/TokenImage.tsx';
 import { formatLargeUsdAtPrice } from '../../../../../../helpers/format.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { TokenEntity } from '../../../../../data/entities/token.ts';
 import {
   selectTokenByAddress,
   selectTokenPriceByAddress,
 } from '../../../../../data/selectors/tokens.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export type TokenAmountIconProps = {
   amount: BigNumber;

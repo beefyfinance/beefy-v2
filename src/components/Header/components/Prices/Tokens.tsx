@@ -1,17 +1,18 @@
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { selectChainById } from '../../../../features/data/selectors/chains.ts';
 import { selectTokenPriceByTokenOracleId } from '../../../../features/data/selectors/tokens.ts';
-import { formatLargeUsd } from '../../../../helpers/format.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { formatLargeUsd } from '../../../../helpers/format.ts';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
+import BaseExternalLinkRegularIcon from '../../../../images/icons/externalLinkRegular.svg?react';
 import llamaSwapIcon from '../../../../images/icons/llama-swap.png';
 import shadowSwapIcon from '../../../../images/platforms/shadow.svg';
 import { ActionLink } from './Action.tsx';
 import { AddToWalletButton } from './AddToWalletButton.tsx';
 import { type Token, tokens } from './config.ts';
 import { ChainSquareIcon, Icon } from './Icon.tsx';
-import { styled } from '@repo/styles/jsx';
-import { selectChainById } from '../../../../features/data/selectors/chains.ts';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
-import BaseExternalLinkRegularIcon from '../../../../images/icons/externalLinkRegular.svg?react';
+
 const ExternalLinkRegularIcon = styled(BaseExternalLinkRegularIcon, {
   base: {
     width: '20px',

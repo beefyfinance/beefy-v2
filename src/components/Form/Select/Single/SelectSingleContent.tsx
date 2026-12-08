@@ -1,10 +1,10 @@
 import { memo } from 'react';
-import type { SelectItem, CommonProps } from '../types.ts';
 import { Option } from '../Option.tsx';
-import { OptionButton } from '../OptionButton.tsx';
-import { OptionLabel } from '../OptionLabel.tsx';
 import { OptionBadge } from '../OptionBadge.tsx';
+import { OptionButton } from '../OptionButton.tsx';
 import { OptionIcon } from '../OptionIcon.tsx';
+import { OptionLabel } from '../OptionLabel.tsx';
+import type { CommonProps, SelectItem } from '../types.ts';
 
 interface SelectSingleContentProps<
   TItem extends SelectItem = SelectItem,

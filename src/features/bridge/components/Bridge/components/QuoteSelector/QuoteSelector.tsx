@@ -1,4 +1,4 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +8,6 @@ import { getBridgeProviderIcon } from '../../../../../../helpers/bridgeProviderS
 import { formatMinutesDuration } from '../../../../../../helpers/date.ts';
 import { formatLargeUsd, formatTokenDisplayCondensed } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import Lock from '../../../../../../images/icons/mui/Lock.svg?react';
 import MonetizationOn from '../../../../../../images/icons/mui/MonetizationOn.svg?react';
 import Timer from '../../../../../../images/icons/mui/Timer.svg?react';
@@ -27,6 +26,7 @@ import {
   selectBridgeQuoteStatus,
 } from '../../../../../data/selectors/bridge.ts';
 import { selectTokenPriceByAddress } from '../../../../../data/selectors/tokens.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

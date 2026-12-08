@@ -1,8 +1,8 @@
+import { styled } from '@repo/styles/jsx';
+import type { StyledVariantProps } from '@repo/styles/types';
 import type { ReactNode } from 'react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
-import type { StyledVariantProps } from '@repo/styles/types';
 import { SortIcon } from './SortIcon.tsx';
 
 export type SortColumnHeaderProps<TValue extends string = string> = {

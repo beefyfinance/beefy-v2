@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Step } from '../../../../../../components/Step/Step.tsx';
-import { useAppDispatch } from '../../../../../data/store/hooks.ts';
-import { FormStep } from '../../../../../data/reducers/wallet/bridge-types.ts';
 import { bridgeActions } from '../../../../../data/reducers/wallet/bridge.ts';
+import { FormStep } from '../../../../../data/reducers/wallet/bridge-types.ts';
+import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { Confirm } from '../Confirm/Confirm.tsx';
 
 export const ConfirmStep = () => {

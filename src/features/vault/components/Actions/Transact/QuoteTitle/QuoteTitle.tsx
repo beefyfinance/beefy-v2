@@ -1,7 +1,6 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { TransactQuote, ZapQuote } from '../../../../../data/apis/transact/transact-types.ts';
 import { isZapQuote } from '../../../../../data/apis/transact/transact-types.ts';
 import {
@@ -9,6 +8,7 @@ import {
   selectZapQuoteTitle,
   type ZapQuoteProvider,
 } from '../../../../../data/selectors/zap.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { ProviderIcon } from '../ProviderIcon/ProviderIcon.tsx';
 import { styles } from './styles.ts';
 

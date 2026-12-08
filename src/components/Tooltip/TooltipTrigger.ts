@@ -1,3 +1,4 @@
+import { useMergeRefs } from '@floating-ui/react';
 import {
   type ComponentProps,
   createElement,
@@ -6,7 +7,6 @@ import {
   type ReactHTML,
   type Ref,
 } from 'react';
-import { useMergeRefs } from '@floating-ui/react';
 import { useTooltipContext } from './useTooltipContext.ts';
 
 type HtmlTag = keyof ReactHTML;

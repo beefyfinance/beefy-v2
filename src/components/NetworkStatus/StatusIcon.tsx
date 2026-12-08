@@ -1,6 +1,6 @@
 import { memo } from 'react';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { selectLoaderStatus } from '../../features/data/selectors/data-loader-helpers.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { PulseHighlight } from '../../features/vault/components/PulseHighlight/PulseHighlight.tsx';
 
 export const StatusIcon = memo(function StatusIcon() {

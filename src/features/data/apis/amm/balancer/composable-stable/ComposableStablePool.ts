@@ -1,7 +1,17 @@
-import { BalancerFeature, type IBalancerAllPool, type IBalancerSinglePool } from '../types.ts';
 import BigNumber from 'bignumber.js';
+import { BalancerComposableStablePoolAbi } from '../../../../../../config/abi/BalancerComposableStablePoolAbi.ts';
 import { BIG_ZERO, fromWei } from '../../../../../../helpers/big-number.ts';
 import type { ChainEntity } from '../../../../entities/chain.ts';
+import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
+import { FixedPoint } from '../common/FixedPoint.ts';
+import { SingleAllPool } from '../common/SingleAllPool.ts';
+import {
+  type ExitPoolUserData,
+  type JoinPoolUserData,
+  PoolExitKind,
+  PoolJoinKind,
+} from '../common/types.ts';
+import { BalancerFeature, type IBalancerAllPool, type IBalancerSinglePool } from '../types.ts';
 import {
   type ExitPoolRequest,
   type JoinPoolRequest,
@@ -10,20 +20,10 @@ import {
   type QueryJoinPoolResponse,
   type VaultConfig,
 } from '../vault/types.ts';
-import { BalancerComposableStablePoolAbi } from '../../../../../../config/abi/BalancerComposableStablePoolAbi.ts';
-import { FixedPoint } from '../common/FixedPoint.ts';
-import {
-  type ExitPoolUserData,
-  type JoinPoolUserData,
-  PoolExitKind,
-  PoolJoinKind,
-} from '../common/types.ts';
 import {
   poolExitKindToComposableStablePoolExitKind,
   poolJoinKindToComposableStablePoolJoinKind,
 } from './join-exit-kinds.ts';
-import { SingleAllPool } from '../common/SingleAllPool.ts';
-import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
 
 const SUPPORTED_FEATURES = new Set<BalancerFeature>([
   BalancerFeature.AddRemoveAll,

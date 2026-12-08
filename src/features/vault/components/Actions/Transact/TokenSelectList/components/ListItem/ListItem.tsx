@@ -1,18 +1,18 @@
+import { type CssStyles, css, cx } from '@repo/styles/css';
+import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
+import { ListJoin } from '../../../../../../../../components/ListJoin.tsx';
+import { TokensImage } from '../../../../../../../../components/TokenImage/TokenImage.tsx';
 import {
   formatLargeUsd,
   formatTokenDisplayCondensed,
 } from '../../../../../../../../helpers/format.ts';
-import type { ChainEntity } from '../../../../../../../data/entities/chain.ts';
-import { css, type CssStyles, cx } from '@repo/styles/css';
-import type { TokenEntity } from '../../../../../../../data/entities/token.ts';
-import type BigNumber from 'bignumber.js';
-import { TokensImage } from '../../../../../../../../components/TokenImage/TokenImage.tsx';
-import { ListJoin } from '../../../../../../../../components/ListJoin.tsx';
 import ChevronRight from '../../../../../../../../images/icons/chevron-right.svg?react';
+import type { ChainEntity } from '../../../../../../../data/entities/chain.ts';
+import type { TokenEntity } from '../../../../../../../data/entities/token.ts';
 import {
-  ListItemBalanceColumn,
   ListItemBalanceAmount,
+  ListItemBalanceColumn,
   ListItemBalanceUsd,
   ListItemButton,
   ListItemName,

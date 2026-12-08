@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { AeroUpgradeBannerVault } from '../../../../components/Banners/AeroUpgradeBanner/AeroUpgradeBanner.tsx';
-import { UnstakedClmBannerVault } from '../../../../components/Banners/UnstakedClmBanner/UnstakedClmBannerVault.tsx';
 import { RetiredSuggestClmBanner } from '../../../../components/Banners/RetiredSuggestClmBanner/RetiredSuggestClmBanner.tsx';
+import { UnstakedClmBannerVault } from '../../../../components/Banners/UnstakedClmBanner/UnstakedClmBannerVault.tsx';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 
 type VaultBannersProps = {

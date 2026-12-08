@@ -18,12 +18,12 @@ import type {
 import { selectTokenByAddress, selectTokenByAddressOrUndefined } from '../../selectors/tokens.ts';
 import { selectVaultById } from '../../selectors/vaults.ts';
 import type { BeefyState } from '../../store/types.ts';
+import { toCallAddress } from '../../utils/address-utils.ts';
 import {
   featureFlag_getContractDataApiChunkSize,
   featureFlag_simulateLiveBoost,
 } from '../../utils/feature-flags.ts';
 import { fetchContract } from '../rpc-contract/viem-contract.ts';
-import { toCallAddress } from '../../utils/address-utils.ts';
 import type {
   BoostContractData,
   BoostRawContractData,

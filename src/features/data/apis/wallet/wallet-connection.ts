@@ -14,18 +14,18 @@ import createWalletConnectModule from '@web3-onboard/walletconnect';
 import type { WalletConnectOptions } from '@web3-onboard/walletconnect/dist/types';
 import { find, sample, uniq } from 'lodash-es';
 import { createWalletClient, custom, isHex, numberToHex } from 'viem';
+import { isEip6963AnnounceProviderEvent } from '../../../../helpers/eip6963.ts';
 import { maybeHexToNumber } from '../../../../helpers/format.ts';
 import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
-import appIcon from '../../../../images/bifi-logos/header-logo-notext.svg';
+import { storageGet, storageRemove, storageSet } from '../../../../helpers/storage.ts';
 import appLogo from '../../../../images/bifi-logos/header-logo.svg';
+import appIcon from '../../../../images/bifi-logos/header-logo-notext.svg';
 import fireblocksLogo from '../../../../images/wallets/fireblocks.svg?url';
 import type { ChainEntity } from '../../entities/chain.ts';
 import { isDefined } from '../../utils/array-utils.ts';
-import { storageGet, storageRemove, storageSet } from '../../../../helpers/storage.ts';
 import { featureFlag_walletConnectChainId } from '../../utils/feature-flags.ts';
 import { customInjectedWallets } from './custom-injected-wallets.ts';
 import type { IWalletConnectionApi, WalletConnectionOptions } from './wallet-connection-types.ts';
-import { isEip6963AnnounceProviderEvent } from '../../../../helpers/eip6963.ts';
 
 declare const window: {
   [K in InjectedNameSpace]?: unknown;

@@ -1,8 +1,8 @@
 import { memo } from 'react';
-import { ToggleButtons } from '../../../../components/ToggleButtons/ToggleButtons.tsx';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { SelectSingle } from '../../../../components/Form/Select/Single/SelectSingle.tsx';
 import type { SelectItem } from '../../../../components/Form/Select/types.ts';
+import { ToggleButtons } from '../../../../components/ToggleButtons/ToggleButtons.tsx';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 
 export type StatSwitcherProps<T extends string = string> = {
   options: Array<SelectItem<T>>;

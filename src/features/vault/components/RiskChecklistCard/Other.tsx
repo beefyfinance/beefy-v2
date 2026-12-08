@@ -1,6 +1,6 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, type ReactNode } from 'react';
 import { useCollapse } from '../../../../components/Collapsable/hooks.ts';
-import { styled } from '@repo/styles/jsx';
 
 type OtherProps = {
   title: string;

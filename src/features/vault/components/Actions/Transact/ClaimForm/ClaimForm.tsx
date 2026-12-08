@@ -1,17 +1,17 @@
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import { maybeHasMerklRewards } from '../../../../../data/actions/user-rewards/helpers.ts';
 import { isCowcentratedLikeVault, isGovVault } from '../../../../../data/entities/vault.ts';
 import { selectHasUserDepositInVault } from '../../../../../data/selectors/balance.ts';
 import { selectVaultHasActiveMerklCampaigns } from '../../../../../data/selectors/rewards.ts';
 import { selectTransactVaultId } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
 import { selectWalletAddress } from '../../../../../data/selectors/wallet.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { GovRewards } from './Gov/GovRewards.tsx';
 import { MerklRewards } from './Merkl/MerklRewards.tsx';
 import { styles } from './styles.ts';
-import { maybeHasMerklRewards } from '../../../../../data/actions/user-rewards/helpers.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

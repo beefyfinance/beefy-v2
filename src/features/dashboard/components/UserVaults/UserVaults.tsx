@@ -9,11 +9,11 @@ import {
   type ListProps,
   Virtuoso,
 } from 'react-virtuoso';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { Section } from '../../../../components/Section/Section.tsx';
-import { useAppSelector } from '../../../data/store/hooks.ts';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { selectLastViewedDashboardVaultId } from '../../../data/selectors/vaults-list.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { Filter } from './components/Filter/Filter.tsx';
 import { NoVaults } from './components/NoVaults/NoVaults.tsx';
 import { Vault } from './components/Vault/Vault.tsx';

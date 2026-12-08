@@ -4,8 +4,8 @@ import { groupBy, uniqBy } from 'lodash-es';
 import { BIG_ZERO, compareBigNumber } from '../../../helpers/big-number.ts';
 import { uniqueTokens } from '../../../helpers/tokens.ts';
 import { getTransactApi } from '../apis/instances.ts';
-import type { SerializedError } from '../apis/transact/strategies/error-types.ts';
 import { isSerializableError } from '../apis/transact/strategies/error.ts';
+import type { SerializedError } from '../apis/transact/strategies/error-types.ts';
 import type {
   InputTokenAmount,
   ITransactApi,
@@ -37,10 +37,10 @@ import {
   selectTransactOptionsMode,
   selectTransactOptionsVaultId,
   selectTransactQuoteStatus,
+  selectTransactRouteUsesBoost,
   selectTransactSelectedChainId,
   selectTransactSelectedQuoteOrUndefined,
   selectTransactSelectedSelectionId,
-  selectTransactRouteUsesBoost,
   selectTransactSelectionById,
   selectTransactVaultId,
 } from '../selectors/transact.ts';

@@ -1,8 +1,8 @@
 import BigNumber from 'bignumber.js';
 import { isEqual } from 'lodash-es';
 import { describe, expect, it } from 'vitest';
-import type { TokenEntity } from '../entities/token.ts';
 import type { TokenAmount } from '../apis/transact/transact-types.ts';
+import type { TokenEntity } from '../entities/token.ts';
 import {
   bigNumberEqual,
   bigNumberRecordEqual,

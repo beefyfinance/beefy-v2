@@ -1,13 +1,13 @@
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { type VaultEntity } from '../../features/data/entities/vault.ts';
 import {
   DashboardDataStatus,
   selectDashboardUserRewardsOrStatusByVaultId,
 } from '../../features/data/selectors/dashboard.ts';
-import { formatLargeUsd } from '../../helpers/format.ts';
 import { useAppSelector } from '../../features/data/store/hooks.ts';
+import { formatLargeUsd } from '../../helpers/format.ts';
 import { RewardsTooltipContent } from '../RewardsTooltip/RewardsTooltip.tsx';
-import { useTranslation } from 'react-i18next';
 import type { VaultValueStatProps } from '../VaultValueStat/VaultValueStat.tsx';
 import { VaultValueStat } from '../VaultValueStat/VaultValueStat.tsx';
 

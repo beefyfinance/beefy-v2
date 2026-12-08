@@ -1,5 +1,4 @@
-import type { ComponentProps, FC, ReactNode } from 'react';
-import type { AlertRecipe } from './styles.ts';
+import type { CssStyles } from '@repo/styles/css';
 import type {
   RecipeVariantFn,
   RecipeVariantProps,
@@ -7,7 +6,8 @@ import type {
   SlotRecipeVariantFn,
   SlotRecipeVariantRecord,
 } from '@repo/styles/types';
-import type { CssStyles } from '@repo/styles/css';
+import type { ComponentProps, FC, ReactNode } from 'react';
+import type { AlertRecipe } from './styles.ts';
 
 type RecipeVariantProp<
   T extends

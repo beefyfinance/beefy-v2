@@ -1,12 +1,12 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, type RefObject, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { NavLink as RouterNavLink } from 'react-router';
+import { Button } from '../../../Button/Button.tsx';
+import { DropdownProvider } from '../../../Dropdown/DropdownProvider.tsx';
+import { Layout, Main, ScrollableDrawer } from '../../../ScrollableDrawer/ScrollableDrawer.tsx';
 import { BifiPricesContent, BifiPricesDropdown } from './BifiPricesDropdown.tsx';
 import { PricesButtonDesktop, PricesButtonMobile } from './PricesButton.tsx';
-import { DropdownProvider } from '../../../Dropdown/DropdownProvider.tsx';
-import { styled } from '@repo/styles/jsx';
-import { ScrollableDrawer, Layout, Main } from '../../../ScrollableDrawer/ScrollableDrawer.tsx';
-import { Button } from '../../../Button/Button.tsx';
-import { NavLink as RouterNavLink } from 'react-router';
-import { useTranslation } from 'react-i18next';
 
 export const BifiPricesDesktop = memo(function BifiPricesDesktop({
   positionRef,

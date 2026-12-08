@@ -1,10 +1,10 @@
-import { memo, type MouseEvent, useCallback } from 'react';
+import { styled } from '@repo/styles/jsx';
+import { type MouseEvent, memo, useCallback } from 'react';
 import { selectVaultExistsById } from '../../../../features/data/selectors/vaults.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
 import { DropdownContent } from '../../../Dropdown/DropdownContent.tsx';
 import { PricePerFullShare } from './PricePerFullShare.tsx';
 import { Tokens } from './Tokens.tsx';
-import { styled } from '@repo/styles/jsx';
 
 type BifiPricesDropdownProps = {
   onClose: () => void;

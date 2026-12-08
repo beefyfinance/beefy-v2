@@ -1,13 +1,12 @@
 import type { PropsWithChildren } from 'react';
 import { memo, useMemo } from 'react';
 import { AssetsImage } from '../../../../../../components/AssetsImage/AssetsImage.tsx';
-import { useMediaQuery } from '../../../../../../hooks/useMediaQuery.ts';
 import { TokenImage, VaultImage } from '../../../../../../components/TokenImage/TokenImage.tsx';
 import { BasicTooltipContent } from '../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import { DivWithTooltip } from '../../../../../../components/Tooltip/DivWithTooltip.tsx';
 import { formatLargeUsd, formatTokenDisplayCondensed } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import { useMediaQuery } from '../../../../../../hooks/useMediaQuery.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import {
   isVaultHoldingEntity,
@@ -15,6 +14,7 @@ import {
 } from '../../../../../data/entities/treasury.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

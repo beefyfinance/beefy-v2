@@ -23,8 +23,8 @@ import {
 } from '../entities/vault.ts';
 import type { AnalyticsIntervalData, AnalyticsState } from '../reducers/analytics-types.ts';
 import type { BeefyState } from '../store/types.ts';
-import { getCowcentratedAddressFromCowcentratedLikeVault } from '../utils/vault-utils.ts';
 import { valueOrThrow } from '../utils/selector-utils.ts';
+import { getCowcentratedAddressFromCowcentratedLikeVault } from '../utils/vault-utils.ts';
 import {
   type AmountUsd,
   type PnlYieldSource,
@@ -43,6 +43,10 @@ import {
   selectUserVaultBalanceInShareTokenIncludingDisplaced,
 } from './balance.ts';
 import { selectAllChainIds } from './chains.ts';
+import {
+  selectIsAnalyticsIdleByAddress,
+  selectIsAnalyticsLoadedByAddress,
+} from './data-loader/analytics.ts';
 import { selectHasBalanceSettledForChainUser } from './data-loader/balance.ts';
 import { selectIsConfigAvailable } from './data-loader/config.ts';
 import { hasLoaderFulfilledOnce } from './data-loader-helpers.ts';
@@ -63,10 +67,6 @@ import {
   selectVaultShouldShowPrice,
 } from './vaults.ts';
 import { selectWalletAddress } from './wallet.ts';
-import {
-  selectIsAnalyticsIdleByAddress,
-  selectIsAnalyticsLoadedByAddress,
-} from './data-loader/analytics.ts';
 
 const PENDING_SHARES_PERCENT = new BigNumber(0.1 / 100); // 0.1%
 

@@ -3,14 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { ButtonLink } from '../../../../components/Button/ButtonLink.tsx';
 import { Container } from '../../../../components/Container/Container.tsx';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { isValidAddress } from '../../../../helpers/addresses.ts';
 import { formatAddressShort } from '../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import iconEmptyState from '../../../../images/empty-state.svg';
 import { askForWalletConnection, doDisconnectWallet } from '../../../data/actions/wallet.ts';
 import { selectWalletAddressIfKnown } from '../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { AddressInput } from '../AddressInput/AddressInput.tsx';
 import { styles } from './styles.ts';
 

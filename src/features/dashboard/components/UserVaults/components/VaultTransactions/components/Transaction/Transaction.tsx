@@ -2,6 +2,7 @@ import { css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ExternalLink } from '../../../../../../../../components/Links/ExternalLink.tsx';
 import { TokenAmount } from '../../../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { TokenImage } from '../../../../../../../../components/TokenImage/TokenImage.tsx';
 import { VaultNetwork } from '../../../../../../../../components/VaultIdentity/VaultIdentity.tsx';
@@ -18,7 +19,6 @@ import {
 import { legacyMakeStyles } from '../../../../../../../../helpers/mui.ts';
 import { getNetworkSrc } from '../../../../../../../../helpers/networkSrc.ts';
 import { explorerTxUrl } from '../../../../../../../../helpers/url.ts';
-import { useAppSelector } from '../../../../../../../data/store/hooks.ts';
 import {
   isTimelineEntryStandard,
   type TimelineEntryCowcentratedPool,
@@ -31,11 +31,11 @@ import {
   selectCowcentratedLikeVaultDepositTokens,
   selectDepositTokenByVaultId,
 } from '../../../../../../../data/selectors/tokens.ts';
+import { useAppSelector } from '../../../../../../../data/store/hooks.ts';
 import { MobileStat } from '../../../MobileStat/MobileStat.tsx';
 import { Row, RowMobile } from '../../../Row/Row.tsx';
 import { InfoGrid } from '../InfoGrid/InfoGrid.tsx';
 import { styles } from './styles.ts';
-import { ExternalLink } from '../../../../../../../../components/Links/ExternalLink.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 

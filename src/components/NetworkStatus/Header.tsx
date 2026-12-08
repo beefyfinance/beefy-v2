@@ -1,6 +1,6 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
 import type { LoaderNotifications } from '../../features/data/selectors/data-loader-helpers.ts';
 
 type HeaderProps = {

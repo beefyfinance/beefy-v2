@@ -6,12 +6,12 @@ import {
   selectStepperBridgeStatus,
   selectStepperChainId,
 } from '../../../../features/data/selectors/stepper.ts';
+import { useAppSelector } from '../../../../features/data/store/hooks.ts';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { explorerTxUrl } from '../../../../helpers/url.ts';
-import { useAppSelector } from '../../../../features/data/store/hooks.ts';
 import OpenInNewRoundedIcon from '../../../../images/icons/external-link.svg?react';
-import { styles } from './styles.ts';
 import { ExternalLink } from '../../../Links/ExternalLink.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

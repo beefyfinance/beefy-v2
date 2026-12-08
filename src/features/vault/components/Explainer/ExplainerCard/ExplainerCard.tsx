@@ -1,11 +1,11 @@
+import { type CssStyles } from '@repo/styles/css';
 import { memo, type ReactElement, type ReactNode } from 'react';
 import { legacyMakeStyles } from '../../../../../helpers/mui.ts';
 import { Card } from '../../Card/Card.tsx';
 import { CardContent } from '../../Card/CardContent.tsx';
 import { CardHeader } from '../../Card/CardHeader.tsx';
-import { styles } from './styles.ts';
 import { ContractsDropdown } from '../ContractsDropdown/ContractsDropdown.tsx';
-import { type CssStyles } from '@repo/styles/css';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

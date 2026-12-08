@@ -1,10 +1,10 @@
 import { lazy, memo } from 'react';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { TransactMode } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
   selectTransactMode,
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 const BeSonicFooter = lazy(() => import('./BeSonicFooter.tsx'));
 

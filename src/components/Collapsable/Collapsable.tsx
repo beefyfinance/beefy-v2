@@ -1,7 +1,7 @@
+import { type CssStyles, css, cva, type RecipeVariantProps } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { memo } from 'react';
-import { css, type CssStyles, cva, type RecipeVariantProps } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { useCollapse } from './hooks.ts';
 
 type CollapsableProps = {

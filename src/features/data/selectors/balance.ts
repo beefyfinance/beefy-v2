@@ -20,9 +20,9 @@ import {
   type VaultEntity,
   type VaultGov,
 } from '../entities/vault.ts';
-import { deepEqualBigNumberAware } from '../utils/selector-equality.ts';
 import type { BeefyState } from '../store/types.ts';
 import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
+import { deepEqualBigNumberAware } from '../utils/selector-equality.ts';
 import {
   arrayOrStaticEmpty,
   bigNumberOrStaticZero,
@@ -38,15 +38,15 @@ import {
   selectPastVaultBoostIds,
   selectVaultCurrentBoostId,
 } from './boosts.ts';
-import { selectIsConfigAvailable } from './data-loader/config.ts';
-import { hasLoaderFulfilledOnce } from './data-loader-helpers.ts';
-import { selectIsPricesAvailable } from './data-loader/prices.ts';
 import { selectIsChainNativeSharedWithWrapped } from './chains.ts';
+import { selectIsConfigAvailable } from './data-loader/config.ts';
+import { selectIsPricesAvailable } from './data-loader/prices.ts';
+import { hasLoaderFulfilledOnce } from './data-loader-helpers.ts';
 import {
   selectTokenByAddress,
   selectTokenPriceByAddress,
-  selectTokensByChainId,
   selectTokenPriceLookup,
+  selectTokensByChainId,
 } from './tokens.ts';
 import {
   selectAllCowcentratedVaults,

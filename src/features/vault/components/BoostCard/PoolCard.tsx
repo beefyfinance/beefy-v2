@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import type { PoolPromoEntity } from '../../../data/entities/promo.ts';
-import type { PromoCardProps } from './types.ts';
 import { CampaignPromoCard, PartnersPromoCard } from './PromoCard.tsx';
+import type { PromoCardProps } from './types.ts';
 
 const PoolCard = memo(function PoolCard({ promo }: PromoCardProps<PoolPromoEntity>) {
   if (promo.campaign) {

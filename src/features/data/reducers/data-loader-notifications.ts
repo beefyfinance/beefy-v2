@@ -1,3 +1,5 @@
+import { strictEntries } from '../../../helpers/object.ts';
+import type { ChainId } from '../entities/chain.ts';
 import type {
   DataLoaderState,
   LoaderKeys,
@@ -7,8 +9,6 @@ import type {
   LoaderNotificationKey,
   LoaderState,
 } from './data-loader-types.ts';
-import type { ChainId } from '../entities/chain.ts';
-import { strictEntries } from '../../../helpers/object.ts';
 
 const notificationCategories: LoaderNotificationCategoryMap = {
   rpc: {

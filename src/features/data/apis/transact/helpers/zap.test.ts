@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
 import { encodeAbiParameters, encodeFunctionData, maxUint256, parseAbi } from 'viem';
+import { describe, expect, it } from 'vitest';
 import { findInsertIndex, getInsertIndex } from './zap.ts';
 
 const abi = parseAbi([

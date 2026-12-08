@@ -1,13 +1,11 @@
 import BigNumber from 'bignumber.js';
 import { describe, expect, it } from 'vitest';
-import type { TokenErc20 } from '../entities/token.ts';
-import type { TvlBreakdownVault, TvlBreakdownVaultTotal } from './tvl-types.ts';
-import type { UnifiedRewardToken } from './rewards.ts';
-import type { UnifiedReward } from './user-rewards.ts';
-import type { DepositFromVaultEntry, SelectedZapFee } from './transact.ts';
 import type { TransactOption, ZapFee } from '../apis/transact/transact-types.ts';
 import { SelectionOrder } from '../apis/transact/transact-types.ts';
+import type { TokenErc20 } from '../entities/token.ts';
 import { TransactMode } from '../reducers/wallet/transact-types.ts';
+import type { UnifiedRewardToken } from './rewards.ts';
+import type { DepositFromVaultEntry, SelectedZapFee } from './transact.ts';
 import {
   crossChainChainsEqual,
   depositFromVaultEntriesEqual,
@@ -15,6 +13,8 @@ import {
   selectionRowsEqual,
 } from './transact.ts';
 import { tvlBreakdownEqual } from './tvl.ts';
+import type { TvlBreakdownVault, TvlBreakdownVaultTotal } from './tvl-types.ts';
+import type { UnifiedReward } from './user-rewards.ts';
 import { unifiedRewardsEqual } from './user-rewards.ts';
 
 const nan = () => new BigNumber(NaN);

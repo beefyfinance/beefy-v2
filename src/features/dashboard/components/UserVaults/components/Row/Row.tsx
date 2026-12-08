@@ -1,4 +1,4 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import type { PropsWithChildren } from 'react';
 import { memo } from 'react';
 

@@ -1,5 +1,6 @@
+import { type CssStyles, css } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 import BigNumber from 'bignumber.js';
-import { css, type CssStyles } from '@repo/styles/css';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { PromoEntity } from '../../../../features/data/entities/promo.ts';
@@ -20,15 +21,16 @@ import {
   type VaultGovCowcentrated,
   type VaultStandardCowcentrated,
 } from '../../../../features/data/entities/vault.ts';
+import {
+  selectHasUserDepositInVault,
+  selectUserHasBalanceToMigrate,
+} from '../../../../features/data/selectors/balance.ts';
+import { selectIsVaultStock } from '../../../../features/data/selectors/filtered-vaults.ts';
 import { selectPlatformById } from '../../../../features/data/selectors/platforms.ts';
 import {
   selectActivePromoForVault,
   selectPromoById,
 } from '../../../../features/data/selectors/promos.ts';
-import {
-  selectHasUserDepositInVault,
-  selectUserHasBalanceToMigrate,
-} from '../../../../features/data/selectors/balance.ts';
 import { selectTokenByAddress } from '../../../../features/data/selectors/tokens.ts';
 import {
   selectCowcentratedFirstSwapFee,
@@ -38,24 +40,22 @@ import {
   selectIsClmSwapFeeDynamic,
   selectVaultById,
 } from '../../../../features/data/selectors/vaults.ts';
+import { selectZapCampaignByVaultId } from '../../../../features/data/selectors/zap.ts';
+import { useAppSelector } from '../../../../features/data/store/hooks.ts';
 import { getBoostIconSrc } from '../../../../helpers/boostIconSrc.ts';
-import { getIcon } from '../../../../helpers/iconSrc.ts';
 import { formatPercentTrim } from '../../../../helpers/format.ts';
+import { getIcon } from '../../../../helpers/iconSrc.ts';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { useIsOverflowingHorizontally } from '../../../../helpers/overflow.ts';
-import { useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { useMediaQuery } from '../../../../hooks/useMediaQuery.ts';
 import BoostIcon from '../../../../images/icons/boost.svg?react';
 import FreeZapIcon from '../../../../images/icons/freeZapBolt.svg?react';
 import LineaIgnitionIcon from '../../../../images/icons/linea-ignition.svg?react';
 import MigrateIcon from '../../../../images/icons/migrate.svg?react';
-import { useMediaQuery } from '../../../../hooks/useMediaQuery.ts';
 import { BasicTooltipContent } from '../../../Tooltip/BasicTooltipContent.tsx';
 import { VaultPlatform } from '../../../VaultPlatform/VaultPlatform.tsx';
 import { styles } from './styles.ts';
 import { VaultTag, VaultTagWithTooltip, type VaultTagWithTooltipProps } from './VaultTag.tsx';
-import { styled } from '@repo/styles/jsx';
-import { selectZapCampaignByVaultId } from '../../../../features/data/selectors/zap.ts';
-import { selectIsVaultStock } from '../../../../features/data/selectors/filtered-vaults.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

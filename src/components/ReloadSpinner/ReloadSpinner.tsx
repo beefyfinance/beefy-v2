@@ -1,6 +1,6 @@
 import { type CssStyles } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
-import { memo, useCallback, useEffect, useState, type CSSProperties } from 'react';
+import { type CSSProperties, memo, useCallback, useEffect, useState } from 'react';
 
 const DEFAULT_AUTO_REFRESH_SECONDS = 10;
 const REFRESH_SPIN_MS = 600;

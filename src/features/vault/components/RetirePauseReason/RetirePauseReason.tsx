@@ -1,11 +1,11 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo, type ReactElement, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { AlertWarning } from '../../../../components/Alerts/Alerts.tsx';
-import { useAppSelector } from '../../../data/store/hooks.ts';
+import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
 import { type VaultEntity } from '../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
-import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 
 export type RetirePauseReasonProps = {
   vaultId: VaultEntity['id'];

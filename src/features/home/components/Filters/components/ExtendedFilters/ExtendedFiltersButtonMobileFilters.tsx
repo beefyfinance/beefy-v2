@@ -1,16 +1,16 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useState } from 'react';
-import { Button } from '../../../../../../components/Button/Button.tsx';
 import { useTranslation } from 'react-i18next';
-import { MobileFilters } from './MobileFilters.tsx';
+import { Button } from '../../../../../../components/Button/Button.tsx';
+import { Count } from '../../../../../../components/Count/Count.tsx';
+import ClearIcon from '../../../../../../images/icons/clear.svg?react';
+import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import {
   selectFilterPopinFilterCount,
   selectHasActiveFilter,
 } from '../../../../../data/selectors/filtered-vaults.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import { styled } from '@repo/styles/jsx';
-import ClearIcon from '../../../../../../images/icons/clear.svg?react';
-import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
-import { Count } from '../../../../../../components/Count/Count.tsx';
+import { MobileFilters } from './MobileFilters.tsx';
 
 export const ExtendedFiltersButtonMobileFilters = memo(
   function ExtendedFiltersButtonMobileFilters() {

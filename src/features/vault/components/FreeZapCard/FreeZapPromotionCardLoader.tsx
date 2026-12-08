@@ -1,7 +1,7 @@
 import { lazy, memo } from 'react';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { selectZapCampaignByVaultId } from '../../../data/selectors/zap.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 
 const FreeZapPromotionCard = lazy(() =>
   import('./FreeZapPromotionCard.tsx').then(m => ({ default: m.FreeZapPromotionCard }))

@@ -3,13 +3,13 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import { selectVaultById } from '../../features/data/selectors/vaults.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import {
   getApyComponents,
   getApyLabelsForVault,
   getApyLabelsTypeForVault,
 } from '../../helpers/apy.ts';
 import { type FormattedAvgApy, type FormattedTotalApy } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { InterestTooltipContent } from '../InterestTooltipContent/InterestTooltipContent.tsx';
 
 type TotalApyTooltipContentProps = {

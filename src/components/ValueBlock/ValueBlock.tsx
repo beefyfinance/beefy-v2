@@ -1,9 +1,9 @@
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo, type ReactNode } from 'react';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { css, type CssStyles } from '@repo/styles/css';
-import { styles } from './styles.ts';
 import { ContentLoading } from '../ContentLoading/ContentLoading.tsx';
 import { IconWithTooltip } from '../Tooltip/IconWithTooltip.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

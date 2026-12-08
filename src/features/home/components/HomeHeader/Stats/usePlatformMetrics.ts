@@ -1,13 +1,18 @@
-import { useCallback, useEffect, useMemo } from 'react';
 import type BigNumber from 'bignumber.js';
+import { useCallback, useEffect, useMemo } from 'react';
 import { formatLargeUsd, formatTokenDisplayCondensed } from '../../../../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../../../data/store/hooks.ts';
+import { fetchWeeklyRevenueStats } from '../../../../data/actions/revenue.ts';
 import {
   fetchTvlHistoryMonth,
   fetchTvlHistoryYear,
   type TvlHistoryBucket,
 } from '../../../../data/actions/tvl-history.ts';
 import { selectIsChainConfigAvailable } from '../../../../data/selectors/data-loader/config.ts';
+import {
+  selectHasRevenueFulfilled,
+  selectIsRevenueIdle,
+  selectIsRevenueRejected,
+} from '../../../../data/selectors/data-loader/revenue.ts';
 import {
   selectHasTvlHistoryMonthFulfilled,
   selectHasTvlHistoryYearFulfilled,
@@ -16,24 +21,19 @@ import {
   selectIsTvlHistoryYearIdle,
   selectIsTvlHistoryYearRejected,
 } from '../../../../data/selectors/data-loader/tvl-history.ts';
-import {
-  selectHasRevenueFulfilled,
-  selectIsRevenueIdle,
-  selectIsRevenueRejected,
-} from '../../../../data/selectors/data-loader/revenue.ts';
-import { fetchWeeklyRevenueStats } from '../../../../data/actions/revenue.ts';
+import type { GlobalDataSelectorFn } from '../../../../data/selectors/data-loader-helpers.ts';
 import { selectRevenueWeeks } from '../../../../data/selectors/revenue.ts';
 import { selectTotalTvl } from '../../../../data/selectors/tvl.ts';
 import { selectTvlHistory } from '../../../../data/selectors/tvl-history.ts';
-import type { GlobalDataSelectorFn } from '../../../../data/selectors/data-loader-helpers.ts';
+import { useAppDispatch, useAppSelector } from '../../../../data/store/hooks.ts';
 import {
   type BuybackUnit,
   changeOverPeriod,
   type RevenueWeek,
   type TimePointWithMa,
   WEEK_SECONDS,
-  type WeeklyMetric,
   WEEKLY_METRICS,
+  type WeeklyMetric,
   weekSeries,
 } from '../../../../data/utils/platform-stats.ts';
 

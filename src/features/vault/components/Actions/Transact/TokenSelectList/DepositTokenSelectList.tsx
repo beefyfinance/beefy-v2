@@ -1,10 +1,11 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
+import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import buildLpIcon from '../../../../../../images/icons/build-lp.svg';
 import OpenInNewRoundedIcon from '../../../../../../images/icons/external-link.svg?react';
 import { transactSelectSelection } from '../../../../../data/actions/transact.ts';
@@ -19,9 +20,7 @@ import {
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
 import { selectIsWalletKnown } from '../../../../../data/selectors/wallet.ts';
-import type { ListItemProps } from './components/ListItem/ListItem.tsx';
-import { ListItem } from './components/ListItem/ListItem.tsx';
-import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   BuildLpContent,
   BuildLpIcon,
@@ -30,9 +29,10 @@ import {
   SelectListNoResults,
   SelectListSearch,
 } from '../common/CommonListStyles.tsx';
-import { selectListScrollable, buildLpLink } from '../common/CommonListStylesRaw.ts';
-import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
+import { buildLpLink, selectListScrollable } from '../common/CommonListStylesRaw.ts';
 import { DustList } from './components/DustList/DustList.tsx';
+import type { ListItemProps } from './components/ListItem/ListItem.tsx';
+import { ListItem } from './components/ListItem/ListItem.tsx';
 
 // 1 USD
 const DUST_THRESHOLD = new BigNumber('1');

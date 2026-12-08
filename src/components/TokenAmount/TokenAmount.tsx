@@ -1,11 +1,11 @@
+import { type CssStyles, css } from '@repo/styles/css';
+import type BigNumber from 'bignumber.js';
 import { memo } from 'react';
+import type { TokenEntity } from '../../features/data/entities/token.ts';
 import { formatTokenDisplay, formatTokenDisplayCondensed } from '../../helpers/format.ts';
 import { BasicTooltipContent } from '../Tooltip/BasicTooltipContent.tsx';
-import type BigNumber from 'bignumber.js';
-import type { TokenEntity } from '../../features/data/entities/token.ts';
-import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
 import { DivWithTooltip } from '../Tooltip/DivWithTooltip.tsx';
+import { styles } from './styles.ts';
 
 export type TokenAmountProps = {
   amount: BigNumber;

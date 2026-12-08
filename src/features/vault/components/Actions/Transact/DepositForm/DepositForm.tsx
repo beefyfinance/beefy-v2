@@ -7,7 +7,6 @@ import { TextLoader } from '../../../../../../components/TextLoader/TextLoader.t
 import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { errorToString } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   transactSetInputAmount,
   transactSetTokenInputAmount,
@@ -20,6 +19,7 @@ import {
   selectUserVaultBalanceInDepositTokenWithToken,
   selectUserVaultBalanceInShareToken,
 } from '../../../../../data/selectors/balance.ts';
+import { selectVaultGeoStatus } from '../../../../../data/selectors/restrictions.ts';
 import {
   selectTransactDepositInputVaultId,
   selectTransactForceSelection,
@@ -28,21 +28,21 @@ import {
   selectTransactSelected,
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
-import { selectVaultGeoStatus } from '../../../../../data/selectors/restrictions.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { GeoRestrictedReason } from '../../../GeoRestrictedReason/GeoRestrictedReason.tsx';
 import { RetirePauseReason } from '../../../RetirePauseReason/RetirePauseReason.tsx';
 import { Actions } from '../Actions/Actions.tsx';
 import { CrossChainBelowFeeNotice } from '../CrossChainBelowFeeNotice/CrossChainBelowFeeNotice.tsx';
 import { DepositActions } from '../DepositActions/DepositActions.tsx';
 import { DepositBuyLinks } from '../DepositBuyLinks/DepositBuyLinks.tsx';
+import { DepositFromVaultBoostNotice } from '../DepositFromVaultBoostNotice/DepositFromVaultBoostNotice.tsx';
 import { DepositSourceToggle } from '../DepositSourceToggle/DepositSourceToggle.tsx';
 import { DepositTokenAmountInput } from '../DepositTokenAmountInput/DepositTokenAmountInput.tsx';
 import { FormFooter } from '../FormFooter/FormFooter.tsx';
-import { TransactQuote } from '../TransactQuote/TransactQuote.tsx';
 import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
+import { TransactQuote } from '../TransactQuote/TransactQuote.tsx';
 import { styles } from './styles.ts';
-import { DepositFromVaultBoostNotice } from '../DepositFromVaultBoostNotice/DepositFromVaultBoostNotice.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 

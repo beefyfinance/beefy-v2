@@ -1,6 +1,6 @@
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { RiskItem } from './RiskItem.tsx';
-import { styled } from '@repo/styles/jsx';
 
 type RiskListProps = {
   risks: string[];

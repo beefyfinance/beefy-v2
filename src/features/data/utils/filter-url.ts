@@ -1,4 +1,17 @@
 import BigNumber from 'bignumber.js';
+import {
+  array,
+  check,
+  type GenericSchema,
+  maxLength,
+  picklist,
+  pipe,
+  regex,
+  safeParse,
+  strictObject,
+  string,
+  transform,
+} from 'valibot';
 import { config as chainConfigs } from '../../../config/config.ts';
 import { AVG_APY_PERIODS } from '../../../helpers/apy.ts';
 import { entries, keys } from '../../../helpers/object.ts';
@@ -14,21 +27,8 @@ import {
   VAULT_ASSET_TYPES,
   VAULT_CATEGORIES,
 } from '../reducers/filtered-vaults-types.ts';
-import {
-  picklist,
-  array,
-  string,
-  maxLength,
-  pipe,
-  transform,
-  regex,
-  check,
-  safeParse,
-  type GenericSchema,
-  strictObject,
-} from 'valibot';
-import { FILTER_DEFAULTS } from './filter-values.ts';
 import { areArraysEqual, isDefined } from './array-utils.ts';
+import { FILTER_DEFAULTS } from './filter-values.ts';
 
 const CHAIN_IDS = Object.keys(chainConfigs) as ChainId[];
 const AVG_APY_PICK = ['default', ...AVG_APY_PERIODS.map(n => `${n}` as const)] as const;

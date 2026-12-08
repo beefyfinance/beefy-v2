@@ -1,7 +1,7 @@
+import { type CssStyles, css } from '@repo/styles/css';
 import { type FunctionComponent, memo, type SVGProps } from 'react';
-import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
 import { ExternalLink } from '../Links/ExternalLink.tsx';
+import { styles } from './styles.ts';
 
 export type IconButtonLinkProps = {
   href: string;

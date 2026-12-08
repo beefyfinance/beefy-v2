@@ -1,4 +1,8 @@
 import BigNumber from 'bignumber.js';
+import { isFetchNotFoundError } from '../../../../helpers/http/errors.ts';
+import { getJson } from '../../../../helpers/http/http.ts';
+import type { ChainEntity } from '../../entities/chain.ts';
+import type { VaultEntity } from '../../entities/vault.ts';
 import type {
   DatabarnPricesResponse,
   DatabarnPriceType,
@@ -6,10 +10,6 @@ import type {
   DatabarnTimelineEntry,
   IDatabarnApi,
 } from './databarn-types.ts';
-import type { VaultEntity } from '../../entities/vault.ts';
-import type { ChainEntity } from '../../entities/chain.ts';
-import { getJson } from '../../../../helpers/http/http.ts';
-import { isFetchNotFoundError } from '../../../../helpers/http/errors.ts';
 
 export class DatabarnApi implements IDatabarnApi {
   private readonly databarnBase: string;

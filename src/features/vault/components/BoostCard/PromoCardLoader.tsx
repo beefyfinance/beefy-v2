@@ -1,6 +1,6 @@
 import { type ComponentType, lazy, memo } from 'react';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import { selectActivePromoForVault } from '../../../data/selectors/promos.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import type { PromoCardLoaderProps, PromoCardProps, PromoCardTypeToComponent } from './types.ts';
 
 const typeToComponent: PromoCardTypeToComponent = {

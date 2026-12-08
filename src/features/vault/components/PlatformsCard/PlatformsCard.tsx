@@ -1,11 +1,11 @@
 import { memo } from 'react';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import { isStandardVault, type VaultEntity } from '../../../data/entities/vault.ts';
 import { selectPlatformById } from '../../../data/selectors/platforms.ts';
 import { selectTokenByAddress } from '../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
-import { PlatformCard } from '../DetailsCards/PlatformCard.tsx';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { CuratorCard } from '../DetailsCards/CuratorCard.tsx';
+import { PlatformCard } from '../DetailsCards/PlatformCard.tsx';
 
 interface PlatformsCardProps {
   vaultId: VaultEntity['id'];

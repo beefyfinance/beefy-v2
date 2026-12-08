@@ -13,7 +13,6 @@ import {
 } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import { getNetworkSrc } from '../../../../../../helpers/networkSrc.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import MonetizationOn from '../../../../../../images/icons/mui/MonetizationOn.svg?react';
 import Timer from '../../../../../../images/icons/mui/Timer.svg?react';
 import { performBridge } from '../../../../../data/actions/bridge.ts';
@@ -23,13 +22,14 @@ import {
   selectBridgeConfirmStatus,
 } from '../../../../../data/selectors/bridge.ts';
 import { selectChainById } from '../../../../../data/selectors/chains.ts';
-import { selectTransactExecuting } from '../../../../../data/selectors/transact.ts';
 import { selectIsStepperStepping } from '../../../../../data/selectors/stepper.ts';
 import { selectTokenPriceByAddress } from '../../../../../data/selectors/tokens.ts';
+import { selectTransactExecuting } from '../../../../../data/selectors/transact.ts';
 import {
   selectCurrentChainId,
   selectIsWalletConnected,
 } from '../../../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

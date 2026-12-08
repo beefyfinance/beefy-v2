@@ -1,12 +1,12 @@
+import BigNumber from 'bignumber.js';
+import type { Abi } from 'viem';
+import { fetchContract } from '../../rpc-contract/viem-contract.ts';
+import type { SwapFeeParams } from '../types.ts';
 import type {
   FactoryData as BaseFactoryData,
   FactoryDataResponse as BaseFactoryDataResponse,
 } from './UniswapV2Pool.ts';
 import { UniswapV2Pool } from './UniswapV2Pool.ts';
-import BigNumber from 'bignumber.js';
-import type { SwapFeeParams } from '../types.ts';
-import type { Abi } from 'viem';
-import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 
 export type FactoryDataResponse = BaseFactoryDataResponse & {
   feeRate: string;

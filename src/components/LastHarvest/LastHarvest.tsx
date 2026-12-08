@@ -14,8 +14,8 @@ import {
   selectVaultById,
   selectVaultLastHarvestByVaultId,
 } from '../../features/data/selectors/vaults.ts';
-import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { useAppSelector } from '../../features/data/store/hooks.ts';
+import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { ValueBlock } from '../ValueBlock/ValueBlock.tsx';
 
 type LastHarvestProps = {

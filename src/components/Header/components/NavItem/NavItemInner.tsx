@@ -1,8 +1,8 @@
-import { memo } from 'react';
-import type { NavItemInnerProps } from '../DropNavItem/types.ts';
-import { useTranslation } from 'react-i18next';
 import { styled } from '@repo/styles/jsx';
+import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import ExternalLinkRegularIcon from '../../../../images/icons/externalLinkRegular.svg?react';
+import type { NavItemInnerProps } from '../DropNavItem/types.ts';
 
 export const NavItemInner = memo<NavItemInnerProps>(function NavItemInner({
   title,

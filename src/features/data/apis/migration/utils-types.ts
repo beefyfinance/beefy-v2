@@ -1,7 +1,7 @@
 import type { VaultEntity } from '../../entities/vault.ts';
 import type { BeefyState } from '../../store/types.ts';
-import type { BaseUserData, ExecuteParams } from './migration-types.ts';
 import type { TxCall } from '../rpc-contract/viem-contract.ts';
+import type { BaseUserData, ExecuteParams } from './migration-types.ts';
 
 /** return balance of beefy's vault's deposit token, in wei */
 export type FetchBalanceFn = (

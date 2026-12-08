@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import type { AirdropPromoEntity } from '../../../data/entities/promo.ts';
-import type { PromoCardProps } from './types.ts';
 import { CampaignPromoCard, PartnersPromoCard } from './PromoCard.tsx';
+import type { PromoCardProps } from './types.ts';
 
 const AirdropCard = memo(function AirdropCard({ promo }: PromoCardProps<AirdropPromoEntity>) {
   if (promo.campaign) {

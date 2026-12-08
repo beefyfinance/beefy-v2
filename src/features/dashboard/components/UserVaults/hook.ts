@@ -1,7 +1,6 @@
 import { orderBy } from 'lodash-es';
 import { useCallback, useMemo, useState } from 'react';
 import { shallowEqual } from 'react-redux';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import { isVaultActive } from '../../../data/entities/vault.ts';
 import { isUserClmPnl } from '../../../data/selectors/analytics-types.ts';
 import {
@@ -9,6 +8,7 @@ import {
   selectDashboardUserVaultsPnl,
 } from '../../../data/selectors/dashboard.ts';
 import { selectUserDashboardFilteredVaults } from '../../../data/selectors/filtered-vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { bigNumberRecordEqual } from '../../../data/utils/selector-equality.ts';
 
 export type SortedOptions = {

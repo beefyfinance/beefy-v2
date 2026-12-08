@@ -3,8 +3,8 @@ import type {
   TenderlySimulateResponse,
   TenderlySimulateResponseContract,
 } from '../../../features/data/apis/tenderly/types.ts';
-import { StackEntry } from './StackEntry.ts';
 import { formatAddressShort } from '../../../helpers/format.ts';
+import { StackEntry } from './StackEntry.ts';
 
 export class TenderlySimulateResponseProcessor {
   private readonly contracts: Record<string, TenderlySimulateResponseContract>;

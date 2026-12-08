@@ -1,5 +1,5 @@
-import { memo, useId } from 'react';
 import { token } from '@repo/styles/tokens';
+import { memo, useId } from 'react';
 
 type SparklineProps = {
   values: number[];

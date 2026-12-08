@@ -1,9 +1,9 @@
 import BigNumber from 'bignumber.js';
+import type { Abi } from 'viem';
+import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 import type { SwapFeeParams } from '../types.ts';
 import type { PairData as BasePairData } from './SolidlyPool.ts';
 import { SolidlyPool } from './SolidlyPool.ts';
-import { fetchContract } from '../../rpc-contract/viem-contract.ts';
-import type { Abi } from 'viem';
 
 type PairData = BasePairData & {
   feeRatio: BigNumber;

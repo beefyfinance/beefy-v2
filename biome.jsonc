@@ -20,5 +20,28 @@
     "rules": {
       "preset": "none"
     }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "sortBareImports": false,
+            "identifierOrder": "natural",
+            "groups": [
+              [":URL:"],
+              [":NODE:"],
+              [":BUN:"],
+              [":PACKAGE_WITH_PROTOCOL:"],
+              [":PACKAGE:"],
+              [":ALIAS:"],
+              [":PATH:", "!**/*.json"],
+              ["**/*.json"]
+            ]
+          }
+        }
+      }
+    }
   }
 }

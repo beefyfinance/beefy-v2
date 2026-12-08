@@ -31,7 +31,6 @@ import {
   onlyOneInput,
 } from '../helpers/options.ts';
 import { getVaultWithdrawnFromState } from '../helpers/vault.ts';
-import { type ShareSource, WalletShareSource } from './ShareSource.ts';
 import { getInsertIndex, getTokenAddress } from '../helpers/zap.ts';
 import {
   type AllowanceTokenAmount,
@@ -52,6 +51,7 @@ import type {
   VaultWithdrawRequest,
   VaultWithdrawResponse,
 } from './IVaultType.ts';
+import { type ShareSource, WalletShareSource } from './ShareSource.ts';
 
 export class Erc4626VaultType implements IErc4626VaultType {
   public readonly id = 'erc4626';

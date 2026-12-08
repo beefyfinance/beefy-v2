@@ -1,7 +1,7 @@
 import type { SerializedError } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
-import { resolveAddressToDomain, resolveDomainToAddress } from '../../actions/resolver.ts';
 import type { Draft } from 'immer';
+import { resolveAddressToDomain, resolveDomainToAddress } from '../../actions/resolver.ts';
 import type { ResolverState } from './resolver-types.ts';
 
 const initialResolverState: ResolverState = {

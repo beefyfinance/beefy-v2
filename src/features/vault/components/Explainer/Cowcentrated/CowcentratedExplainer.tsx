@@ -2,7 +2,6 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getApyLabelsTypeForVault } from '../../../../../helpers/apy.ts';
 import { explorerAddressUrl } from '../../../../../helpers/url.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import {
   isCowcentratedGovVault,
   isCowcentratedStandardVault,
@@ -16,6 +15,7 @@ import {
   selectVaultShouldShowInterest,
   selectVaultStrategyAddressOrUndefined,
 } from '../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { getCowcentratedAddressFromCowcentratedLikeVault } from '../../../../data/utils/vault-utils.ts';
 import { CardTitle } from '../../Card/CardTitle.tsx';
 import { ApyDetails } from '../ApyDetails/ApyDetails.tsx';

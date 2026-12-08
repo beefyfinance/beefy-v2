@@ -1,6 +1,6 @@
+import { omit } from 'lodash-es';
 import type { TextProps } from 'recharts';
 import { Text } from 'recharts';
-import { omit } from 'lodash-es';
 
 interface Props {
   payload: {

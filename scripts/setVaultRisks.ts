@@ -1,22 +1,22 @@
+import { cloneDeep, keyBy, uniqBy } from 'lodash-es';
 import { type ArgumentConfig, parse } from 'ts-command-line-args';
+import { type VaultConfig, type VaultRisksConfig } from '../src/features/data/apis/config-types.ts';
+import {
+  platformRiskMap,
+  type RiskChange,
+  tokenTagToRiskMap,
+} from '../src/features/data/selectors/risks.ts';
+import { isDefined } from '../src/features/data/utils/array-utils.ts';
+import { createCachedFactory, createFactory } from '../src/features/data/utils/factory-utils.ts';
 import {
   type AddressBookChainId,
   appToAddressBookId,
   getAllVaultConfigsByChainId,
   getVaultsForChain,
 } from './common/config.ts';
-import { sortVaultKeys } from './common/vault-fields.ts';
 import { saveJson } from './common/files.ts';
-import { type VaultConfig, type VaultRisksConfig } from '../src/features/data/apis/config-types.ts';
-import { cloneDeep, keyBy, uniqBy } from 'lodash-es';
-import { riskKeys, type RiskKeys } from './common/risks.ts';
-import { createCachedFactory, createFactory } from '../src/features/data/utils/factory-utils.ts';
-import { isDefined } from '../src/features/data/utils/array-utils.ts';
-import {
-  platformRiskMap,
-  type RiskChange,
-  tokenTagToRiskMap,
-} from '../src/features/data/selectors/risks.ts';
+import { type RiskKeys, riskKeys } from './common/risks.ts';
+import { sortVaultKeys } from './common/vault-fields.ts';
 
 type RunArgs = {
   help?: boolean;

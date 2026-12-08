@@ -1,7 +1,7 @@
-import { defineConfig } from 'vitest/config';
 import tsconfigPaths from 'vite-tsconfig-paths';
-import { muiCompatSvgrPlugin, standardSvgrPlugin } from './tools/bundle/svgr.ts';
+import { defineConfig } from 'vitest/config';
 import { chainLoadersPlugin } from './tools/bundle/chain-loaders-plugin.ts';
+import { muiCompatSvgrPlugin, standardSvgrPlugin } from './tools/bundle/svgr.ts';
 
 // eslint-disable-next-line no-restricted-syntax -- required for Vite
 export default defineConfig({

@@ -1,7 +1,7 @@
-import { type ComponentPropsWithoutRef, forwardRef, memo, type ReactNode, type Ref } from 'react';
+import { cx, sva } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
 import type { RecipeVariantProps } from '@repo/styles/types';
-import { cx, sva } from '@repo/styles/css';
+import { type ComponentPropsWithoutRef, forwardRef, memo, type ReactNode, type Ref } from 'react';
 
 export type BaseInputProps = CustomProps &
   Omit<ComponentPropsWithoutRef<'input'>, keyof CustomProps>;

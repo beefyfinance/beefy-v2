@@ -1,18 +1,18 @@
-import { memo, useCallback } from 'react';
-import MenuIcon from '../../../../images/icons/Menu.svg?react';
-import { NavLinkItem } from '../NavItem/NavLinkItem.tsx';
-import { MobileList } from '../../list.ts';
-import type { NavConfig, NavDropdownConfig } from '../DropNavItem/types.ts';
-import { isNavDropdownConfig } from '../DropNavItem/types.ts';
-import { BifiPricesMobile, BridgeNavButton } from '../Prices/Prices.tsx';
-import { UnreadDots } from '../Badges/UnreadDots.tsx';
 import { styled } from '@repo/styles/jsx';
-import { NavItemInner } from '../NavItem/NavItemInner.tsx';
-import { NavItem } from '../NavItem/NavLink.tsx';
-import { ScrollableDrawer } from '../../../ScrollableDrawer/ScrollableDrawer.tsx';
-import { Button } from '../../../Button/Button.tsx';
+import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import ForwardArrowIcon from '../../../../images/icons/forward-arrow.svg?react';
+import MenuIcon from '../../../../images/icons/Menu.svg?react';
+import { Button } from '../../../Button/Button.tsx';
+import { ScrollableDrawer } from '../../../ScrollableDrawer/ScrollableDrawer.tsx';
+import { MobileList } from '../../list.ts';
+import { UnreadDots } from '../Badges/UnreadDots.tsx';
+import type { NavConfig, NavDropdownConfig } from '../DropNavItem/types.ts';
+import { isNavDropdownConfig } from '../DropNavItem/types.ts';
+import { NavItemInner } from '../NavItem/NavItemInner.tsx';
+import { NavItem } from '../NavItem/NavLink.tsx';
+import { NavLinkItem } from '../NavItem/NavLinkItem.tsx';
+import { BifiPricesMobile, BridgeNavButton } from '../Prices/Prices.tsx';
 
 export const MobileMenu = memo(function MobileMenu({
   mobileMenuOpen,

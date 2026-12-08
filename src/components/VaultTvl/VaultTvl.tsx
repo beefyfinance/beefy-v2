@@ -2,20 +2,20 @@ import type BigNumber from 'bignumber.js';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type VaultEntity } from '../../features/data/entities/vault.ts';
+import { selectChainHasFeature } from '../../features/data/selectors/chains.ts';
 import { selectIsContractDataLoadedOnChain } from '../../features/data/selectors/data-loader/contract-data.ts';
 import { selectIsPricesAvailable } from '../../features/data/selectors/data-loader/prices.ts';
-import type { TvlBreakdownUnderlying } from '../../features/data/selectors/tvl-types.ts';
 import {
   selectTvlBreakdownByVaultId,
   tvlBreakdownEqual,
 } from '../../features/data/selectors/tvl.ts';
-import { selectChainHasFeature } from '../../features/data/selectors/chains.ts';
+import type { TvlBreakdownUnderlying } from '../../features/data/selectors/tvl-types.ts';
 import { selectVaultById } from '../../features/data/selectors/vaults.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import type { BeefyState } from '../../features/data/store/types.ts';
 import { bigNumberEqual } from '../../features/data/utils/selector-equality.ts';
 import { BIG_ZERO } from '../../helpers/big-number.ts';
 import { formatLargeUsd } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { ValueBlock } from '../ValueBlock/ValueBlock.tsx';
 import { TvlShareTooltip } from '../VaultStats/VaultTvlStat.tsx';
 

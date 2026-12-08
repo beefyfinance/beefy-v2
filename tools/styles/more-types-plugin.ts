@@ -1,10 +1,10 @@
+import type { PandaContext } from '@pandacss/node';
 import type {
   Artifact,
   CodegenPrepareHookArgs,
   LoggerInterface,
   PandaPlugin,
 } from '@pandacss/types';
-import type { PandaContext } from '@pandacss/node';
 
 export const pluginMoreTypes = (): PandaPlugin => {
   let logger: LoggerInterface;

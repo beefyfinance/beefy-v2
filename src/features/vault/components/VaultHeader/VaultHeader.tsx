@@ -1,15 +1,15 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { VaultIdImage } from '../../../../components/TokenImage/TokenImage.tsx';
+import { VaultTags } from '../../../../components/VaultIdentity/components/VaultTags/VaultTags.tsx';
 import { splitLastWrap } from '../../../../helpers/string.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import { type VaultEntity } from '../../../data/entities/vault.ts';
 import { selectVaultIsBoostedForFilter } from '../../../data/selectors/filtered-vaults.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { SaveButton } from '../SaveButton/SaveButton.tsx';
 import { ShareButton } from '../ShareButton/ShareButton.tsx';
 import { ChainTag, PlatformTag } from './Tags.tsx';
-import { styled } from '@repo/styles/jsx';
-import { VaultTags } from '../../../../components/VaultIdentity/components/VaultTags/VaultTags.tsx';
 
 export type VaultHeaderProps = {
   vaultId: VaultEntity['id'];

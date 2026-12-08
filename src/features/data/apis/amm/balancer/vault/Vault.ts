@@ -1,4 +1,19 @@
+import BigNumber from 'bignumber.js';
+import { type Address, encodeFunctionData, getAddress } from 'viem';
+import { BalancerQueriesAbi } from '../../../../../../config/abi/BalancerQueriesAbi.ts';
+import { BalancerVaultAbi } from '../../../../../../config/abi/BalancerVaultAbi.ts';
+import { ZERO_ADDRESS } from '../../../../../../helpers/addresses.ts';
+import {
+  bigNumberToBigInt,
+  bigNumberToUint256String,
+} from '../../../../../../helpers/big-number.ts';
 import type { ChainEntity } from '../../../../entities/chain.ts';
+import { createCachedFactory, createFactory } from '../../../../utils/factory-utils.ts';
+import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
+import { getInsertIndex } from '../../../transact/helpers/zap.ts';
+import type { StepToken, ZapStep } from '../../../transact/zap/types.ts';
+import { JoinExitEncoder } from '../common/JoinExitEncoder.ts';
+import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
 import {
   type BatchSwapArgs,
   type ExitPoolArgs,
@@ -19,21 +34,6 @@ import {
   type SwapZapRequest,
   type VaultConfig,
 } from './types.ts';
-import { ZERO_ADDRESS } from '../../../../../../helpers/addresses.ts';
-import BigNumber from 'bignumber.js';
-import { BalancerVaultAbi } from '../../../../../../config/abi/BalancerVaultAbi.ts';
-import { createCachedFactory, createFactory } from '../../../../utils/factory-utils.ts';
-import { BalancerQueriesAbi } from '../../../../../../config/abi/BalancerQueriesAbi.ts';
-import {
-  bigNumberToBigInt,
-  bigNumberToUint256String,
-} from '../../../../../../helpers/big-number.ts';
-import type { StepToken, ZapStep } from '../../../transact/zap/types.ts';
-import { getInsertIndex } from '../../../transact/helpers/zap.ts';
-import { getAddress, type Address, encodeFunctionData } from 'viem';
-import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
-import { JoinExitEncoder } from '../common/JoinExitEncoder.ts';
-import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
 
 const queryFunds: FundManagement = {
   sender: ZERO_ADDRESS as Address,

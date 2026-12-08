@@ -1,6 +1,6 @@
-import type { Address } from 'viem';
 import BigNumber from 'bignumber.js';
 import { chunk } from 'lodash-es';
+import type { Address } from 'viem';
 import { BeefyV2AppMulticallAbi } from '../../../../config/abi/BeefyV2AppMulticallAbi.ts';
 import { BIG_ZERO } from '../../../../helpers/big-number.ts';
 import type { ChainEntity } from '../../entities/chain.ts';

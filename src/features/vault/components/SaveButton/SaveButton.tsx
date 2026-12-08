@@ -1,13 +1,13 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo, useCallback } from 'react';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import Bookmark from '../../../../images/icons/mui/Bookmark.svg?react';
 import BookmarkBorder from '../../../../images/icons/mui/BookmarkBorder.svg?react';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { savedVaultsActions } from '../../../data/reducers/saved-vaults.ts';
 import { selectIsVaultIdSaved } from '../../../data/selectors/saved-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

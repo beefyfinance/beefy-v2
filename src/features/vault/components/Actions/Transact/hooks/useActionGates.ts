@@ -1,20 +1,20 @@
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type {
   InputTokenAmount,
   TransactQuote,
 } from '../../../../../data/apis/transact/transact-types.ts';
 import { isSharedBalanceToken, isTokenNative } from '../../../../../data/entities/token.ts';
-import { selectSpendsWholeSharedBalance } from '../../../../../data/selectors/balance.ts';
-import { selectSharedBalanceWrappedToken } from '../../../../../data/selectors/tokens.ts';
-import type { BeefyState } from '../../../../../data/store/types.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import { TransactStatus } from '../../../../../data/reducers/wallet/transact-types.ts';
+import { selectSpendsWholeSharedBalance } from '../../../../../data/selectors/balance.ts';
 import { selectStepperStepContent } from '../../../../../data/selectors/stepper.ts';
+import { selectSharedBalanceWrappedToken } from '../../../../../data/selectors/tokens.ts';
 import {
   selectTransactConfirmStatus,
   selectTransactDepositInputAmountExceedsBalance,
   selectTransactWithdrawInputAmountExceedsBalance,
 } from '../../../../../data/selectors/transact.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import type { BeefyState } from '../../../../../data/store/types.ts';
 
 export function useNotEnoughDisabled(mode: 'deposit' | 'withdraw'): boolean {
   const inputAmountExceedsBalance = useAppSelector(

@@ -1,4 +1,4 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { debounce } from 'lodash-es';
@@ -13,13 +13,11 @@ import {
   useRef,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ReloadSpinnerState } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
 import { useCollapse } from '../../../../../../components/Collapsable/hooks.ts';
+import type { ReloadSpinnerState } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatLargeUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { bigNumberEqual } from '../../../../../data/utils/selector-equality.ts';
-import type { BeefyState } from '../../../../../data/store/types.ts';
 import {
   transactClearQuotes,
   transactFetchQuotes,
@@ -31,13 +29,13 @@ import {
   totalValueOfTokenAmounts,
 } from '../../../../../data/apis/transact/helpers/quotes.ts';
 import {
+  type CowcentratedDualZapDepositQuote,
   type CowcentratedVaultDepositQuote,
   type CowcentratedZapDepositQuote,
-  type CowcentratedDualZapDepositQuote,
   isCowcentratedDepositQuote,
   isZapQuote,
-  quoteNeedsSlippage,
   type TokenAmount as QuoteTokenAmount,
+  quoteNeedsSlippage,
   type TransactQuote as TransactQuoteType,
 } from '../../../../../data/apis/transact/transact-types.ts';
 import type { TokenEntity } from '../../../../../data/entities/token.ts';
@@ -64,12 +62,14 @@ import {
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import type { BeefyState } from '../../../../../data/store/types.ts';
+import { bigNumberEqual } from '../../../../../data/utils/selector-equality.ts';
+import { useQuoteAutoRefresh } from '../hooks/useQuoteAutoRefresh.ts';
 import { QuoteErrorAlert, QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
 import { QuoteTitleRefresh } from '../QuoteTitleRefresh/QuoteTitleRefresh.tsx';
 import { TokenAmountIcon, TokenAmountIconLoader } from '../TokenAmountIcon/TokenAmountIcon.tsx';
 import { ZapRoute } from '../ZapRoute/ZapRoute.tsx';
 import { ZapSlippage } from '../ZapSlippage/ZapSlippage.tsx';
-import { useQuoteAutoRefresh } from '../hooks/useQuoteAutoRefresh.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

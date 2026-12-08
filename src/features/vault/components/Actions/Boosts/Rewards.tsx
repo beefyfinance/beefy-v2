@@ -6,9 +6,9 @@ import { TokenAmount } from '../../../../../components/TokenAmount/TokenAmount.t
 import { TokenImageFromEntity } from '../../../../../components/TokenImage/TokenImage.tsx';
 import { BIG_ZERO } from '../../../../../helpers/big-number.ts';
 import { formatLargePercent, formatLargeUsdAtPrice } from '../../../../../helpers/format.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import type { BoostRewardContractData } from '../../../../data/apis/contract-data/contract-data-types.ts';
 import { selectTokenPriceByAddress } from '../../../../data/selectors/tokens.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 
 export type Reward = BoostRewardContractData & {
   pending: BigNumber;

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { debounce } from 'lodash-es';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 /** Fast local updates with debounced commit (e.g. dispatch to redux) */
 export function useDebouncedState<T>(

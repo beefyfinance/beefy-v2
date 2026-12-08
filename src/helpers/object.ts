@@ -1,7 +1,7 @@
 import BigNumber from 'bignumber.js';
-import { isBigNumber } from './big-number.ts';
-import { cloneDeepWith, defaults as defaultsShallow, defaultsDeep } from 'lodash-es';
+import { cloneDeepWith, defaultsDeep, defaults as defaultsShallow } from 'lodash-es';
 import type { KeysOfUnion } from '../features/data/utils/types-utils.ts';
+import { isBigNumber } from './big-number.ts';
 
 export function cloneDeep<T>(input: T): T {
   return cloneDeepWith(input, value => {

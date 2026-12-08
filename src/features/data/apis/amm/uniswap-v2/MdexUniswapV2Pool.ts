@@ -1,14 +1,14 @@
+import BigNumber from 'bignumber.js';
+import type { Abi, Address } from 'viem';
+import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
+import { fetchContract } from '../../rpc-contract/viem-contract.ts';
+import type { SwapFeeParams } from '../types.ts';
 import type {
-  MintFeeParams,
   FactoryData as BaseFactoryData,
   FactoryDataResponse as BaseFactoryDataResponse,
+  MintFeeParams,
 } from './UniswapV2Pool.ts';
 import { UniswapV2Pool } from './UniswapV2Pool.ts';
-import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
-import BigNumber from 'bignumber.js';
-import type { SwapFeeParams } from '../types.ts';
-import { fetchContract } from '../../rpc-contract/viem-contract.ts';
-import type { Abi, Address } from 'viem';
 
 export type FactoryDataResponse = BaseFactoryDataResponse & {
   pairRate: string;

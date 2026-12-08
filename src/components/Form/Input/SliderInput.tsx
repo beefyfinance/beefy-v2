@@ -1,5 +1,5 @@
 import { styled } from '@repo/styles/jsx';
-import { memo, useCallback, useMemo, type ChangeEventHandler, type CSSProperties } from 'react';
+import { type ChangeEventHandler, type CSSProperties, memo, useCallback, useMemo } from 'react';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
 
 interface SliderInputProps {

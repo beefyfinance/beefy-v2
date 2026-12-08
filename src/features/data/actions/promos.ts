@@ -3,18 +3,18 @@ import { seededShuffle } from '../../../helpers/random.ts';
 import type { VaultConfig } from '../apis/config-types.ts';
 import { getPromosApi } from '../apis/promos/promos.ts';
 import type { PinnedConfig, PinnedConfigCondition, PromoConfig } from '../apis/promos/types.ts';
+import { BOOST_ZAP_MIN_VERSION } from '../apis/transact/helpers/boost.ts';
 import type { PromoCampaignEntity, PromoEntity, PromoPartnerEntity } from '../entities/promo.ts';
 import { isTokenErc20, type TokenErc20 } from '../entities/token.ts';
-import { BOOST_ZAP_MIN_VERSION } from '../apis/transact/helpers/boost.ts';
-import { selectAllChainIds } from '../selectors/chains.ts';
-import { selectTokenByAddressOrUndefined } from '../selectors/tokens.ts';
 import {
   selectBoostById,
   selectBoostsByChainId,
   selectVaultCurrentBoostId,
 } from '../selectors/boosts.ts';
+import { selectAllChainIds } from '../selectors/chains.ts';
 import { selectVaultIsBoostedForFilter } from '../selectors/filtered-vaults.ts';
 import { selectVaultHasActiveOffchainCampaigns } from '../selectors/rewards.ts';
+import { selectTokenByAddressOrUndefined } from '../selectors/tokens.ts';
 import {
   selectAllVisibleVaultIds,
   selectVaultByIdOrUndefined,

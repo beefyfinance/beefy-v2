@@ -1,9 +1,9 @@
 import { memo, type ReactNode, Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
 import { ErrorBoundary } from '../ErrorBoundary/ErrorBoundary.tsx';
 import { FullscreenTechLoader } from '../TechLoader/TechLoader.tsx';
 import { layoutRecipe } from './styles.ts';
-import { useTranslation } from 'react-i18next';
 
 export type LayoutProps = {
   header: ReactNode;

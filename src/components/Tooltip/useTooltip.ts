@@ -1,4 +1,3 @@
-import { type HTMLProps, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   arrow as arrowMiddleware,
   autoUpdate,
@@ -13,6 +12,7 @@ import {
   useInteractions,
   useRole,
 } from '@floating-ui/react';
+import { type HTMLProps, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TooltipData, TooltipOptions } from './types.ts';
 
 export function useTooltip<TRef extends ReferenceType = Element>({

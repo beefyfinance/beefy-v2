@@ -1,7 +1,7 @@
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
-import { css, type CssStyles } from '@repo/styles/css';
-import { styles } from './styles.ts';
 import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
+import { styles } from './styles.ts';
 
 export type DescriptionLinkProps = {
   href: string;

@@ -1,13 +1,13 @@
-import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
+import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
 import {
   SortColumnHeader,
   type SortColumnHeaderProps,
 } from '../../../../../../components/SortColumnHeader/SortColumnHeader.tsx';
-import { styles } from './styles.ts';
+import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import type { SortedOptions } from '../../hook.ts';
-import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
-import { css } from '@repo/styles/css';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

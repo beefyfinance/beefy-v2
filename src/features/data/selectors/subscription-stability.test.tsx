@@ -2,37 +2,36 @@ import BigNumber from 'bignumber.js';
 import { memo, type ReactNode } from 'react';
 import { useSelector } from 'react-redux';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { RewardsTooltipContent } from '../../../components/RewardsTooltip/RewardsTooltip.tsx';
 import { BoostUnstakeSuccessContent } from '../../../components/Stepper/components/Content/Success/BoostUnstakeSuccessContent.tsx';
 import { ZapSuccessContent } from '../../../components/Stepper/components/Content/Success/ZapSuccessContent.tsx';
-import { VaultStats } from '../../../components/VaultStats/VaultStats.tsx';
-import { VaultDashboardStats } from '../../../components/VaultStats/VaultDashboardStats.tsx';
-import { ApyTooltipContent } from '../../../components/VaultStats/ApyTooltipContent.tsx';
-import { TvlShareTooltip } from '../../../components/VaultStats/VaultTvlStat.tsx';
-import { RewardsTooltipContent } from '../../../components/RewardsTooltip/RewardsTooltip.tsx';
 import { VaultDepositedTooltip } from '../../../components/VaultDepositedTooltip/VaultDepositedTooltip.tsx';
-import { Transaction } from '../../dashboard/components/UserVaults/components/VaultTransactions/components/Transaction/Transaction.tsx';
-import { Vault as DashboardVaultRow } from '../../dashboard/components/UserVaults/components/Vault/Vault.tsx';
-import { Vault as HomeVaultRow } from '../../home/components/Vault/Vault.tsx';
+import { ApyTooltipContent } from '../../../components/VaultStats/ApyTooltipContent.tsx';
+import { VaultDashboardStats } from '../../../components/VaultStats/VaultDashboardStats.tsx';
+import { VaultStats } from '../../../components/VaultStats/VaultStats.tsx';
+import { TvlShareTooltip } from '../../../components/VaultStats/VaultTvlStat.tsx';
+import { formatTotalApy } from '../../../helpers/format.ts';
 import { DesktopCollapseContent } from '../../dashboard/components/UserVaults/components/CollapseContent/DesktopCollapseContent/DesktopCollapseContent.tsx';
 import { MobileCollapseContent } from '../../dashboard/components/UserVaults/components/CollapseContent/MobileCollapseContent/MobileCollapseContent.tsx';
+import { Vault as DashboardVaultRow } from '../../dashboard/components/UserVaults/components/Vault/Vault.tsx';
+import { Transaction } from '../../dashboard/components/UserVaults/components/VaultTransactions/components/Transaction/Transaction.tsx';
+import { Vault as HomeVaultRow } from '../../home/components/Vault/Vault.tsx';
 import { ChainSelectStep } from '../../vault/components/Actions/Transact/ChainSelectStep/ChainSelectStep.tsx';
+import DepositFormLoader from '../../vault/components/Actions/Transact/DepositForm/DepositForm.tsx';
 import { DepositFromVaultSelectList } from '../../vault/components/Actions/Transact/DepositFromVaultSelectList/DepositFromVaultSelectList.tsx';
 import { FormStepFooter } from '../../vault/components/Actions/Transact/FormStepFooter/FormStepFooter.tsx';
 import { DepositTokenSelectList } from '../../vault/components/Actions/Transact/TokenSelectList/DepositTokenSelectList.tsx';
 import { WithdrawTokenSelectList } from '../../vault/components/Actions/Transact/TokenSelectList/WithdrawTokenSelectList.tsx';
 import { MaybeZapFees } from '../../vault/components/Actions/Transact/VaultFees/ZapFees.tsx';
+import WithdrawFormLoader from '../../vault/components/Actions/Transact/WithdrawForm/WithdrawForm.tsx';
 import type { TransactOption } from '../apis/transact/transact-types.ts';
 import type { Step } from '../reducers/wallet/stepper-types.ts';
 import { TransactMode, TransactStatus, TransactStep } from '../reducers/wallet/transact-types.ts';
 import type { BeefyState } from '../store/types.ts';
 import { selectApyVaultUIData } from './apy.ts';
 import { DashboardDataStatus, selectDashboardUserRewardsOrStatusByVaultId } from './dashboard.ts';
-import { selectTvlBreakdownByVaultId } from './tvl.ts';
-import { selectIsWalletConnected, selectWalletAddress } from './wallet.ts';
-import { formatTotalApy } from '../../../helpers/format.ts';
-import DepositFormLoader from '../../vault/components/Actions/Transact/DepositForm/DepositForm.tsx';
-import WithdrawFormLoader from '../../vault/components/Actions/Transact/WithdrawForm/WithdrawForm.tsx';
 import {
+  type BreakpointMatchesValue,
   buildFixture,
   describeUnstable,
   FIXTURE_CHAIN,
@@ -42,8 +41,9 @@ import {
   withBoostUnstakeSuccess,
   withZapRouterSuccess,
   withZapSuccess,
-  type BreakpointMatchesValue,
 } from './subscription-stability.test-helper.tsx';
+import { selectTvlBreakdownByVaultId } from './tvl.ts';
+import { selectIsWalletConnected, selectWalletAddress } from './wallet.ts';
 
 /**
  * react-redux's `stabilityCheck` calls each subscribed selector a second time with the same state

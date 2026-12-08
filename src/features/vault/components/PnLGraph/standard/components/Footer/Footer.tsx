@@ -1,8 +1,8 @@
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo, useCallback, useMemo } from 'react';
+import { ToggleButtons } from '../../../../../../../components/ToggleButtons/ToggleButtons.tsx';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
-import { ToggleButtons } from '../../../../../../../components/ToggleButtons/ToggleButtons.tsx';
 
 interface FooterProps {
   period: number;

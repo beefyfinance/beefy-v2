@@ -1,12 +1,12 @@
 import { createSlice, type PayloadAction, type WritableDraft } from '@reduxjs/toolkit';
 import { migratorLoad, migratorUpdate } from '../../actions/migrator.ts';
+import type { MigratorUpdateParams } from '../../apis/migration/migration-types.ts';
 import type {
   MigrationState,
   UserDataSateFulfilled,
   UserDataSateRejected,
   UserDataStatePending,
 } from './migration-types.ts';
-import type { MigratorUpdateParams } from '../../apis/migration/migration-types.ts';
 
 const migrationInitialState: MigrationState = { byUserAddress: {}, byMigrationId: {} };
 

@@ -1,5 +1,5 @@
-import { addressBookToAppId } from './config.ts';
 import { createHash } from 'node:crypto';
+import { addressBookToAppId } from './config.ts';
 
 export async function getVaultsIntegrity(chainId: string) {
   try {

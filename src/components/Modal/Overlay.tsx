@@ -1,6 +1,6 @@
 import { styled } from '@repo/styles/jsx';
 import type { StyledVariantProps } from '@repo/styles/types';
-import { memo, type MouseEvent, type ReactNode, useCallback, useEffect, useRef } from 'react';
+import { type MouseEvent, memo, type ReactNode, useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 type BackdropProps = StyledVariantProps<typeof Backdrop>;

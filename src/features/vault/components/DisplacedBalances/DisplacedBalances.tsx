@@ -6,7 +6,6 @@ import { Link } from 'react-router';
 import { TokenAmountFromEntity } from '../../../../components/TokenAmount/TokenAmount.tsx';
 import { TokenImage } from '../../../../components/TokenImage/TokenImage.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import type { TokenEntity } from '../../../data/entities/token.ts';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import {
@@ -15,6 +14,7 @@ import {
   type UserVaultBalanceBreakdownEntry,
 } from '../../../data/selectors/balance.ts';
 import { selectChainById } from '../../../data/selectors/chains.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

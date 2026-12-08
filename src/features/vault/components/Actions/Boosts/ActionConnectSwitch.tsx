@@ -2,7 +2,6 @@ import { type CssStyles } from '@repo/styles/css';
 import { memo, type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../../components/Button/Button.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../data/store/hooks.ts';
 import { askForNetworkChange, askForWalletConnection } from '../../../../data/actions/wallet.ts';
 import type { ChainEntity } from '../../../../data/entities/chain.ts';
 import { selectChainById } from '../../../../data/selectors/chains.ts';
@@ -11,6 +10,7 @@ import {
   selectCurrentChainId,
   selectIsWalletConnected,
 } from '../../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../../data/store/hooks.ts';
 
 type ActionButtonProps = {
   css?: CssStyles;

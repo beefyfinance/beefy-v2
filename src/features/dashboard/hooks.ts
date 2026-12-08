@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../data/store/hooks.ts';
 import { initDashboardByAddress } from '../data/actions/analytics.ts';
+import { filteredVaultsActions } from '../data/reducers/filtered-vaults.ts';
 import { selectIsDashboardDataLoadedByAddress } from '../data/selectors/analytics.ts';
 import { selectShouldInitDashboardForUser } from '../data/selectors/dashboard.ts';
-import { filteredVaultsActions } from '../data/reducers/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../data/store/hooks.ts';
 
 export function useInitDashboard(address: string) {
   const dispatch = useAppDispatch();

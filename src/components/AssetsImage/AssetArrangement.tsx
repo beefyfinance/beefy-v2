@@ -1,5 +1,5 @@
-import { memo, type ReactNode, type CSSProperties } from 'react';
-import { css, type CssStyles, cva } from '@repo/styles/css';
+import { type CssStyles, css, cva } from '@repo/styles/css';
+import { type CSSProperties, memo, type ReactNode } from 'react';
 import { defaultSize } from './config.ts';
 
 const calcImgSize = (value: number, baseSize: number) =>

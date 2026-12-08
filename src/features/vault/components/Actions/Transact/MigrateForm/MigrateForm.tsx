@@ -1,10 +1,10 @@
-import { memo } from 'react';
 import { css } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import { memo } from 'react';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { selectTransactVaultId } from '../../../../../data/selectors/transact.ts';
 import { selectVaultReplacementMigration } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { FeaturedVaultCard } from '../../../../../home/components/FeaturedVaultCard/FeaturedVaultCard.tsx';
 import { MigrateActions } from '../MigrateActions/MigrateActions.tsx';
 import { MigrateNotice, MigrateZapNotice } from './MigrateTexts.tsx';

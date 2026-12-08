@@ -1,10 +1,10 @@
-import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
-import type { CalculatedAsset } from '../../types.ts';
 import { AssetsImage } from '../../../../../../components/AssetsImage/AssetsImage.tsx';
 import { formatLargePercent } from '../../../../../../helpers/format.ts';
+import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
+import type { CalculatedAsset } from '../../types.ts';
 import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
 
 const useStyles = legacyMakeStyles(styles);
 

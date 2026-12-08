@@ -2,14 +2,18 @@ import type BigNumber from 'bignumber.js';
 import type { Namespace, TFunction } from 'react-i18next';
 import type { Address } from 'viem';
 import { toWeiBigInt, toWeiString } from '../../../../../../helpers/big-number.ts';
-import type { TokenEntity, TokenErc20 } from '../../../../entities/token.ts';
+import type { CrossChainExecuteMetadata } from '../../../../actions/wallet/cross-chain.ts';
+import {
+  crossChainRecoveryExecuteOrder,
+  crossChainZapExecuteOrder,
+} from '../../../../actions/wallet/cross-chain.ts';
 import type { ChainEntity } from '../../../../entities/chain.ts';
 import type { BoostPromoEntity } from '../../../../entities/promo.ts';
+import type { TokenEntity, TokenErc20 } from '../../../../entities/token.ts';
 import { isVaultWithReceipt, type VaultEntity } from '../../../../entities/vault.ts';
 import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
-import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
 import type { CrossChainRecoveryParams } from '../../../../reducers/wallet/transact-types.ts';
-import type { CrossChainExecuteMetadata } from '../../../../actions/wallet/cross-chain.ts';
+import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
 import {
   selectSharedBalanceWrappedToken,
   selectTokenByAddress,
@@ -18,17 +22,29 @@ import { selectTransactSlippage } from '../../../../selectors/transact.ts';
 import { selectVaultById } from '../../../../selectors/vaults.ts';
 import { selectWalletAddress } from '../../../../selectors/wallet.ts';
 import { selectZapByChainId } from '../../../../selectors/zap.ts';
+import { getTransactApi } from '../../../instances.ts';
 import {
   buildBurnZapStep,
+  buildHookData,
   computeMaxFee,
   fetchBridgeQuote,
   getChainConfig,
   getSupportedChainIds,
   getUSDCForChain,
   isChainSupported,
-  buildHookData,
 } from '../../cctp/CCTPProvider.ts';
-import type { ZapPayload } from '../../cctp/types.ts';
+import type { CCTPBridgeQuote, ZapPayload } from '../../cctp/types.ts';
+import { buildDustOutputs, mergeOutputs } from '../../handlers/dust.ts';
+import type {
+  DestHandlerContext,
+  DestHandlerQuote,
+  IDestHandler,
+  ISourceHandler,
+  SourceHandlerContext,
+  SourceHandlerQuote,
+} from '../../handlers/types.ts';
+import { VaultDestHandler } from '../../handlers/vault/VaultDestHandler.ts';
+import { VaultSourceHandler } from '../../handlers/vault/VaultSourceHandler.ts';
 import { bridgeSlippageReturned, mergeTokenAmounts, slipBy } from '../../helpers/amounts.ts';
 import { boostIdForLeg, unstakesFromBoost, zapTxnNoun } from '../../helpers/boost.ts';
 import { buildFeeZapSteps, optionFeeEndpoints, resolveZapFee } from '../../helpers/fee.ts';
@@ -46,6 +62,7 @@ import {
 } from '../../helpers/quotes.ts';
 import { isSameOrSharedBalance } from '../../helpers/tokens.ts';
 import { NO_RELAY } from '../../helpers/zap.ts';
+import type { SwapOptions } from '../../swap/ISwapProvider.ts';
 import {
   type AllowanceTokenAmount,
   type CrossChainDepositOption,
@@ -62,38 +79,20 @@ import {
   type ZapQuoteStepBridge,
   type ZapQuoteStepUnused,
 } from '../../transact-types.ts';
-import type { CCTPBridgeQuote } from '../../cctp/types.ts';
 import type { UserlessZapRequest, ZapStep } from '../../zap/types.ts';
 import {
   type ChainTransactHelpers,
   type IZapStrategy,
   type IZapStrategyStatic,
-  type ZapTransactHelpers,
   isZapTransactHelpers,
+  type ZapTransactHelpers,
 } from '../IStrategy.ts';
 import type { CrossChainStrategyConfig } from '../strategy-configs.ts';
-import { getTransactApi } from '../../../instances.ts';
-import {
-  crossChainRecoveryExecuteOrder,
-  crossChainZapExecuteOrder,
-} from '../../../../actions/wallet/cross-chain.ts';
 import { enumerateDstVaultCandidates, enumerateSrcVaultCandidates } from './enumeration.ts';
-import { buildDustOutputs, mergeOutputs } from '../../handlers/dust.ts';
-import { buildBalanceCheckZapStep, findBridgeTokenMin } from './handlers/utils.ts';
-import type { SwapOptions } from '../../swap/ISwapProvider.ts';
 import { PassthroughDestHandler } from './handlers/PassthroughDestHandler.ts';
 import { SwapDestHandler } from './handlers/SwapDestHandler.ts';
 import { SwapSourceHandler } from './handlers/SwapSourceHandler.ts';
-import { VaultDestHandler } from '../../handlers/vault/VaultDestHandler.ts';
-import { VaultSourceHandler } from '../../handlers/vault/VaultSourceHandler.ts';
-import type {
-  DestHandlerContext,
-  DestHandlerQuote,
-  IDestHandler,
-  ISourceHandler,
-  SourceHandlerContext,
-  SourceHandlerQuote,
-} from '../../handlers/types.ts';
+import { buildBalanceCheckZapStep, findBridgeTokenMin } from './handlers/utils.ts';
 
 const strategyId = 'cross-chain';
 type StrategyId = typeof strategyId;

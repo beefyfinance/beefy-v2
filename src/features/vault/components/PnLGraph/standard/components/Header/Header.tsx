@@ -1,4 +1,4 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
@@ -15,11 +15,11 @@ import {
   formatTokenDisplayCondensed,
 } from '../../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { selectStandardGovPnl } from '../../../../../../data/selectors/analytics.ts';
-import { styles } from './styles.ts';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { PendingIndexNotice } from '../../../common/PendingIndexNotice.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

@@ -1,11 +1,11 @@
-import type { VaultFee } from '../../../../../data/reducers/fees-types.ts';
+import BigNumber from 'bignumber.js';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatPercent } from '../../../../../../helpers/format.ts';
 import { InterestTooltipContent } from '../../../../../../components/InterestTooltipContent/InterestTooltipContent.tsx';
-import BigNumber from 'bignumber.js';
+import { formatPercent } from '../../../../../../helpers/format.ts';
 import { isFiniteNumber } from '../../../../../../helpers/number.ts';
 import { entries } from '../../../../../../helpers/object.ts';
+import type { VaultFee } from '../../../../../data/reducers/fees-types.ts';
 
 export type PerformanceFeesProps = {
   fees: VaultFee;

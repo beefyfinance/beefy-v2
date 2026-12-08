@@ -1,23 +1,25 @@
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import type { ComponentType, ReactNode } from 'react';
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import { useCollapse } from '../../../../../../components/Collapsable/hooks.ts';
 import { Trans, useTranslation } from 'react-i18next';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
-import { SpinLoader } from '../../../../../../components/SpinLoader/SpinLoader.tsx';
+import { useCollapse } from '../../../../../../components/Collapsable/hooks.ts';
 import { ListJoin } from '../../../../../../components/ListJoin.tsx';
+import type { ReloadSpinnerState } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
+import { SpinLoader } from '../../../../../../components/SpinLoader/SpinLoader.tsx';
+import { ExplorerAddressLink } from '../../../../../../components/Tenderly/Links/ExplorerAddressLink.tsx';
 import {
   TokenAmount as TokenAmountDisplay,
   TokenAmountFromEntity,
 } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
-import { ExplorerAddressLink } from '../../../../../../components/Tenderly/Links/ExplorerAddressLink.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatPercent } from '../../../../../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import CheckmarkIcon from '../../../../../../images/icons/checkmark.svg?react';
+import ExpandMore from '../../../../../../images/icons/mui/ExpandMore.svg?react';
+import PlayIcon from '../../../../../../images/icons/play.svg?react';
 import { transactSwitchStep } from '../../../../../data/actions/transact.ts';
 import { selectZapClaimRewards } from '../../../../../data/actions/wallet/transact.ts';
-import type { ContractRewardToken } from '../../../../../data/entities/token.ts';
 import {
   type AllowanceTokenAmount,
   isCowcentratedDepositQuote,
@@ -26,6 +28,7 @@ import {
   type TokenAmount,
   type ZapQuote,
   type ZapQuoteStep,
+  type ZapQuoteStepBridge,
   type ZapQuoteStepBuild,
   type ZapQuoteStepDeposit,
   type ZapQuoteStepFee,
@@ -35,22 +38,22 @@ import {
   type ZapQuoteStepUnstake,
   type ZapQuoteStepUnused,
   type ZapQuoteStepWithdraw,
-  type ZapQuoteStepBridge,
 } from '../../../../../data/apis/transact/transact-types.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
+import type { ContractRewardToken } from '../../../../../data/entities/token.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import { TransactStep } from '../../../../../data/reducers/wallet/transact-types.ts';
+import { selectPendingAllowances } from '../../../../../data/selectors/allowances.ts';
+import {
+  selectChainById,
+  selectChainIdsNativeSharedWithWrapped,
+} from '../../../../../data/selectors/chains.ts';
 import {
   selectIsStepperRecoveryExecution,
   selectIsStepperStepping,
   selectStepperCurrentStep,
   selectStepperStepContent,
 } from '../../../../../data/selectors/stepper.ts';
-import { selectPendingAllowances } from '../../../../../data/selectors/allowances.ts';
-import {
-  selectChainById,
-  selectChainIdsNativeSharedWithWrapped,
-} from '../../../../../data/selectors/chains.ts';
 import {
   selectCrossChainRecoveryQuote,
   selectCrossChainRecoveryQuoteOpId,
@@ -59,14 +62,11 @@ import {
   selectTransactSuccessClosed,
 } from '../../../../../data/selectors/transact.ts';
 import { selectZapSwapProviderName } from '../../../../../data/selectors/zap.ts';
-import { QuoteTitle } from '../QuoteTitle/QuoteTitle.tsx';
-import type { ReloadSpinnerState } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
-import { QuoteTitleRefresh } from '../QuoteTitleRefresh/QuoteTitleRefresh.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { ProviderIcon } from '../ProviderIcon/ProviderIcon.tsx';
-import ExpandMore from '../../../../../../images/icons/mui/ExpandMore.svg?react';
+import { QuoteTitle } from '../QuoteTitle/QuoteTitle.tsx';
+import { QuoteTitleRefresh } from '../QuoteTitleRefresh/QuoteTitleRefresh.tsx';
 import { styles } from './styles.ts';
-import CheckmarkIcon from '../../../../../../images/icons/checkmark.svg?react';
-import PlayIcon from '../../../../../../images/icons/play.svg?react';
 
 export type StepStatusState = 'list' | 'finished' | 'inProgress' | 'notStarted' | 'failed';
 

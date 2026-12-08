@@ -1,8 +1,8 @@
-import { memo } from 'react';
-import { NotificationDot } from './NotificationDot.tsx';
-import { useHaveUnreadArticle, useHaveUnreadProposal } from './hooks.ts';
 import { styled } from '@repo/styles/jsx';
+import { memo } from 'react';
 import { Count } from '../../../Count/Count.tsx';
+import { useHaveUnreadArticle, useHaveUnreadProposal } from './hooks.ts';
+import { NotificationDot } from './NotificationDot.tsx';
 
 export const UnreadDots = memo(function UnreadDots({ mobileMenu }: { mobileMenu?: boolean }) {
   const haveUnreadArticle = useHaveUnreadArticle();

@@ -1,16 +1,18 @@
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router';
 import { AeroUpgradeBannerDashboard } from '../../components/Banners/AeroUpgradeBanner/AeroUpgradeBanner.tsx';
 import { UnstakedClmBannerDashboard } from '../../components/Banners/UnstakedClmBanner/UnstakedClmBannerDashboard.tsx';
 import { DashboardMeta } from '../../components/Meta/DashboardMeta.tsx';
+import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 import { FullscreenTechLoader, TechLoader } from '../../components/TechLoader/TechLoader.tsx';
 import { isMaybeDomain, isValidAddress } from '../../helpers/addresses.ts';
-import { useAppSelector } from '../data/store/hooks.ts';
 import { useResolveDomain } from '../data/hooks/resolver.ts';
 import { isFulfilledStatus, isRejectedStatus } from '../data/reducers/wallet/resolver-types.ts';
 import { selectUserDepositedVaultIds } from '../data/selectors/balance.ts';
 import { selectWalletAddressIfKnown } from '../data/selectors/wallet.ts';
+import { useAppSelector } from '../data/store/hooks.ts';
 import { DepositSummary, DepositSummaryPlaceholder } from './components/DepositSummary.tsx';
 import { Header } from './components/Header.tsx';
 import {
@@ -22,8 +24,6 @@ import {
 import { UserExposure } from './components/UserExposure/UserExposure.tsx';
 import { UserVaults } from './components/UserVaults/UserVaults.tsx';
 import { useInitDashboard } from './hooks.ts';
-import { styled } from '@repo/styles/jsx';
-import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 
 export type DashboardProps = {
   mode: 'url' | 'wallet';

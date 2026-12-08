@@ -1,38 +1,7 @@
 import { addressBook } from '@beefyfinance/blockchain-addressbook';
 import BigNumber from 'bignumber.js';
 import chalk from 'chalk';
-import { isValidChecksumAddress, maybeChecksumAddress } from './common/utils.ts';
-import { getVaultsIntegrity } from './common/exclude.ts';
-import {
-  type AddressBookChainId,
-  addressBookToAppId,
-  chainIds,
-  type ChainMap,
-  excludeChains,
-  excludedChainIds,
-  getChain,
-  getPromosForChain,
-  getVaultsForChain,
-} from './common/config.ts';
-import { getStrategyIds } from './common/strategies.ts';
-import { StratAbi } from '../src/config/abi/StrategyAbi.ts';
-import { StandardVaultAbi } from '../src/config/abi/StandardVaultAbi.ts';
-import platforms from '../src/config/platforms.json';
-import curators from '../src/config/curators.json';
-import partners from '../src/config/promos/partners.json';
-import campaigns from '../src/config/promos/campaigns.json';
-import pointProviders from '../src/config/points.json';
-import type { PlatformType, VaultConfig } from '../src/features/data/apis/config-types.ts';
 import { groupBy, partition } from 'lodash-es';
-import i18keys from '../src/locales/en/main.json';
-import { fileExists } from './common/files.ts';
-import { isEmpty } from '../src/helpers/utils.ts';
-import { isNativeAlternativeAddress } from '../src/helpers/addresses.ts';
-import { isChainNativeSharedWithWrapped } from '../src/features/data/entities/chain.ts';
-import { keys } from '../src/helpers/object.ts';
-import { sleep } from '../src/features/data/utils/async-utils.ts';
-import { getViemClient } from './common/viem.ts';
-import { ACTIONABLE_AT_FROM } from '../src/features/data/apis/beefy/beefy-clm-pool.ts';
 import {
   type Abi,
   type Address,
@@ -41,7 +10,38 @@ import {
   getContract,
   type PublicClient,
 } from 'viem';
+import { StandardVaultAbi } from '../src/config/abi/StandardVaultAbi.ts';
+import { StratAbi } from '../src/config/abi/StrategyAbi.ts';
+import { ACTIONABLE_AT_FROM } from '../src/features/data/apis/beefy/beefy-clm-pool.ts';
+import type { PlatformType, VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { isChainNativeSharedWithWrapped } from '../src/features/data/entities/chain.ts';
+import { sleep } from '../src/features/data/utils/async-utils.ts';
+import { isNativeAlternativeAddress } from '../src/helpers/addresses.ts';
+import { keys } from '../src/helpers/object.ts';
+import { isEmpty } from '../src/helpers/utils.ts';
+import {
+  type AddressBookChainId,
+  addressBookToAppId,
+  type ChainMap,
+  chainIds,
+  excludeChains,
+  excludedChainIds,
+  getChain,
+  getPromosForChain,
+  getVaultsForChain,
+} from './common/config.ts';
+import { getVaultsIntegrity } from './common/exclude.ts';
+import { fileExists } from './common/files.ts';
 import { getRisksConfigErrors, isValidRisksConfig } from './common/risks.ts';
+import { getStrategyIds } from './common/strategies.ts';
+import { isValidChecksumAddress, maybeChecksumAddress } from './common/utils.ts';
+import { getViemClient } from './common/viem.ts';
+import curators from '../src/config/curators.json';
+import platforms from '../src/config/platforms.json';
+import pointProviders from '../src/config/points.json';
+import campaigns from '../src/config/promos/campaigns.json';
+import partners from '../src/config/promos/partners.json';
+import i18keys from '../src/locales/en/main.json';
 
 const overrides: Record<
   string,

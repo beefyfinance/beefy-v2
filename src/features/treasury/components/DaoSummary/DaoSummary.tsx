@@ -1,12 +1,12 @@
-import { deepEqualBigNumberAware } from '../../../data/utils/selector-equality.ts';
+import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Container } from '../../../../components/Container/Container.tsx';
 import { SummaryStats } from '../../../../components/SummaryStats/SummaryStats.tsx';
 import { formatLargeUsd } from '../../../../helpers/format.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import { selectTreasuryStats } from '../../../data/selectors/treasury.ts';
-import { styled } from '@repo/styles/jsx';
+import { useAppSelector } from '../../../data/store/hooks.ts';
+import { deepEqualBigNumberAware } from '../../../data/utils/selector-equality.ts';
 
 export const DaoSummary = memo(function DaoSummary() {
   const { t } = useTranslation();

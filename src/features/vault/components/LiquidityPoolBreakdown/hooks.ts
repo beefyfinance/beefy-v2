@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { deepEqualBigNumberAware } from '../../../data/utils/selector-equality.ts';
 import { BIG_ONE, BIG_ZERO } from '../../../../helpers/big-number.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import type { TokenLpBreakdown } from '../../../data/entities/token.ts';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { selectUserLpBreakdownBalance } from '../../../data/selectors/balance.ts';
 import { selectTokenByAddress } from '../../../data/selectors/tokens.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
+import { deepEqualBigNumberAware } from '../../../data/utils/selector-equality.ts';
 import type { CalculatedBreakdownData } from './types.ts';
 
 export const chartColors = [

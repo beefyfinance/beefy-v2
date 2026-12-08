@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { cva, type RecipeVariantProps } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 
 export type DialogVariantProps = NonNullable<RecipeVariantProps<typeof dialogRecipe>>;
 

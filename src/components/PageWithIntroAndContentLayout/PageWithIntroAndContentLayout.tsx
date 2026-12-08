@@ -1,8 +1,8 @@
+import { css } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { Container } from '../Container/Container.tsx';
 import { PageLayout } from '../PageLayout/PageLayout.tsx';
-import { styled } from '@repo/styles/jsx';
-import { css } from '@repo/styles/css';
 
 interface PageWithIntroAndContentLayoutProps {
   introduction: React.ReactNode;

@@ -1,11 +1,11 @@
 import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMediaQuery } from '../../../../hooks/useMediaQuery.ts';
 import { seededShuffle } from '../../../../helpers/random.ts';
-import { FeaturedVaultCard } from '../FeaturedVaultCard/FeaturedVaultCard.tsx';
+import { useMediaQuery } from '../../../../hooks/useMediaQuery.ts';
 import { selectFeaturedVaultIds } from '../../../data/selectors/featured-vaults.ts';
 import { useAppSelector } from '../../../data/store/hooks.ts';
+import { FeaturedVaultCard } from '../FeaturedVaultCard/FeaturedVaultCard.tsx';
 
 // Reshuffle the featured order on a time cadence so revisits lead with a different set,
 // spreading prime visibility across all featured vaults. Deterministic within a window

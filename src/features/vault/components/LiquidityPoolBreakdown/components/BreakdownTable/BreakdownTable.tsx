@@ -1,12 +1,12 @@
-import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { styles } from './styles.ts';
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
-import { AssetsImage } from '../../../../../../components/AssetsImage/AssetsImage.tsx';
-import { formatLargeUsd } from '../../../../../../helpers/format.ts';
-import type { BreakdownMode, CalculatedBreakdownData } from '../../types.ts';
-import { css, type CssStyles } from '@repo/styles/css';
 import { useTranslation } from 'react-i18next';
+import { AssetsImage } from '../../../../../../components/AssetsImage/AssetsImage.tsx';
 import { TokenAmount } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
+import { formatLargeUsd } from '../../../../../../helpers/format.ts';
+import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
+import type { BreakdownMode, CalculatedBreakdownData } from '../../types.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

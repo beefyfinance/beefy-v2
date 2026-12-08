@@ -1,5 +1,5 @@
-import BigNumber from 'bignumber.js';
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import BigNumber from 'bignumber.js';
 import type { Namespace, TFunction } from 'react-i18next';
 import type { Hash } from 'viem';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,7 +8,7 @@ import { contractCall } from '../apis/rpc-contract/viem-contract.ts';
 import type { RecoveryQuote } from '../apis/transact/transact-types.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import type { TokenEntity } from '../entities/token.ts';
-import { StepContent, type Step } from '../reducers/wallet/stepper-types.ts';
+import { type Step, StepContent } from '../reducers/wallet/stepper-types.ts';
 import type { PendingCrossChainOp } from '../reducers/wallet/transact-types.ts';
 import type { BeefyDispatchFn } from '../store/types.ts';
 
@@ -54,7 +54,7 @@ import {
   crossChainOpInitiated,
   crossChainRecoverySteps,
 } from './wallet/cross-chain.ts';
-import { stepperStartWithSteps, stepperReset, stepperUpdateCurrentStep } from './wallet/stepper.ts';
+import { stepperReset, stepperStartWithSteps, stepperUpdateCurrentStep } from './wallet/stepper.ts';
 import { createWalletActionResetAction } from './wallet/wallet-action.ts';
 
 const SRC_A: Hash = `0x${'a'.repeat(64)}`;

@@ -1,25 +1,25 @@
+import { styled } from '@repo/styles/jsx';
+import { memo, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
+import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
+import ArrowBackIcon from '../../../../../../images/icons/chevron-right.svg?react';
+import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
+import { selectFilterPlatformIds } from '../../../../../data/selectors/filtered-vaults.ts';
+import { selectFilterPlatforms } from '../../../../../data/selectors/platforms.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { PlatformChecklist } from '../PlatformFilters/PlatformCheckList.tsx';
-import { type FilterContentProps } from './FilterContent.tsx';
 import {
+  ArrowBack,
   ButtonFilter,
-  Label,
   ButtonLabelContainer,
   ContentHeader,
   IconContainer,
-  Title,
-  ArrowBack,
+  Label,
   MobileContentContainer,
+  Title,
 } from './FilterContainers.tsx';
-import { memo, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
-import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
-import { selectFilterPlatforms } from '../../../../../data/selectors/platforms.ts';
-import { selectFilterPlatformIds } from '../../../../../data/selectors/filtered-vaults.ts';
-import ArrowBackIcon from '../../../../../../images/icons/chevron-right.svg?react';
-import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
-import { styled } from '@repo/styles/jsx';
+import { type FilterContentProps } from './FilterContent.tsx';
 
 export const PlatformsButton = memo<FilterContentProps>(function PlatformsButton({
   handleContent,

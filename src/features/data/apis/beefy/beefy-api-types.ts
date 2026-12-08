@@ -1,6 +1,6 @@
-import type { VaultEntity } from '../../entities/vault.ts';
 import type { ChainEntity, ChainId } from '../../entities/chain.ts';
 import type { TokenEntity } from '../../entities/token.ts';
+import type { VaultEntity } from '../../entities/vault.ts';
 import type { KeysOfUnion, MergeObjectUnion } from '../../utils/types-utils.ts';
 
 export type AllCowcentratedVaultRangesResponse = {

@@ -4,17 +4,17 @@ import { createCachedSelector } from 're-reselect';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
 import type { BoostRewardContractData } from '../apis/contract-data/contract-data-types.ts';
 import { BOOST_ZAP_MIN_VERSION } from '../apis/transact/helpers/boost.ts';
-import { selectBoostUserBalanceInToken } from './balance.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import type { BoostPromoEntity, PromoEntity } from '../entities/promo.ts';
 import type { VaultEntity } from '../entities/vault.ts';
 import type { BeefyState } from '../store/types.ts';
 import {
   arrayOrStaticEmpty,
+  createBoundedSelector,
   EMPTY_ARRAY,
   valueOrThrow,
-  createBoundedSelector,
 } from '../utils/selector-utils.ts';
+import { selectBoostUserBalanceInToken } from './balance.ts';
 
 function requireBoost(
   promosById: { [id: string]: PromoEntity | undefined },

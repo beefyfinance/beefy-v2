@@ -2,8 +2,8 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { Draft } from 'immer';
 import { BIG_ZERO } from '../../../../helpers/big-number.ts';
 import {
-  fetchAllBalanceAction,
   type FetchAllBalanceFulfilledPayload,
+  fetchAllBalanceAction,
   fetchBalanceAction,
   recalculateDepositedVaultsAction,
 } from '../../actions/balance.ts';

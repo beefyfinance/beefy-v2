@@ -1,6 +1,6 @@
+import { css } from '@repo/styles/css';
 import type { FC } from 'react';
 import { memo, useCallback } from 'react';
-import { css } from '@repo/styles/css';
 import ChevronRight from '../../images/icons/mui/ChevronRight.svg?react';
 
 export type ItemInnerProps<V extends string = string> = {

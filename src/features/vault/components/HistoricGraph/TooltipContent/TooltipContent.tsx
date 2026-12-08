@@ -1,11 +1,11 @@
-import { memo, useMemo } from 'react';
-import type { LineTogglesState } from '../LineToggles/LineToggles.tsx';
+import { styled } from '@repo/styles/jsx';
 import { fromUnixTime } from 'date-fns';
+import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDateTime } from '../../../../../helpers/date.ts';
-import { styled } from '@repo/styles/jsx';
-import type { ChartDataPoint, ChartStat } from '../types.ts';
 import type { RechartsTooltipProps } from '../../../../../helpers/graph/types.ts';
+import type { LineTogglesState } from '../LineToggles/LineToggles.tsx';
+import type { ChartDataPoint, ChartStat } from '../types.ts';
 
 export type BaseTooltipProps<TStat extends ChartStat> = RechartsTooltipProps<
   'v',

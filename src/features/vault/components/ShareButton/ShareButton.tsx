@@ -7,7 +7,6 @@ import { DropdownProvider } from '../../../../components/Dropdown/DropdownProvid
 import { DropdownButtonTrigger } from '../../../../components/Dropdown/DropdownTrigger.tsx';
 import { formatLargePercent } from '../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import ShareIcon from '../../../../images/icons/mui/Share.svg?react';
 import lensterIcon from '../../../../images/icons/share/lenster.svg';
 import linkIcon from '../../../../images/icons/share/link.svg';
@@ -27,6 +26,7 @@ import {
 import { selectChainById } from '../../../data/selectors/chains.ts';
 import { selectTokenByAddress } from '../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import type { BeefyState } from '../../../data/store/types.ts';
 import { styles } from './styles.ts';
 import type {

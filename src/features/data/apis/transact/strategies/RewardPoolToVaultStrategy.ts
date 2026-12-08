@@ -8,7 +8,6 @@ import {
   toWei,
   toWeiString,
 } from '../../../../../helpers/big-number.ts';
-
 import { zapExecuteOrder } from '../../../actions/wallet/zap.ts';
 import type { ChainEntity } from '../../../entities/chain.ts';
 import { isTokenEqual, type TokenErc20 } from '../../../entities/token.ts';
@@ -60,9 +59,9 @@ import {
 } from '../transact-types.ts';
 import {
   type IGovVaultType,
+  type IStandardVaultType,
   isGovVaultType,
   isStandardVaultType,
-  type IStandardVaultType,
 } from '../vaults/IVaultType.ts';
 import { getVaultTypeBuilder } from '../vaults/vaults.ts';
 import type {

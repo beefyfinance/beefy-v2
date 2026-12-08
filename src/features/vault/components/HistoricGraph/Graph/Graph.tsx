@@ -14,7 +14,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
 import { XAxisTick } from '../../../../../components/XAxisTick/XAxisTick.tsx';
 import { formatChartDate, formatTime } from '../../../../../helpers/date.ts';
 import {
@@ -23,12 +22,13 @@ import {
   formatUsd,
 } from '../../../../../helpers/format.ts';
 import { domainOffSet, getXInterval, mapRangeToTicks } from '../../../../../helpers/graph/graph.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
-import type { ApiTimeBucket } from '../../../../data/apis/beefy/beefy-data-api-types.ts';
+import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
 import { getBucketParams } from '../../../../data/apis/beefy/beefy-data-api-helpers.ts';
+import type { ApiTimeBucket } from '../../../../data/apis/beefy/beefy-data-api-types.ts';
 import type { TokenEntity } from '../../../../data/entities/token.ts';
 import type { VaultEntity } from '../../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import type { LineTogglesState } from '../LineToggles/LineToggles.tsx';
 import type { BaseTooltipProps } from '../TooltipContent/TooltipContent.tsx';
 import { TooltipContent } from '../TooltipContent/TooltipContent.tsx';

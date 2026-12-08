@@ -1,7 +1,6 @@
 import type { AsyncThunk } from '@reduxjs/toolkit';
 import { useEffect } from 'react';
 import type { GraphBucket } from '../../../helpers/graph/types.ts';
-import { useAppDispatch, useAppSelector } from '../store/hooks.ts';
 import {
   fetchCowcentratedPriceHistoryClassic,
   fetchCowcentratedPriceHistoryClm,
@@ -19,6 +18,7 @@ import {
   selectClmPriceHistoryByVaultIdByInterval,
   selectShareToUnderlyingByVaultIdByInterval,
 } from '../selectors/analytics.ts';
+import { useAppDispatch, useAppSelector } from '../store/hooks.ts';
 import type { BeefyMetaThunkConfig, BeefyState } from '../store/types.ts';
 
 type IntervalDataSelector<T> = (

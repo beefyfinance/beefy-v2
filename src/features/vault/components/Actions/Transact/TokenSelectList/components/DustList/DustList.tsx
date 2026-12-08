@@ -1,9 +1,9 @@
 import { styled } from '@repo/styles/jsx';
-import { memo, useCallback, useState, type ReactNode } from 'react';
-import { formatLargeUsd } from '../../../../../../../../helpers/format.ts';
-import { useCollapse } from '../../../../../../../../components/Collapsable/hooks.ts';
+import { memo, type ReactNode, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useCollapse } from '../../../../../../../../components/Collapsable/hooks.ts';
 import { BIG_ZERO } from '../../../../../../../../helpers/big-number.ts';
+import { formatLargeUsd } from '../../../../../../../../helpers/format.ts';
 
 export type DustListProps = {
   children: ReactNode;

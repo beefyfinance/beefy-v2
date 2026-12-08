@@ -1,16 +1,16 @@
+import { css } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDateTime } from '../../../../../../../helpers/date.ts';
 import { formatTokenDisplayCondensed, formatUsd } from '../../../../../../../helpers/format.ts';
-import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { featureFlag_detailedTooltips } from '../../../../../../data/utils/feature-flags.ts';
 import type {
   ClmInvestorFeesTimeSeriesPoint,
   ClmInvestorOverviewTimeSeriesPoint,
 } from '../../../../../../../helpers/graph/timeseries.ts';
-import type { TokenEntity } from '../../../../../../data/entities/token.ts';
 import type { RechartsTooltipProps } from '../../../../../../../helpers/graph/types.ts';
-import { css } from '@repo/styles/css';
+import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
+import type { TokenEntity } from '../../../../../../data/entities/token.ts';
+import { featureFlag_detailedTooltips } from '../../../../../../data/utils/feature-flags.ts';
 
 const useStyles = legacyMakeStyles({
   content: css.raw({

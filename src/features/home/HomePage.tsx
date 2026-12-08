@@ -2,16 +2,16 @@ import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { Container } from '../../components/Container/Container.tsx';
 import { HomeMeta } from '../../components/Meta/HomeMeta.tsx';
-import { useAppSelector } from '../data/store/hooks.ts';
+import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 import { useFilterUrlSync } from '../data/hooks/filter-url-sync.ts';
 import { selectIsVaultListAvailable } from '../data/selectors/vaults-list.ts';
+import { useAppSelector } from '../data/store/hooks.ts';
 import { Banners } from './components/Banners/Banners.tsx';
 import { FeaturedVaults } from './components/FeaturedVaults/FeaturedVaults.tsx';
 import { Filters } from './components/Filters/Filters.tsx';
-import { Loading } from './components/Loading/Loading.tsx';
 import { HomeHeader } from './components/HomeHeader/HomeHeader.tsx';
+import { Loading } from './components/Loading/Loading.tsx';
 import { Vaults } from './components/Vaults/Vaults.tsx';
-import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 
 const HomePage = memo(function HomePage() {
   const isVaultListAvailable = useAppSelector(selectIsVaultListAvailable);

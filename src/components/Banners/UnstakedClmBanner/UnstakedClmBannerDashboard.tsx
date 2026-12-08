@@ -1,11 +1,11 @@
-import { memo } from 'react';
 import { styled } from '@repo/styles/jsx';
+import { memo } from 'react';
 import { selectUserUnstakedClms } from '../../../features/data/selectors/balance.ts';
+import { selectWalletAddressIfKnown } from '../../../features/data/selectors/wallet.ts';
 import { useAppSelector } from '../../../features/data/store/hooks.ts';
 import { Container } from '../../Container/Container.tsx';
 import type { UnstakedClmBannerDashboardProps } from './types.ts';
 import { UnstakedClmBanner } from './UnstakedClmBanner.tsx';
-import { selectWalletAddressIfKnown } from '../../../features/data/selectors/wallet.ts';
 
 export const UnstakedClmBannerDashboard = memo<UnstakedClmBannerDashboardProps>(
   function UnstakedClmBannerDashboard({ address }) {

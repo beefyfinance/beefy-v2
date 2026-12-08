@@ -1,8 +1,8 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { formatLargeUsdAtPrice, formatTokenDisplayCondensed } from '../../../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { migratorExecute, migratorLoad, migratorUpdate } from '../../../data/actions/migrator.ts';
 import { isVaultActive, type VaultEntity } from '../../../data/entities/vault.ts';
 import {
@@ -10,23 +10,23 @@ import {
   selectMigrationVaultUserState,
   selectMigratorById,
 } from '../../../data/selectors/migration.ts';
+import {
+  selectIsMigrationStepping,
+  selectIsStepperStepping,
+} from '../../../data/selectors/stepper.ts';
 import { selectTokenPriceByAddress } from '../../../data/selectors/tokens.ts';
+import { selectTransactExecuting } from '../../../data/selectors/transact.ts';
+import {
+  selectVaultById,
+  selectVaultStrategyAddressOrUndefined,
+} from '../../../data/selectors/vaults.ts';
 import { selectWalletAddressIfKnown } from '../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { ActionConnectSwitch } from '../Actions/Transact/CommonActions/CommonActions.tsx';
 import { Card } from '../Card/Card.tsx';
 import { CardContent } from '../Card/CardContent.tsx';
 import { CardHeader } from '../Card/CardHeader.tsx';
 import { CardTitle } from '../Card/CardTitle.tsx';
-import { selectTransactExecuting } from '../../../data/selectors/transact.ts';
-import {
-  selectIsMigrationStepping,
-  selectIsStepperStepping,
-} from '../../../data/selectors/stepper.ts';
-import { styled } from '@repo/styles/jsx';
-import {
-  selectVaultById,
-  selectVaultStrategyAddressOrUndefined,
-} from '../../../data/selectors/vaults.ts';
 
 interface MigrationProps {
   vaultId: VaultEntity['id'];

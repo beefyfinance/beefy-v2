@@ -1,4 +1,4 @@
-import { css, type CssStyles, cx } from '@repo/styles/css';
+import { type CssStyles, css, cx } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo, useState } from 'react';
@@ -8,9 +8,9 @@ import { SearchInput } from '../../../../../../components/Form/Input/SearchInput
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
 import { VaultIcon } from '../../../../../../components/VaultIdentity/components/VaultIcon/VaultIcon.tsx';
 import { VaultPlatformTag } from '../../../../../../components/VaultIdentity/components/VaultTags/VaultTags.tsx';
-import ChevronRight from '../../../../../../images/icons/chevron-right.svg?react';
 import { formatLargeUsd, formatTokenDisplayCondensed } from '../../../../../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { simplifySearchText } from '../../../../../../helpers/string.ts';
+import ChevronRight from '../../../../../../images/icons/chevron-right.svg?react';
 import { transactSelectSelection } from '../../../../../data/actions/transact.ts';
 import {
   isCowcentratedGovVault,
@@ -25,8 +25,8 @@ import {
   selectTransactDepositFromVaultEntries,
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { BeefyState } from '../../../../../data/store/types.ts';
-import { simplifySearchText } from '../../../../../../helpers/string.ts';
 import {
   ListItemBalanceAmount,
   ListItemBalanceUsd,

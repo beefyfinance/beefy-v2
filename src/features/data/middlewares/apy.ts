@@ -10,17 +10,17 @@ import { fetchAllContractDataByChainAction } from '../actions/contract-data.ts';
 import { fetchOffChainCampaignsAction } from '../actions/rewards.ts';
 import { reloadBalanceAndAllowanceAndGovRewardsAndBoostData } from '../actions/tokens.ts';
 import type { FetchAllContractDataResult } from '../apis/contract-data/contract-data-types.ts';
-import type { BoostAprData, RawAprByBoostId } from '../reducers/apy-types.ts';
 import { setApyContractState } from '../reducers/apy.ts';
+import type { BoostAprData, RawAprByBoostId } from '../reducers/apy-types.ts';
 import { getBoostStatusFromContractState } from '../reducers/promos.ts';
 import { selectBoostById } from '../selectors/boosts.ts';
+import { selectIsApyAvailable, selectIsAvgApyAvailable } from '../selectors/data-loader/apy.ts';
 import { selectIsVaultsAvailable } from '../selectors/data-loader/config.ts';
 import { selectTokenPriceByAddress, selectVaultReceiptTokenPrice } from '../selectors/tokens.ts';
 import { selectVaultWithReceiptByAddressOrUndefined } from '../selectors/vaults.ts';
 import type { BeefyState } from '../store/types.ts';
 import { createIdMap } from '../utils/array-utils.ts';
 import { startAppListening } from './listener-middleware.ts';
-import { selectIsApyAvailable, selectIsAvgApyAvailable } from '../selectors/data-loader/apy.ts';
 
 const contractDataChanged = isAnyOf(
   fetchAllContractDataByChainAction.fulfilled.match,

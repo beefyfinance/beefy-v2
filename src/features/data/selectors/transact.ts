@@ -6,6 +6,12 @@ import { extractTagFromLpSymbol } from '../../../helpers/tokens.ts';
 import type { PulseHighlightProps } from '../../vault/components/PulseHighlight/PulseHighlight.tsx';
 import type { BoostReward } from '../apis/balance/balance-types.ts';
 import {
+  getBridgeFeeForUsdcAmount,
+  getSupportedChainIds,
+} from '../apis/transact/cctp/CCTPProvider.ts';
+import { computeOptionZapFee } from '../apis/transact/helpers/fee.ts';
+import { convertVaultShareToDepositTokenAmount } from '../apis/transact/helpers/quotes.ts';
+import {
   type CrossChainChainOption,
   type CrossChainTokenOption,
   isCrossChainOption,
@@ -19,24 +25,26 @@ import {
   type TransactQuote,
   type ZapFee,
 } from '../apis/transact/transact-types.ts';
-import { computeOptionZapFee } from '../apis/transact/helpers/fee.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import type { TokenEntity } from '../entities/token.ts';
 import { isSingleGovVault, type VaultEntity } from '../entities/vault.ts';
+import { StepContent } from '../reducers/wallet/stepper-types.ts';
 import {
   DepositSource,
-  TransactMode,
-  TransactStatus,
   type PendingCrossChainOp,
+  TransactMode,
   type TransactSelection,
+  TransactStatus,
 } from '../reducers/wallet/transact-types.ts';
 import type { BeefyState } from '../store/types.ts';
-import { EMPTY_ARRAY, valueOrThrow } from '../utils/selector-utils.ts';
+import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
 import { bigNumberEqual } from '../utils/selector-equality.ts';
+import { EMPTY_ARRAY, valueOrThrow } from '../utils/selector-utils.ts';
 import {
   selectAddressHasVaultPendingWithdrawal,
-  selectBoostUserRewardsInToken,
   selectBalanceKeyForToken,
+  selectBoostUserBalanceInToken,
+  selectBoostUserRewardsInToken,
   selectPastBoostIdsWithUserBalance,
   selectUserBalanceOfToken,
   selectUserVaultBalanceInDepositToken,
@@ -45,7 +53,6 @@ import {
   selectUserVaultBalanceInShareTokenIncludingDisplaced,
   selectUserVaultBalanceInUsdIncludingDisplaced,
   selectUserVaultBalanceNotInActiveBoostInShareToken,
-  selectBoostUserBalanceInToken,
   selectVaultSharesToDepositTokenData,
 } from './balance.ts';
 import {
@@ -54,23 +61,16 @@ import {
   selectZapStakeableBoostOrUndefined,
   selectZapUnstakeableBoostOrUndefined,
 } from './boosts.ts';
+import { selectChainById } from './chains.ts';
 import { selectVaultHasActiveGovRewards, selectVaultHasActiveMerklCampaigns } from './rewards.ts';
-import { selectTokenPriceByAddress } from './tokens.ts';
 import { selectIsStepperStepping, selectStepperStepContent } from './stepper.ts';
-import { StepContent } from '../reducers/wallet/stepper-types.ts';
-import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
+import { selectTokenPriceByAddress } from './tokens.ts';
 import {
   selectConnectedUserHasGovRewardsForVault,
   selectConnectedUserHasMerklRewardsForVault,
 } from './user-rewards.ts';
 import { selectVaultById, selectVaultReplacementMigration } from './vaults.ts';
-import { convertVaultShareToDepositTokenAmount } from '../apis/transact/helpers/quotes.ts';
 import { selectWalletAddressIfKnown } from './wallet.ts';
-import { selectChainById } from './chains.ts';
-import {
-  getSupportedChainIds,
-  getBridgeFeeForUsdcAmount,
-} from '../apis/transact/cctp/CCTPProvider.ts';
 
 export const selectTransactStep = (state: BeefyState) => state.ui.transact.step;
 export const selectTransactVaultId = (state: BeefyState) =>

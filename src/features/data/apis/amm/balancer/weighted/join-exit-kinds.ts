@@ -1,5 +1,5 @@
-import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
 import type { OptionalRecord } from '../../../../utils/types-utils.ts';
+import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
 import { WeightedPoolExitKind, WeightedPoolJoinKind } from './types.ts';
 
 export const poolJoinKindToWeightedPoolJoinKind: OptionalRecord<

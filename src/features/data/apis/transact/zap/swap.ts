@@ -1,10 +1,10 @@
 import { first } from 'lodash-es';
 import { isTokenNative } from '../../../entities/token.ts';
+import { selectSharedBalanceWrappedToken } from '../../../selectors/tokens.ts';
 import type { BeefyState } from '../../../store/types.ts';
 import { slipBy } from '../helpers/amounts.ts';
 import { floorToSharedPrecision, isSameBalancePair } from '../helpers/tokens.ts';
 import { getTokenAddress } from '../helpers/zap.ts';
-import { selectSharedBalanceWrappedToken } from '../../../selectors/tokens.ts';
 import { QuoteChangedError } from '../strategies/error.ts';
 import type { ISwapAggregator } from '../swap/ISwapAggregator.ts';
 import type { QuoteResponse } from '../swap/ISwapProvider.ts';

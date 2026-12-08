@@ -1,5 +1,5 @@
+import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
-import { css, type CssStyles } from '@repo/styles/css';
 import { useTranslation } from 'react-i18next';
 import techLoader from '../../images/tech-loader.svg?inline';
 

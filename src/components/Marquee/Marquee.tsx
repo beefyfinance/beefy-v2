@@ -1,5 +1,5 @@
 import { styled } from '@repo/styles/jsx';
-import { memo, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { type CSSProperties, memo, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { useResizeDetector } from 'react-resize-detector';
 
 const DEFAULT_SPEED_PX_PER_S = 40;

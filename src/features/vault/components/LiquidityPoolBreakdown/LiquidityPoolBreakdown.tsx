@@ -3,14 +3,15 @@ import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ToggleButtonItem } from '../../../../components/ToggleButtons/ToggleButtons.tsx';
 import { BIG_ZERO } from '../../../../helpers/big-number.ts';
-import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { fetchAddressBookAction } from '../../../data/actions/tokens.ts';
 import { isCowcentratedLikeVault, type VaultEntity } from '../../../data/entities/vault.ts';
+import { selectShouldInitAddressBook } from '../../../data/selectors/data-loader/tokens.ts';
 import {
   selectHasBreakdownDataForVault,
   selectLpBreakdownForVault,
 } from '../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { Card } from '../Card/Card.tsx';
 import { CardContent } from '../Card/CardContent.tsx';
 import { CardHeader } from '../Card/CardHeader.tsx';
@@ -20,7 +21,6 @@ import { BreakdownTable } from './components/BreakdownTable/BreakdownTable.tsx';
 import { ChartWithLegend } from './components/ChartWithLegend/ChartWithLegend.tsx';
 import { useCalculatedBreakdown } from './hooks.ts';
 import type { BreakdownMode } from './types.ts';
-import { selectShouldInitAddressBook } from '../../../data/selectors/data-loader/tokens.ts';
 
 export type LiquidityPoolBreakdownProps = {
   vaultId: VaultEntity['id'];

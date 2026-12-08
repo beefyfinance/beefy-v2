@@ -1,8 +1,8 @@
-import { lazy, memo, Suspense, useRef, useState } from 'react';
 import { styled } from '@repo/styles/jsx';
-import { NetworkStatus } from '../../../NetworkStatus/NetworkStatus.tsx';
-import { useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { lazy, memo, Suspense, useRef, useState } from 'react';
 import { selectHaveUnreadStatusNotification } from '../../../../features/data/selectors/data-loader-helpers.ts';
+import { useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { NetworkStatus } from '../../../NetworkStatus/NetworkStatus.tsx';
 
 // lazy load web3 related stuff, as libs are quite heavy
 const WalletContainer = lazy(() => import('../WalletContainer/WalletContainer.tsx'));

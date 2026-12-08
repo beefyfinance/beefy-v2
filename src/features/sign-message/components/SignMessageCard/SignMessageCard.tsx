@@ -1,15 +1,15 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
+import type { Address } from 'viem';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { CopyText } from '../../../../components/CopyText/CopyText.tsx';
-import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
-import { selectIsWalletConnected } from '../../../data/selectors/wallet.ts';
+import { formatAddressShort } from '../../../../helpers/format.ts';
+import { useIsMounted } from '../../../../hooks/useIsMounted.ts';
 import { askForWalletConnection } from '../../../data/actions/wallet.ts';
 import { getWalletConnectionApi } from '../../../data/apis/instances.ts';
-import { useIsMounted } from '../../../../hooks/useIsMounted.ts';
-import type { Address } from 'viem';
-import { formatAddressShort } from '../../../../helpers/format.ts';
+import { selectIsWalletConnected } from '../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 
 const MESSAGE_TO_SIGN = 'I verify the ownership of';
 

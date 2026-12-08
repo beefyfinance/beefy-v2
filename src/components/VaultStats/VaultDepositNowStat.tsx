@@ -1,21 +1,21 @@
 import { createSelector } from '@reduxjs/toolkit';
 import { memo, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';
-import { isUserClmPnl, type UserVaultPnl } from '../../features/data/selectors/analytics-types.ts';
 import { selectUserDepositedTimelineByVaultId } from '../../features/data/selectors/analytics.ts';
+import { isUserClmPnl, type UserVaultPnl } from '../../features/data/selectors/analytics-types.ts';
+import { selectIsAnalyticsLoadedByAddress } from '../../features/data/selectors/data-loader/analytics.ts';
 import { selectVaultShouldShowPrice } from '../../features/data/selectors/vaults.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import type { BeefyState } from '../../features/data/store/types.ts';
 import {
   formatLargeUsd,
   formatTokenDisplay,
   formatTokenDisplayCondensed,
 } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
+import ExclaimRoundedSquare from '../../images/icons/exclaim-rounded-square.svg?react';
 import { BasicTooltipContent } from '../Tooltip/BasicTooltipContent.tsx';
 import { VaultValueStat, type VaultValueStatProps } from '../VaultValueStat/VaultValueStat.tsx';
-import { useTranslation } from 'react-i18next';
-import ExclaimRoundedSquare from '../../images/icons/exclaim-rounded-square.svg?react';
-import { selectIsAnalyticsLoadedByAddress } from '../../features/data/selectors/data-loader/analytics.ts';
 
 export type VaultDepositNowStatProps = {
   vaultId: VaultEntity['id'];

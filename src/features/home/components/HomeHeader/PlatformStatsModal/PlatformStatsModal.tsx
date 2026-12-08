@@ -1,9 +1,7 @@
-import { memo, useCallback, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { css } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
-import CloseIcon from '../../../../../images/icons/mui/Close.svg?react';
-import InfoIcon from '../../../../../images/icons/i.svg?react';
+import { memo, useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../../components/Button/Button.tsx';
 import { PercentChange } from '../../../../../components/PriceWithChange/PriceWithChange.tsx';
 import { Sparkline } from '../../../../../components/Sparkline/Sparkline.tsx';
@@ -11,17 +9,19 @@ import { StatLoader } from '../../../../../components/StatLoader/StatLoader.tsx'
 import { ToggleButtons } from '../../../../../components/ToggleButtons/ToggleButtons.tsx';
 import { IconWithTooltip } from '../../../../../components/Tooltip/IconWithTooltip.tsx';
 import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
+import InfoIcon from '../../../../../images/icons/i.svg?react';
+import CloseIcon from '../../../../../images/icons/mui/Close.svg?react';
+import type { BuybackUnit } from '../../../../data/utils/platform-stats.ts';
 import { Card } from '../../../../vault/components/Card/Card.tsx';
 import { CardHeader } from '../../../../vault/components/Card/CardHeader.tsx';
 import { CardIconButton } from '../../../../vault/components/Card/CardIconButton.tsx';
 import { CardTitle } from '../../../../vault/components/Card/CardTitle.tsx';
 import { TabButton } from '../../../../vault/components/Card/TabButton.tsx';
+import { styles as graphControlStyles } from '../../../../vault/components/HistoricGraph/GraphWithControls/styles.ts';
 import {
   LineToggles,
   type LineTogglesState,
 } from '../../../../vault/components/HistoricGraph/LineToggles/LineToggles.tsx';
-import { styles as graphControlStyles } from '../../../../vault/components/HistoricGraph/GraphWithControls/styles.ts';
-import type { BuybackUnit } from '../../../../data/utils/platform-stats.ts';
 import {
   formatMetricValue,
   METRIC_CONFIG,

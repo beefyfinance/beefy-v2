@@ -4,12 +4,12 @@ import { decodeFunctionData } from 'viem';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { StandardVaultAbi } from '../../../../../config/abi/StandardVaultAbi.ts';
 import { zapExecuteOrder } from '../../../actions/wallet/zap.ts';
+import type { TokenEntity } from '../../../entities/token.ts';
 import type {
   VaultEntity,
   VaultGovCowcentrated,
   VaultStandardCowcentrated,
 } from '../../../entities/vault.ts';
-import type { TokenEntity } from '../../../entities/token.ts';
 import type { ZapEntity } from '../../../entities/zap.ts';
 import type * as WalletSelectors from '../../../selectors/wallet.ts';
 import type { BeefyState } from '../../../store/types.ts';

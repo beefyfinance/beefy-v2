@@ -1,7 +1,7 @@
+import { type BreakpointToken, token } from '@repo/styles/tokens';
 import { createContext, useContext } from 'react';
 import type { BreakpointMatches } from '../components/MediaQueries/types.ts';
 import { createFactory } from '../features/data/utils/factory-utils.ts';
-import { type BreakpointToken, token } from '@repo/styles/tokens';
 
 export const defaultBreakpointMatches: BreakpointMatches = {
   xs: true,

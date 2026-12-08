@@ -13,8 +13,8 @@ import {
   selectTenderlyCredentialsOrUndefined,
   selectTenderlyResultOrUndefined,
 } from '../../../features/data/selectors/tenderly.ts';
-import { legacyMakeStyles } from '../../../helpers/mui.ts';
 import { useAppSelector } from '../../../features/data/store/hooks.ts';
+import { legacyMakeStyles } from '../../../helpers/mui.ts';
 import { AlertError } from '../../Alerts/Alerts.tsx';
 import { Scrollable } from '../../Scrollable/Scrollable.tsx';
 import { VerticalLayout } from '../Layout/VerticalLayout.tsx';

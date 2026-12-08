@@ -1,13 +1,13 @@
+import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   isCowcentratedGovVault,
   isVaultRetired,
   type VaultEntity,
 } from '../../../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export const MigrateNotice = memo(function MigrateNotice({
   oldVaultId,

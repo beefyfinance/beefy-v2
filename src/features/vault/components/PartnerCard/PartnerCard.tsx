@@ -1,7 +1,7 @@
 import { memo } from 'react';
+import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { styles } from './styles.ts';
-import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 

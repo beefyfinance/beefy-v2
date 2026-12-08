@@ -1,9 +1,9 @@
+import { css } from '@repo/styles/css';
 import { memo } from 'react';
 import type { BasicTooltipContentProps } from '../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import { BasicTooltipContent } from '../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import type { IconWithTooltipProps } from '../../../../../../components/Tooltip/IconWithTooltip.tsx';
 import { IconWithTooltip } from '../../../../../../components/Tooltip/IconWithTooltip.tsx';
-import { css } from '@repo/styles/css';
 
 const triggerCss = css.raw({
   width: '16px',

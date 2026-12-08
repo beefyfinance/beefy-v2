@@ -1,3 +1,5 @@
+import { css, cx } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 import {
   type ChangeEventHandler,
   type FocusEventHandler,
@@ -9,14 +11,12 @@ import {
   useRef,
   useState,
 } from 'react';
-import CloseRounded from '../../../images/icons/clear.svg?react';
-import SearchIcon from '../../../images/icons/search.svg?react';
-import { css, cx } from '@repo/styles/css';
-import { BaseInput, type BaseInputProps } from './BaseInput.tsx';
 import type { Override } from '../../../features/data/utils/types-utils.ts';
 import { useMediaQuery } from '../../../hooks/useMediaQuery.ts';
+import CloseRounded from '../../../images/icons/clear.svg?react';
+import SearchIcon from '../../../images/icons/search.svg?react';
 import SlashIcon from '../../../images/icons/slash.svg?react';
-import { styled } from '@repo/styles/jsx';
+import { BaseInput, type BaseInputProps } from './BaseInput.tsx';
 
 const buttonCss = css({
   background: 'transparent',

@@ -5,17 +5,17 @@ import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import {
   selectDashboardUserRewardsByVaultId,
   type UserReward,
-  type UserRewards,
   type UserRewardSource,
   type UserRewardStatus,
+  type UserRewards,
 } from '../../features/data/selectors/dashboard.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { isDefined } from '../../features/data/utils/array-utils.ts';
 import { groupByMap } from '../../helpers/collection.ts';
 import { formatLargeUsd, formatTokenDisplayCondensed } from '../../helpers/format.ts';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { isSameSingleAsset } from '../../helpers/singleAssetSrc.ts';
 import { ucFirstLetter } from '../../helpers/string.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { AssetsImage } from '../AssetsImage/AssetsImage.tsx';
 import { AsTooltip } from '../Tooltip/AsTooltip.tsx';
 import { styles } from './styles.ts';

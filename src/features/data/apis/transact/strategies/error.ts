@@ -1,13 +1,13 @@
-import type { TokenAmount } from '../transact-types.ts';
+import { miniSerializeError } from '@reduxjs/toolkit';
 import { BIG_ZERO } from '../../../../../helpers/big-number.ts';
+import type { ClmActionable } from '../../beefy/beefy-clm-pool.ts';
+import type { TokenAmount } from '../transact-types.ts';
 import {
   type SerializedError,
   type SerializedQuoteCowcentratedNoSingleSideError,
   type SerializedQuoteCowcentratedNotActionableError,
   type SerializedQuoteCowcentratedNotCalmError,
 } from './error-types.ts';
-import { miniSerializeError } from '@reduxjs/toolkit';
-import type { ClmActionable } from '../../beefy/beefy-clm-pool.ts';
 
 export class QuoteChangedError extends Error {
   constructor(message: string) {

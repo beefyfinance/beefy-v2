@@ -1,7 +1,7 @@
-import { config } from '../src/config/config.ts';
-import { loadJson, saveJson } from './common/files.ts';
-import type { ChainConfig, VaultConfig } from '../src/features/data/apis/config-types.ts';
 import pc from 'picocolors';
+import { config } from '../src/config/config.ts';
+import type { ChainConfig, VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { loadJson, saveJson } from './common/files.ts';
 
 const vaultsDir = './src/config/vault';
 

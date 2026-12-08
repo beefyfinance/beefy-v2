@@ -1,8 +1,8 @@
-import type { ChainEntity } from '../entities/chain.ts';
+import { getAddress } from 'viem';
 import { isValidAddress } from '../../../helpers/addresses.ts';
 import { clamp } from '../../../helpers/number.ts';
+import type { ChainEntity } from '../entities/chain.ts';
 import { createFactory } from './factory-utils.ts';
-import { getAddress } from 'viem';
 
 const DEFAULT_CONTRACT_DATA_CHUNK_SIZE = 468;
 const DEFAULT_CONTRACT_DATA_CHUNK_SIZE_BY_CHAIN: Record<string, number> = {

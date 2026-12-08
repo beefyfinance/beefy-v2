@@ -2,7 +2,6 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../../../components/Button/Button.tsx';
 import { LoadingIndicator } from '../../../../../../components/LoadingIndicator/LoadingIndicator.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { askForWalletConnection, doDisconnectWallet } from '../../../../../data/actions/wallet.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import { selectIsUserBalanceAvailable } from '../../../../../data/selectors/balance.ts';
@@ -12,6 +11,7 @@ import {
   selectFilterAppliedUserCategory,
 } from '../../../../../data/selectors/filtered-vaults.ts';
 import { selectWalletAddressIfKnown } from '../../../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { hasSearchText } from '../../../../../data/utils/vault-search.ts';
 import { Message, MessageContainer, type MessageProps } from './Message.tsx';
 import { SearchNoResults } from './SearchNoResults.tsx';

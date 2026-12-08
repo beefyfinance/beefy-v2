@@ -1,6 +1,5 @@
-import type { ChainEntity } from '../../entities/chain.ts';
-import type { EIP1559GasConfig, GasConfig, StandardGasConfig } from '../config-types.ts';
 import BigNumber from 'bignumber.js';
+import type { Abi, Address, GetContractReturnType } from 'viem';
 import {
   averageBigNumbers,
   BIG_MAX_UINT256,
@@ -9,7 +8,9 @@ import {
   bigNumberToBigInt,
   compareBigNumber,
 } from '../../../../helpers/big-number.ts';
+import type { ChainEntity } from '../../entities/chain.ts';
 import { itemAtPercentile, sortWith } from '../../utils/array-utils.ts';
+import type { EIP1559GasConfig, GasConfig, StandardGasConfig } from '../config-types.ts';
 import {
   getBeefyFeeHistory,
   getBeefyGasPrice,
@@ -17,8 +18,6 @@ import {
   rpcClientManager,
 } from '../rpc-contract/rpc-manager.ts';
 import { fetchContract } from '../rpc-contract/viem-contract.ts';
-import type { Abi, Address } from 'viem';
-import type { GetContractReturnType } from 'viem';
 
 export type StandardGasPrice = {
   gasPrice: bigint;

@@ -1,11 +1,11 @@
+import { createEIP1193Provider } from '@web3-onboard/common';
+import type { EIP1193Provider } from '@web3-onboard/core';
 import type { InjectedWalletModule } from '@web3-onboard/injected-wallets/dist/types';
 import {
   InjectedNameSpace,
   ProviderIdentityFlag,
   ProviderLabel,
 } from '@web3-onboard/injected-wallets/dist/types';
-import { createEIP1193Provider } from '@web3-onboard/common';
-import type { EIP1193Provider } from '@web3-onboard/core';
 
 declare const window: {
   ethereum?: EIP1193Provider;

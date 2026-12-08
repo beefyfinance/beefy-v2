@@ -1,7 +1,7 @@
 import { createWriteStream } from 'node:fs';
 import { access, constants, mkdir, readFile, writeFile } from 'node:fs/promises';
-import * as prettier from 'prettier';
 import { dirname } from 'node:path';
+import * as prettier from 'prettier';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- type from JSON.stringify
 type JsonReplacer = (key: string, value: any) => any;

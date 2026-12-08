@@ -1,11 +1,11 @@
 import { css } from '@repo/styles/css';
+import { token } from '@repo/styles/tokens';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../../../../data/selectors/vaults.ts';
-import { token } from '@repo/styles/tokens';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 
 const useStyles = legacyMakeStyles({
   items: css.raw({

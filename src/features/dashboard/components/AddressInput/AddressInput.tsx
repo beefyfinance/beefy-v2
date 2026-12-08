@@ -1,5 +1,5 @@
-import CloseRounded from '../../../../images/icons/clear.svg?react';
-import Search from '../../../../images/icons/search.svg?react';
+import { css } from '@repo/styles/css';
+import { styled } from '@repo/styles/jsx';
 import {
   type ChangeEvent,
   type KeyboardEvent,
@@ -12,21 +12,21 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { IconButton, IconDiv, LoaderContainer } from './styles.ts';
-import { css } from '@repo/styles/css';
+import { CircularProgress } from '../../../../components/CircularProgress/CircularProgress.tsx';
+import { BaseInput } from '../../../../components/Form/Input/BaseInput.tsx';
 import { isMaybeDomain, isValidAddress } from '../../../../helpers/addresses.ts';
-import { FloatingError } from './FloatingError/FloatingError.tsx';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
+import CloseRounded from '../../../../images/icons/clear.svg?react';
+import EnterIcon from '../../../../images/icons/enter.svg?react';
+import Search from '../../../../images/icons/search.svg?react';
 import { useResolveDomain } from '../../../data/hooks/resolver.ts';
 import {
   isFulfilledStatus,
   isPendingStatus,
   isRejectedStatus,
 } from '../../../data/reducers/wallet/resolver-types.ts';
-import { BaseInput } from '../../../../components/Form/Input/BaseInput.tsx';
-import { CircularProgress } from '../../../../components/CircularProgress/CircularProgress.tsx';
-import EnterIcon from '../../../../images/icons/enter.svg?react';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
-import { styled } from '@repo/styles/jsx';
+import { FloatingError } from './FloatingError/FloatingError.tsx';
+import { IconButton, IconDiv, LoaderContainer } from './styles.ts';
 
 type AddressInputProps = {
   active?: boolean;

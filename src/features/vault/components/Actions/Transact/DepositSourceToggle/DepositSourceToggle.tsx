@@ -1,19 +1,19 @@
+import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  ToggleButtons,
   type ToggleButtonItem,
+  ToggleButtons,
 } from '../../../../../../components/ToggleButtons/ToggleButtons.tsx';
 import { transactSwitchDepositSource } from '../../../../../data/actions/transact.ts';
 import { DepositSource } from '../../../../../data/reducers/wallet/transact-types.ts';
+import { selectIsStepperStepping } from '../../../../../data/selectors/stepper.ts';
 import {
   selectTransactDepositSource,
   selectTransactExecuting,
   selectTransactUserHasOtherDepositedVaults,
 } from '../../../../../data/selectors/transact.ts';
-import { selectIsStepperStepping } from '../../../../../data/selectors/stepper.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import { styled } from '@repo/styles/jsx';
 
 export const DepositSourceToggle = memo(function DepositSourceToggle() {
   const { t } = useTranslation();

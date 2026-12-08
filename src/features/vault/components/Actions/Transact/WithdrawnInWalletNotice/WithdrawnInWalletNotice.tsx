@@ -2,16 +2,16 @@ import { type CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { AlertInfo } from '../../../../../../components/Alerts/Alerts.tsx';
+import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
 import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { selectUserBalanceOfToken } from '../../../../../data/selectors/balance.ts';
 import { selectTokenByAddress } from '../../../../../data/selectors/tokens.ts';
 import { selectTransactVaultId } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
-import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 

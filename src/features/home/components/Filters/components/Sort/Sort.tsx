@@ -1,25 +1,25 @@
-import { memo, useCallback, useState } from 'react';
-import { Button } from '../../../../../../components/Button/Button.tsx';
-import { useTranslation } from 'react-i18next';
 import { styled } from '@repo/styles/jsx';
-import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import {
-  selectFilterAvgApySort,
-  selectFilterSort,
-} from '../../../../../data/selectors/filtered-vaults.ts';
+import { memo, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Button } from '../../../../../../components/Button/Button.tsx';
 import { LabelledCheckbox } from '../../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';
+import {
+  Layout,
+  Main,
+  ScrollableDrawer,
+} from '../../../../../../components/ScrollableDrawer/ScrollableDrawer.tsx';
 import { ToggleButtons } from '../../../../../../components/ToggleButtons/ToggleButtons.tsx';
+import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import type {
   AvgApySortType,
   FilterValues,
   SubSortsState,
 } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import {
-  Layout,
-  Main,
-  ScrollableDrawer,
-} from '../../../../../../components/ScrollableDrawer/ScrollableDrawer.tsx';
+  selectFilterAvgApySort,
+  selectFilterSort,
+} from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 
 type SortKey = FilterValues['sort'];
 type SortKeysWithSubSort = keyof SubSortsState;

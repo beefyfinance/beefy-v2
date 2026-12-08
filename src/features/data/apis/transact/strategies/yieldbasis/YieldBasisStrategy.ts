@@ -1,10 +1,46 @@
-import type {
-  IZapStrategy,
-  IZapStrategyStatic,
-  UserlessZapWithdrawBreakdown,
-  ZapTransactHelpers,
-} from '../IStrategy.ts';
-import type { YieldBasisStrategyConfig } from '../strategy-configs.ts';
+import { uniqBy } from 'lodash-es';
+import type { Namespace, TFunction } from 'react-i18next';
+import { type Address, encodeFunctionData, parseAbi } from 'viem';
+import {
+  bigNumberToBigInt,
+  fromWei,
+  toWei,
+  toWeiBigInt,
+  toWeiString,
+} from '../../../../../../helpers/big-number.ts';
+import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
+import {
+  isTokenEqual,
+  isTokenErc20,
+  isTokenNative,
+  type TokenEntity,
+  type TokenErc20,
+  type TokenNative,
+} from '../../../../entities/token.ts';
+import { isStandardVault, type VaultStandard } from '../../../../entities/vault.ts';
+import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
+import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
+import {
+  selectChainNativeToken,
+  selectChainWrappedNativeToken,
+  selectTokenByAddress,
+} from '../../../../selectors/tokens.ts';
+import { selectTransactSlippage } from '../../../../selectors/transact.ts';
+import type { BeefyThunk } from '../../../../store/types.ts';
+import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
+import { slipBy } from '../../helpers/amounts.ts';
+import {
+  createOptionId,
+  createQuoteId,
+  createSelectionId,
+  onlyOneInput,
+  onlyOneToken,
+  onlyOneTokenAmount,
+} from '../../helpers/options.ts';
+import { calculatePriceImpact, ZERO_FEE } from '../../helpers/quotes.ts';
+import { includeWrappedAndNative, pickTokens } from '../../helpers/tokens.ts';
+import { getVaultWithdrawnFromState } from '../../helpers/vault.ts';
+import { getInsertIndex, getTokenAddress, NO_RELAY } from '../../helpers/zap.ts';
 import {
   type InputTokenAmount,
   isZapQuoteStepBuild,
@@ -17,51 +53,15 @@ import {
   type ZapStrategyIdToWithdrawOption,
   type ZapStrategyIdToWithdrawQuote,
 } from '../../transact-types.ts';
-import {
-  createOptionId,
-  createQuoteId,
-  createSelectionId,
-  onlyOneInput,
-  onlyOneToken,
-  onlyOneTokenAmount,
-} from '../../helpers/options.ts';
-import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
-import { isStandardVault, type VaultStandard } from '../../../../entities/vault.ts';
-import { isStandardVaultType, type IStandardVaultType } from '../../vaults/IVaultType.ts';
-import {
-  selectChainNativeToken,
-  selectChainWrappedNativeToken,
-  selectTokenByAddress,
-} from '../../../../selectors/tokens.ts';
-import {
-  isTokenEqual,
-  isTokenErc20,
-  isTokenNative,
-  type TokenEntity,
-  type TokenErc20,
-  type TokenNative,
-} from '../../../../entities/token.ts';
-import { calculatePriceImpact, ZERO_FEE } from '../../helpers/quotes.ts';
-import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
-import { type Address, encodeFunctionData, parseAbi } from 'viem';
-import {
-  bigNumberToBigInt,
-  fromWei,
-  toWei,
-  toWeiBigInt,
-  toWeiString,
-} from '../../../../../../helpers/big-number.ts';
-import type { Namespace, TFunction } from 'react-i18next';
-import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
-import type { BeefyThunk } from '../../../../store/types.ts';
-import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
+import { type IStandardVaultType, isStandardVaultType } from '../../vaults/IVaultType.ts';
 import type { OrderInput, OrderOutput, UserlessZapRequest, ZapStep } from '../../zap/types.ts';
-import { getInsertIndex, getTokenAddress, NO_RELAY } from '../../helpers/zap.ts';
-import { uniqBy } from 'lodash-es';
-import { slipBy } from '../../helpers/amounts.ts';
-import { selectTransactSlippage } from '../../../../selectors/transact.ts';
-import { includeWrappedAndNative, pickTokens } from '../../helpers/tokens.ts';
-import { getVaultWithdrawnFromState } from '../../helpers/vault.ts';
+import type {
+  IZapStrategy,
+  IZapStrategyStatic,
+  UserlessZapWithdrawBreakdown,
+  ZapTransactHelpers,
+} from '../IStrategy.ts';
+import type { YieldBasisStrategyConfig } from '../strategy-configs.ts';
 
 const strategyId = 'yieldbasis';
 type StrategyId = typeof strategyId;

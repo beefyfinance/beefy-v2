@@ -1,7 +1,7 @@
 import BigNumber from 'bignumber.js';
 import { first } from 'lodash-es';
 import type { Namespace, TFunction } from 'react-i18next';
-import { encodeFunctionData, type Address } from 'viem';
+import { type Address, encodeFunctionData } from 'viem';
 import { BoostAbi } from '../../../../../config/abi/BoostAbi.ts';
 import { BIG_ZERO, bigNumberToBigInt, fromWei, toWei } from '../../../../../helpers/big-number.ts';
 import { exitGovVault, stakeGovVault, unstakeGovVault } from '../../../actions/wallet/gov.ts';
@@ -22,7 +22,6 @@ import { selectErc20TokenByAddress, selectTokenByAddress } from '../../../select
 import { selectWalletAddress, selectWalletAddressOrThrow } from '../../../selectors/wallet.ts';
 import type { BeefyState, BeefyStateFn } from '../../../store/types.ts';
 import { fetchContract } from '../../rpc-contract/viem-contract.ts';
-import { getInsertIndex } from '../helpers/zap.ts';
 import {
   createOptionId,
   createQuoteId,
@@ -30,6 +29,7 @@ import {
   onlyInputCount,
   onlyOneInput,
 } from '../helpers/options.ts';
+import { getInsertIndex } from '../helpers/zap.ts';
 import {
   type AllowanceTokenAmount,
   type GovVaultDepositOption,

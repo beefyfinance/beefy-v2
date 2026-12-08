@@ -1,5 +1,5 @@
-import { type AnchorHTMLAttributes, type DetailedHTMLProps, memo } from 'react';
 import { css } from '@repo/styles/css';
+import { type AnchorHTMLAttributes, type DetailedHTMLProps, memo } from 'react';
 import { Link } from 'react-router';
 import { ExternalLink } from '../../../components/Links/ExternalLink.tsx';
 

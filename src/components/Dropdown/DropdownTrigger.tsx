@@ -1,8 +1,8 @@
-import { type ComponentProps, createElement, memo, type ReactHTML, type Ref } from 'react';
 import { useMergeRefs } from '@floating-ui/react';
-import { useDropdownContext } from './useDropdownContext.ts';
 import { styled } from '@repo/styles/jsx';
+import { type ComponentProps, createElement, memo, type ReactHTML, type Ref } from 'react';
 import { buttonRecipe } from '../Button/styles.ts';
+import { useDropdownContext } from './useDropdownContext.ts';
 
 type HtmlTag = keyof ReactHTML;
 

@@ -1,10 +1,10 @@
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { CHART_COLORS } from '../../../../helpers/charts.ts';
 import { formatLargePercent } from '../../../../helpers/format.ts';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import type { BaseEntry } from '../../../data/utils/array-utils.ts';
 import { styles } from './styles.ts';
-import { CHART_COLORS } from '../../../../helpers/charts.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

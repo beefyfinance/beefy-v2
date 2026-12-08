@@ -1,9 +1,9 @@
 import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { selectPastBoostIdsWithUserBalance } from '../../../../data/selectors/balance.ts';
 import { selectVaultCurrentBoostId } from '../../../../data/selectors/boosts.ts';
 import { selectTransactVaultId } from '../../../../data/selectors/transact.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { ActiveBoost } from './ActiveBoost.tsx';
 import { PastBoosts } from './PastBoosts.tsx';
 

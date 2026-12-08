@@ -1,6 +1,6 @@
-import { DropdownContent } from './DropdownContent.tsx';
 import { styled } from '@repo/styles/jsx';
 import type { ReactNode } from 'react';
+import { DropdownContent } from './DropdownContent.tsx';
 
 type DetailsDesktopProps = {
   header: ReactNode;

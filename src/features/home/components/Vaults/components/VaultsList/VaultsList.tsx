@@ -1,7 +1,7 @@
 import { css } from '@repo/styles/css';
 import { memo, useDeferredValue } from 'react';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { selectFilteredVaults } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { NoResults } from '../NoResults/NoResults.tsx';
 import { VirtualVaultsList } from '../VirtualVaultsList/VirtualVaultsList.tsx';
 

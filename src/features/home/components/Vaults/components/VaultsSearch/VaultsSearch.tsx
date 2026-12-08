@@ -6,8 +6,8 @@ import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
 import { useDebouncedState } from '../../../../../../hooks/useDebouncedState.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import {
-  selectFiltersSettled,
   selectFilterSearchText,
+  selectFiltersSettled,
 } from '../../../../../data/selectors/filtered-vaults.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { SearchResultCount } from './SearchResultCount.tsx';

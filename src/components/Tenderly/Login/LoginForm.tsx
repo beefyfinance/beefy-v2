@@ -7,8 +7,8 @@ import {
   selectTenderlyCredentialsOrUndefined,
   selectTenderlyStatus,
 } from '../../../features/data/selectors/tenderly.ts';
-import { legacyMakeStyles } from '../../../helpers/mui.ts';
 import { useAppDispatch, useAppSelector } from '../../../features/data/store/hooks.ts';
+import { legacyMakeStyles } from '../../../helpers/mui.ts';
 import InfoOutlined from '../../../images/icons/mui/InfoOutlined.svg?react';
 import { AlertInfo } from '../../Alerts/Alerts.tsx';
 import { Button } from '../../Button/Button.tsx';

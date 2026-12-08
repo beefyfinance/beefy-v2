@@ -1,7 +1,7 @@
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { memo, type PropsWithChildren } from 'react';
-import techLoaderUrl from '../../../../images/tech-loader.svg?inline';
 import { css } from '@repo/styles/css';
+import { memo, type PropsWithChildren } from 'react';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
+import techLoaderUrl from '../../../../images/tech-loader.svg?inline';
 
 const useStyles = legacyMakeStyles({
   container: css.raw({
