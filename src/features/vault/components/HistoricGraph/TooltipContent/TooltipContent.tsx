@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { fromUnixTime } from 'date-fns';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { formatDateTime } from '../../../../../helpers/date.ts';
 import type { RechartsTooltipProps } from '../../../../../helpers/graph/types.ts';
 import type { LineTogglesState } from '../LineToggles/LineToggles.tsx';

@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { selectUnreadActiveProposalsCountBySpace } from '../../../../features/data/selectors/proposals.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
 import { Count } from '../../../Count/Count.tsx';

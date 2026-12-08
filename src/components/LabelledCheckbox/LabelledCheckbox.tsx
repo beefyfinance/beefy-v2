@@ -1,7 +1,7 @@
-import { type CssStyles, css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { memo, useCallback, useMemo } from 'react';
+import { type CssStyles, css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import CheckBoxOutlined from '../../images/icons/CheckBox.svg?react';
 import CheckBoxOutlineBlank from '../../images/icons/CheckBoxBlank.svg?react';
 import CircleCheckBox from '../../images/icons/CircleCheckBox.svg?react';

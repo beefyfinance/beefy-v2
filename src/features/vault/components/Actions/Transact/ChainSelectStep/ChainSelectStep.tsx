@@ -1,8 +1,8 @@
-import { css, cx } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css, cx } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';

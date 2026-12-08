@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
 import { Link } from 'react-router';
+import { type CssStyles, css } from '#styles/css';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import { selectChainById } from '../../features/data/selectors/chains.ts';

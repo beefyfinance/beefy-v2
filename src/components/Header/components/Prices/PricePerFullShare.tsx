@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { selectTokenByAddress } from '../../../../features/data/selectors/tokens.ts';
 import {
   selectVaultById,

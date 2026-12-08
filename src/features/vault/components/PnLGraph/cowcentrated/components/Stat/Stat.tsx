@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo, type ReactNode } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { IconWithTooltip } from '../../../../../../../components/Tooltip/IconWithTooltip.tsx';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
 

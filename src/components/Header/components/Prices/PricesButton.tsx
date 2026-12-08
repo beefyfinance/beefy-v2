@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useEffect, useState } from 'react';
+import { styled } from '#styles/jsx';
 import ArrowIconImage from '../../../../images/icons/arrow.svg?react';
 import { Button } from '../../../Button/Button.tsx';
 import { DropdownTrigger } from '../../../Dropdown/DropdownTrigger.tsx';

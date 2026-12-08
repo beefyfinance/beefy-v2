@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { maxBy } from 'lodash-es';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { TimeUntil } from '../../../../../components/TimeUntil/TimeUntil.tsx';
 import { BIG_ZERO } from '../../../../../helpers/big-number.ts';
 import type { BoostPromoEntity } from '../../../../data/entities/promo.ts';

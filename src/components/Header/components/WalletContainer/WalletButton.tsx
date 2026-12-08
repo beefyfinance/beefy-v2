@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
-import { token } from '@repo/styles/tokens';
 import { type ButtonHTMLAttributes, memo } from 'react';
+import { styled } from '#styles/jsx';
+import { token } from '#styles/tokens';
 import { StatLoader } from '../../../StatLoader/StatLoader.tsx';
 
 export type WalletButtonProps = {

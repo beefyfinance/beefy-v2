@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { type FC, memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Section } from '../../../../components/Section/Section.tsx';
 import { TreasuryAvailabilityExposure } from '../TreasuryAvailabilityExposure/TreasuryAvailabilityExposure.tsx';
 import { TreasuryChainExposure } from '../TreasuryChainExposure/TreasuryChainExposure.tsx';

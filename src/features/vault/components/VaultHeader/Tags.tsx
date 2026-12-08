@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { ChainIcon } from '../../../../components/ChainIcon/ChainIcon.tsx';
 import { VaultPlatform } from '../../../../components/VaultPlatform/VaultPlatform.tsx';
 import type { ChainEntity } from '../../../data/entities/chain.ts';

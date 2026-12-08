@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
 import loadingImage from '../../images/tech-loader.svg?inline';
 import { PageLayout } from '../PageLayout/PageLayout.tsx';

@@ -1,4 +1,3 @@
-import { css } from '@repo/styles/css';
 import {
   Alignment,
   Fit,
@@ -19,6 +18,7 @@ import {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { css } from '#styles/css';
 import buttonRiv from '../../images/animations/cow_only.riv';
 import { Button } from './Button.tsx';
 

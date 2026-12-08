@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { SliderInput } from '../../../../../../components/Form/Input/SliderInput.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatLargeUsd } from '../../../../../../helpers/format.ts';

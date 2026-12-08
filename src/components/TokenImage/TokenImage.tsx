@@ -1,6 +1,6 @@
-import type { CssStyles } from '@repo/styles/css';
 import { createCachedSelector } from 're-reselect';
 import { memo } from 'react';
+import type { CssStyles } from '#styles/css';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
 import type { TokenEntity } from '../../features/data/entities/token.ts';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';

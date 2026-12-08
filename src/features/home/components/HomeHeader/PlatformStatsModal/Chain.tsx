@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { ContentLoading } from '../../../../../components/ContentLoading/ContentLoading.tsx';
 import { formatLargeUsd } from '../../../../../helpers/format.ts';
 import { getNetworkSrc } from '../../../../../helpers/networkSrc.ts';

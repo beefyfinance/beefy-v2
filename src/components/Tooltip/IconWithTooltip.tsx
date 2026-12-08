@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { type CSSProperties, type FC, memo, type ReactNode, type SVGProps, useMemo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import HelpOutline from '../../images/icons/mui/HelpOutline.svg?react';
 import { TooltipContent } from './TooltipContent.tsx';
 import { TooltipProvider } from './TooltipProvider.tsx';

@@ -1,8 +1,8 @@
-import type { CssStyles } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { fromUnixTime, isValid } from 'date-fns';
 import { memo, useCallback, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { AlertError, AlertWarning } from '../../../../../../components/Alerts/Alerts.tsx';
 import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
 import { TimeUntil } from '../../../../../../components/TimeUntil/TimeUntil.tsx';

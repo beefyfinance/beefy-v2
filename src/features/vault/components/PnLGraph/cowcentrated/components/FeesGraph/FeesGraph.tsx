@@ -1,4 +1,3 @@
-import { token } from '@repo/styles/tokens';
 import { memo, useCallback, useMemo } from 'react';
 import {
   CartesianGrid,
@@ -9,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { token } from '#styles/tokens';
 import { XAxisTick } from '../../../../../../../components/XAxisTick/XAxisTick.tsx';
 import { LINE_COLORS } from '../../../../../../../helpers/charts.ts';
 import {

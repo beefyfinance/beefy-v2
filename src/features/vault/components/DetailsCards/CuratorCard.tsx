@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { IconButtonLink } from '../../../../components/IconButtonLink/IconButtonLink.tsx';
 import { getCuratorSrc } from '../../../../helpers/curatorsSrc.ts';
 import Link from '../../../../images/icons/mui/Link.svg?react';

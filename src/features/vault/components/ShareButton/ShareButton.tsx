@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { isEqual } from 'lodash-es';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { DropdownContent } from '../../../../components/Dropdown/DropdownContent.tsx';
 import { DropdownProvider } from '../../../../components/Dropdown/DropdownProvider.tsx';
 import { DropdownButtonTrigger } from '../../../../components/Dropdown/DropdownTrigger.tsx';

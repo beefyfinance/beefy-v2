@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import type { ReactNode } from 'react';
 import { memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
 import type { LabelledCheckboxProps } from '../../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';
 import { LabelledCheckbox } from '../../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';

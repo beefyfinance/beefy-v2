@@ -1,8 +1,8 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { BasicTooltipContent } from '../../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import { DivWithTooltip } from '../../../../../../../components/Tooltip/DivWithTooltip.tsx';
 import { IconWithTooltip } from '../../../../../../../components/Tooltip/IconWithTooltip.tsx';

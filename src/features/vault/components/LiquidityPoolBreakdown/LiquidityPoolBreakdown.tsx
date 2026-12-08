@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import type { ToggleButtonItem } from '../../../../components/ToggleButtons/ToggleButtons.tsx';
 import { BIG_ZERO } from '../../../../helpers/big-number.ts';
 import { fetchAddressBookAction } from '../../../data/actions/tokens.ts';

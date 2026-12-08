@@ -1,5 +1,5 @@
-import type { CssStyles } from '@repo/styles/css';
 import { memo, useCallback } from 'react';
+import type { CssStyles } from '#styles/css';
 import { transactSetTokenInputAmount } from '../../../../../data/actions/transact.ts';
 import type { TokenEntity } from '../../../../../data/entities/token.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';

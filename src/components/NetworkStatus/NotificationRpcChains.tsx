@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
 import ForwardArrowIcon from '../../images/icons/forward-arrow.svg?react';
 import { Button } from '../Button/Button.tsx';

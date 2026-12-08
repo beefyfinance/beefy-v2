@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { type FunctionComponent, memo, type SVGProps } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { ExternalLink } from '../Links/ExternalLink.tsx';
 import { styles } from './styles.ts';
 

@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
-import { token } from '@repo/styles/tokens';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { token } from '#styles/tokens';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../../../../data/selectors/vaults.ts';

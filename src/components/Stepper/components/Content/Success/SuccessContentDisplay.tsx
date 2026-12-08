@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, type ReactNode } from 'react';
+import { styled } from '#styles/jsx';
 import type { VaultEntity } from '../../../../../features/data/entities/vault.ts';
 import { ShareButton } from '../../../../../features/vault/components/ShareButton/ShareButton.tsx';
 import { Title } from '../../Title/Title.tsx';

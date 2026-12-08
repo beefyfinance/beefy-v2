@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { selectChainById } from '../../../../features/data/selectors/chains.ts';
 import { selectTokenPriceByTokenOracleId } from '../../../../features/data/selectors/tokens.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';

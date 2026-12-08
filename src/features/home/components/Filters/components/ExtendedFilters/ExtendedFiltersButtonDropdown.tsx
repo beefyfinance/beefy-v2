@@ -11,8 +11,8 @@ import {
   useInteractions,
   useRole,
 } from '@floating-ui/react';
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useState } from 'react';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
 import {
   DropdownInner,

@@ -1,5 +1,5 @@
-import { css, cx } from '@repo/styles/css';
 import { memo, useMemo } from 'react';
+import { css, cx } from '#styles/css';
 
 export type CircularProgressProps = {
   size?: number;

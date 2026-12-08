@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { type FC, memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import type { ToggleButtonItem } from '../../../../components/ToggleButtons/ToggleButtons.tsx';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { AssetsCard } from '../AssetsCard/AssetsCard.tsx';

@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { NewBadge } from '../../../../../../components/Header/components/Badges/NewBadge.tsx';
 import type { MultiToggleButtonProps } from '../../../../../../components/ToggleButtons/MultiToggleButtons.tsx';
 import {

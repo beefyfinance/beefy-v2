@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../../components/Button/Button.tsx';
 import { PercentChange } from '../../../../../components/PriceWithChange/PriceWithChange.tsx';
 import { Sparkline } from '../../../../../components/Sparkline/Sparkline.tsx';

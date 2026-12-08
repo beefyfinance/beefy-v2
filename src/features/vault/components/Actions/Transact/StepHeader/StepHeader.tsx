@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import BackArrow from '../../../../../../images/back-arrow.svg?react';
 
 export type StepHeaderProps = {

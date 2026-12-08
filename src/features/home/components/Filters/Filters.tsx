@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { AssetTypeButtonFilter } from './components/AssetTypeFilters/AssetTypeButtonFilter.tsx';
 import { ChainButtonFilter } from './components/ChainFilters/ChainButtonFilter.tsx';

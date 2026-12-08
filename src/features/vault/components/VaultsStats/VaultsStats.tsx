@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { css } from '#styles/css';
 import { ApyStats } from '../../../../components/ApyStats/ApyStats.tsx';
 import { GovVaultRewards } from '../../../../components/GovVaultRewards/GovVaultRewards.tsx';
 import { LastHarvest } from '../../../../components/LastHarvest/LastHarvest.tsx';

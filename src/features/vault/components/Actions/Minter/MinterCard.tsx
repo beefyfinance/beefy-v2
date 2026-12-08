@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo, useEffect } from 'react';
+import { css } from '#styles/css';
 import { LoadingIndicator } from '../../../../../components/LoadingIndicator/LoadingIndicator.tsx';
 import { initiateMinterForm } from '../../../../data/actions/minters.ts';
 import { fetchAddressBookAction } from '../../../../data/actions/tokens.ts';

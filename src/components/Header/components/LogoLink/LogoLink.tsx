@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { Link } from 'react-router';
+import { styled } from '#styles/jsx';
 import { useMediaQuery } from '../../../../hooks/useMediaQuery.ts';
 import HeaderLogoDesktop from '../../../../images/bifi-logos/header-logo.svg?react';
 import HeaderLogoMobile from '../../../../images/bifi-logos/header-logo-notext.svg?react';

@@ -1,7 +1,7 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { fetchHistoricalPrices } from '../../features/data/actions/historical.ts';
 import { selectPriceWithChange } from '../../features/data/selectors/tokens.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';

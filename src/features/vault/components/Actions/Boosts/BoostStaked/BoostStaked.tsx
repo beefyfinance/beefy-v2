@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { TokenAmount } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { VaultIcon } from '../../../../../../components/VaultIdentity/components/VaultIcon/VaultIcon.tsx';
 import type { BoostPromoEntity } from '../../../../../data/entities/promo.ts';

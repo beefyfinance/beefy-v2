@@ -1,5 +1,5 @@
-import { type CssStyles, css, cx } from '@repo/styles/css';
 import { memo, useCallback, useMemo } from 'react';
+import { type CssStyles, css, cx } from '#styles/css';
 import { ListJoin } from '../../../../../../../components/ListJoin.tsx';
 import { TokenAmountFromEntity } from '../../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';

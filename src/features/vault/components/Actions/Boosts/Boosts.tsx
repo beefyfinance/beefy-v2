@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { selectPastBoostIdsWithUserBalance } from '../../../../data/selectors/balance.ts';
 import { selectVaultCurrentBoostId } from '../../../../data/selectors/boosts.ts';
 import { selectTransactVaultId } from '../../../../data/selectors/transact.ts';

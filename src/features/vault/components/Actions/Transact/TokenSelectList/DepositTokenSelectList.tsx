@@ -1,7 +1,7 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
 import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';

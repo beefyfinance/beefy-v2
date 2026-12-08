@@ -1,6 +1,6 @@
-import type { CssStyles } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
+import type { CssStyles } from '#styles/css';
+import { styled } from '#styles/jsx';
 import {
   ReloadSpinner,
   type ReloadSpinnerState,

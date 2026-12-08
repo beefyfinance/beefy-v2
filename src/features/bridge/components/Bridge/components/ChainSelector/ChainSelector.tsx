@@ -1,6 +1,6 @@
-import { type CssStyles, css, cx } from '@repo/styles/css';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css, cx } from '#styles/css';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';

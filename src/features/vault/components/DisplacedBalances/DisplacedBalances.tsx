@@ -1,8 +1,8 @@
-import { css } from '@repo/styles/css';
 import { groupBy } from 'lodash-es';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { css } from '#styles/css';
 import { TokenAmountFromEntity } from '../../../../components/TokenAmount/TokenAmount.tsx';
 import { TokenImage } from '../../../../components/TokenImage/TokenImage.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';

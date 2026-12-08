@@ -1,4 +1,4 @@
-import { type HTMLStyledProps, styled } from '@repo/styles/jsx';
+import { type HTMLStyledProps, styled } from '#styles/jsx';
 
 export type ContainerProps = HTMLStyledProps<typeof Container>;
 

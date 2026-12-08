@@ -1,5 +1,5 @@
-import { cx } from '@repo/styles/css';
 import { memo } from 'react';
+import { cx } from '#styles/css';
 import { baseClass } from './styles.ts';
 import type { ButtonLinkProps } from './types.ts';
 

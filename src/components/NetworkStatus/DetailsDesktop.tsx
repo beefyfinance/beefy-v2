@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import type { ReactNode } from 'react';
+import { styled } from '#styles/jsx';
 import { DropdownContent } from './DropdownContent.tsx';
 
 type DetailsDesktopProps = {

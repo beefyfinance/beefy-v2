@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo, type ReactNode } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { styles } from './styles.ts';
 
 export type HorizontalLayoutProps = {

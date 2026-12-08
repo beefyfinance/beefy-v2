@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { styles } from './styles.ts';
 

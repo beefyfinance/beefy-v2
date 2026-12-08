@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import { selectVaultById } from '../../features/data/selectors/vaults.ts';
 import { useAppSelector } from '../../features/data/store/hooks.ts';

@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
 import { selectChainById } from '../../../../features/data/selectors/chains.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';

@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { ListJoin } from '../../../../../../components/ListJoin.tsx';
 import { TokenImageFromEntity } from '../../../../../../components/TokenImage/TokenImage.tsx';
 import type { UnifiedRewardToken } from '../../../../../data/selectors/rewards.ts';

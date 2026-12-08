@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { AlertError, AlertWarning } from '../../../../../../components/Alerts/Alerts.tsx';
 import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';

@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { orderBy } from 'lodash-es';
 import { memo, useMemo } from 'react';
+import { styled } from '#styles/jsx';
 import { entries } from '../../../../../helpers/object.ts';
 import type { ChainEntity } from '../../../../data/entities/chain.ts';
 import { selectActiveChainIds } from '../../../../data/selectors/chains.ts';

@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { shallowEqual } from 'react-redux';
+import { styled } from '#styles/jsx';
 import { formatLargePercent, formatLargeUsd } from '../../../../../helpers/format.ts';
 import { selectUserGlobalStats } from '../../../../data/selectors/apy.ts';
 import { selectIsBalanceHidden } from '../../../../data/selectors/wallet.ts';

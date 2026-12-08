@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { defaultSize } from '../AssetsImage/config.ts';
 import { styles } from './styles.ts';
 

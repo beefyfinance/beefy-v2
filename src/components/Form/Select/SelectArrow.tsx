@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import ExpandLess from '../../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../../images/icons/mui/ExpandMore.svg?react';
 import type { CommonSelectArrowProps } from './types.ts';

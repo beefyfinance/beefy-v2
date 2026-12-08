@@ -1,4 +1,3 @@
-import { css } from '@repo/styles/css';
 import { forwardRef, memo, type Ref, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavigationType, useNavigationType } from 'react-router';
@@ -9,6 +8,7 @@ import {
   type ListProps,
   Virtuoso,
 } from 'react-virtuoso';
+import { css } from '#styles/css';
 import { Section } from '../../../../components/Section/Section.tsx';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import type { VaultEntity } from '../../../data/entities/vault.ts';

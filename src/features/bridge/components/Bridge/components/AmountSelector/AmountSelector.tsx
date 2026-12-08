@@ -1,7 +1,7 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatTokenDisplayCondensed } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';

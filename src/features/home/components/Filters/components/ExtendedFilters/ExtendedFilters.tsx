@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { type FC, memo, useCallback, useMemo } from 'react';
+import { styled } from '#styles/jsx';
 import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';

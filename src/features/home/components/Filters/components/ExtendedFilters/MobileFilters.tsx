@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { isEqual } from 'lodash-es';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
 import { ScrollableDrawer } from '../../../../../../components/ScrollableDrawer/ScrollableDrawer.tsx';
 import ClearIcon from '../../../../../../images/icons/clear.svg?react';

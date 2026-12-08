@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { css } from '#styles/css';
 import { formatLargeUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import { getNetworkSrc } from '../../../../../../helpers/networkSrc.ts';

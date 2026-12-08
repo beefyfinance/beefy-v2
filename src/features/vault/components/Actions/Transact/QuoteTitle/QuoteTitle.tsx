@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import type { TransactQuote, ZapQuote } from '../../../../../data/apis/transact/transact-types.ts';
 import { isZapQuote } from '../../../../../data/apis/transact/transact-types.ts';
 import {

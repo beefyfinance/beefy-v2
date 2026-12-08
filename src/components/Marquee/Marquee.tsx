@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { type CSSProperties, memo, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { useResizeDetector } from 'react-resize-detector';
+import { styled } from '#styles/jsx';
 
 const DEFAULT_SPEED_PX_PER_S = 40;
 const DEFAULT_GAP_PX = 48;

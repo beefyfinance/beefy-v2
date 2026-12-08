@@ -1,5 +1,5 @@
-import { cx, sva } from '@repo/styles/css';
 import { memo, useCallback, useRef } from 'react';
+import { cx, sva } from '#styles/css';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard.ts';
 import FileCopy from '../../images/icons/copy.svg?react';
 

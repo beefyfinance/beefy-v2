@@ -1,4 +1,3 @@
-import { css } from '@repo/styles/css';
 import {
   type ChangeEventHandler,
   type CSSProperties,
@@ -8,6 +7,7 @@ import {
   useCallback,
   useMemo,
 } from 'react';
+import { css } from '#styles/css';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';

@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 import { FullscreenTechLoader } from '../../components/TechLoader/TechLoader.tsx';
 import { fetchTreasury } from '../data/actions/treasury.ts';

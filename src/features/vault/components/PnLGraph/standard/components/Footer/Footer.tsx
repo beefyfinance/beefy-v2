@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo, useCallback, useMemo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { ToggleButtons } from '../../../../../../../components/ToggleButtons/ToggleButtons.tsx';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { styles } from './styles.ts';

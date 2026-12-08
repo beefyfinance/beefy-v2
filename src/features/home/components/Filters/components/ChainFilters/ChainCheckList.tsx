@@ -1,8 +1,8 @@
-import { cva } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { isEmpty } from 'lodash-es';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { cva } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { NewBadge } from '../../../../../../components/Badges/NewBadge.tsx';
 import { SelectMultipleContent } from '../../../../../../components/Form/Select/Multi/SelectMultipleContent.tsx';
 import type { ChainEntity, ChainId } from '../../../../../data/entities/chain.ts';

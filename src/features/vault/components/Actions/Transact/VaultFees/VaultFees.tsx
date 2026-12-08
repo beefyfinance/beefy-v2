@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { TextLoader } from '../../../../../../components/TextLoader/TextLoader.tsx';
 import { formatLargePercent } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';

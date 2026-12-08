@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { type MouseEvent, memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
 import { selectVaultExistsById } from '../../../../features/data/selectors/vaults.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
 import { DropdownContent } from '../../../Dropdown/DropdownContent.tsx';

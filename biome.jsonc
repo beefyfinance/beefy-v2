@@ -49,6 +49,7 @@
         "noUnusedPrivateClassMembers": "error",
         "noUnusedVariables": "error",
         "noVoidElementsWithChildren": "error",
+        "useImportExtensions": "error",
         "useIsNan": "error",
         "useValidForDirection": "error",
         "useValidTypeof": "error",

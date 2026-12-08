@@ -1,8 +1,8 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import type { ComponentType, ReactNode } from 'react';
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
 import { useCollapse } from '../../../../../../components/Collapsable/hooks.ts';
 import { ListJoin } from '../../../../../../components/ListJoin.tsx';

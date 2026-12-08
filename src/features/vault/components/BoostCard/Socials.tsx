@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { css } from '#styles/css';
 import { LinkButton } from '../../../../components/LinkButton/LinkButton.tsx';
 import { LinkIcon } from '../../../../components/LinkIcon/LinkIcon.tsx';
 import Discord from '../../../../images/icons/discord.svg';

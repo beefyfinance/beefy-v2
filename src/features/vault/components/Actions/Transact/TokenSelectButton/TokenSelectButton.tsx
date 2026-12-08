@@ -1,7 +1,7 @@
-import { type CssStyles, css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { AssetsImage } from '../../../../../../components/AssetsImage/AssetsImage.tsx';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
 import {

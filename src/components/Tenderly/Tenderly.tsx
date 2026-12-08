@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
-import { token } from '@repo/styles/tokens';
 import { memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
+import { token } from '#styles/tokens';
 import { tenderlyClose } from '../../features/data/reducers/tenderly.ts';
 import type { TenderlyState } from '../../features/data/reducers/tenderly-types.ts';
 import {

@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { type FC, memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { AlertError, AlertInfo, AlertWarning } from '../Alerts/Alerts.tsx';
 import type { AlertProps } from '../Alerts/types.ts';
 import { styles } from './styles.ts';

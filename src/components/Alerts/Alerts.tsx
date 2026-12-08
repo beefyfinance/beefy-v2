@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { css } from '#styles/css';
 import ErrorOutline from '../../images/icons/mui/ErrorOutline.svg?react';
 import InfoOutlined from '../../images/icons/mui/InfoOutlined.svg?react';
 import ReportProblemOutlined from '../../images/icons/mui/ReportProblemOutlined.svg?react';

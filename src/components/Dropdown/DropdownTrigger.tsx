@@ -1,6 +1,6 @@
 import { useMergeRefs } from '@floating-ui/react';
-import { styled } from '@repo/styles/jsx';
 import { type ComponentProps, createElement, memo, type ReactHTML, type Ref } from 'react';
+import { styled } from '#styles/jsx';
 import { buttonRecipe } from '../Button/styles.ts';
 import { useDropdownContext } from './useDropdownContext.ts';
 

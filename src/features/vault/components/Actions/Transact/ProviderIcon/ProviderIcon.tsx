@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { getTransactProviderIcon } from '../../../../../../helpers/transactProviderSrc.ts';
 import zapIconSrc from '../../../../../../images/icons/zap.svg';
 

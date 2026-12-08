@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { type MouseEventHandler, memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { isWalletActionError } from '../../../../features/data/actions/wallet/wallet-action.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
 import iconError from '../../../../images/icons/error.svg';

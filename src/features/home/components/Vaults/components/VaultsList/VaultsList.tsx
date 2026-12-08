@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo, useDeferredValue } from 'react';
+import { css } from '#styles/css';
 import { selectFilteredVaults } from '../../../../../data/selectors/filtered-vaults.ts';
 import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { NoResults } from '../NoResults/NoResults.tsx';

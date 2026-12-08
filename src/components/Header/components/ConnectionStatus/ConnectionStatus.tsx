@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { lazy, memo, Suspense, useRef, useState } from 'react';
+import { styled } from '#styles/jsx';
 import { selectHaveUnreadStatusNotification } from '../../../../features/data/selectors/data-loader-helpers.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
 import { NetworkStatus } from '../../../NetworkStatus/NetworkStatus.tsx';

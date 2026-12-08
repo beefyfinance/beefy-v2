@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, type PropsWithChildren, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 
 export type MessageProps = PropsWithChildren<{
   title: string;

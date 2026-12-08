@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, type RefObject, useCallback } from 'react';
+import { styled } from '#styles/jsx';
 import { dataLoaderActions } from '../../features/data/reducers/data-loader.ts';
 import { selectWalletAddress } from '../../features/data/selectors/wallet.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';

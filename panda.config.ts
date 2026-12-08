@@ -53,8 +53,8 @@ const config = buildConfig(
     validation: 'error',
     // The output directory for your css system
     outdir: '.cache/styles',
-    // Tell panda we are importing generated code from @styles/* rather than {outdir}/*
-    importMap: '@repo/styles', // TODO when eslint-plugin-import with 'pathGroupOverrides' is released, change this to #/styles instead
+    // Tell panda we are importing generated code from #styles/* rather than {outdir}/*
+    importMap: '#styles',
     // Remove presets
     presets: [],
     eject: true,

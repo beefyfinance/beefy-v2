@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import type { TokenEntity } from '../../features/data/entities/token.ts';
 import { formatTokenDisplay, formatTokenDisplayCondensed } from '../../helpers/format.ts';
 import { BasicTooltipContent } from '../Tooltip/BasicTooltipContent.tsx';

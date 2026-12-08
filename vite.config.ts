@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react';
 import RollupNodePolyFillPlugin from 'rollup-plugin-polyfill-node';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig, type Plugin } from 'vite';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import { chainLoadersPlugin } from './tools/bundle/chain-loaders-plugin.ts';
 import cspPlugin from './tools/bundle/csp-plugin.ts';
 import headersPlugin from './tools/bundle/headers-plugin.ts';
@@ -33,10 +32,6 @@ export default defineConfig({
     open: true,
   },
   plugins: [
-    tsconfigPaths({
-      loose: true,
-      projects: ['./tsconfig.app.json', './tsconfig.scripts.json'],
-    }),
     react(),
     standardSvgrPlugin(),
     muiCompatSvgrPlugin(),

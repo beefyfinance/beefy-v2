@@ -1,6 +1,6 @@
-import { token } from '@repo/styles/tokens';
 import { memo } from 'react';
 import { Cell, Pie, PieChart as RechartsPieChart, Tooltip } from 'recharts';
+import { token } from '#styles/tokens';
 import { CHART_COLORS } from '../../helpers/charts.ts';
 import { useBreakpoint } from '../../hooks/useBreakpoint.ts';
 import { PieChartTooltip } from '../PieChartTooltip/PieChartTooltip.tsx';

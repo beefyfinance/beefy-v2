@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
 import { transactSwitchStep } from '../../../../../data/actions/transact.ts';
 import { TransactMode, TransactStep } from '../../../../../data/reducers/wallet/transact-types.ts';

@@ -1,6 +1,6 @@
-import { css, cx } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
+import { css, cx } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { NewBadge } from '../../../../../../components/Header/components/Badges/NewBadge.tsx';
 import { ButtonWithTooltip } from '../../../../../../components/Tooltip/ButtonWithTooltip.tsx';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';

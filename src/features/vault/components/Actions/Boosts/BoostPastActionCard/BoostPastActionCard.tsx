@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import type { BoostPromoEntity } from '../../../../../data/entities/promo.ts';
 import {

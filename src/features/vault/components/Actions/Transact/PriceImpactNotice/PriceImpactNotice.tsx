@@ -1,6 +1,6 @@
-import type { CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
 import { AlertError, AlertWarning } from '../../../../../../components/Alerts/Alerts.tsx';
 import { LabelledCheckbox } from '../../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';
 import { formatLargePercent } from '../../../../../../helpers/format.ts';

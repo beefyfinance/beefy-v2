@@ -1,6 +1,6 @@
-import { type CssStyles, css, cx } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
+import { type CssStyles, css, cx } from '#styles/css';
 import { ListJoin } from '../../../../../../../../components/ListJoin.tsx';
 import { TokensImage } from '../../../../../../../../components/TokenImage/TokenImage.tsx';
 import {

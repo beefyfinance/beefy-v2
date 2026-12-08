@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { css } from '#styles/css';
 import type { BasicTooltipContentProps } from '../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import { BasicTooltipContent } from '../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import type { IconWithTooltipProps } from '../../../../../../components/Tooltip/IconWithTooltip.tsx';

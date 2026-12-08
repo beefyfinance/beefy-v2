@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { memo, type ReactNode, useMemo } from 'react';
 import { type Namespace, type TFunction, Trans, useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import {
   isZapQuoteStepUnstake,
   type TokenAmount,

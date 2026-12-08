@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { format, fromUnixTime } from 'date-fns';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Banner } from '../../../../components/Banners/Banner/Banner.tsx';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { selectVaultRiskChecklist } from '../../../data/selectors/risks.ts';

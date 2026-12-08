@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { isGovVault, type VaultEntity } from '../../features/data/entities/vault.ts';
 import {
   DashboardDataStatus,

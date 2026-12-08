@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
 import { SortColumnHeader } from '../../../../../../components/SortColumnHeader/SortColumnHeader.tsx';
 import { hasSubSort } from '../../../../../../hooks/useSubSort.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';

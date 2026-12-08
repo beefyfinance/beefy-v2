@@ -1,7 +1,7 @@
-import { type CssStyles, css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { Link } from 'react-router';
+import { type CssStyles, css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { ChainIcon } from '../../../../components/ChainIcon/ChainIcon.tsx';
 import { Marquee } from '../../../../components/Marquee/Marquee.tsx';
 import { VaultIdImage } from '../../../../components/TokenImage/TokenImage.tsx';

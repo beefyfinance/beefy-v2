@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { Container } from '../../../../components/Container/Container.tsx';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { VaultsHeader } from './components/VaultsHeader/VaultsHeader.tsx';

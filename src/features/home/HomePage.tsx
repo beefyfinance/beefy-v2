@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { Container } from '../../components/Container/Container.tsx';
 import { HomeMeta } from '../../components/Meta/HomeMeta.tsx';
 import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';

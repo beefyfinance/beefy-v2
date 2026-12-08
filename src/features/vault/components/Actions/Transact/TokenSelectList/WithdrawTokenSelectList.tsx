@@ -1,6 +1,6 @@
-import type { CssStyles } from '@repo/styles/css';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
 import { transactSelectSelection } from '../../../../../data/actions/transact.ts';

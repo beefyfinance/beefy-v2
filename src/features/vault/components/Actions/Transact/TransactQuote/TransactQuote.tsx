@@ -1,5 +1,3 @@
-import { type CssStyles, css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { debounce } from 'lodash-es';
 import {
@@ -13,6 +11,8 @@ import {
   useRef,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { useCollapse } from '../../../../../../components/Collapsable/hooks.ts';
 import type { ReloadSpinnerState } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';

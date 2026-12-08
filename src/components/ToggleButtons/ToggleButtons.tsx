@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import type { ReactNode } from 'react';
 import { memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
 import { Button, type ButtonVariantProps } from './Button.tsx';
 import { Buttons, type ButtonsVariantProps } from './Buttons.tsx';
 

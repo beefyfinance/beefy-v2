@@ -1,4 +1,3 @@
-import { styled } from '@repo/styles/jsx';
 import {
   type ChangeEvent,
   type MouseEventHandler,
@@ -8,6 +7,7 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import {
   restoreDefaultRpcsOnSingleChain,
   updateActiveRpc,

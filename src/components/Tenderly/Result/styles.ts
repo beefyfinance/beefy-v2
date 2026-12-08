@@ -1,4 +1,4 @@
-import { css, sva } from '@repo/styles/css';
+import { css, sva } from '#styles/css';
 
 export const transactionRecipe = sva({
   slots: [

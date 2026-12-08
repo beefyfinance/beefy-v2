@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo, type ReactNode, useMemo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
 import BackArrow from '../../images/back-arrow.svg?react';
 import { styles } from './styles.ts';

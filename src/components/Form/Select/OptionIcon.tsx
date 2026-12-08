@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { css } from '#styles/css';
 import CheckBoxOutlined from '../../../images/icons/CheckBox.svg?react';
 import CheckBoxOutlineBlank from '../../../images/icons/CheckBoxBlank.svg?react';
 import type { OptionIconProps, SelectItem } from './types.ts';

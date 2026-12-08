@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import type { BadgeComponentProps } from './types.ts';
 
 // biome-ignore lint/style/useComponentExportOnlyModules: only rendered through the exported styled() component

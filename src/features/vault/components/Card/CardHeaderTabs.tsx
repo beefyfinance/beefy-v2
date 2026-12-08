@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { type ComponentType, memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
 import { CardHeader } from './CardHeader.tsx';
 import { TabButton } from './TabButton.tsx';
 

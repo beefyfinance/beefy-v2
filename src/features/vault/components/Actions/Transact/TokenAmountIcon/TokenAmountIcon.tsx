@@ -1,8 +1,8 @@
-import { type CssStyles, css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { IconLoader } from '../../../../../../components/IconLoader/IconLoader.tsx';
 import { TextLoader } from '../../../../../../components/TextLoader/TextLoader.tsx';
 import { TokenAmount } from '../../../../../../components/TokenAmount/TokenAmount.tsx';

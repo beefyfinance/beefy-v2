@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { TokenAmount } from '../../../../../components/TokenAmount/TokenAmount.tsx';
 import { TokenImageFromEntity } from '../../../../../components/TokenImage/TokenImage.tsx';
 import { BIG_ZERO } from '../../../../../helpers/big-number.ts';

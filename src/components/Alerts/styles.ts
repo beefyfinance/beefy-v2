@@ -1,4 +1,4 @@
-import { sva } from '@repo/styles/css';
+import { sva } from '#styles/css';
 
 export const alertRecipe = sva({
   slots: ['alert', 'icon', 'content'],

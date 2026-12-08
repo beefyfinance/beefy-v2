@@ -1,5 +1,3 @@
-import { styled } from '@repo/styles/jsx';
-import type { RecipeVariantRecord } from '@repo/styles/types';
 import {
   type FC,
   type FunctionComponent,
@@ -10,6 +8,8 @@ import {
   useState,
 } from 'react';
 import { useLocation } from 'react-router';
+import { styled } from '#styles/jsx';
+import type { RecipeVariantRecord } from '#styles/types';
 import ExpandLess from '../../../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../../../images/icons/mui/ExpandMore.svg?react';
 import { DropdownContent } from '../../../Dropdown/DropdownContent.tsx';

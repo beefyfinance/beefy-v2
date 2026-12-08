@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { MarkdownText } from '../../../components/Markdown/MarkdownText.tsx';
 import type { PromoSocials } from '../../../data/apis/promos/types.ts';
 import type { TokenEntity } from '../../../data/entities/token.ts';

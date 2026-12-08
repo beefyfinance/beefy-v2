@@ -1,4 +1,4 @@
-import { css } from '@repo/styles/css';
+import { css } from '#styles/css';
 
 export const buildLpLink = css.raw({
   display: 'flex',

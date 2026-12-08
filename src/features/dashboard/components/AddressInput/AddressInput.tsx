@@ -1,5 +1,3 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import {
   type ChangeEvent,
   type KeyboardEvent,
@@ -11,6 +9,8 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { CircularProgress } from '../../../../components/CircularProgress/CircularProgress.tsx';
 import { BaseInput } from '../../../../components/Form/Input/BaseInput.tsx';
 import { useAppNavigate } from '../../../../components/Router/useAppNavigate.ts';

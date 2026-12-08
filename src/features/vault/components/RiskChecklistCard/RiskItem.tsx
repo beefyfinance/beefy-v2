@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { IconWithBasicTooltip } from '../../../../components/Tooltip/IconWithBasicTooltip.tsx';
 import Cross from '../../../../images/icons/cross.svg?react';
 import InfoRoundedSquare from '../../../../images/icons/info-rounded-square.svg?react';

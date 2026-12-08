@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { AssetsImage } from '../../../../components/AssetsImage/AssetsImage.tsx';
 import { IconButtonLink } from '../../../../components/IconButtonLink/IconButtonLink.tsx';
 import { PriceWithChange } from '../../../../components/PriceWithChange/PriceWithChange.tsx';

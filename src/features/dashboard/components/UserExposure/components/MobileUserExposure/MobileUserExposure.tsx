@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
 import type { FC } from 'react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import { ChainExposureLoader } from '../../../ChainExposure/ChainExposure.tsx';
 import type { ExposureDashboardChartLoaderProps } from '../../../ExposureChart/types.ts';

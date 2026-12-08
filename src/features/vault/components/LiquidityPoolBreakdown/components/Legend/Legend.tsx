@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { AssetsImage } from '../../../../../../components/AssetsImage/AssetsImage.tsx';
 import { formatLargePercent } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';

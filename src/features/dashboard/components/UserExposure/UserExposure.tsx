@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Hidden } from '../../../../components/MediaQueries/Hidden.tsx';
 import { Section } from '../../../../components/Section/Section.tsx';
 import { ChainExposureLoader } from '../ChainExposure/ChainExposure.tsx';

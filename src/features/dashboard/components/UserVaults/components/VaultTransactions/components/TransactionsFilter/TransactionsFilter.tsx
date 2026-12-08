@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { SortColumnHeader } from '../../../../../../../../components/SortColumnHeader/SortColumnHeader.tsx';
 import { Row } from '../../../Row/Row.tsx';
 import type { SortedOptions } from '../../hook.ts';

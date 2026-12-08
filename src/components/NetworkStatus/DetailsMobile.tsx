@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
 import { Button } from '../Button/Button.tsx';
 import { ChainRpcReset } from '../Header/components/UserSettings/RpcEdit.tsx';

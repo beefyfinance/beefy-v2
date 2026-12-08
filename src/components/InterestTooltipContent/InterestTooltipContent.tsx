@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { Fragment, memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 
 export type InterestTooltipContentProps = {
   rows: {

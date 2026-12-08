@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { ToggleButtons } from '../../../../../../../components/ToggleButtons/ToggleButtons.tsx';
 import { LINE_COLORS } from '../../../../../../../helpers/charts.ts';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';

@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { AlertError } from '../../../../../../components/Alerts/Alerts.tsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
 import { TechLoader } from '../../../../../../components/TechLoader/TechLoader.tsx';

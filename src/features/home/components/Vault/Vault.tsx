@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
 import { Link } from 'react-router';
+import { css } from '#styles/css';
 import { VaultIdentity } from '../../../../components/VaultIdentity/VaultIdentity.tsx';
 import { VaultStats } from '../../../../components/VaultStats/VaultStats.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';

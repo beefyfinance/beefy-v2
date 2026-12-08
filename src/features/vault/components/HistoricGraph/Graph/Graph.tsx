@@ -1,4 +1,3 @@
-import { token } from '@repo/styles/tokens';
 import { fromUnixTime } from 'date-fns';
 import { max as lodashMax } from 'lodash-es';
 import { memo, useCallback, useMemo } from 'react';
@@ -14,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { token } from '#styles/tokens';
 import { XAxisTick } from '../../../../../components/XAxisTick/XAxisTick.tsx';
 import { formatChartDate, formatTime } from '../../../../../helpers/date.ts';
 import {

@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { DropdownContent } from '../../../../../components/Dropdown/DropdownContent.tsx';
 import { DropdownProvider } from '../../../../../components/Dropdown/DropdownProvider.tsx';
 import { DropdownButtonTrigger } from '../../../../../components/Dropdown/DropdownTrigger.tsx';

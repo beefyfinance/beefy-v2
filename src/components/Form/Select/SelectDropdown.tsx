@@ -1,5 +1,5 @@
-import { type HTMLStyledProps, styled } from '@repo/styles/jsx';
 import { forwardRef, memo, type ReactNode, type Ref } from 'react';
+import { type HTMLStyledProps, styled } from '#styles/jsx';
 import type { Override } from '../../../features/data/utils/types-utils.ts';
 
 export type SelectDropdownProps = Override<

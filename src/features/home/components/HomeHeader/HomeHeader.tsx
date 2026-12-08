@@ -1,7 +1,7 @@
-import { cva } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { type ComponentType, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { cva } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import VisibilityOffOutlinedIcon from '../../../../images/icons/eyeOff.svg?react';
 import VisibilityOutlinedIcon from '../../../../images/icons/eyeOn.svg?react';

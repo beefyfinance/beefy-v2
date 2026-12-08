@@ -1,6 +1,6 @@
-import type { CssStyles } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback } from 'react';
+import type { CssStyles } from '#styles/css';
 import { transactSetInputAmount } from '../../../../../data/actions/transact.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { selectTokenPriceByAddress } from '../../../../../data/selectors/tokens.ts';

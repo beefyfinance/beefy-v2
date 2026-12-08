@@ -1,6 +1,6 @@
 import { FloatingArrow, FloatingPortal } from '@floating-ui/react';
-import { styled } from '@repo/styles/jsx';
 import { memo, type ReactNode } from 'react';
+import { styled } from '#styles/jsx';
 import { useTooltipContext } from './useTooltipContext.ts';
 
 type TooltipContentProps = {

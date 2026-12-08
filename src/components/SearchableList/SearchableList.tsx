@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
 import type { FC } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { SearchInput } from '../Form/Input/SearchInput.tsx';
 import { Scrollable } from '../Scrollable/Scrollable.tsx';
 import { Item, type ItemInnerProps } from './Item.tsx';

@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { Fragment, memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import type { UserClmPnl } from '../../features/data/selectors/analytics-types.ts';
 import { featureFlag_detailedTooltips } from '../../features/data/utils/feature-flags.ts';
 import { formatLargeUsd } from '../../helpers/format.ts';

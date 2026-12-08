@@ -1,4 +1,3 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import type {
   ButtonHTMLAttributes,
   ChangeEventHandler,
@@ -8,6 +7,7 @@ import type {
 } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { BasicTooltipContent } from '../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import { IconWithBasicTooltip } from '../../../../../../components/Tooltip/IconWithBasicTooltip.tsx';
 import { IconWithTooltip } from '../../../../../../components/Tooltip/IconWithTooltip.tsx';

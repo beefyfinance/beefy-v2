@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo, type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { AssetsImage } from '../../../../components/AssetsImage/AssetsImage.tsx';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { LinkButton } from '../../../../components/LinkButton/LinkButton.tsx';

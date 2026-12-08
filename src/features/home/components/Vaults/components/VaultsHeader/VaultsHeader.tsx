@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { css } from '#styles/css';
 import { VaultsSearch } from '../VaultsSearch/VaultsSearch.tsx';
 import { VaultsSort } from '../VaultsSort/VaultsSort.tsx';
 

@@ -1,6 +1,6 @@
-import type { CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
 import { AlertError } from '../../../../../../components/Alerts/Alerts.tsx';
 import type { TransactQuote } from '../../../../../data/apis/transact/transact-types.ts';
 import { useMaxGasTokenSymbol } from '../hooks/useActionGates.ts';

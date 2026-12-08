@@ -1,7 +1,7 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { forwardRef, memo, useCallback } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
 import {
   DivWithTooltip,

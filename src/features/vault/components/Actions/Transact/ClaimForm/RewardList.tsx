@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { orderBy } from 'lodash-es';
 import { memo, useMemo } from 'react';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import { RewardItem, type RewardItemProps } from './RewardItem.tsx';
 

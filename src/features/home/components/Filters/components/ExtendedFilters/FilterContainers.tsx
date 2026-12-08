@@ -1,4 +1,4 @@
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
 import ArrowBackIcon from '../../../../../../images/icons/chevron-right.svg?react';
 

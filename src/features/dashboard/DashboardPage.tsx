@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router';
+import { styled } from '#styles/jsx';
 import { AeroUpgradeBannerDashboard } from '../../components/Banners/AeroUpgradeBanner/AeroUpgradeBanner.tsx';
 import { UnstakedClmBannerDashboard } from '../../components/Banners/UnstakedClmBanner/UnstakedClmBannerDashboard.tsx';
 import { DashboardMeta } from '../../components/Meta/DashboardMeta.tsx';

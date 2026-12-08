@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { type AnchorHTMLAttributes, type DetailedHTMLProps, memo } from 'react';
 import { Link } from 'react-router';
+import { css } from '#styles/css';
 import { ExternalLink } from '../../../components/Links/ExternalLink.tsx';
 
 const linkClass = css({

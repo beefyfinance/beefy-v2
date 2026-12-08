@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { type FC, memo, useEffect } from 'react';
+import { styled } from '#styles/jsx';
 import { stepperUpdateCurrentStep } from '../../features/data/actions/wallet/stepper.ts';
 import { StepContent as StepContentEnum } from '../../features/data/reducers/wallet/stepper-types.ts';
 import {

@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { formatDateTime } from '../../../../../../../helpers/date.ts';
 import {
   formatLargeUsd,

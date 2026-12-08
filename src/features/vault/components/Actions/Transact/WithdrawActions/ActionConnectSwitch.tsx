@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { type FC, memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import {
   selectCurrentChainId,
   selectIsWalletConnected,

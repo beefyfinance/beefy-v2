@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { ExternalLink } from '../../../../../../../../components/Links/ExternalLink.tsx';
 import { TokenAmount } from '../../../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { TokenImage } from '../../../../../../../../components/TokenImage/TokenImage.tsx';

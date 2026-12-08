@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, type ReactNode, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { useCollapse } from '../../../../../../../../components/Collapsable/hooks.ts';
 import { BIG_ZERO } from '../../../../../../../../helpers/big-number.ts';
 import { formatLargeUsd } from '../../../../../../../../helpers/format.ts';

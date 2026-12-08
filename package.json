@@ -8,6 +8,12 @@
     "node": "^22.23.4 || ^24.22.1"
   },
   "packageManager": "npm@11.4.2",
+  "imports": {
+    "#styles/*": {
+      "types": "./.cache/styles/*/index.d.ts",
+      "default": "./.cache/styles/*/index.mjs"
+    }
+  },
   "scripts": {
     "prepare": "husky",
     "start": "vite-node ./scripts/cli.ts dev",
@@ -156,7 +162,6 @@
     "vite-node": "^3.2.4",
     "vite-plugin-eslint": "^1.8.1",
     "vite-plugin-svgr": "^4.5.0",
-    "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^4.1.10"
   }
 }

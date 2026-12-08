@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { selectChainById } from '../../../../features/data/selectors/chains.ts';
 import {
   selectStepperBridgeStatus,

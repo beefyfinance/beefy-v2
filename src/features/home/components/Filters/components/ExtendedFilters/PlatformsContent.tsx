@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
 import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
 import ArrowBackIcon from '../../../../../../images/icons/chevron-right.svg?react';

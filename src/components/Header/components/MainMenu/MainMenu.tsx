@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
-import type { Nested, SystemProperties, SystemStyleObject } from '@repo/styles/types';
 import { memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
+import type { Nested, SystemProperties, SystemStyleObject } from '#styles/types';
 import MenuButtonIcon from '../../../../images/icons/navigation/3dots.svg?react';
 import DaoIcon from '../../../../images/icons/navigation/dao.svg?react';
 import DashboardIcon from '../../../../images/icons/navigation/dashboard.svg?react';

@@ -1,4 +1,3 @@
-import { token } from '@repo/styles/tokens';
 import { fromUnixTime } from 'date-fns';
 import { memo, useCallback, useMemo } from 'react';
 import {
@@ -12,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { token } from '#styles/tokens';
 import { XAxisTick } from '../../../../../components/XAxisTick/XAxisTick.tsx';
 import { minMaxAverage } from '../../../../../helpers/collection.ts';
 import { formatUtcChartDate, formatUtcDate } from '../../../../../helpers/date.ts';

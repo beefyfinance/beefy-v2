@@ -1,6 +1,6 @@
-import { sva } from '@repo/styles/css';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { sva } from '#styles/css';
 import { askForNetworkChange, askForWalletConnection } from '../../features/data/actions/wallet.ts';
 import { getWalletConnectionApi } from '../../features/data/apis/instances.ts';
 import {

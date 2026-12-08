@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { type MouseEvent, memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Modal } from '../../../../../components/Modal/Modal.tsx';
 import { Sparkline } from '../../../../../components/Sparkline/Sparkline.tsx';
 import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';

@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';

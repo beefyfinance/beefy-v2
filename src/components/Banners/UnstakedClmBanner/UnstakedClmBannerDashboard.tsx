@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { selectUserUnstakedClms } from '../../../features/data/selectors/balance.ts';
 import { selectWalletAddressIfKnown } from '../../../features/data/selectors/wallet.ts';
 import { useAppSelector } from '../../../features/data/store/hooks.ts';

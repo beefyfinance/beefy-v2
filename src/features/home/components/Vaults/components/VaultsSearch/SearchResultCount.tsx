@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { selectFilteredVaultCount } from '../../../../../data/selectors/filtered-vaults.ts';
 import { useAppSelector } from '../../../../../data/store/hooks.ts';
 

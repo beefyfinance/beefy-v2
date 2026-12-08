@@ -1,5 +1,3 @@
-import { css, cx } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import {
   type ChangeEventHandler,
   type FocusEventHandler,
@@ -11,6 +9,8 @@ import {
   useRef,
   useState,
 } from 'react';
+import { css, cx } from '#styles/css';
+import { styled } from '#styles/jsx';
 import type { Override } from '../../../features/data/utils/types-utils.ts';
 import { useMediaQuery } from '../../../hooks/useMediaQuery.ts';
 import CloseRounded from '../../../images/icons/clear.svg?react';

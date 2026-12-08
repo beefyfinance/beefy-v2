@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Address } from 'viem';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { CopyText } from '../../../../components/CopyText/CopyText.tsx';
 import { formatAddressShort } from '../../../../helpers/format.ts';

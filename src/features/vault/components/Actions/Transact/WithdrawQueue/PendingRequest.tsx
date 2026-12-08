@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
+import { styled } from '#styles/jsx';
 import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { formatLargeUsdAtPrice } from '../../../../../../helpers/format.ts';
 import type { Erc4626PendingBalanceRequest } from '../../../../../data/apis/balance/balance-types.ts';

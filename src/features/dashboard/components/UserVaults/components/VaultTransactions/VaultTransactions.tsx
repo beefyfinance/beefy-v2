@@ -1,8 +1,8 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { forwardRef, memo, type Ref, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type Components, GroupedVirtuoso, type ListProps } from 'react-virtuoso';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { countBy } from '../../../../../../helpers/collection.ts';
 import { keys } from '../../../../../../helpers/object.ts';
 import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';

@@ -1,6 +1,6 @@
-import type { CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
 import { AlertError } from '../../../../../../components/Alerts/Alerts.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { isCowcentratedDepositQuote } from '../../../../../data/apis/transact/transact-types.ts';

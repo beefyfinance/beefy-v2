@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
 import { RpcEdit } from './RpcEdit.tsx';
 import { RpcMenu } from './RpcMenu.tsx';

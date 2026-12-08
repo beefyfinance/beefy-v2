@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { useSubSort } from '../../../../../../hooks/useSubSort.ts';
 import type { SortWithSubSort } from '../../../../../data/reducers/filtered-vaults-types.ts';
 

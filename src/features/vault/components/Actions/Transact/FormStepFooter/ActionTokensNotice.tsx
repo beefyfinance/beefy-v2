@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, type ReactNode } from 'react';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { Notification } from '../../../../../../components/Notification.tsx';
 import CheckBoxOutlined from '../../../../../../images/icons/CheckBox.svg?react';
 import CheckBoxOutlineBlank from '../../../../../../images/icons/CheckBoxBlank.svg?react';

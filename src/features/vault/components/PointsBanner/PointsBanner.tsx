@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { LinkButton } from '../../../../components/LinkButton/LinkButton.tsx';
 import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
 import BoostIcon from '../../../../images/icons/boost.svg?react';

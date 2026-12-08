@@ -1,7 +1,7 @@
-import { sva } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { sva } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { addToWalletActions } from '../../features/data/reducers/add-to-wallet.ts';
 import {
   selectAddToWalletError,

@@ -1,6 +1,6 @@
-import type { CssStyles } from '@repo/styles/css';
 import { memo, type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
 import { Button } from '../../../../../components/Button/Button.tsx';
 import { askForNetworkChange, askForWalletConnection } from '../../../../data/actions/wallet.ts';
 import type { ChainEntity } from '../../../../data/entities/chain.ts';

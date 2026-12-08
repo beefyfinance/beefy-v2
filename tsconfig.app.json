@@ -23,10 +23,7 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     /* Types */
-    "typeRoots": ["./node_modules/@types", "./src/types"],
-    "paths": {
-      "@repo/styles/*": ["./.cache/styles/*"]
-    }
+    "typeRoots": ["./node_modules/@types", "./src/types"]
   },
   "include": ["src"],
   "exclude": ["node_modules"]

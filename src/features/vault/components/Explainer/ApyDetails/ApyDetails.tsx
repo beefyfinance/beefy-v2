@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { Fragment, memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { StatLoader } from '../../../../../components/StatLoader/StatLoader.tsx';
 import {
   type ApyLabelsType,

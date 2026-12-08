@@ -1,7 +1,7 @@
-import type { CssStyles } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
 import { Count } from '../../../../../../components/Count/Count.tsx';
 import Clear from '../../../../../../images/icons/clear.svg?react';

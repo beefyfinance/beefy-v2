@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo, useCallback } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import Bookmark from '../../../../images/icons/mui/Bookmark.svg?react';

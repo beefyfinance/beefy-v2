@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import ForwardArrowIcon from '../../../../images/icons/forward-arrow.svg?react';
 import MenuIcon from '../../../../images/icons/Menu.svg?react';
 import { Button } from '../../../Button/Button.tsx';

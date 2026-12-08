@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useState } from 'react';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
 import {
   selectChainById,

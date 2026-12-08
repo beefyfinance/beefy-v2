@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import type { BridgeAdditionalData } from '../../../../../features/data/reducers/wallet/wallet-action-types.ts';
 import { selectChainById } from '../../../../../features/data/selectors/chains.ts';
 import { selectBridgeSuccess } from '../../../../../features/data/selectors/stepper.ts';

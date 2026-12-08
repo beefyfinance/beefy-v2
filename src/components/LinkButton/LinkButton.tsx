@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import type { FC } from 'react';
+import { css } from '#styles/css';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { useBreakpoint } from '../../hooks/useBreakpoint.ts';
 import OpenInNewRoundedIcon from '../../images/icons/external-link.svg?react';

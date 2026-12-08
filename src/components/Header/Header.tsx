@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useEffect, useRef, useState } from 'react';
+import { styled } from '#styles/jsx';
 import { fetchLastArticle } from '../../features/data/actions/articles.ts';
 import { fetchActiveProposals } from '../../features/data/actions/proposal.ts';
 import { selectShouldInitArticles } from '../../features/data/selectors/data-loader/articles.ts';

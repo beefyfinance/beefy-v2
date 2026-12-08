@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 import { NavLink as RouterNavLink, type NavLinkProps as RouterNavLinkProps } from 'react-router';
+import { styled } from '#styles/jsx';
 import { DropdownTrigger } from '../../../Dropdown/DropdownTrigger.tsx';
 import { ExternalLink } from '../../../Links/ExternalLink.tsx';
 import { navItemRecipe, navLinkRecipe } from './styles.ts';

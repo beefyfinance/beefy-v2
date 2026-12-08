@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { Container } from '../Container/Container.tsx';
 import { PageLayout } from '../PageLayout/PageLayout.tsx';
 

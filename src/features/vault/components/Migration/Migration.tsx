@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { formatLargeUsdAtPrice, formatTokenDisplayCondensed } from '../../../../helpers/format.ts';
 import { migratorExecute, migratorLoad, migratorUpdate } from '../../../data/actions/migrator.ts';

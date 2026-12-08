@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { formatAddressShort, formatDomain } from '../../../../helpers/format.ts';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { useCopyToClipboard } from '../../../../hooks/useCopyToClipboard.ts';

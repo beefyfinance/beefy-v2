@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { Count } from '../../../Count/Count.tsx';
 import { useHaveUnreadArticle, useHaveUnreadProposal } from './hooks.ts';
 import { NotificationDot } from './NotificationDot.tsx';

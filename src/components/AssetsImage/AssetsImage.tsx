@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
 import { areSameSingleAssets, type SingleAsset } from '../../helpers/singleAssetSrc.ts';
 import missingAssetUrl from '../../images/single-assets/missing-asset.svg';

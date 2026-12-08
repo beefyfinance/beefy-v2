@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo, type PropsWithChildren } from 'react';
+import { css } from '#styles/css';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import techLoaderUrl from '../../../../images/tech-loader.svg?inline';
 

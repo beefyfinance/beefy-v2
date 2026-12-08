@@ -1,6 +1,6 @@
-import { type CssStyles, css, cx } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
+import { type CssStyles, css, cx } from '#styles/css';
 import { VaultIcon } from '../../../../../../../../components/VaultIdentity/components/VaultIcon/VaultIcon.tsx';
 import { VaultNetwork } from '../../../../../../../../components/VaultIdentity/VaultIdentity.tsx';
 import {

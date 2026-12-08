@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, type ReactNode } from 'react';
+import { styled } from '#styles/jsx';
 import { StatLoader } from '../../../../../components/StatLoader/StatLoader.tsx';
 
 export type StatProps = {

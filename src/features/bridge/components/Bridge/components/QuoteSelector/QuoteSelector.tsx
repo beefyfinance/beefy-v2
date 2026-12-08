@@ -1,7 +1,7 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { AlertError } from '../../../../../../components/Alerts/Alerts.tsx';
 import { TextLoader } from '../../../../../../components/TextLoader/TextLoader.tsx';
 import { getBridgeProviderIcon } from '../../../../../../helpers/bridgeProviderSrc.ts';

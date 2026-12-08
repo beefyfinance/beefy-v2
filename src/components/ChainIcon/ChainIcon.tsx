@@ -1,5 +1,5 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
 import { getNetworkSrc } from '../../helpers/networkSrc.ts';
 

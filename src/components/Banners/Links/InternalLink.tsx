@@ -1,6 +1,6 @@
-import { cx } from '@repo/styles/css';
 import { memo } from 'react';
 import { Link } from 'react-router';
+import { cx } from '#styles/css';
 import { baseClass } from './styles.ts';
 import type { InternalLinkProps } from './types.ts';
 

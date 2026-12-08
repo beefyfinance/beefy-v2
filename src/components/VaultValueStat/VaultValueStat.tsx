@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
-import type { StyledVariantProps } from '@repo/styles/types';
 import { type FC, memo, type ReactNode, type SVGProps } from 'react';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
+import type { StyledVariantProps } from '#styles/types';
 import { TextLoader } from '../TextLoader/TextLoader.tsx';
 import { DivWithTooltip } from '../Tooltip/DivWithTooltip.tsx';
 

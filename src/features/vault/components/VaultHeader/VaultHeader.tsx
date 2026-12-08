@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
+import { styled } from '#styles/jsx';
 import { VaultIdImage } from '../../../../components/TokenImage/TokenImage.tsx';
 import { VaultTags } from '../../../../components/VaultIdentity/components/VaultTags/VaultTags.tsx';
 import { splitLastWrap } from '../../../../helpers/string.ts';

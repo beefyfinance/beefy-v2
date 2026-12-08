@@ -1,8 +1,8 @@
-import { type CssStyles, css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import BigNumber from 'bignumber.js';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import type { PromoEntity } from '../../../../features/data/entities/promo.ts';
 import {
   isCowcentratedGovVault,

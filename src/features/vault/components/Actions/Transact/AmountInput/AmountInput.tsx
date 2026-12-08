@@ -1,4 +1,3 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import {
   type ChangeEventHandler,
@@ -10,6 +9,7 @@ import {
   useMemo,
   useState,
 } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatLargeUsd, formatTokenInput } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';

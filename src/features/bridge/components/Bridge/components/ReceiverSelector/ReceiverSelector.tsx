@@ -1,6 +1,6 @@
-import { type CssStyles, css } from '@repo/styles/css';
 import { type ChangeEventHandler, memo, useCallback, useMemo } from 'react';
 import { isAddress } from 'viem';
+import { type CssStyles, css } from '#styles/css';
 import { BaseInput } from '../../../../../../components/Form/Input/BaseInput.tsx';
 import type { LabelledCheckboxProps } from '../../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';
 import { LabelledCheckbox } from '../../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';

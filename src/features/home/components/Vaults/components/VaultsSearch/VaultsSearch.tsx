@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
 import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
 import { useDebouncedState } from '../../../../../../hooks/useDebouncedState.ts';

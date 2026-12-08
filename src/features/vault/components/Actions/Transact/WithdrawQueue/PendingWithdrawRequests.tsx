@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { fulfillRedeem } from '../../../../../data/actions/wallet/erc4626.ts';
 import { stepperStartWithSteps } from '../../../../../data/actions/wallet/stepper.ts';
 import type { VaultErc4626 } from '../../../../../data/entities/vault.ts';

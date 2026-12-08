@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Container } from '../../../../components/Container/Container.tsx';
 import { SummaryStats } from '../../../../components/SummaryStats/SummaryStats.tsx';
 import { formatLargeUsd } from '../../../../helpers/format.ts';

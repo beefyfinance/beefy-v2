@@ -1,7 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, type RefObject, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink as RouterNavLink } from 'react-router';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../Button/Button.tsx';
 import { DropdownProvider } from '../../../Dropdown/DropdownProvider.tsx';
 import { Layout, Main, ScrollableDrawer } from '../../../ScrollableDrawer/ScrollableDrawer.tsx';
