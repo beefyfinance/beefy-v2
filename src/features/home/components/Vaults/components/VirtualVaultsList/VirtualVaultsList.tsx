@@ -52,7 +52,7 @@ function itemKey(_index: number, vaultId: VaultEntity['id']) {
 }
 
 const StyledList = memo(
-  forwardRef(function (props: ListProps, ref: Ref<HTMLDivElement>) {
+  forwardRef(function StyledList(props: ListProps, ref: Ref<HTMLDivElement>) {
     return <div ref={ref} {...props} className={listClass} />;
   })
 );

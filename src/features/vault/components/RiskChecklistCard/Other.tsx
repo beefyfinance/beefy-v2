@@ -6,7 +6,7 @@ type OtherProps = {
   title: string;
   children: ReactNode;
 };
-export const Other = memo(function ({ title, children }: OtherProps) {
+export const Other = memo(function Other({ title, children }: OtherProps) {
   const { open, handleToggle, Icon } = useCollapse();
   return (
     <Layout>

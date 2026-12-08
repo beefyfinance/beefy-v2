@@ -7,7 +7,7 @@ type RiskListProps = {
   mode: 'passed' | 'failed';
 };
 
-export const RiskList = memo(function ({ risks, mode }: RiskListProps) {
+export const RiskList = memo(function RiskList({ risks, mode }: RiskListProps) {
   return (
     <List>
       {risks.map(risk => (

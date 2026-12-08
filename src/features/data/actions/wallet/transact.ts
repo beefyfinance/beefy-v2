@@ -253,7 +253,7 @@ export function withZapDetails(step: Step, quote: TransactQuote, state: BeefySta
  * which is wrapped to provide quote recheck/confirm functionality
  */
 export function transactSteps(quote: TransactQuote, t: TFunction<Namespace>): BeefyThunk {
-  return async function (dispatch, getState) {
+  return async (dispatch, getState) => {
     dispatch(transactSetExecuting(true));
     try {
       const steps = await getTransactSteps(quote, t, getState);
@@ -269,7 +269,7 @@ export function transactSteps(quote: TransactQuote, t: TFunction<Namespace>): Be
  * Special steps builder for gov (earnings) vault claim button
  */
 export function transactStepsClaimGov(vault: VaultGov, t: TFunction<Namespace>): BeefyThunk {
-  return async function (dispatch, _getState) {
+  return async (dispatch, _getState) => {
     dispatch(transactSetExecuting(true));
     try {
       dispatch(
@@ -300,7 +300,7 @@ function wrapStepConfirmQuote(
   originalQuote: TransactQuote,
   prefetchedRequote: PrefetchedRequote
 ): Step {
-  const action: BeefyThunk = async function (dispatch, getState) {
+  const action: BeefyThunk = async (dispatch, getState) => {
     const requestId = nanoid();
     dispatch(transactConfirmPending({ requestId }));
 

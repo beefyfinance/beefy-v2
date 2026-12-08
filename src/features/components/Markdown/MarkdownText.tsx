@@ -6,7 +6,7 @@ const markdownComponents: Components = {
   a: MarkdownLink,
 };
 
-export const MarkdownText = memo(function ({
+export const MarkdownText = memo(function MarkdownText({
   text,
   className,
   components = markdownComponents,

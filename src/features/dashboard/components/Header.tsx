@@ -27,7 +27,7 @@ export const Header = memo(function Header({ children, ...addressProps }: Header
   );
 });
 
-const TitleSearchRow = memo(function ({ address, addressLabel }: AddressProps) {
+const TitleSearchRow = memo(function TitleSearchRow({ address, addressLabel }: AddressProps) {
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 

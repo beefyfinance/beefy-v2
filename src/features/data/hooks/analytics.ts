@@ -42,7 +42,7 @@ function makeVaultIdToIntervalData<TSelector, TPayload>(
   selector: IntervalDataSelector<TSelector>,
   action: IntervalDataAction<TPayload>
 ) {
-  return function (vaultId: VaultEntity['id'], timeBucket: GraphBucket) {
+  return (vaultId: VaultEntity['id'], timeBucket: GraphBucket) => {
     const dispatch = useAppDispatch();
     const { data, status, fulfilledSince, requestedSince } = useAppSelector(state =>
       selector(state, vaultId, getDataApiBucketIntervalKey(timeBucket))

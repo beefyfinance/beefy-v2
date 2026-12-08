@@ -35,7 +35,6 @@
         "noUselessEscapeInRegex": "error",
         "noUselessThisAlias": "error",
         "noUselessTypeConstraint": "error",
-        "useArrowFunction": "warn",
         "useLiteralKeys": "off",
         "useOptionalChain": "warn"
       },

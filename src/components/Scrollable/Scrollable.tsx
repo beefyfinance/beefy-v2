@@ -25,7 +25,7 @@ type TrackProps = Override<
 >;
 
 const Track = memo(
-  forwardRef<HTMLDivElement, TrackProps>(function ({ mode, ...props }, ref) {
+  forwardRef<HTMLDivElement, TrackProps>(function Track({ mode, ...props }, ref) {
     return <div {...props} ref={ref} className={css(styles.track, styles[`${mode}Track`])} />;
   })
 );

@@ -18,7 +18,7 @@ export type VaultDailyUsdStatProps = {
   walletAddress?: string;
 } & Omit<VaultValueStatProps, keyof ReturnType<typeof selectVaultDailyUsdStat>>;
 
-export const VaultDailyUsdStat = memo(function ({
+export const VaultDailyUsdStat = memo(function VaultDailyUsdStat({
   vaultId,
   walletAddress,
   ...passthrough

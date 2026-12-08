@@ -78,7 +78,7 @@ function itemKey(_index: number, vaultId: VaultEntity['id']) {
 }
 
 const StyledList = memo(
-  forwardRef(function (
+  forwardRef(function StyledList(
     { context: _, ...props }: ListProps & ContextProp<VirtualListContext>,
     ref: Ref<HTMLDivElement>
   ) {

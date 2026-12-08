@@ -30,7 +30,7 @@ type ActiveShapeProps = Override<
   }
 >;
 
-const ActiveShapeComponent = function ({
+const ActiveShapeComponent = ({
   cx,
   cy,
   innerRadius,
@@ -42,33 +42,31 @@ const ActiveShapeComponent = function ({
   strokeWidth,
   payload,
   dataKey,
-}: ActiveShapeProps) {
-  return (
-    <g>
-      {payload && (
-        <>
-          <text x={cx} y={cy} dy={-8} textAnchor="middle" alignmentBaseline="middle" fill="#dadce8">
-            {payload.symbol}
-          </text>
-          <text x={cx} y={cy} dy={8} textAnchor="middle" alignmentBaseline="middle" fill="#dadce8">
-            {formatLargePercent(payload[dataKey])}
-          </text>
-        </>
-      )}
-      <Sector
-        cx={cx}
-        cy={cy}
-        innerRadius={(innerRadius || 50) - 2}
-        outerRadius={(outerRadius || 80) + 2}
-        startAngle={startAngle}
-        endAngle={endAngle}
-        fill={fill}
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-      />
-    </g>
-  );
-};
+}: ActiveShapeProps) => (
+  <g>
+    {payload && (
+      <>
+        <text x={cx} y={cy} dy={-8} textAnchor="middle" alignmentBaseline="middle" fill="#dadce8">
+          {payload.symbol}
+        </text>
+        <text x={cx} y={cy} dy={8} textAnchor="middle" alignmentBaseline="middle" fill="#dadce8">
+          {formatLargePercent(payload[dataKey])}
+        </text>
+      </>
+    )}
+    <Sector
+      cx={cx}
+      cy={cy}
+      innerRadius={(innerRadius || 50) - 2}
+      outerRadius={(outerRadius || 80) + 2}
+      startAngle={startAngle}
+      endAngle={endAngle}
+      fill={fill}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+    />
+  </g>
+);
 
 export type ChartProps = {
   assets: CalculatedAsset[];

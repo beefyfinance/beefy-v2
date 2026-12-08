@@ -32,7 +32,7 @@ const selectTreasury = (state: BeefyState) => {
   return state.ui.treasury.byChainId;
 };
 
-const selectTreasurySortedUncached = function (state: BeefyState) {
+const selectTreasurySortedUncached = (state: BeefyState) => {
   const treasuryPerChain = keys(selectTreasury(state)).map(chainId => {
     const assets = selectTreasuryAssetsByChainId(state, chainId);
     const reducedAssets = assets

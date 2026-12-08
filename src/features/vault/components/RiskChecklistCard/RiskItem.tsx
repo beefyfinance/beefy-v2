@@ -12,7 +12,7 @@ type RiskItemProps = {
   mode: 'passed' | 'failed';
 };
 
-export const RiskItem = memo(function ({ risk, mode }: RiskItemProps) {
+export const RiskItem = memo(function RiskItem({ risk, mode }: RiskItemProps) {
   const { t } = useTranslation();
   const descriptionComponents = useMemo(() => {
     return {
@@ -78,7 +78,7 @@ type TooltipProps = {
   key?: string;
 };
 
-const Tooltip = memo(function ({ key }: TooltipProps) {
+const Tooltip = memo(function Tooltip({ key }: TooltipProps) {
   const { t } = useTranslation();
   if (!key) {
     return null;

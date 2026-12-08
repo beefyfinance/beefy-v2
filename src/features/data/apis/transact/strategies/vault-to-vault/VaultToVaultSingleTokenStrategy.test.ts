@@ -19,12 +19,12 @@ const { src, dest, fee } = vi.hoisted(() => ({
 }));
 
 vi.mock('../../handlers/vault/VaultSourceHandler.ts', () => ({
-  VaultSourceHandler: vi.fn(function () {
+  VaultSourceHandler: vi.fn(function VaultSourceHandler() {
     return src;
   }),
 }));
 vi.mock('../../handlers/vault/VaultDestHandler.ts', () => ({
-  VaultDestHandler: vi.fn(function () {
+  VaultDestHandler: vi.fn(function VaultDestHandler() {
     return dest;
   }),
 }));

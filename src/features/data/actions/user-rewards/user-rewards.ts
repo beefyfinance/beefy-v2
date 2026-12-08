@@ -9,7 +9,7 @@ export function fetchUserOffChainRewardsForVaultAction(
   vaultId: VaultEntity['id'],
   walletAddress: string
 ): BeefyThunk {
-  return async function (dispatch, getState) {
+  return async (dispatch, getState) => {
     const vault = selectVaultById(getState(), vaultId);
     if (maybeHasMerklRewards(vault)) {
       dispatch(fetchUserMerklRewardsAction({ walletAddress }));
@@ -18,7 +18,7 @@ export function fetchUserOffChainRewardsForVaultAction(
 }
 
 export function fetchUserOffChainRewardsForDepositedVaultsAction(walletAddress: string) {
-  return async function (dispatch: BeefyDispatchFn, getState: BeefyStateFn) {
+  return async (dispatch: BeefyDispatchFn, getState: BeefyStateFn) => {
     const state = getState();
     const depositedVaultIds = selectUserDepositedVaultIds(state, walletAddress);
     const fetchMerkl = depositedVaultIds.some(vaultId =>

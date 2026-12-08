@@ -31,7 +31,10 @@ export type VaultTvlStatProps = {
   vaultId: VaultEntity['id'];
 } & Omit<VaultValueStatProps, keyof VaultTvlStatResult>;
 
-export const VaultTvlStat = memo(function ({ vaultId, ...passthrough }: VaultTvlStatProps) {
+export const VaultTvlStat = memo(function VaultTvlStat({
+  vaultId,
+  ...passthrough
+}: VaultTvlStatProps) {
   const { t } = useTranslation();
   // @dev don't do this - temp migration away from connect()
   const { label, tvlBreakdown, ...statProps } = useAppSelector(

@@ -87,7 +87,7 @@ export async function captureTransactionsFromSteps(steps: Step[], dispatch: Beef
         if (typeof base === 'function') {
           if (p === 'request') {
             // biome-ignore lint/suspicious/noExplicitAny: request args are untyped
-            return async function (args: any) {
+            return async (args: any) => {
               if (args && args.method && args.params) {
                 const { method, params } = args;
 

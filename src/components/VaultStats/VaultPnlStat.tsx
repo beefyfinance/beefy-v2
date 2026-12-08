@@ -19,7 +19,7 @@ export type VaultDailyStatProps = {
   walletAddress: string;
 } & Omit<VaultValueStatProps, 'label' | 'value' | 'subValue' | 'blur' | 'loading'>;
 
-export const VaultPnlStat = memo(function ({
+export const VaultPnlStat = memo(function VaultPnlStat({
   vaultId,
   pnlData,
   walletAddress,
