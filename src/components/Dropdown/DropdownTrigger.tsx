@@ -7,6 +7,7 @@ import { useDropdownContext } from './useDropdownContext.ts';
 type HtmlTag = keyof ReactHTML;
 
 function createDropdownTrigger<T extends HtmlTag>(tag: T) {
+  // biome-ignore lint/correctness/noComponentHookFactories: created once per tag and cached by the factory proxy
   const Component = function DropdownTrigger({ ref, ...props }: ComponentProps<T>) {
     const { getReferenceProps, refs, manualReference } = useDropdownContext();
     const mergedRef = useMergeRefs([
