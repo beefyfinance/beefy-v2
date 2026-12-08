@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
 import { getLiveLocation } from '../../../components/Router/live-location.ts';
+import { useAppNavigate } from '../../../components/Router/useAppNavigate.ts';
 import { filteredVaultsActions } from '../reducers/filtered-vaults.ts';
 import { selectFilterUrlSearch } from '../selectors/filtered-vaults.ts';
 import { useAppDispatch, useAppSelector } from '../store/hooks.ts';
@@ -9,7 +10,7 @@ import { canonicalizeSearch, decideFilterUrlSync } from '../utils/filter-url.ts'
 /** filter state <-> url sync; tracks pending */
 export function useFilterUrlSync(): void {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const location = useLocation();
   const stateSearch = useAppSelector(selectFilterUrlSearch);
   const lastSeenUrlRef = useRef<string | undefined>(undefined);

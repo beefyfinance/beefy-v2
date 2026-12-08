@@ -57,6 +57,7 @@
         "noArrayDelete": "error",
         "noBaseToString": "error",
         "noDuplicateTypeConstituents": "error",
+        "noFloatingPromises": "error",
         "noImpliedEval": "error",
         "noMisusedPromises": "error",
         "noOctal": "error",
@@ -99,6 +100,10 @@
               "react-redux": {
                 "importNames": ["connect"],
                 "message": "Use useAppSelector hook, not connect"
+              },
+              "react-router": {
+                "importNames": ["useNavigate"],
+                "message": "Use useAppNavigate, navigate is synchronous with our declarative router"
               }
             },
             "patterns": [
@@ -173,6 +178,10 @@
                   "react-redux": {
                     "importNames": ["connect"],
                     "message": "Use useAppSelector hook, not connect"
+                  },
+                  "react-router": {
+                    "importNames": ["useNavigate"],
+                    "message": "Use useAppNavigate, navigate is synchronous with our declarative router"
                   }
                 },
                 "patterns": [{ "group": ["lodash/*"], "message": "Use lodash-es instead" }]

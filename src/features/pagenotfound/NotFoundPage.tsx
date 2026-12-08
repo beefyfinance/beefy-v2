@@ -1,9 +1,9 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
 import { Button } from '../../components/Button/Button.tsx';
 import { Container } from '../../components/Container/Container.tsx';
 import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
+import { useAppNavigate } from '../../components/Router/useAppNavigate.ts';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
 import image from '../../images/404image.svg';
 import { styles } from './styles.ts';
@@ -13,7 +13,7 @@ const useStyles = legacyMakeStyles(styles);
 const NotFoundPage = memo(() => {
   const classes = useStyles();
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const handleOpen = useCallback(() => {
     navigate(`/`);

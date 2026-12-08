@@ -11,9 +11,9 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
 import { CircularProgress } from '../../../../components/CircularProgress/CircularProgress.tsx';
 import { BaseInput } from '../../../../components/Form/Input/BaseInput.tsx';
+import { useAppNavigate } from '../../../../components/Router/useAppNavigate.ts';
 import { isMaybeDomain, isValidAddress } from '../../../../helpers/addresses.ts';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import CloseRounded from '../../../../images/icons/clear.svg?react';
@@ -50,7 +50,7 @@ export const AddressInput = memo(function AddressInput({
   const setActive = controlledSetActive ?? localSetActive;
   const { t } = useTranslation();
   const anchorEl = useRef<HTMLInputElement | null>(null);
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const isMobile = useBreakpoint({ to: 'xs' });
 
   const placeholder = useMemo(() => {
@@ -201,7 +201,7 @@ const SearchIndicatorButton = memo(function SearchIndicatorButton({
   inputMode,
   variant,
 }: SearchIndicatorButtonProps) {
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const handleGoToDashboard = useCallback(() => {
     navigate(`/dashboard/${userInput}`);

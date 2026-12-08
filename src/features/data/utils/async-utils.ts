@@ -240,8 +240,7 @@ export function createFulfilledActionCapturer(dispatch: BeefyDispatchFn, getStat
     const extra = {};
     return new Promise((resolve, reject) => {
       try {
-        // eslint-disable-next-line @typescript-eslint/no-floating-promises
-        asyncAction(
+        void asyncAction(
           // @ts-ignore I could not find a proper TS type here
           (action: AsyncThunkAction) => {
             // if this is the fulfilled action
