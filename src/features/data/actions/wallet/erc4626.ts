@@ -129,10 +129,7 @@ export const requestRedeem = (vault: VaultEntity, oracleAmount: BigNumber, max: 
       contract.read.convertToShares([wantedAssets]),
       contract.read.balanceOf([account]),
     ]);
-    const redeemShares =
-      max ? maxShares
-      : wantedShares > maxShares ? maxShares
-      : wantedShares;
+    const redeemShares = max || wantedShares > maxShares ? maxShares : wantedShares;
 
     await sendTransaction({
       dispatch,

@@ -22,7 +22,7 @@ const hasWalletChanged = isAnyOf(
 
 export function addWalletListeners() {
   // last non-null address; survives the disconnected gap so A -> undefined -> B counts as a change
-  let lastWalletAddress: string | undefined = undefined;
+  let lastWalletAddress: string | undefined;
 
   /**
    * When connected wallet address changes, fetch data for the new wallet address

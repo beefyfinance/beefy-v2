@@ -67,7 +67,7 @@ function parseConfigEntries(source: string): ConfigEntry[] {
   const entries: ConfigEntry[] = [];
   // Match each top-level key in the config object
   const keyRegex = /^\s{2}(\w+):\s*\{/gm;
-  let match;
+  let match: RegExpExecArray | null;
   while ((match = keyRegex.exec(source)) !== null) {
     const key = match[1];
     const chainConfig = config[key as keyof typeof config];

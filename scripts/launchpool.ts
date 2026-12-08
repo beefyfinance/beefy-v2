@@ -1,5 +1,5 @@
 // To run: npm run launchpool bsc <0x12312312> CafeSwap
-import { promises as fs } from 'fs';
+import { promises as fs } from 'node:fs';
 import { type Address, getAddress, getContract } from 'viem';
 import { BoostAbi } from '../src/config/abi/BoostAbi.ts';
 import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';

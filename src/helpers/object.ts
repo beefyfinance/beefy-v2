@@ -68,7 +68,7 @@ export function fromKeysMapper<T extends string, V, K extends string, KF extends
 ): Mapped<T, V, K, KF> {
   return arr.reduce(
     (acc, key) => {
-      // @ts-ignore
+      // @ts-expect-error
       acc[keyFn(key)] = valueFn(key);
       return acc;
     },

@@ -182,12 +182,7 @@ function mergeAndPartitionTimelines(
         >
     )
     .reduce(
-      (accum, entitiesById) => {
-        return {
-          ...accum,
-          ...entitiesById,
-        };
-      },
+      (accum, entitiesById) => Object.assign(accum, entitiesById),
       {} as Record<VaultEntity['id'], AnyTimelineEntity>
     );
 }
@@ -1118,6 +1113,7 @@ export const fetchClmHarvestsForVaultsOfUserOnChain = createAppAsyncThunk<
     const requestsByAddress = keyBy(requests, req => req.address.toLowerCase());
     const vaultAddresses = Object.keys(requestsByAddress);
     const earliest = requests.reduce(
+      // biome-ignore lint/complexity/useMathMinMax: Date values, Math.min returns a number
       (acc, vault) => (vault.since < acc ? vault.since : acc),
       requests[0].since
     );

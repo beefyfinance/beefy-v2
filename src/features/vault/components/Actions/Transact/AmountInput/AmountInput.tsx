@@ -18,7 +18,7 @@ import { styles } from './styles.ts';
 const useStyles = legacyMakeStyles(styles);
 
 function isValidNumberInputString(value: string): boolean {
-  const regex = new RegExp(`^[0-9]*\\.?[0-9]*$`);
+  const regex = /^[0-9]*\.?[0-9]*$/;
   return !!value.match(regex);
 }
 

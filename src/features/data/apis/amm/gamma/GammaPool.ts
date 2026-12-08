@@ -20,7 +20,7 @@ import { getInsertIndex } from '../../transact/helpers/zap.ts';
 import type { TokenAmount } from '../../transact/transact-types.ts';
 import type { ZapStep, ZapStepRequest, ZapStepResponse } from '../../transact/zap/types.ts';
 import type { GammaHypervisorData, IGammaPool } from '../types.ts';
-import { TickMath } from './TickMath.ts';
+import { getSqrtRatioAtTick } from './TickMath.ts';
 
 export class GammaPool implements IGammaPool {
   public readonly type = 'gamma';
@@ -41,7 +41,7 @@ export class GammaPool implements IGammaPool {
       hypervisorContract.read.getTotalAmounts(),
     ]);
 
-    const sqrtPrice = TickMath.getSqrtRatioAtTick(new BigNumber(currentTick));
+    const sqrtPrice = getSqrtRatioAtTick(new BigNumber(currentTick));
 
     this.hypervisorData = {
       currentTick: new BigNumber(currentTick),

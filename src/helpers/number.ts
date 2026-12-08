@@ -13,7 +13,7 @@ export function compound(
   periods: number = 365,
   times: number = 1
 ): number {
-  return principal * Math.pow(1 + rate / periods, periods * times);
+  return principal * (1 + rate / periods) ** (periods * times);
 }
 
 export function percentDifference(a: number, b: number): number {
@@ -48,7 +48,7 @@ export function isFiniteNumber(x: unknown): x is number {
 }
 
 export const yearlyToDaily = (apy: number) => {
-  const g = Math.pow(10, Math.log10(apy + 1) / 365) - 1;
+  const g = 10 ** (Math.log10(apy + 1) / 365) - 1;
 
   if (isNaN(g)) {
     return 0;

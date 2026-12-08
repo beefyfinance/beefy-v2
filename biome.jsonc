@@ -18,9 +18,13 @@
       "types": "recommended"
     },
     "rules": {
-      "preset": "none",
+      "preset": "recommended",
       "a11y": {
-        "useButtonType": "error"
+        "noRedundantRoles": "off",
+        "noStaticElementInteractions": "off",
+        "noSvgWithoutTitle": "off",
+        "useButtonType": "error",
+        "useKeyWithClickEvents": "off"
       },
       "complexity": {
         "noAdjacentSpacesInRegex": "error",
@@ -29,8 +33,12 @@
         "noExtraBooleanCast": "error",
         "noUselessCatch": "error",
         "noUselessEscapeInRegex": "error",
+        "noUselessFragments": "warn",
         "noUselessThisAlias": "error",
-        "noUselessTypeConstraint": "error"
+        "noUselessTypeConstraint": "error",
+        "useArrowFunction": "warn",
+        "useLiteralKeys": "off",
+        "useOptionalChain": "warn"
       },
       "correctness": {
         "noConstantCondition": "error",
@@ -51,6 +59,7 @@
         "noVoidElementsWithChildren": "error",
         "useImportExtensions": "error",
         "useIsNan": "error",
+        "useParseIntRadix": "warn",
         "useValidForDirection": "error",
         "useValidTypeof": "error",
         "useYield": "error"
@@ -86,6 +95,7 @@
         "noCommonJs": "error",
         "noDefaultExport": "error",
         "noNamespace": "error",
+        "noNonNullAssertion": "off",
         "noRestrictedImports": {
           "level": "error",
           "options": {
@@ -124,15 +134,18 @@
         "useConst": "error",
         "useImportType": "error",
         "useSpreadOverApply": "error",
+        "useTemplate": "warn",
         "useThrowOnlyError": "error"
       },
       "suspicious": {
         // no unique id per item; index keys are fine as they are never reordered
         "noArrayIndexKey": "off",
+        "noAssignInExpressions": "off",
         "noAsyncPromiseExecutor": "error",
         "noCatchAssign": "error",
         "noCommentText": "error",
         "noCompareNegZero": "error",
+        "noConfusingVoidType": "off",
         "noConstantBinaryExpressions": "error",
         "noControlCharactersInRegex": "error",
         "noDebugger": "error",
@@ -143,6 +156,8 @@
         "noExtraNonNullAssertion": "error",
         "noFallthroughSwitchClause": "error",
         "noGlobalAssign": "error",
+        "noGlobalIsFinite": "warn",
+        "noGlobalIsNan": "warn",
         "noIrregularWhitespace": "error",
         "noMisleadingCharacterClass": "error",
         "noMisleadingInstantiator": "error",
@@ -156,6 +171,7 @@
         "noUselessEscapeInString": "error",
         "noUselessRegexBackrefs": "error",
         "noVar": "error",
+        "useIterableCallbackReturn": "warn",
         "useNamespaceKeyword": "error"
       }
     }

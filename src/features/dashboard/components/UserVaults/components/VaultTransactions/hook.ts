@@ -101,7 +101,6 @@ export function useSortedTransactionHistory(
           tx => tx.usdBalance?.toNumber() || 0,
           sortedOptions.sortDirection
         );
-      case 'datetime':
       default:
         return orderBy(
           vaultTimelineFixed,

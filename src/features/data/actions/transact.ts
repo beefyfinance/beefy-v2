@@ -325,7 +325,7 @@ export const transactFetchQuotes = createAppAsyncThunk<
     // update allowances
     if (walletAddress) {
       const uniqueAllowances = uniqBy(
-        quotes.map(quote => quote.allowances).flat(),
+        quotes.flatMap(quote => quote.allowances),
         allowance =>
           `${allowance.token.chainId}-${allowance.spenderAddress}-${allowance.token.address}`
       );

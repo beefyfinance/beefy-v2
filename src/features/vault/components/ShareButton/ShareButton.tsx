@@ -90,7 +90,7 @@ export const ShareButton = memo(function ShareButton({
             const reward = boost.rewards[0];
             const boostToken = selectTokenByAddress(state, reward.chainId, reward.address);
             const partnerTag = '#' + boost.title.toLowerCase().replace(' ', '');
-            let partnerHandle;
+            let partnerHandle: string | undefined;
             if (mainPartner.social?.twitter) {
               partnerHandle =
                 '@' +

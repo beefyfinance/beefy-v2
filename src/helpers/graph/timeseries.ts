@@ -63,7 +63,7 @@ export function getInvestorTimeseries(
   const bucketSize = samplingPeriodMs[bucketSizeStr];
   const timeRange = samplingPeriodMs[timeRangeStr];
 
-  const lastDate = new Date(Math.floor(new Date().getTime() / bucketSize) * bucketSize);
+  const lastDate = new Date(Math.floor(Date.now() / bucketSize) * bucketSize);
   const firstDate1 = new Date(lastDate.getTime() - timeRange);
 
   const fixedDate = max([firstDate, firstDate1]);
@@ -712,7 +712,7 @@ export function getClmInvestorTimeSeries(
     graphTimeBucketToSamplingPeriod(timeBucket);
   const bucketSize = samplingPeriodMs[bucketSizeStr];
   const timeRange = samplingPeriodMs[timeRangeStr];
-  const lastDate = new Date(Math.floor(new Date().getTime() / bucketSize) * bucketSize);
+  const lastDate = new Date(Math.floor(Date.now() / bucketSize) * bucketSize);
   const rangeStartDate = new Date(lastDate.getTime() - timeRange);
   const firstDate = max([firstDepositDate, rangeStartDate]);
 
@@ -757,7 +757,7 @@ export function getClmInvestorFeesTimeSeries(
     graphTimeBucketToSamplingPeriod(timeBucket);
   const bucketSize = samplingPeriodMs[bucketSizeStr];
   const timeRange = samplingPeriodMs[timeRangeStr];
-  const lastDate = new Date(Math.floor(new Date().getTime() / bucketSize) * bucketSize);
+  const lastDate = new Date(Math.floor(Date.now() / bucketSize) * bucketSize);
   const rangeStartDate = new Date(lastDate.getTime() - timeRange);
   const firstDate = max([firstDepositDate, rangeStartDate]);
   const generator = new ClmInvestorFeesTimeSeriesGenerator(

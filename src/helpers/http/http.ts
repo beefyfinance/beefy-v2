@@ -125,7 +125,7 @@ export function makeRateLimitedHttpHelper(
   concurrentRequests: number = 1
 ): HttpHelper {
   const queue = new PQueue({
-    intervalCap: requestsPerSecond >= 1 ? requestsPerSecond : 1,
+    intervalCap: Math.max(requestsPerSecond, 1),
     interval: requestsPerSecond >= 1 ? 1000 : 1000 / requestsPerSecond,
     concurrency: concurrentRequests,
     carryoverConcurrencyCount: true,

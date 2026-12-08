@@ -241,7 +241,7 @@ export function createFulfilledActionCapturer(dispatch: BeefyDispatchFn, getStat
     return new Promise((resolve, reject) => {
       try {
         void asyncAction(
-          // @ts-ignore I could not find a proper TS type here
+          // @ts-expect-error I could not find a proper TS type here
           (action: AsyncThunkAction) => {
             // if this is the fulfilled action
             if (action.type.endsWith('/fulfilled')) {

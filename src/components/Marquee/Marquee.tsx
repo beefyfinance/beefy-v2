@@ -39,7 +39,7 @@ function useMarqueeOverflow() {
       return;
     }
     const diff = inner.scrollWidth - viewport.clientWidth;
-    setOverflowPx(diff > 0 ? diff : 0);
+    setOverflowPx(Math.max(diff, 0));
   }, [viewportWidth, innerWidth, viewportRef, innerRef]);
 
   return { viewportRef, innerRef, innerWidth, isOverflowing: overflowPx > 0 };

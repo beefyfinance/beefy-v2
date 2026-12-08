@@ -1,3 +1,4 @@
+import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
 import {
   type AddressBookChainId,
   appToAddressBookId,
@@ -140,7 +141,7 @@ const getPoolDate = async () => {
   let address = poolId;
 
   if (!address.startsWith('0x')) {
-    let pool;
+    let pool: VaultConfig;
     try {
       const pools = await getVaultsForChain(chain);
       pool = pools.filter(p => p.id === poolId)[0];

@@ -461,9 +461,9 @@ const selectDashboardUserExposure = <
     selectUserVaultBalanceInUsdIncludingDisplaced(state, vaultId, walletAddress)
   );
   const totalDeposits = vaultDeposits.reduce((acc, deposit) => acc.plus(deposit), BIG_ZERO);
-  const entries = vaultIds
-    .map((vaultId, i) => vaultFn(state, vaultId, vaultDeposits[i], walletAddress))
-    .flat();
+  const entries = vaultIds.flatMap((vaultId, i) =>
+    vaultFn(state, vaultId, vaultDeposits[i], walletAddress)
+  );
   const byKey = entries.reduce(
     (acc, entry) => {
       if (!acc[entry.key]) {

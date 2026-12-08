@@ -340,7 +340,7 @@ const CrossChainZapSuccessContent = memo(function CrossChainZapSuccessContent({
 
   const receivedLine = useMemo(() => {
     if (isCrossChain && dstReceived.length) {
-      let displayItems;
+      let displayItems: typeof dstReceived;
       if (pendingOp.direction === 'deposit' && vault.assetType !== 'single') {
         displayItems = dstReceived.map(item => ({
           ...item,

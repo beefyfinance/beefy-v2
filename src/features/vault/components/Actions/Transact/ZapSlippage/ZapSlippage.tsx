@@ -36,7 +36,7 @@ const INPUT_MIN = 0.1;
 const INPUT_MAX = 49;
 
 function isValidNumberInputString(value: string): boolean {
-  const regex = new RegExp(`^[0-9]*\\.?[0-9]*$`);
+  const regex = /^[0-9]*\.?[0-9]*$/;
   return !!value.match(regex);
 }
 
@@ -210,10 +210,7 @@ export const ZapSlippage = memo(function ZapSlippage({ css: cssProp }: ZapSlippa
   const isStepping = useAppSelector(selectIsStepperStepping);
   const handleToggle = useCallback(() => setOpen(o => !o), []);
   const Icon = open ? ExpandLess : ExpandMore;
-  const selectedIndex = useMemo(
-    () => SLIPPAGE_PRESETS.findIndex(percent => percent === slippage),
-    [slippage]
-  );
+  const selectedIndex = useMemo(() => SLIPPAGE_PRESETS.indexOf(slippage), [slippage]);
   const isCustom = selectedIndex === -1;
   const [customFocused, setCustomFocused] = useState(false);
   const handleChange = useCallback<CustomSlippageInputProps['onChange']>(
