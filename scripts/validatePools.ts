@@ -176,7 +176,7 @@ const oldFields: Record<string, string> = {
   isGovVault: 'Use type: gov',
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// biome-ignore lint/suspicious/noExplicitAny: untyped config values
 type Updates = Record<string, Record<string, any>>;
 
 const validatePools = async () => {

@@ -65,7 +65,7 @@ export type OmitNever<T> = {
   [K in keyof T as T[K] extends never ? never : K]: T[K];
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// biome-ignore lint/suspicious/noExplicitAny: any property key
 export type OptionalRecord<K extends keyof any, T> = {
   [P in K]?: T;
 };

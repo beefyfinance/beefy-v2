@@ -38,7 +38,7 @@ export type FetchCommonJsonRequest = {
 export type FetchGetJsonRequest = FetchCommonJsonRequest;
 
 export type FetchPostJsonRequest = FetchCommonJsonRequest & {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // biome-ignore lint/suspicious/noExplicitAny: request body is untyped
   body: any;
 };
 

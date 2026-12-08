@@ -353,7 +353,7 @@ function stripUnsafe(value: string): string {
   // escaped rather than deleted or folded to a space: two values that really do differ must never
   // render as the same cell. \p{Cf} covers the tag block and the rest of the format characters.
   return value.replace(
-    // eslint-disable-next-line no-control-regex -- deliberate
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: deliberate
     /\p{Cf}|[\u0000-\u0008\u000A-\u001F\u007F\u115F\u1160\u17B4\u17B5\u200B\u2065\u3164\uFFA0\uFFF9-\uFFFB]/gu,
     character => `<U+${character.codePointAt(0)?.toString(16).toUpperCase().padStart(4, '0')}>`
   );

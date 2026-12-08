@@ -1,4 +1,4 @@
-/* eslint-disable no-barrel-files/no-barrel-files -- re-exporting so they can be lazily imported as one module @see getSwapAggregator */
+// biome-ignore-all lint/performance/noBarrelFile: re-exporting so they can be lazily imported as one module @see getSwapAggregator
 
 export { EnsoSwapProvider } from './enso/EnsoSwapProvider.ts';
 export { KyberSwapProvider } from './kyber/KyberSwapProvider.ts';

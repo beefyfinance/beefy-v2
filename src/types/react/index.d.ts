@@ -5,7 +5,7 @@ declare module 'react' {
     render: (props: P, ref: Ref<T>) => ReactElement | null
   ): (props: P & RefAttributes<T>) => ReactElement | null;
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // biome-ignore lint/suspicious/noExplicitAny: same constraint as React's memo
   function memo<T extends ComponentType<any>>(
     Component: T,
     propsAreEqual?: (

@@ -3,7 +3,7 @@
 
 declare module '*.riv' {
   const src: string;
-  // eslint-disable-next-line no-restricted-syntax
+  // biome-ignore lint/style/noDefaultExport: asset module default export
   export default src;
 }
 

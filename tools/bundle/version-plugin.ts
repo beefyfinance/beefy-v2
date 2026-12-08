@@ -6,7 +6,7 @@ import type { OutputBundle } from 'rollup';
 import { type Plugin, transformWithEsbuild } from 'vite';
 import { getHeadersApi, type HeadersPluginApi } from './headers-plugin.ts';
 
-// eslint-disable-next-line no-restricted-syntax -- required for Vite plugin
+// biome-ignore lint/style/noDefaultExport: required for Vite plugin
 export default function (): Plugin {
   type BuildVersion = {
     content: string;

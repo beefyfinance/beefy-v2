@@ -3,9 +3,9 @@ import { access, constants, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path';
 import * as prettier from 'prettier';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- type from JSON.stringify
+// biome-ignore lint/suspicious/noExplicitAny: type from JSON.stringify
 type JsonReplacer = (key: string, value: any) => any;
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- type from JSON.parse
+// biome-ignore lint/suspicious/noExplicitAny: type from JSON.parse
 type JsonReviver = (key: string, value: any) => any;
 
 export async function fileAccess(path: string, mode: number): Promise<boolean> {
@@ -78,7 +78,7 @@ function escapeCsvValue(input: string) {
   return `"${escaped}"`;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- type from JSON.stringify
+// biome-ignore lint/suspicious/noExplicitAny: type from JSON.stringify
 export function stringifyBigInt(_key: string, value: any): any {
   if (typeof value === 'bigint') {
     return `${value.toString(10)}n`;
@@ -87,7 +87,7 @@ export function stringifyBigInt(_key: string, value: any): any {
   return value;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- type from JSON.parse
+// biome-ignore lint/suspicious/noExplicitAny: type from JSON.parse
 export function parseBigInt(_key: string, value: any): any {
   if (typeof value === 'string' && value.length > 1 && value[value.length - 1] === 'n') {
     if (value === '0n') {
@@ -147,7 +147,6 @@ export function withFileCache<FN extends (...args: never[]) => Promise<unknown>>
     if (!forceUpdate) {
       try {
         if (await fileReadable(cachePath)) {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-return
           return await loadJsonSupportingBigInt(cachePath);
         }
       } catch (e) {
@@ -158,7 +157,6 @@ export function withFileCache<FN extends (...args: never[]) => Promise<unknown>>
     const data = (await factoryFn(...args)) as ReturnType<FN>;
     await mkdir(dirname(cachePath), { recursive: true });
     await saveJsonSupportingBigInt(cachePath, data, true);
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return data;
   };
 }

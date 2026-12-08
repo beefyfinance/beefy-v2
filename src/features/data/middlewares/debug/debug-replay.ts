@@ -13,7 +13,7 @@ declare const window: {
 } & Window &
   typeof globalThis;
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// biome-ignore lint/suspicious/noExplicitAny: recorded actions are untyped
 export async function replayReduxActions(actionsList: any[], delayMs: 200) {
   for (const action of actionsList) {
     // replay removed actions from log

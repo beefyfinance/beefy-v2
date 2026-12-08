@@ -70,7 +70,7 @@ function assetSourceToString(asset: OutputAsset): string {
   return typeof asset.source === 'string' ? asset.source : Buffer.from(asset.source).toString();
 }
 
-// eslint-disable-next-line no-restricted-syntax -- required for Vite plugin
+// biome-ignore lint/style/noDefaultExport: required for Vite plugin
 export default function ({ directives, reportOnly = false, reportTo }: CspPluginOptions): Plugin {
   const headerName = reportOnly ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy';
   const policyDirectives = reportTo ? withReportTo(directives) : directives;

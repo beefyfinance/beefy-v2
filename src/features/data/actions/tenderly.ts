@@ -81,12 +81,12 @@ export async function captureTransactionsFromSteps(steps: Step[], dispatch: Beef
 
   const wrapper = (provider: EIP1193Provider): EIP1193Provider => {
     return new Proxy(provider, {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // biome-ignore lint/suspicious/noExplicitAny: proxied provider members are untyped
       get(target: EIP1193Provider, p: string | symbol, receiver: unknown): any {
         const base = Reflect.get(target, p, receiver);
         if (typeof base === 'function') {
           if (p === 'request') {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            // biome-ignore lint/suspicious/noExplicitAny: request args are untyped
             return async function (args: any) {
               if (args && args.method && args.params) {
                 const { method, params } = args;

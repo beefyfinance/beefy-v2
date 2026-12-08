@@ -94,7 +94,7 @@ const getCreationTimestampHarmonyRpc = async (vaultAddress: string, chain: Addre
     throw new Error('Malformed response');
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // biome-ignore lint/suspicious/noExplicitAny: untyped API response
   const data: any = await resp.json();
 
   if (

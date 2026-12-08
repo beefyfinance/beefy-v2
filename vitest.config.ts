@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config';
 import { chainLoadersPlugin } from './tools/bundle/chain-loaders-plugin.ts';
 import { muiCompatSvgrPlugin, standardSvgrPlugin } from './tools/bundle/svgr.ts';
 
-// eslint-disable-next-line no-restricted-syntax -- required for Vite
+// biome-ignore lint/style/noDefaultExport: required for Vite
 export default defineConfig({
   plugins: [
     // maps `@repo/styles/*` to `.cache/styles`, which the global setup generates when absent

@@ -49,5 +49,4 @@ if (import.meta.hot) {
   );
 }
 
-// eslint-disable-next-line no-barrel-files/no-barrel-files -- needed for I18nextProvider
 export { i18n };

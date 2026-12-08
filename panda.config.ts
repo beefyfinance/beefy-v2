@@ -1193,5 +1193,5 @@ const config = buildConfig(
   }
 );
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for Panda
+// biome-ignore lint/style/noDefaultExport: default export required for Panda
 export default defineConfig(config);

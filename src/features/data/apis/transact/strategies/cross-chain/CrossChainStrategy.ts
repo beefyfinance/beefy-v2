@@ -754,7 +754,7 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
       })
     );
 
-    // eslint-disable-next-line no-constant-condition
+    // biome-ignore lint/correctness/noConstantCondition: vault-to-vault withdraw options are disabled
     if (VAULT_TO_VAULT_ENABLED && false) {
       const v2vOptions = await this.enumerateVaultDstWithdrawOptions();
       options.push(...v2vOptions);

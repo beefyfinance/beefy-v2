@@ -85,7 +85,7 @@ function patternToRegExp(pattern: string): RegExp {
   return new RegExp(`^${source}$`);
 }
 
-// eslint-disable-next-line no-restricted-syntax -- required for Vite plugin
+// biome-ignore lint/style/noDefaultExport: required for Vite plugin
 export default function ({
   target = 'cloudflare',
   headers = {},

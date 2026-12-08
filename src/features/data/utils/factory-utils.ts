@@ -12,7 +12,7 @@ export function createFactory<P, R>(factoryFn: FactoryFn<P, R>): FactoryFn<P, R>
   };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// biome-ignore lint/suspicious/noExplicitAny: accepts any function
 export function createCachedFactory<FN extends (...args: any[]) => any>(
   factoryFn: FN,
   keyFn: (...args: Parameters<FN>) => string = (...args) => JSON.stringify(args)
@@ -26,7 +26,6 @@ export function createCachedFactory<FN extends (...args: any[]) => any>(
     if (value === undefined) {
       value = cache[index] = factoryFn(...args);
     }
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return value;
   };
 }
