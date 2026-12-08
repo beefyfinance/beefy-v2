@@ -12,6 +12,7 @@ import {
   type IStrategy,
   type ZapTransactHelpers,
 } from '../../strategies/IStrategy.ts';
+import { isSwaplessZapOption } from '../../helpers/options.ts';
 import { collectIntermediateTokens } from '../dust.ts';
 import type {
   DestHandlerContext,
@@ -41,7 +42,11 @@ export class VaultDestHandler implements IDestHandler<VaultDestState> {
       await getTransactApi()
     ).getInnerZapStrategiesForVault(destHelpers);
 
-    const candidates = await VaultDestHandler.findDepositCandidates(destStrategies, ctx.inputToken);
+    const candidates = await VaultDestHandler.findDepositCandidates(
+      destStrategies,
+      ctx.inputToken,
+      ctx.swaplessOnly
+    );
     if (!candidates.length) {
       throw new Error(
         `[vault-dest] No composable destination strategy accepts input token on chain ${ctx.destChainId} for vault ${this.destVaultId}`
@@ -153,7 +158,8 @@ export class VaultDestHandler implements IDestHandler<VaultDestState> {
   /** Every composable dst strategy option accepting the input token; identity case is handled by SingleStrategy's identity option. */
   private static async findDepositCandidates(
     strategies: IStrategy[],
-    inputToken: TokenErc20 | { address: string }
+    inputToken: TokenErc20 | { address: string },
+    swaplessOnly?: boolean
   ): Promise<StrategyCandidates[]> {
     const candidates: StrategyCandidates[] = [];
     for (const strategy of strategies) {
@@ -163,7 +169,8 @@ export class VaultDestHandler implements IDestHandler<VaultDestState> {
         const matched = options.filter(
           o =>
             o.inputs.length === 1 &&
-            o.inputs[0].address.toLowerCase() === inputToken.address.toLowerCase()
+            o.inputs[0].address.toLowerCase() === inputToken.address.toLowerCase() &&
+            (!swaplessOnly || isSwaplessZapOption(o))
         );
         if (matched.length) {
           candidates.push({ strategy, options: matched });

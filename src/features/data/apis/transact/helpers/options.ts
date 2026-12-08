@@ -104,23 +104,46 @@ export function isOptionFeeable(option: { feeable?: boolean }): boolean {
   return option.feeable !== false;
 }
 
-/** drop single's identity (depositToken→depositToken) option: emitted for composable consumers; the picker uses the vault-type path */
-export function dropSingleIdentityOption<
-  T extends {
-    strategyId: string;
-    inputs: { address: string }[];
-    wantedOutputs: { address: string }[];
-  },
->(options: T[], tokenAddress: string): T[] {
+type OptionTokens = {
+  strategyId: string;
+  inputs: { address: string }[];
+  wantedOutputs: { address: string }[];
+};
+
+/** single's identity (depositToken→depositToken) option */
+function isSingleIdentityOption(option: OptionTokens): boolean {
+  return (
+    option.strategyId === 'single' &&
+    option.inputs.length === 1 &&
+    option.wantedOutputs.length === 1 &&
+    option.inputs[0].address.toLowerCase() === option.wantedOutputs[0].address.toLowerCase()
+  );
+}
+
+/** drop single's identity option: emitted for composable consumers; the picker uses the vault-type path */
+export function dropSingleIdentityOption<T extends OptionTokens>(
+  options: T[],
+  tokenAddress: string
+): T[] {
   const lower = tokenAddress.toLowerCase();
   return options.filter(
-    o =>
-      !(
-        o.strategyId === 'single' &&
-        o.inputs.length === 1 &&
-        o.wantedOutputs.length === 1 &&
-        o.inputs[0].address.toLowerCase() === lower &&
-        o.wantedOutputs[0].address.toLowerCase() === lower
-      )
+    o => !(isSingleIdentityOption(o) && o.inputs[0].address.toLowerCase() === lower)
   );
+}
+
+/** single-token zap in or out of the vault with no aggregator swap */
+export function isSwaplessZapOption(option: DepositOption | WithdrawOption): boolean {
+  switch (option.strategyId) {
+    case 'single':
+      return isSingleIdentityOption(option);
+    case 'curve':
+    case 'balancer':
+    case 'pendle-v2':
+      return option.via === 'direct';
+    case 'uniswap-v2':
+    case 'solidly':
+      return option.swapVia === 'pool';
+    default:
+      return false;
+  }
 }

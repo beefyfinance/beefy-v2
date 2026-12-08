@@ -54,3 +54,29 @@ describe('VaultSourceHandler.fetchQuote', () => {
     );
   });
 });
+
+describe('VaultSourceHandler swaplessOnly', () => {
+  it('quotes only the options that need no aggregator swap', async () => {
+    const quoted: string[] = [];
+    strategies.splice(0, Infinity, {
+      ...failingStrategy([]),
+      fetchWithdrawOptions: async () =>
+        (['direct', 'aggregator'] as const).map(via => ({
+          id: via,
+          strategyId: 'curve',
+          via,
+          inputs: [shareToken],
+          wantedOutputs: [outputToken],
+        })),
+      fetchWithdrawQuote: async (_inputs: unknown, option: { id: string }) => {
+        quoted.push(option.id);
+        throw new Error('No quotes found');
+      },
+    });
+
+    await expect(
+      new VaultSourceHandler('src').fetchQuote(input as never, { ...ctx, swaplessOnly: true })
+    ).rejects.toThrow();
+    expect(quoted).toEqual(['direct']);
+  });
+});
