@@ -93,7 +93,7 @@ export const AmountInput = memo(function AmountInput({
   const handleMax = useCallback(() => {
     setInput(numberToString(maxValue, tokenDecimals));
     setValue(maxValue, true);
-  }, [maxValue, setValue, tokenDecimals, setInput]);
+  }, [maxValue, setValue, tokenDecimals]);
 
   const handleChange = useCallback<ChangeEventHandler<HTMLInputElement>>(
     e => {
@@ -154,7 +154,7 @@ export const AmountInput = memo(function AmountInput({
         setInput(numberToString(parsedNumber, tokenDecimals));
       }
     },
-    [setInput, tokenDecimals]
+    [tokenDecimals]
   );
 
   useEffect(() => {

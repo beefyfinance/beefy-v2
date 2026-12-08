@@ -80,6 +80,7 @@ const ZapLoader = memo(function ZapLoader({ vault, zap }: ZapLoaderProps) {
   );
   const [tokensSupported, setTokensSupported] = useState<TokenEntity[] | undefined>(undefined);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: dev only component
   useEffect(() => {
     if (swapLoaded) {
       getSwapAggregator()
@@ -101,8 +102,7 @@ const ZapLoader = memo(function ZapLoader({ vault, zap }: ZapLoaderProps) {
     } else {
       setTokensSupported(undefined);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- this is dev only component
-  }, [setTokensSupported, vault.id, swapLoaded]);
+  }, [vault.id, swapLoaded]);
 
   if (swapLoaded && tokensSupported) {
     return <Zap vault={vault} zap={zap} aggregatorSupportedTokens={tokensSupported} />;

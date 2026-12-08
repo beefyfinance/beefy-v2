@@ -30,6 +30,7 @@ function useMarqueeOverflow() {
   const { width: innerWidth, ref: innerRef } = useResizeDetector<HTMLDivElement>();
   const [overflowPx, setOverflowPx] = useState(0);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the widths are re-measure triggers
   useLayoutEffect(() => {
     const inner = innerRef.current;
     const viewport = viewportRef.current;
@@ -54,6 +55,7 @@ export const Marquee = memo(function Marquee({
   const { viewportRef, innerRef, innerWidth, isOverflowing } = useMarqueeOverflow();
   const [duration, setDuration] = useState(0);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: innerWidth and gap are re-measure triggers
   useLayoutEffect(() => {
     const track = trackRef.current;
     if (!track || !isOverflowing) {

@@ -108,14 +108,14 @@ export const SearchInput = memo(function SearchInput({
     if (ref.current) {
       ref.current.focus();
     }
-  }, [ref]);
+  }, []);
 
   const handleFocus = useCallback<FocusEventHandler<HTMLInputElement>>(
     e => {
       onFocus?.(e);
       setInputFocused(true);
     },
-    [onFocus, setInputFocused]
+    [onFocus]
   );
 
   const handleBlur = useCallback<FocusEventHandler<HTMLInputElement>>(
@@ -123,7 +123,7 @@ export const SearchInput = memo(function SearchInput({
       onBlur?.(e);
       setInputFocused(false);
     },
-    [onBlur, setInputFocused]
+    [onBlur]
   );
 
   useEffect(() => {

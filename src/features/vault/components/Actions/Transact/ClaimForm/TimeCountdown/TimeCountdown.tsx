@@ -31,7 +31,7 @@ export const TimeCountdown = memo(function TimeCountdown({ until }: TimeCountdow
         ref.current.innerHTML = '';
       }
     }
-  }, [ref, until]);
+  }, [until]);
 
   return (
     <div className={classes.timer}>

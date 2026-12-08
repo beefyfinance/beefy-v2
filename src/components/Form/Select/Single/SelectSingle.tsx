@@ -70,7 +70,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
       }
       onChange(option.value);
     },
-    [options, setSelectedIndex, onChange]
+    [options, onChange]
   );
 
   const { refs, floatingStyles, context } = useFloating<HTMLButtonElement>({
@@ -99,7 +99,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
         selectIndex(index);
       }
     },
-    [selectIndex, setActiveIndex, isOpen]
+    [selectIndex, isOpen]
   );
 
   const listNav = useListNavigation(context, {
@@ -133,7 +133,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
       selectIndex(index);
       setIsOpen(false);
     },
-    [selectIndex, setIsOpen]
+    [selectIndex]
   );
 
   const numOptions = options.length;
@@ -142,7 +142,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
       Array.from({ length: numOptions }, (_, index) => (el: HTMLButtonElement | null) => {
         listRef.current[index] = el;
       }),
-    [numOptions, listRef]
+    [numOptions]
   );
 
   const getItemProps = useCallback(
@@ -177,7 +177,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
     if (index !== selectedIndex) {
       setSelectedIndex(index);
     }
-  }, [selected, options, selectedIndex, setSelectedIndex]);
+  }, [selected, options, selectedIndex]);
 
   const allSelected = false;
   const noneSelected = selectedIndex === null;

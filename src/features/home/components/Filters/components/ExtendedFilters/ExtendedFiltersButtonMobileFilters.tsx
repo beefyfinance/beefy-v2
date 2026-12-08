@@ -22,11 +22,11 @@ export const ExtendedFiltersButtonMobileFilters = memo(
 
     const handleClose = useCallback(() => {
       setIsOpen(false);
-    }, [setIsOpen]);
+    }, []);
 
     const handleOpen = useCallback(() => {
       setIsOpen(true);
-    }, [setIsOpen]);
+    }, []);
 
     const handleReset = useCallback(() => {
       dispatch(filteredVaultsActions.reset());

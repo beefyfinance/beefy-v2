@@ -44,6 +44,7 @@ export const ReloadSpinner = memo(function ReloadSpinner({
     return () => window.clearTimeout(timer);
   }, [spinning]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: cycleNonce restarts the countdown
   useEffect(() => {
     if (!autoRefresh) {
       setDisabledCount(0);

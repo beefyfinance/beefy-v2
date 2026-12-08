@@ -123,6 +123,7 @@ export const TransactQuote = memo(function TransactQuote({
     []
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-quote triggers; the thunk reads them from state
   useEffect(() => {
     debouncedFetchQuotes(dispatch, inputAmounts, preflightOk);
   }, [
@@ -140,6 +141,7 @@ export const TransactQuote = memo(function TransactQuote({
 
   // slippage isn't part of the if-needed change check, so force a re-quote when it changes
   const skipInitialSlippageRequote = useRef(true);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally keyed on slippage only
   useEffect(() => {
     if (skipInitialSlippageRequote.current) {
       skipInitialSlippageRequote.current = false;
@@ -148,7 +150,6 @@ export const TransactQuote = memo(function TransactQuote({
     if (!inputIsZero && preflightOk) {
       dispatch(transactFetchQuotes());
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally keyed on slippage only
   }, [slippage]);
 
   // preview "You receive" for all CLM vaults AND pools so the placeholder title matches the (transforming) result

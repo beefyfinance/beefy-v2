@@ -15,7 +15,7 @@ export function useLocalStorageBoolean(
       setValue(value);
       storageSet(key, value.toString());
     },
-    [setValue, key]
+    [key]
   );
 
   return [value, wrappedSetValue];

@@ -36,7 +36,7 @@ export const ExtendedFiltersButtonDropdown = memo(function ExtendedFiltersButton
         dispatch(filteredVaultsActions.setFilterContent(FilterContent.Filter));
       }
     },
-    [setIsOpen, dispatch]
+    [dispatch]
   );
 
   const { context, refs, floatingStyles, placement } = useFloating<HTMLButtonElement>({

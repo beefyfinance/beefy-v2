@@ -93,6 +93,7 @@ export function useQuoteAutoRefresh(): QuoteAutoRefresh {
 
   // Reset whenever the user changes what they're transacting.
   const skipInitialReset = useRef(true);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset triggers
   useEffect(() => {
     if (skipInitialReset.current) {
       skipInitialReset.current = false;

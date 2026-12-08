@@ -170,5 +170,5 @@ function useAccordion<T extends string>(initialState: T | undefined = undefined)
       setOpen(prev => (prev === value ? undefined : value));
     };
     return [open, handleToggle] as const;
-  }, [open, setOpen]);
+  }, [open]);
 }

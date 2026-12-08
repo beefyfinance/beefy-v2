@@ -26,6 +26,7 @@ export const FormValidator = memo(function FormValidator() {
     [dispatch]
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-validate triggers; the thunk reads them from state
   useEffect(() => {
     debouncedValidate();
   }, [

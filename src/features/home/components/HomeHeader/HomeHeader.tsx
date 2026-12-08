@@ -76,11 +76,11 @@ const VisibilityToggle = memo(function VisibilityToggle() {
 
   const handleMouseEnter = useCallback(() => {
     setIsHovered(true);
-  }, [setIsHovered]);
+  }, []);
 
   const handleMouseLeave = useCallback(() => {
     setIsHovered(false);
-  }, [setIsHovered]);
+  }, []);
 
   // Show preview of next state on hover, otherwise show current state
   const showIcon = isHovered ? !hideBalance : hideBalance;

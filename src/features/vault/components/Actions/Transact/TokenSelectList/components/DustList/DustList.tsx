@@ -31,11 +31,11 @@ export const DustList = memo(function DustList({
 
   const handleMouseEnter = useCallback(() => {
     setIsDustHovered(true);
-  }, [setIsDustHovered]);
+  }, []);
 
   const handleMouseLeave = useCallback(() => {
     setIsDustHovered(false);
-  }, [setIsDustHovered]);
+  }, []);
 
   return (
     <DustSection>

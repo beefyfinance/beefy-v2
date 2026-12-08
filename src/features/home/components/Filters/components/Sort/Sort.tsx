@@ -68,11 +68,11 @@ export const Sort = memo(function Sort() {
 
   const handleOpen = useCallback(() => {
     setIsOpen(true);
-  }, [setIsOpen]);
+  }, []);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
-  }, [setIsOpen]);
+  }, []);
 
   return (
     <>
@@ -104,16 +104,13 @@ const SortContent = memo<SortContentProps>(function SortContent({ onClose, open 
       'avgApy'
     : pendingState.sort;
 
-  const handleChange = useCallback(
-    <T extends SortKey>(sort: T, subSort?: SubSortValuesOf<T>) => {
-      if (sort === 'apy') {
-        setPendingState({ changed: true, sort, subSort: subSort || 'default' });
-      } else {
-        setPendingState({ changed: true, sort, subSort: 'default' });
-      }
-    },
-    [setPendingState]
-  );
+  const handleChange = useCallback(<T extends SortKey>(sort: T, subSort?: SubSortValuesOf<T>) => {
+    if (sort === 'apy') {
+      setPendingState({ changed: true, sort, subSort: subSort || 'default' });
+    } else {
+      setPendingState({ changed: true, sort, subSort: 'default' });
+    }
+  }, []);
 
   const handleApply = useCallback(() => {
     if (pendingState.changed) {

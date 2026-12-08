@@ -52,13 +52,10 @@ export const LiquidityPoolBreakdown = memo<LiquidityPoolBreakdownProps>(
       return options;
     }, [userBalance, t, isForCowcentrated]);
 
-    const onTabChange = useCallback(
-      (newTab: BreakdownMode) => {
-        setTab(newTab);
-        setHaveSwitchedTab(true);
-      },
-      [setTab, setHaveSwitchedTab]
-    );
+    const onTabChange = useCallback((newTab: BreakdownMode) => {
+      setTab(newTab);
+      setHaveSwitchedTab(true);
+    }, []);
 
     // Switch to 'Your Deposit' tab if user has balance and has not interacted with tabs
     useEffect(() => {

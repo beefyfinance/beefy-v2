@@ -14,7 +14,7 @@ export const BifiPricesDesktop = memo(function BifiPricesDesktop({
   positionRef: RefObject<HTMLDivElement>;
 }) {
   const [open, setOpen] = useState(false);
-  const handleClose = useCallback(() => setOpen(false), [setOpen]);
+  const handleClose = useCallback(() => setOpen(false), []);
 
   return (
     <DropdownProvider
@@ -41,7 +41,7 @@ export const BifiPricesDesktop = memo(function BifiPricesDesktop({
 export const BifiPricesMobile = memo(function BifiPricesMobile() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const handleClose = useCallback(() => setOpen(false), [setOpen]);
+  const handleClose = useCallback(() => setOpen(false), []);
 
   return (
     <BifiPricesMobileContainer>

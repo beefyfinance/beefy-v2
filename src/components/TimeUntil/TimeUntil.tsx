@@ -1,4 +1,4 @@
-import { memo, type ReactNode, useEffect, useState } from 'react';
+import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { formatTimeUntil, type FormatTimeUntilOptions } from '../../helpers/date.ts';
 import { isAfter, isDate } from 'date-fns';
 
@@ -12,8 +12,17 @@ export const Countdown = memo(function Countdown({
   time,
   renderFuture,
   renderPast,
-  ...timeUntilOptions
+  maxParts,
+  minParts,
+  padLength,
+  from,
+  labels,
+  separator,
 }: CountdownProps) {
+  const timeUntilOptions = useMemo<FormatTimeUntilOptions>(
+    () => ({ maxParts, minParts, padLength, from, labels, separator }),
+    [maxParts, minParts, padLength, from, labels, separator]
+  );
   const [status, setStatus] = useState<'past' | 'future'>(() =>
     isAfter(timeUntilOptions.from || new Date(), time) ? 'past' : 'future'
   );
@@ -35,7 +44,7 @@ export const Countdown = memo(function Countdown({
     }, 1000);
 
     return () => clearInterval(handle);
-  }, [time, setFormatted, timeUntilOptions, status, setStatus]);
+  }, [time, timeUntilOptions, status]);
 
   if (status === 'future' || !renderPast) {
     return <>{renderFuture ? renderFuture(formatted) : formatted}</>;

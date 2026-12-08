@@ -47,12 +47,9 @@ export const RpcEdit = memo(function RpcEdit({ chainId, onBack }: RpcEditProps) 
     return updatedRPC.length <= 7 || isError;
   }, [isError, updatedRPC.length]);
 
-  const handleSearchText = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      setUpdatedRPC(e.target.value);
-    },
-    [setUpdatedRPC]
-  );
+  const handleSearchText = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setUpdatedRPC(e.target.value);
+  }, []);
 
   const pasteFromClipboard = useCallback(() => {
     navigator.clipboard

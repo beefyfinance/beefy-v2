@@ -34,7 +34,7 @@ export const BreakpointProvider = memo<{ children: ReactNode }>(function Breakpo
         matchMedia.removeEventListener('change', listener)
       );
     };
-  }, [setMatches]);
+  }, []);
 
   return <BreakpointContext.Provider value={matches}>{children}</BreakpointContext.Provider>;
 });

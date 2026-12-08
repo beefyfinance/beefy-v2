@@ -57,7 +57,7 @@ export const Claim = memo(function Claim({ chainId, withChain }: ClaimProps) {
       }, msLeft);
       return () => clearTimeout(id);
     }
-  }, [lastDispatched, setShouldWait]);
+  }, [lastDispatched]);
 
   return (
     <>

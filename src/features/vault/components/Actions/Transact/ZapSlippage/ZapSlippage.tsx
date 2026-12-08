@@ -103,38 +103,35 @@ const CustomSlippageInput = memo(function CustomSlippageInput({
 
   const handleClick = useCallback<MouseEventHandler<HTMLButtonElement>>(() => {
     inputRef.current?.focus();
-  }, [inputRef]);
+  }, []);
 
-  const handleChange = useCallback<ChangeEventHandler<HTMLInputElement>>(
-    e => {
-      const rawInput = e.target.value;
+  const handleChange = useCallback<ChangeEventHandler<HTMLInputElement>>(e => {
+    const rawInput = e.target.value;
 
-      if (!isValidNumberInputString(rawInput)) {
-        return;
-      }
+    if (!isValidNumberInputString(rawInput)) {
+      return;
+    }
 
-      const parsedNumber = numberInputStringToNumber(rawInput);
-      if (isNaN(parsedNumber) || !isFinite(parsedNumber) || parsedNumber < 0) {
-        setInput('');
-        return;
-      }
+    const parsedNumber = numberInputStringToNumber(rawInput);
+    if (isNaN(parsedNumber) || !isFinite(parsedNumber) || parsedNumber < 0) {
+      setInput('');
+      return;
+    }
 
-      // 1inch will not quote over 49% slippage
-      if (parsedNumber > INPUT_MAX) {
-        setInput(INPUT_MAX.toString());
-        return;
-      }
+    // 1inch will not quote over 49% slippage
+    if (parsedNumber > INPUT_MAX) {
+      setInput(INPUT_MAX.toString());
+      return;
+    }
 
-      setInput(rawInput);
-    },
-    [setInput]
-  );
+    setInput(rawInput);
+  }, []);
 
   const handleBlur = useCallback<FocusEventHandler<HTMLInputElement>>(() => {
     setInputMode(false);
     onChange(clampRangeDecimals(numberInputStringToNumber(input), INPUT_MIN, INPUT_MAX, 1));
     onFocus(false);
-  }, [onFocus, input, onChange, setInputMode]);
+  }, [onFocus, input, onChange]);
 
   const handleFocus = useCallback<FocusEventHandler<HTMLInputElement>>(
     e => {
@@ -149,7 +146,7 @@ const CustomSlippageInput = memo(function CustomSlippageInput({
     if (!inputMode) {
       setInput(typeof value === 'number' && value >= 0 ? numberToString(value) : '');
     }
-  }, [value, setInput, inputMode]);
+  }, [value, inputMode]);
 
   return (
     <div className={css(cssProp, styles.custom)}>
@@ -211,7 +208,7 @@ export const ZapSlippage = memo(function ZapSlippage({ css: cssProp }: ZapSlippa
   const [open, setOpen] = useState(false);
   const slippage = useAppSelector(selectTransactSlippage);
   const isStepping = useAppSelector(selectIsStepperStepping);
-  const handleToggle = useCallback(() => setOpen(o => !o), [setOpen]);
+  const handleToggle = useCallback(() => setOpen(o => !o), []);
   const Icon = open ? ExpandLess : ExpandMore;
   const selectedIndex = useMemo(
     () => SLIPPAGE_PRESETS.findIndex(percent => percent === slippage),

@@ -43,7 +43,7 @@ export const DropNavItem = memo<DropNavItemProps>(function DropNavItem({
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
-  }, [setIsOpen]);
+  }, []);
 
   return (
     <DropdownContainer>

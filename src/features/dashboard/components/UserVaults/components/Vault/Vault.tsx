@@ -38,7 +38,7 @@ export const Vault = memo(function Vault({ vaultId, address }: VaultProps) {
   const isGov = !isCowcentratedLikeVault(vault) && isGovVault(vault); // gov but not cowcentrated pool
   const handleOpen = useCallback(() => {
     setOpen(o => !o);
-  }, [setOpen]);
+  }, []);
   const mobileView = useBreakpoint({ to: 'sm' });
   const CollapseComponent = mobileView ? MobileCollapseContent : DesktopCollapseContent;
 

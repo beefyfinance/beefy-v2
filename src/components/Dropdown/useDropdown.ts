@@ -82,7 +82,7 @@ export function useDropdown<TRef extends ReferenceType = Element>({
         })
       : undefined,
     ].filter(isDefined);
-  }, [offset, arrowHeight, placement, arrowRef, arrowEnabled, autoWidth, autoHeight]);
+  }, [offset, arrowHeight, placement, arrowEnabled, autoWidth, autoHeight]);
 
   const data = useFloating<TRef>({
     placement,
@@ -119,7 +119,7 @@ export function useDropdown<TRef extends ReferenceType = Element>({
       arrowEnabled ?
         { width: arrowWidth, height: arrowHeight, ref: arrowRef, staticOffset: arrowOffset }
       : false,
-    [arrowEnabled, arrowWidth, arrowHeight, arrowRef, arrowOffset]
+    [arrowEnabled, arrowWidth, arrowHeight, arrowOffset]
   );
 
   const baseGetReferenceProps = interactions.getReferenceProps;

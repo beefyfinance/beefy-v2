@@ -91,6 +91,7 @@ export const MigrateActions = memo(function MigrateActions({
 
   // re-quote when slippage changes, but only once a quote has been previewed and not mid-stepper
   const skipInitialSlippageRequote = useRef(true);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally keyed on slippage only
   useEffect(() => {
     if (skipInitialSlippageRequote.current) {
       skipInitialSlippageRequote.current = false;
@@ -99,7 +100,6 @@ export const MigrateActions = memo(function MigrateActions({
     if (quote && !isStepping && !hasNothingToMigrate) {
       dispatch(transactFetchQuotes());
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally keyed on slippage only
   }, [slippage]);
 
   // prefill middleware only fires on a fresh fetch; re-fill on remount when options are cached

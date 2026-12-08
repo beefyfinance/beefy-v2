@@ -61,6 +61,7 @@ export const MobileFilters = memo<MobileFiltersProps>(function MobileFilters({ o
     }
   }, [content, dispatch, onClose]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: snapshot the filters only when the panel changes
   useEffect(() => {
     if (content === FilterContent.Platform) {
       setPlatformsCopy(platforms);
@@ -69,8 +70,7 @@ export const MobileFilters = memo<MobileFiltersProps>(function MobileFilters({ o
     if (content === FilterContent.Chains) {
       setChainsCopy(chains);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [content, dispatch]);
+  }, [content]);
 
   return (
     <ScrollableDrawer

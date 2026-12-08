@@ -40,7 +40,7 @@ const Price = memo(function Price({ spacing }: { spacing: 'desktop' | 'mobile' }
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [setCurrent]);
+  }, []);
 
   return (
     <PriceContainer>

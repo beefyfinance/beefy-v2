@@ -40,7 +40,7 @@ function useUserRewardsLoader(walletAddress: string, autoRefresh: boolean) {
     if (autoRefresh && status && status.canLoad) {
       handleRefresh();
     }
-  }, [dispatch, status, autoRefresh, handleRefresh]);
+  }, [status, autoRefresh, handleRefresh]);
 
   return useMemo(
     () => ({
@@ -223,7 +223,7 @@ const OtherRewards = memo(function OtherRewards({
   }, [otherRewards]);
   const onToggle = useCallback(() => {
     setOtherOpen(v => !v);
-  }, [setOtherOpen]);
+  }, []);
 
   if (!otherRewards || otherRewards.length === 0) {
     return null;

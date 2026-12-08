@@ -40,12 +40,9 @@ export const Details = memo(function Details({ vaultId }: DetailsProps) {
     [t]
   );
 
-  const onTabChange = useCallback(
-    (newTab: TabType) => {
-      setTab(newTab);
-    },
-    [setTab]
-  );
+  const onTabChange = useCallback((newTab: TabType) => {
+    setTab(newTab);
+  }, []);
 
   const DetailsComponent = detailsToComponent[tab];
 

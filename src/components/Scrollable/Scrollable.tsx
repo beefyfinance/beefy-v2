@@ -89,7 +89,7 @@ export const Scrollable = memo(function Scrollable({
         right: (1 / 20) * (rightScrollLeft - Math.max(scrollLeft, rightScrollLeft - 20)),
       });
     },
-    [setShadows]
+    []
   );
   const thumbClassName = useMemo(() => css(styles.thumb, thumbCss), [thumbCss]);
   const handleRenderThumb = useCallback(

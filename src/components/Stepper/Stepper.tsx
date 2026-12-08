@@ -40,7 +40,7 @@ const StepperImpl = () => {
       dispatch(stepperUpdateCurrentStep({ pending: true }));
       dispatch(currentStepData.action);
     }
-  }, [currentStepData, dispatch, steps.currentStep, steps.modal]);
+  }, [currentStepData, dispatch, steps.modal]);
 
   if (!steps.modal) {
     return null;

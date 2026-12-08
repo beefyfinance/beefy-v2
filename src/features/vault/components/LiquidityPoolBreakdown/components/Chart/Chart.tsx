@@ -77,15 +77,12 @@ export type ChartProps = {
 export const Chart = memo(function Chart({ assets, isUnderlying }: ChartProps) {
   const classes = useStyles();
   const [activeIndex, setActiveIndex] = useState<undefined | number>(undefined);
-  const onPieEnter = useCallback<Exclude<PieProps['onMouseEnter'], undefined>>(
-    (_, index) => {
-      setActiveIndex(index);
-    },
-    [setActiveIndex]
-  );
+  const onPieEnter = useCallback<Exclude<PieProps['onMouseEnter'], undefined>>((_, index) => {
+    setActiveIndex(index);
+  }, []);
   const onPieLeave = useCallback<Exclude<PieProps['onMouseLeave'], undefined>>(() => {
     setActiveIndex(undefined);
-  }, [setActiveIndex]);
+  }, []);
 
   const dataKey = isUnderlying ? 'underlyingPercent' : 'percent';
 

@@ -59,18 +59,15 @@ export const AddressInput = memo(function AddressInput({
       : t('Dashboard-SearchInput-Placeholder');
   }, [isMobile, t]);
 
-  const handleChange = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      const input = e.target.value;
-      if (isMaybeDomain(input)) {
-        setInputMode('domain');
-      } else {
-        setInputMode('address');
-      }
-      setUserInput(input);
-    },
-    [setUserInput, setInputMode]
-  );
+  const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    const input = e.target.value;
+    if (isMaybeDomain(input)) {
+      setInputMode('domain');
+    } else {
+      setInputMode('address');
+    }
+    setUserInput(input);
+  }, []);
 
   const handleClear = useCallback(() => {
     setUserInput('');
@@ -95,11 +92,11 @@ export const AddressInput = memo(function AddressInput({
 
   const handleFocus = useCallback(() => {
     setHasFocus(true);
-  }, [setHasFocus]);
+  }, []);
 
   const handleBlur = useCallback(() => {
     setHasFocus(false);
-  }, [setHasFocus]);
+  }, []);
 
   const inputLength = userInput.length;
   useEffect(() => {
@@ -112,7 +109,7 @@ export const AddressInput = memo(function AddressInput({
     } else {
       setInputMode('address');
     }
-  }, [userInput, setInputMode]);
+  }, [userInput]);
 
   useEffect(() => {
     if (inputMode === 'domain') {
@@ -130,7 +127,7 @@ export const AddressInput = memo(function AddressInput({
       setIsDomainValid(false);
       setIsDomainResolving(false);
     }
-  }, [inputMode, resolverStatus, setIsDomainValid, setIsDomainResolving]);
+  }, [inputMode, resolverStatus]);
 
   return (
     <>
