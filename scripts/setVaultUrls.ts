@@ -1,8 +1,8 @@
 import { omit } from 'lodash-es';
 import { isEnabledChainId } from '../src/config/config.ts';
 import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
-import { type ChainEntity } from '../src/features/data/entities/chain.ts';
-import { type TokenEntity } from '../src/features/data/entities/token.ts';
+import type { ChainEntity } from '../src/features/data/entities/chain.ts';
+import type { TokenEntity } from '../src/features/data/entities/token.ts';
 import { entries } from '../src/helpers/object.ts';
 import { type AppChainId, allChainIds } from './common/chains.ts';
 import { addressBookToAppId, getVaultsForChain } from './common/config.ts';

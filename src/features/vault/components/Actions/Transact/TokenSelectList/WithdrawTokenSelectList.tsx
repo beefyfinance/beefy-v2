@@ -1,4 +1,4 @@
-import { type CssStyles } from '@repo/styles/css';
+import type { CssStyles } from '@repo/styles/css';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';

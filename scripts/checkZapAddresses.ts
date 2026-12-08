@@ -1,6 +1,6 @@
 import { addressBook } from '@beefyfinance/blockchain-addressbook';
 import { type Abi, type Address, checksumAddress, getContract } from 'viem';
-import { type AppChainId } from './common/chains.ts';
+import type { AppChainId } from './common/chains.ts';
 import { appToAddressBookId } from './common/config.ts';
 import { loadJson } from './common/files.ts';
 import { getViemClient } from './common/viem.ts';

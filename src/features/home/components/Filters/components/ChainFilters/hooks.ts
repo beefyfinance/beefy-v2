@@ -1,4 +1,4 @@
-import { type FC, type SVGProps } from 'react';
+import type { FC, SVGProps } from 'react';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 
 const networkIcons = import.meta.glob<FC<SVGProps<SVGSVGElement>>>(

@@ -1,4 +1,4 @@
-import { type CssStyles } from '@repo/styles/css';
+import type { CssStyles } from '@repo/styles/css';
 import { styled } from '@repo/styles/jsx';
 import { type CSSProperties, memo, useCallback, useEffect, useState } from 'react';
 

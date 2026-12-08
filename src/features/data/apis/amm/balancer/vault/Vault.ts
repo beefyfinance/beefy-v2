@@ -14,25 +14,25 @@ import { getInsertIndex } from '../../../transact/helpers/zap.ts';
 import type { StepToken, ZapStep } from '../../../transact/zap/types.ts';
 import { JoinExitEncoder } from '../common/JoinExitEncoder.ts';
 import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
-import {
-  type BatchSwapArgs,
-  type ExitPoolArgs,
-  type ExitPoolZapRequest,
-  type FundManagement,
-  type JoinPoolArgs,
-  type JoinPoolZapRequest,
-  type PoolConfig,
-  type PoolTokensResponse,
-  type QueryBatchSwapArgs,
-  type QueryBatchSwapRequest,
-  type QueryBatchSwapResponse,
-  type QueryExitPoolRequest,
-  type QueryExitPoolResponse,
-  type QueryJoinPoolRequest,
-  type QueryJoinPoolResponse,
-  type SwapArgs,
-  type SwapZapRequest,
-  type VaultConfig,
+import type {
+  BatchSwapArgs,
+  ExitPoolArgs,
+  ExitPoolZapRequest,
+  FundManagement,
+  JoinPoolArgs,
+  JoinPoolZapRequest,
+  PoolConfig,
+  PoolTokensResponse,
+  QueryBatchSwapArgs,
+  QueryBatchSwapRequest,
+  QueryBatchSwapResponse,
+  QueryExitPoolRequest,
+  QueryExitPoolResponse,
+  QueryJoinPoolRequest,
+  QueryJoinPoolResponse,
+  SwapArgs,
+  SwapZapRequest,
+  VaultConfig,
 } from './types.ts';
 
 const queryFunds: FundManagement = {

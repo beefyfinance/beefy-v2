@@ -10,7 +10,7 @@ import ExpandLess from '../../../../../../../images/icons/mui/ExpandLess.svg?rea
 import ExpandMore from '../../../../../../../images/icons/mui/ExpandMore.svg?react';
 import { fetchUserMerklRewardsAction } from '../../../../../../data/actions/user-rewards/merkl-user-rewards.ts';
 import type { ChainEntity, ChainId } from '../../../../../../data/entities/chain.ts';
-import { type VaultEntity } from '../../../../../../data/entities/vault.ts';
+import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { selectChainById } from '../../../../../../data/selectors/chains.ts';
 import {
   selectMerklUserRewardsStatus,

@@ -12,13 +12,13 @@ import {
   PoolJoinKind,
 } from '../common/types.ts';
 import { BalancerFeature, type IBalancerAllPool, type IBalancerSinglePool } from '../types.ts';
-import {
-  type ExitPoolRequest,
-  type JoinPoolRequest,
-  type PoolConfig,
-  type QueryExitPoolResponse,
-  type QueryJoinPoolResponse,
-  type VaultConfig,
+import type {
+  ExitPoolRequest,
+  JoinPoolRequest,
+  PoolConfig,
+  QueryExitPoolResponse,
+  QueryJoinPoolResponse,
+  VaultConfig,
 } from '../vault/types.ts';
 import {
   poolExitKindToComposableStablePoolExitKind,

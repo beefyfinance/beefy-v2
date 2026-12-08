@@ -1,7 +1,7 @@
 import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type VaultEntity } from '../../features/data/entities/vault.ts';
+import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import { selectApyVaultUIData } from '../../features/data/selectors/apy.ts';
 import { selectFilterAppliedAvgApySort } from '../../features/data/selectors/filtered-vaults.ts';
 import { useAppSelector } from '../../features/data/store/hooks.ts';

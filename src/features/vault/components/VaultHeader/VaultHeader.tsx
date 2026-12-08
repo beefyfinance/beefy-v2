@@ -3,7 +3,7 @@ import { memo, useMemo } from 'react';
 import { VaultIdImage } from '../../../../components/TokenImage/TokenImage.tsx';
 import { VaultTags } from '../../../../components/VaultIdentity/components/VaultTags/VaultTags.tsx';
 import { splitLastWrap } from '../../../../helpers/string.ts';
-import { type VaultEntity } from '../../../data/entities/vault.ts';
+import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { selectVaultIsBoostedForFilter } from '../../../data/selectors/filtered-vaults.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
 import { useAppSelector } from '../../../data/store/hooks.ts';

@@ -6,7 +6,7 @@ import type { CurveMethodTypes } from '../../src/features/data/apis/transact/str
 import type { CurveStrategyConfig } from '../../src/features/data/apis/transact/strategies/strategy-configs.ts';
 import { sleep } from '../../src/features/data/utils/async-utils.ts';
 import { isFulfilledResult } from '../../src/helpers/promises.ts';
-import { type RunArgs } from '../addCurveZap.ts';
+import type { RunArgs } from '../addCurveZap.ts';
 import {
   addressBookToAppId,
   appToAddressBookId,

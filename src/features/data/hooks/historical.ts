@@ -4,7 +4,7 @@ import type { ChartStat } from '../../vault/components/HistoricGraph/types.ts';
 import { fetchHistoricalPrices, fetchHistoricalStat } from '../actions/historical.ts';
 import type { ApiTimeBucket } from '../apis/beefy/beefy-data-api-types.ts';
 import type { TokenEntity } from '../entities/token.ts';
-import { type VaultEntity } from '../entities/vault.ts';
+import type { VaultEntity } from '../entities/vault.ts';
 import {
   selectHistoricalBucketAlreadyFulfilled,
   selectHistoricalBucketDispatchedRecently,

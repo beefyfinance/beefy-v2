@@ -1,8 +1,8 @@
-import { type CssStyles } from '@repo/styles/css';
+import type { CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { AlertWarning } from '../../../../components/Alerts/Alerts.tsx';
-import { type VaultEntity } from '../../../data/entities/vault.ts';
+import type { VaultEntity } from '../../../data/entities/vault.ts';
 import {
   selectUserCountryCode,
   selectVaultGeoRestriction,

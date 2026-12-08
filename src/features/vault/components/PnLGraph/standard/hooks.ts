@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { getInvestorTimeseries } from '../../../../../helpers/graph/timeseries.ts';
 import type { GraphBucket } from '../../../../../helpers/graph/types.ts';
 import { isTimelineEntityStandard } from '../../../../data/entities/analytics.ts';
-import { type VaultEntity } from '../../../../data/entities/vault.ts';
+import type { VaultEntity } from '../../../../data/entities/vault.ts';
 import { useVaultIdToShareToUnderlying } from '../../../../data/hooks/analytics.ts';
 import { useVaultIdToUnderlyingUsdPrices } from '../../../../data/hooks/historical.ts';
 import {

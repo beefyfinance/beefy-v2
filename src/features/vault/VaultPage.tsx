@@ -7,7 +7,7 @@ import { VaultMeta } from '../../components/Meta/VaultMeta.tsx';
 import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 import { FullscreenTechLoader } from '../../components/TechLoader/TechLoader.tsx';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { type VaultEntity } from '../data/entities/vault.ts';
+import type { VaultEntity } from '../data/entities/vault.ts';
 import { selectVaultIdForVaultPage } from '../data/selectors/vaults.ts';
 import { useAppSelector } from '../data/store/hooks.ts';
 import { Actions } from './components/Actions/Actions.tsx';

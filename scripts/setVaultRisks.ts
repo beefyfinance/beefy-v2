@@ -1,6 +1,6 @@
 import { cloneDeep, keyBy, uniqBy } from 'lodash-es';
 import { type ArgumentConfig, parse } from 'ts-command-line-args';
-import { type VaultConfig, type VaultRisksConfig } from '../src/features/data/apis/config-types.ts';
+import type { VaultConfig, VaultRisksConfig } from '../src/features/data/apis/config-types.ts';
 import {
   platformRiskMap,
   type RiskChange,

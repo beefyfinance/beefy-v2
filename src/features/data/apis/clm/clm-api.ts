@@ -1,6 +1,6 @@
 import BigNumber from 'bignumber.js';
 import { getUnixTime, roundToNearestMinutes } from 'date-fns';
-import { type Abi } from 'viem';
+import type { Abi } from 'viem';
 import { BeefyCowcentratedLiquidityVaultAbi } from '../../../../config/abi/BeefyCowcentratedLiquidityVaultAbi.ts';
 import { isFetchNotFoundError } from '../../../../helpers/http/errors.ts';
 import { getJson } from '../../../../helpers/http/http.ts';

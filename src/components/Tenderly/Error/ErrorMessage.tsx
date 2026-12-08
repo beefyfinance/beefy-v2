@@ -1,4 +1,4 @@
-import { type CssStyles } from '@repo/styles/css';
+import type { CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { selectTenderlyErrorOrUndefined } from '../../../features/data/selectors/tenderly.ts';
 import { useAppSelector } from '../../../features/data/store/hooks.ts';

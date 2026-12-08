@@ -1,6 +1,6 @@
 import { cloneDeep, isEqual, keyBy, uniqBy } from 'lodash-es';
 import { type ArgumentConfig, parse } from 'ts-command-line-args';
-import { type VaultConfig } from '../src/features/data/apis/config-types.ts';
+import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
 import {
   addressBookToAppId,
   appToAddressBookId,

@@ -13,7 +13,7 @@ import type {
 } from '../../../handlers/types.ts';
 import { slipBy } from '../../../helpers/amounts.ts';
 import { getTokenAddress } from '../../../helpers/zap.ts';
-import { type ZapQuoteStepSwapAggregator } from '../../../transact-types.ts';
+import type { ZapQuoteStepSwapAggregator } from '../../../transact-types.ts';
 import { fetchZapAggregatorSwap } from '../../../zap/swap.ts';
 import type { OrderOutput } from '../../../zap/types.ts';
 import type { StrategySwapConfig } from '../../strategy-configs.ts';

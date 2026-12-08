@@ -14,9 +14,9 @@ import {
   transactSetSelectedChainId,
   transactSwitchStep,
 } from '../../../../../data/actions/transact.ts';
-import {
-  type CrossChainChainOption,
-  type CrossChainTokenOption,
+import type {
+  CrossChainChainOption,
+  CrossChainTokenOption,
 } from '../../../../../data/apis/transact/transact-types.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import { TransactMode, TransactStep } from '../../../../../data/reducers/wallet/transact-types.ts';

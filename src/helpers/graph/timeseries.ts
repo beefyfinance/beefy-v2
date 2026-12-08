@@ -11,10 +11,10 @@ import type {
   ClmPriceHistoryEntryClm,
 } from '../../features/data/apis/clm/clm-api-types.ts';
 import type { DatabarnProductPriceRow } from '../../features/data/apis/databarn/databarn-types.ts';
-import {
-  type TimelineEntryCowcentratedPool,
-  type TimelineEntryCowcentratedVault,
-  type TimelineEntryStandard,
+import type {
+  TimelineEntryCowcentratedPool,
+  TimelineEntryCowcentratedVault,
+  TimelineEntryStandard,
 } from '../../features/data/entities/analytics.ts';
 import type { TokenEntity } from '../../features/data/entities/token.ts';
 import { BIG_ONE, BIG_ZERO } from '../big-number.ts';

@@ -1,4 +1,4 @@
-import { type CssStyles } from '@repo/styles/css';
+import type { CssStyles } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback } from 'react';
 import { transactSetInputAmount } from '../../../../../data/actions/transact.ts';

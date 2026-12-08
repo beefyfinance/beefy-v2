@@ -3,19 +3,19 @@ import { isFiniteNumber } from '../../../helpers/number.ts';
 import type { VaultConfig } from '../apis/config-types.ts';
 import { getBeefyApi, getConfigApi } from '../apis/instances.ts';
 import type { ChainEntity, ChainId } from '../entities/chain.ts';
-import {
-  type VaultBase,
-  type VaultCowcentrated,
-  type VaultCowcentratedBaseOnly,
-  type VaultEntity,
-  type VaultErc4626,
-  type VaultErc4626BaseOnly,
-  type VaultGov,
-  type VaultGovBaseOnly,
-  type VaultRisks,
-  type VaultStandard,
-  type VaultStandardBaseOnly,
-  type VaultStatus,
+import type {
+  VaultBase,
+  VaultCowcentrated,
+  VaultCowcentratedBaseOnly,
+  VaultEntity,
+  VaultErc4626,
+  VaultErc4626BaseOnly,
+  VaultGov,
+  VaultGovBaseOnly,
+  VaultRisks,
+  VaultStandard,
+  VaultStandardBaseOnly,
+  VaultStatus,
 } from '../entities/vault.ts';
 import { isDefined } from '../utils/array-utils.ts';
 import { createAppAsyncThunk } from '../utils/store-utils.ts';

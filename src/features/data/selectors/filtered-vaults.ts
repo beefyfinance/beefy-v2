@@ -10,7 +10,7 @@ import {
 } from '../../../helpers/string.ts';
 import type { PlatformEntity } from '../entities/platform.ts';
 import type { TokenEntity } from '../entities/token.ts';
-import { type VaultEntity } from '../entities/vault.ts';
+import type { VaultEntity } from '../entities/vault.ts';
 import {
   type EffectiveSortType,
   type FilterValues,

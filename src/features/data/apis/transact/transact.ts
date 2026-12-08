@@ -79,7 +79,7 @@ import {
   type WithdrawOption,
   type WithdrawQuote,
 } from './transact-types.ts';
-import { type VaultTypeFromVault } from './vaults/IVaultType.ts';
+import type { VaultTypeFromVault } from './vaults/IVaultType.ts';
 import { getVaultTypeBuilder } from './vaults/vaults.ts';
 
 function maybeWrapFee(

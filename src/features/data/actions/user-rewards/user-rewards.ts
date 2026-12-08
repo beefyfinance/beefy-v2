@@ -1,4 +1,4 @@
-import { type VaultEntity } from '../../entities/vault.ts';
+import type { VaultEntity } from '../../entities/vault.ts';
 import { selectUserDepositedVaultIds } from '../../selectors/balance.ts';
 import { selectVaultById } from '../../selectors/vaults.ts';
 import type { BeefyDispatchFn, BeefyStateFn, BeefyThunk } from '../../store/types.ts';

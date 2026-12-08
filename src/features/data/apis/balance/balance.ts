@@ -1,7 +1,6 @@
 import BigNumber from 'bignumber.js';
 import { chunk, partition } from 'lodash-es';
-import type { Address } from 'viem';
-import { type PublicClient } from 'viem';
+import type { Address, PublicClient } from 'viem';
 import { readContract } from 'viem/actions';
 import { BeefyV2AppMulticallAbi } from '../../../../config/abi/BeefyV2AppMulticallAbi.ts';
 import { Erc4626VaultAbi } from '../../../../config/abi/Erc4626VaultAbi.ts';

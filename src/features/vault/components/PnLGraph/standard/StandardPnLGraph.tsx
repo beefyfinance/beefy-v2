@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { GraphNoData } from '../../../../../components/GraphNoData/GraphNoData.tsx';
 import type { ToggleButtonItem } from '../../../../../components/ToggleButtons/ToggleButtons.tsx';
 import { legacyMakeStyles } from '../../../../../helpers/mui.ts';
-import { type VaultEntity } from '../../../../data/entities/vault.ts';
+import type { VaultEntity } from '../../../../data/entities/vault.ts';
 import { selectHasDataToShowGraphByVaultId } from '../../../../data/selectors/analytics.ts';
 import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { Card } from '../../Card/Card.tsx';

@@ -19,7 +19,7 @@ import {
   MobileContentContainer,
   Title,
 } from './FilterContainers.tsx';
-import { type FilterContentProps } from './FilterContent.tsx';
+import type { FilterContentProps } from './FilterContent.tsx';
 
 export const PlatformsButton = memo<FilterContentProps>(function PlatformsButton({
   handleContent,

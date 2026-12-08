@@ -1,4 +1,4 @@
-import { type Address } from 'viem';
+import type { Address } from 'viem';
 import { isFulfilledResult } from '../../../../helpers/promises.ts';
 import type { ChainId } from '../../entities/chain.ts';
 import { isDefined } from '../../utils/array-utils.ts';

@@ -3,11 +3,11 @@ import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import type { ChainEntity } from '../../../../entities/chain.ts';
 import type { ZapStep } from '../../../transact/zap/types.ts';
 import type { IBalancerAllPool, IBalancerSinglePool } from '../types.ts';
-import {
-  type PoolConfig,
-  type QueryExitPoolResponse,
-  type QueryJoinPoolResponse,
-  type VaultConfig,
+import type {
+  PoolConfig,
+  QueryExitPoolResponse,
+  QueryJoinPoolResponse,
+  VaultConfig,
 } from '../vault/types.ts';
 import { AllPool } from './AllPool.ts';
 import { type ExitPoolUserData, PoolExitKind } from './types.ts';

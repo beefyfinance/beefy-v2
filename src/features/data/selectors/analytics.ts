@@ -25,17 +25,17 @@ import type { AnalyticsIntervalData, AnalyticsState } from '../reducers/analytic
 import type { BeefyState } from '../store/types.ts';
 import { valueOrThrow } from '../utils/selector-utils.ts';
 import { getCowcentratedAddressFromCowcentratedLikeVault } from '../utils/vault-utils.ts';
-import {
-  type AmountUsd,
-  type PnlYieldSource,
-  type PnlYieldTotal,
-  type TokenEntryNow,
-  type UsdChange,
-  type UserClmPnl,
-  type UserErc4626Pnl,
-  type UserGovPnl,
-  type UserStandardPnl,
-  type UserVaultPnl,
+import type {
+  AmountUsd,
+  PnlYieldSource,
+  PnlYieldTotal,
+  TokenEntryNow,
+  UsdChange,
+  UserClmPnl,
+  UserErc4626Pnl,
+  UserGovPnl,
+  UserStandardPnl,
+  UserVaultPnl,
 } from './analytics-types.ts';
 import {
   selectGovVaultPendingRewardsWithPrice,

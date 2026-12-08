@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/consistent-type-imports -- relative imports are not allowed inside ambient module declarations */
 declare module 'virtual:chain-loaders' {
   type EnabledChainId = import('../../config/config.ts').EnabledChainId;
   type Chain = import('@beefyfinance/blockchain-addressbook/types/chain').Chain;

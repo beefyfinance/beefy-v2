@@ -1,6 +1,6 @@
 import { css } from '@repo/styles/css';
 import { memo } from 'react';
-import { type VaultEntity } from '../../features/data/entities/vault.ts';
+import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import { selectVaultPnl } from '../../features/data/selectors/analytics.ts';
 import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { legacyMakeStyles } from '../../helpers/mui.ts';

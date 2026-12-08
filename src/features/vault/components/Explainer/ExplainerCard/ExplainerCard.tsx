@@ -1,4 +1,4 @@
-import { type CssStyles } from '@repo/styles/css';
+import type { CssStyles } from '@repo/styles/css';
 import { memo, type ReactElement, type ReactNode } from 'react';
 import { legacyMakeStyles } from '../../../../../helpers/mui.ts';
 import { Card } from '../../Card/Card.tsx';

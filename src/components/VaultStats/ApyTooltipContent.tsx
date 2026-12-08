@@ -9,7 +9,7 @@ import {
   getApyLabelsForVault,
   getApyLabelsTypeForVault,
 } from '../../helpers/apy.ts';
-import { type FormattedAvgApy, type FormattedTotalApy } from '../../helpers/format.ts';
+import type { FormattedAvgApy, FormattedTotalApy } from '../../helpers/format.ts';
 import { InterestTooltipContent } from '../InterestTooltipContent/InterestTooltipContent.tsx';
 
 type TotalApyTooltipContentProps = {

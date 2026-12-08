@@ -1,7 +1,7 @@
 import type BigNumber from 'bignumber.js';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type VaultEntity } from '../../features/data/entities/vault.ts';
+import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import { selectChainHasFeature } from '../../features/data/selectors/chains.ts';
 import { selectIsContractDataLoadedOnChain } from '../../features/data/selectors/data-loader/contract-data.ts';
 import { selectIsPricesAvailable } from '../../features/data/selectors/data-loader/prices.ts';

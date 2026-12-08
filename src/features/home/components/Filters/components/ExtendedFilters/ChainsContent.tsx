@@ -14,7 +14,7 @@ import {
   Label,
   MobileContentContainer,
 } from './FilterContainers.tsx';
-import { type FilterContentProps } from './FilterContent.tsx';
+import type { FilterContentProps } from './FilterContent.tsx';
 export const Chains = memo<FilterContentProps>(function Chains() {
   return (
     <Scrollable autoHeight={true}>

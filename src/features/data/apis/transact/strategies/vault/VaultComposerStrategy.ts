@@ -45,14 +45,14 @@ import {
 } from '../../vaults/IVaultType.ts';
 import type { OrderInput, OrderOutput, UserlessZapRequest, ZapStep } from '../../zap/types.ts';
 import { resolveCowcentratedUnderlyings } from '../cowcentrated/resolveCowcentratedUnderlyings.ts';
-import {
-  type AnyComposableStrategy,
-  type IComposableStrategy,
-  type IComposerStrategy,
-  type IComposerStrategyStatic,
-  type UserlessZapDepositBreakdown,
-  type UserlessZapWithdrawBreakdown,
-  type ZapTransactHelpers,
+import type {
+  AnyComposableStrategy,
+  IComposableStrategy,
+  IComposerStrategy,
+  IComposerStrategyStatic,
+  UserlessZapDepositBreakdown,
+  UserlessZapWithdrawBreakdown,
+  ZapTransactHelpers,
 } from '../IStrategy.ts';
 import type { VaultComposerStrategyConfig } from '../strategy-configs.ts';
 

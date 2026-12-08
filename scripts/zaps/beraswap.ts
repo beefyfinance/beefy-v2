@@ -16,7 +16,7 @@ import type {
 } from '../../src/features/data/apis/transact/strategies/strategy-configs.ts';
 import { createCachedFactory, createFactory } from '../../src/features/data/utils/factory-utils.ts';
 import type { OptionalRecord } from '../../src/features/data/utils/types-utils.ts';
-import { type RunArgs } from '../addBeraSwapZap.ts';
+import type { RunArgs } from '../addBeraSwapZap.ts';
 import {
   type AppChainId,
   addressBookToAppId,
