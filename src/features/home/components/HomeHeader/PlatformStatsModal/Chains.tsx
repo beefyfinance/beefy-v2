@@ -16,7 +16,7 @@ export const Chains = memo(function Chains() {
   const sortedTvls = useMemo(() => {
     return orderBy(
       entries(tvls)
-        .filter((entry): entry is [ChainEntity['id'], BigNumber] => !!(entry && entry[1]))
+        .filter((entry): entry is [ChainEntity['id'], BigNumber] => !!entry?.[1])
         .filter(([chainId]) => activeChainIds.includes(chainId))
         .map(([chainId, tvl]) => ({
           chainId,

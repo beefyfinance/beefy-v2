@@ -17,7 +17,7 @@ const RPCS_STORAGE_KEY = 'activeRpcsByChainId';
 const fetchLocalStoredRpcs = (): Partial<Record<ChainEntity['id'], string[]>> => {
   try {
     const readStorage = storageGet(RPCS_STORAGE_KEY);
-    if (readStorage && readStorage.startsWith('{') && readStorage.endsWith('}')) {
+    if (readStorage?.startsWith('{') && readStorage.endsWith('}')) {
       const parsedValues: unknown = JSON.parse(readStorage);
       if (
         isObject(parsedValues) &&

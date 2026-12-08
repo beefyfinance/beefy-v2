@@ -9,7 +9,7 @@ import { getAllChainsFromTldToChain, normalizeAddress } from './utils.ts';
 export class NameServicesApi {
   /** Get the domain for an address */
   public async resolveAddressToDomain(address: string): Promise<string | undefined> {
-    if (!address || !address.length) {
+    if (!address?.length) {
       return undefined;
     }
 
@@ -46,7 +46,7 @@ export class NameServicesApi {
 
   /** Get the address for a domain */
   public async resolveDomainToAddress(domain: string): Promise<Address | undefined> {
-    if (!domain || !domain.length) {
+    if (!domain?.length) {
       return undefined;
     }
 
@@ -63,7 +63,7 @@ export class NameServicesApi {
     for (const resolver of resolvers) {
       const tldToChain = await resolver.tldToChain();
       const chainIds = tldToChain[tld];
-      if (chainIds && chainIds.length) {
+      if (chainIds?.length) {
         for (const chainId of chainIds) {
           lookups.push({ resolver, chainId });
         }

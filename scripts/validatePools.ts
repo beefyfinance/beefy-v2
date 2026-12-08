@@ -529,7 +529,7 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
       return;
     }
 
-    if (promo.partners && promo.partners.length) {
+    if (promo.partners?.length) {
       const invalidPartners = promo.partners.filter(partner => !(partner in partners));
       if (invalidPartners.length) {
         console.error(`Error: Promo ${promo.id}: Missing partners: ${invalidPartners.join(', ')}`);
@@ -1314,16 +1314,12 @@ const populateCowcentratedData = async (
         }))
         .map(result => ({
           oracleForToken0: !!(
-            (result.token0 && result.token0[0] && result.token0[0] !== ZERO_ADDRESS) ||
-            (result.token0For0xZero &&
-              result.token0For0xZero[0] &&
-              result.token0For0xZero[0] !== ZERO_ADDRESS)
+            (result.token0?.[0] && result.token0[0] !== ZERO_ADDRESS) ||
+            (result.token0For0xZero?.[0] && result.token0For0xZero[0] !== ZERO_ADDRESS)
           ),
           oracleForToken1: !!(
-            (result.token1 && result.token1[0] && result.token1[0] !== ZERO_ADDRESS) ||
-            (result.token1For0xZero &&
-              result.token1For0xZero[0] &&
-              result.token1For0xZero[0] !== ZERO_ADDRESS)
+            (result.token1?.[0] && result.token1[0] !== ZERO_ADDRESS) ||
+            (result.token1For0xZero?.[0] && result.token1For0xZero[0] !== ZERO_ADDRESS)
           ),
         }));
 

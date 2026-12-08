@@ -30,10 +30,7 @@ const selectVaultRisks = createSelector(
   selectVaultPlatformOrUndefined,
   selectVaultAssetTokensOrUndefined,
   (vault, platform, tokens) => {
-    if (
-      (!platform || !platform.risks || platform.risks.length === 0) &&
-      (!tokens || tokens.length === 0)
-    ) {
+    if ((!platform?.risks || platform.risks.length === 0) && (!tokens || tokens.length === 0)) {
       return vault.risks;
     }
 

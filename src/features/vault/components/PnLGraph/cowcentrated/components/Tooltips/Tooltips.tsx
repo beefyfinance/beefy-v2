@@ -61,7 +61,7 @@ export const OverviewTooltip = memo(function OverviewTooltip({
   }
 
   const valueLine = payload[0];
-  if (!valueLine || !valueLine.payload || valueLine.value === undefined) {
+  if (!valueLine?.payload || valueLine.value === undefined) {
     return null;
   }
 
@@ -116,7 +116,7 @@ export const FeesTooltip = memo(function FeesTooltip({
   }
 
   const valueLine = payload[0];
-  if (!valueLine || !valueLine.payload || valueLine.value === undefined) {
+  if (!valueLine?.payload || valueLine.value === undefined) {
     return null;
   }
 

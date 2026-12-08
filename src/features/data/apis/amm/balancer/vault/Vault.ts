@@ -52,13 +52,7 @@ export class Vault {
     const vault = await this.getVaultContract();
     const [tokens, balances] = await vault.read.getPoolTokens([poolId as Address]);
 
-    if (
-      !tokens ||
-      !tokens.length ||
-      !balances ||
-      !balances.length ||
-      tokens.length !== balances.length
-    ) {
+    if (!tokens?.length || !balances?.length || tokens.length !== balances.length) {
       throw new Error('Invalid result');
     }
 
@@ -105,7 +99,7 @@ export class Vault {
     ]);
     const [bptOut, amountsIn] = simulationResult.result;
 
-    if (!amountsIn || !amountsIn.length || amountsIn.length !== request.request.assets.length) {
+    if (!amountsIn?.length || amountsIn.length !== request.request.assets.length) {
       throw new Error('Invalid result');
     }
 
@@ -157,7 +151,7 @@ export class Vault {
       },
     ]);
 
-    if (!simulationResult?.result || simulationResult.result.length !== 2) {
+    if (simulationResult.result?.length !== 2) {
       throw new Error('Invalid result');
     }
 

@@ -116,11 +116,7 @@ function getPendingUserData<
   const walletKey = walletAddress.toLowerCase();
   const userData =
     sliceState.byUserAddress[walletKey]?.byVaultId[vaultId]?.byMigrationId[migrationId];
-  if (
-    !userData ||
-    userData.status !== 'pending' ||
-    userData.lastRequest.id !== action.meta.requestId
-  ) {
+  if (userData?.status !== 'pending' || userData.lastRequest.id !== action.meta.requestId) {
     return undefined;
   }
   const setUserData = (newData: UserDataSateFulfilled | UserDataSateRejected) => {

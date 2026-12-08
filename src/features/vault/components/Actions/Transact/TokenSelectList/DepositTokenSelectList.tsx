@@ -80,7 +80,7 @@ export const DepositTokenSelectList = memo(function DepositTokenSelectList({
     for (const option of searchFiltered) {
       if (option.vaultRefId) continue;
       const isVaultDeposit = option.tokens.length > 1 || option.order === 0;
-      const hasBalance = option.balance && option.balance.gt(BIG_ZERO);
+      const hasBalance = option.balance?.gt(BIG_ZERO);
       const isDustUsd = !hasBalance || option.balanceValue.lt(DUST_THRESHOLD);
 
       if (isVaultDeposit) {
@@ -100,7 +100,7 @@ export const DepositTokenSelectList = memo(function DepositTokenSelectList({
         .join(' ')
         .toLowerCase();
     // Dust: non-zero balances by USD desc (same idea as main list), then $0 A–Z
-    const dustWithBalance = dust.filter(o => o.balance !== undefined && o.balance.gt(BIG_ZERO));
+    const dustWithBalance = dust.filter(o => o.balance?.gt(BIG_ZERO));
     const dustZeroBalance = dust.filter(o => o.balance === undefined || !o.balance.gt(BIG_ZERO));
     dustWithBalance.sort((a, b): number => {
       const byUsd = b.balanceValue.comparedTo(a.balanceValue) || 0;

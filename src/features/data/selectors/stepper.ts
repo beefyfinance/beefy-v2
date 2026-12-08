@@ -208,7 +208,7 @@ export function selectBoostClaimed(state: BeefyState): TokenAmount[] {
   const { receipt } = state.user.walletActions.data;
   const { boostId, token, walletAddress } = state.user.walletActions.additional;
 
-  if (!boostId || !receipt || !receipt.logs) {
+  if (!boostId || !receipt?.logs) {
     return NO_TOKEN_AMOUNTS;
   }
 
@@ -345,7 +345,7 @@ function selectZapRouterOutputs(state: BeefyState, expected: boolean): TokenAmou
   }
 
   // We need to know what normal tokens to expect, so we don't show them as dust
-  if (!expectedTokens || !expectedTokens.length) {
+  if (!expectedTokens?.length) {
     return NO_TOKEN_AMOUNTS;
   }
   const expectedTokensAddresses: Set<string> = new Set(

@@ -56,7 +56,7 @@ const selectVaultAtDepositStat = (
   const vaultTimeline = selectUserDepositedTimelineByVaultId(state, vaultId, walletAddress);
   const isLoaded = selectIsAnalyticsLoadedByAddress(state, walletAddress);
 
-  if (!vaultTimeline || !vaultTimeline.current.length) {
+  if (!vaultTimeline?.current.length) {
     return {
       label,
       value: '-',

@@ -36,7 +36,7 @@ export class TenderlySimulateResponseProcessor {
           });
         }
 
-        if (trace.calls && trace.calls.length) {
+        if (trace.calls?.length) {
           trace.calls.forEach((call, i) =>
             walk(
               call,

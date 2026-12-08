@@ -213,7 +213,7 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
     if (
       !this.poolTokens.every(token => {
         const price = selectTokenPriceByTokenOracleId(state, token.oracleId);
-        return price && price.gt(BIG_ZERO);
+        return price?.gt(BIG_ZERO);
       })
     ) {
       return [];

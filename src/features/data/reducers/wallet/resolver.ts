@@ -71,7 +71,7 @@ function setDomainForAddress(state: Draft<ResolverState>, address: string, domai
   };
 
   const domainState = state.byDomain[domain];
-  if (!domainState || domainState.status !== 'fulfilled' || !domainState.value) {
+  if (domainState?.status !== 'fulfilled' || !domainState.value) {
     state.byDomain[domain] = {
       status: 'fulfilled',
       value: address,
@@ -86,7 +86,7 @@ function setAddressForDomain(state: Draft<ResolverState>, address: string, domai
   };
 
   const addressState = state.byAddress[address];
-  if (!addressState || addressState.status !== 'fulfilled' || !addressState.value) {
+  if (addressState?.status !== 'fulfilled' || !addressState.value) {
     state.byAddress[address] = {
       status: 'fulfilled',
       value: domain,

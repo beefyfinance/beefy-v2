@@ -187,7 +187,7 @@ const transactSlice = createSlice({
       })
       .addCase(transactSetInputAmount, (sliceState, action) => {
         const { index, amount, max, enteredAmount } = action.payload;
-        if (!sliceState.inputAmounts[index] || !sliceState.inputAmounts[index].isEqualTo(amount)) {
+        if (!sliceState.inputAmounts[index]?.isEqualTo(amount)) {
           sliceState.inputAmounts[index] = amount;
         }
         if (!sliceState.inputMaxes[index] || sliceState.inputMaxes[index] !== max) {

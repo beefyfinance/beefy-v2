@@ -88,7 +88,7 @@ export default function ({ directives, reportOnly = false, reportTo }: CspPlugin
       order: 'post',
       handler(_options, bundle) {
         const index = bundle['index.html'];
-        if (!index || index.type !== 'asset') {
+        if (index?.type !== 'asset') {
           throw new Error('index.html not found in bundle');
         }
         const hashes = getInlineScriptHashes(assetSourceToString(index));

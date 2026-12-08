@@ -99,8 +99,7 @@ const getCreationTimestampHarmonyRpc = async (vaultAddress: string, chain: Addre
   const data: any = await resp.json();
 
   if (
-    !data ||
-    data.id !== 1 ||
+    data?.id !== 1 ||
     !data.result ||
     !data.result.transactions ||
     data.result.transactions.length !== 1

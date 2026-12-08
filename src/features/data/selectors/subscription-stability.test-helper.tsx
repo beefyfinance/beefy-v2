@@ -208,7 +208,7 @@ export async function buildFixture() {
     throw new Error(`fixture chain ${FIXTURE_CHAIN} has no wrapped native token`);
   }
   const rewardToken = chainTokens.byAddress[chainTokens.byId[chainTokens.wnative]];
-  if (!rewardToken || rewardToken.type !== 'erc20') {
+  if (rewardToken?.type !== 'erc20') {
     throw new Error(`fixture chain ${FIXTURE_CHAIN} wrapped native is not an erc20`);
   }
   prices[rewardToken.oracleId] = 4;

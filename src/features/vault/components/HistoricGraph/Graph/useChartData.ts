@@ -33,7 +33,7 @@ export function useChartData<TStat extends ChartStat>(
   );
 
   return useMemo(() => {
-    if (data && data.length) {
+    if (data?.length) {
       const ma = new MovingAverage(maPeriods);
 
       if (stat === 'clm' && isClmData(data, stat)) {

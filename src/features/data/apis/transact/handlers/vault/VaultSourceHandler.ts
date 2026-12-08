@@ -166,7 +166,7 @@ export class VaultSourceHandler implements ISourceHandler<VaultSourceState> {
     }
 
     const best = quoted.reduce<CandidateQuote | undefined>(
-      (acc, c) => (acc && acc.outputAmount.gte(c.outputAmount) ? acc : c),
+      (acc, c) => (acc?.outputAmount.gte(c.outputAmount) ? acc : c),
       undefined
     );
     if (!best) {

@@ -84,7 +84,7 @@ export const AverageApyTooltipContent = memo(function AverageApyTooltipContent({
 
     for (const days of averages.partial) {
       const period = averages.periods[days];
-      if (!period || !period.formatted) {
+      if (!period?.formatted) {
         break;
       }
       if (period.partial && !period.full) {

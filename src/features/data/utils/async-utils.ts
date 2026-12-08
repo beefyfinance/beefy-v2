@@ -203,7 +203,7 @@ export function createFulfilledActionCapturer(dispatch: BeefyDispatchFn, getStat
   function prepareAction(action: CustomAction<unknown>): () => CustomAction<unknown> {
     return () => {
       // replace the action state with the latest available state
-      if (action.payload && action.payload.state) {
+      if (action.payload?.state) {
         return {
           ...action,
           payload: {

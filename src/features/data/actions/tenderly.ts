@@ -88,7 +88,7 @@ export async function captureTransactionsFromSteps(steps: Step[], dispatch: Beef
           if (p === 'request') {
             // biome-ignore lint/suspicious/noExplicitAny: request args are untyped
             return async (args: any) => {
-              if (args && args.method && args.params) {
+              if (args?.method && args.params) {
                 const { method, params } = args;
 
                 if (method === 'eth_sendTransaction') {
@@ -242,7 +242,7 @@ export const tenderlySimulate = createAppAsyncThunk<
     throw new Error('Tenderly credentials not set');
   }
   const request = selectTenderlyRequestOrUndefined(state);
-  if (!request || !request.calls || !request.calls.length) {
+  if (!request?.calls?.length) {
     throw new Error('No calls to simulate');
   }
 

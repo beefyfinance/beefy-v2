@@ -280,7 +280,7 @@ export const selectAddressHasVaultPendingWithdrawal = createCachedSelector(
   // only recalculate after 30s if requests state hasn't changed
   (_state: BeefyState) => Math.trunc(Date.now() / 30_000) * 30,
   (pending, _roundedTimestamp): 'claimable' | 'pending' | false => {
-    if (!pending || !pending.requests.length) {
+    if (!pending?.requests.length) {
       return false;
     }
     const now = getUnixNow();

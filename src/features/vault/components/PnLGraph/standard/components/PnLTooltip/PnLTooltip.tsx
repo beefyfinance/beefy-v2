@@ -49,7 +49,7 @@ interface TooltipProps {
 export const PnLTooltip = memo(function PnLTooltip({ active, payload }: TooltipProps) {
   const classes = useStyles();
   const { t } = useTranslation();
-  if (active && payload && payload.length) {
+  if (active && payload?.length) {
     const formattedDate = formatDateTime(new Date(payload[0].payload.datetime));
     const shares = new BigNumber(payload[0].payload.underlyingBalance);
     const usdBalance = new BigNumber(payload[0].payload.usdBalance);

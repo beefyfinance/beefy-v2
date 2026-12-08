@@ -168,7 +168,7 @@ export const QuoteErrorAlert = memo(function QuoteErrorAlert({
   return (
     <AlertError css={cssProp}>
       <p>{t(fallbackKey)}</p>
-      {error && error.message ?
+      {error?.message ?
         <p>{error.message}</p>
       : null}
     </AlertError>

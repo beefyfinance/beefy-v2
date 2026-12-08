@@ -33,7 +33,7 @@ function getPayload(props: TooltipContentProps<ChartStat>): ChartDataPoint<Chart
     return undefined;
   }
   const valueLine = payload[0];
-  if (!valueLine || !valueLine.payload || valueLine.value === undefined) {
+  if (!valueLine?.payload || valueLine.value === undefined) {
     return undefined;
   }
 

@@ -186,7 +186,7 @@ export const selectConnectedUserHasGovRewardsForVault = (
   }
 
   const rewards = selectGovVaultPendingRewards(state, vaultId, walletAddress);
-  return rewards && rewards.some(r => r.amount.gt(BIG_ZERO));
+  return rewards?.some(r => r.amount.gt(BIG_ZERO));
 };
 
 export const selectUserGovVaultUnifiedRewards = createSelector(
@@ -195,7 +195,7 @@ export const selectUserGovVaultUnifiedRewards = createSelector(
     selectVaultActiveGovRewards(state, vaultId),
   (pendingRewards, activeRewards): UnifiedReward[] => {
     const rewards: UnifiedReward[] =
-      pendingRewards && pendingRewards.length ?
+      pendingRewards?.length ?
         pendingRewards.map(r => ({
           ...r,
           amount: r.amount,
@@ -204,7 +204,7 @@ export const selectUserGovVaultUnifiedRewards = createSelector(
         }))
       : [];
 
-    if (activeRewards && activeRewards.length) {
+    if (activeRewards?.length) {
       for (const reward of activeRewards) {
         const existing = rewards.find(r => r.token.address === reward.token.address);
         if (existing) {

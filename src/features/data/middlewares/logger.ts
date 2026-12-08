@@ -21,7 +21,7 @@ export const loggerMiddleware =
     }
 
     // add action arguments in the log groups for our sanity
-    if (action.meta && action.meta.arg) {
+    if (action.meta?.arg) {
       // don't use JSON.stringify to avoid implosion is args are large
       suffix +=
         ' { ' +

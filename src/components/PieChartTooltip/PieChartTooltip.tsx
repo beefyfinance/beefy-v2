@@ -78,7 +78,7 @@ function extractProps(props: ChainExposureTooltipProps): InactiveData | ChainDat
 function extractProps(props: TokenExposureTooltipProps): InactiveData | TokenData;
 function extractProps(props: GenericExposureTooltipProps): InactiveData | GenericData;
 function extractProps(props: TooltipProps): InactiveData | ChainData | TokenData | GenericData {
-  if (!props.active || !props.payload || !props.payload.length || !props.payload[0].payload) {
+  if (!props.active || !props.payload?.length || !props.payload[0].payload) {
     return { active: false };
   }
 

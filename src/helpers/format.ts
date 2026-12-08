@@ -442,7 +442,7 @@ function condenseDecimalZeros(value: string, decimalDigits: number) {
   const [whole, decimal] = value.split('.');
 
   // No decimal part
-  if (!decimal || !decimal.length) {
+  if (!decimal?.length) {
     return whole;
   }
 

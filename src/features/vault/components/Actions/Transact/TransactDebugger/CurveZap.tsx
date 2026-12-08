@@ -144,8 +144,7 @@ const Zap = memo(function Zap({ aggregatorSupportedTokens, vault, zap }: ZapProp
             {method.tokens.map(token => (
               <Fragment key={token.address}>
                 <div className={classes.address}>
-                  {token.token && token.price && token.price.gt(BIG_ZERO) ? '✔' : '❌'}{' '}
-                  {token.address}
+                  {token.token && token.price?.gt(BIG_ZERO) ? '✔' : '❌'} {token.address}
                 </div>
                 <div>{token.token ? token.token.symbol : '❌'}</div>
                 <div>{token.price ? formatLargeUsd(token.price) : '❌'}</div>

@@ -62,7 +62,7 @@ const selectVaultDepositNowStat = createSelector(
   (pnlData, vaultTimeline, isLoaded, showPrice) => {
     const label = 'VaultStat-Now';
 
-    if (!vaultTimeline || !vaultTimeline.current.length) {
+    if (!vaultTimeline?.current.length) {
       return {
         label,
         value: '-',

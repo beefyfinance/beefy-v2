@@ -85,7 +85,7 @@ export const ShareButton = memo(function ShareButton({
         const boostIds = selectPreStakeOrActiveBoostIds(state, vault.id);
         if (boostIds.length && apys.boostApr && apys.boostApr > 0) {
           const boost = selectBoostById(state, boostIds[0]);
-          if (boost && boost.partners?.length) {
+          if (boost?.partners?.length) {
             const mainPartner = selectBoostPartnerById(state, boost.partners[0]);
             const reward = boost.rewards[0];
             const boostToken = selectTokenByAddress(state, reward.chainId, reward.address);

@@ -14,7 +14,7 @@ const READ_STORAGE_KEY = 'readProposals';
 function getReadProposals(): ProposalEntity['id'][] {
   try {
     const readStorage = storageGet(READ_STORAGE_KEY);
-    if (readStorage && readStorage.startsWith('[') && readStorage.endsWith(']')) {
+    if (readStorage?.startsWith('[') && readStorage.endsWith(']')) {
       const read: unknown = JSON.parse(readStorage);
       if (Array.isArray(read) && read.every((id: unknown) => typeof id === 'string')) {
         return read;

@@ -315,9 +315,7 @@ export const selectHasBreakdownDataByOracleId = (
   if (
     !isPricesLoaded ||
     !isAddressBookLoaded ||
-    !breakdown ||
-    !breakdown.tokens ||
-    !breakdown.tokens.length ||
+    !breakdown?.tokens?.length ||
     !breakdown.balances ||
     breakdown.balances.length !== breakdown.tokens.length
   ) {
@@ -418,7 +416,7 @@ export const selectPriceWithChange = createCachedSelector(
     const possibleBuckets = [thisBucket].concat(getDataApiBucketsLongerThan(requestedBucket));
     const readyBucket = possibleBuckets.find(bucket => {
       const state = oracle.byTimeBucket[bucket.id];
-      return state && state.alreadyFulfilled && state.data && state.data.length > 0;
+      return state?.alreadyFulfilled && state.data && state.data.length > 0;
     });
 
     // if any of the buckets contains data, we can use it
@@ -429,7 +427,7 @@ export const selectPriceWithChange = createCachedSelector(
       const oneRangeAgo = Math.floor(sub(new Date(), range).getTime() / 1000);
       const oneDayAgoPricePoint = orderBy(data, 't', 'asc').find(point => point.t > oneRangeAgo);
 
-      if (oneDayAgoPricePoint && oneDayAgoPricePoint.v) {
+      if (oneDayAgoPricePoint?.v) {
         const previousPrice = new BigNumber(oneDayAgoPricePoint.v);
         const previousDate = fromUnixTime(oneDayAgoPricePoint.t);
         return { bucket: readyBucket.id, price, shouldLoad: false, previousPrice, previousDate };
@@ -481,7 +479,7 @@ export const selectSupportedSwapTokensForChainAggregator = createSelector(
   (state: BeefyState, chainId: ChainEntity['id']) =>
     state.entities.tokens.byChainId[chainId]?.byAddress,
   (addresses, byAddress) => {
-    if (!byAddress || !addresses || !addresses.length) {
+    if (!byAddress || !addresses?.length) {
       return [];
     }
     return addresses.map(address => byAddress[address.toLowerCase()]).filter(isDefined);

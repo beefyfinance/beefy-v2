@@ -249,7 +249,7 @@ export class WalletConnectionApi implements IWalletConnectionApi {
       const toRemove: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith('wc@2:')) {
+        if (key?.startsWith('wc@2:')) {
           toRemove.push(key);
         }
       }

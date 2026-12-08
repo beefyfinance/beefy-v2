@@ -37,7 +37,7 @@ function useUserRewardsLoader(walletAddress: string, autoRefresh: boolean) {
   }, [dispatch, walletAddress]);
 
   useEffect(() => {
-    if (autoRefresh && status && status.canLoad) {
+    if (autoRefresh && status?.canLoad) {
       handleRefresh();
     }
   }, [status, autoRefresh, handleRefresh]);

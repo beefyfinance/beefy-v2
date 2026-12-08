@@ -52,7 +52,7 @@ export class TenderlyApi {
   async fetchSimulations(request: TenderlySimulationsRequest): Promise<TenderlySimulation[]> {
     const result = await this.get<TenderlySimulationsResult>('/simulations', request);
 
-    if (!result || !result.simulations || !Array.isArray(result.simulations)) {
+    if (!result?.simulations || !Array.isArray(result.simulations)) {
       throw new TenderlyInvalidResponseFormatError();
     }
 
@@ -68,7 +68,7 @@ export class TenderlyApi {
       simulations: request,
     });
 
-    if (!result || !result.simulation_results || !Array.isArray(result.simulation_results)) {
+    if (!result?.simulation_results || !Array.isArray(result.simulation_results)) {
       throw new TenderlyInvalidResponseFormatError();
     }
 

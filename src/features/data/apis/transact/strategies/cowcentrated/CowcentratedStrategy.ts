@@ -770,7 +770,7 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
             this.options.swap
           );
 
-          if (!quotes || !quotes.length) {
+          if (!quotes?.length) {
             throw new Error(`No quotes found for ${input.token.symbol} -> ${wantedOutput.symbol}`);
           }
 

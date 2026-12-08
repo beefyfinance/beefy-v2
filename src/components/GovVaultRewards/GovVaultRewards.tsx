@@ -58,9 +58,7 @@ const selectGovVaultRewardsData = (
         selectGovVaultPendingRewardsWithPrice(state, vault.id, walletAddress)
       : undefined;
     const userReward =
-      userRewards && userRewards.length ?
-        userRewards.find(r => r.amount.gt(0)) || userRewards[0]
-      : undefined; // TODO: support multiple earned tokens [empty = ok, not used when clm-like]
+      userRewards?.length ? userRewards.find(r => r.amount.gt(0)) || userRewards[0] : undefined; // TODO: support multiple earned tokens [empty = ok, not used when clm-like]
 
     if (userReward) {
       const {

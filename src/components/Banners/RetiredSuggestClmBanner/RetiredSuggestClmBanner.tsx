@@ -125,7 +125,7 @@ const VaultLink = memo(function VaultLink({ vaultId }: { vaultId: VaultEntity['i
       i18nKey="Banner-RetiredSuggestClm-Link"
       values={{
         name: vault.names.short,
-        platform: (platform && platform.name) || vault.platformId,
+        platform: platform?.name || vault.platformId,
         apy: `${formatLargePercent(apy.boostedTotalApy || apy.totalApy)} ${apyLabel}`,
       }}
       components={{

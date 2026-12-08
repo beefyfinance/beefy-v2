@@ -110,7 +110,7 @@ export const initPromos = createAppAsyncThunk<FulfilledInitPromosPayload>(
           tag,
           rewards,
           campaign: campaign ? promo.campaign : undefined,
-          partners: promoPartners && promoPartners.length ? promoPartners : undefined,
+          partners: promoPartners?.length ? promoPartners : undefined,
           status: promo.status || 'inactive',
         };
 

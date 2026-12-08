@@ -50,7 +50,7 @@ const CategoryToggleButton = memo<MultiToggleButtonProps<VaultAssetType>>(
     const { value, label: originalLabel } = props;
     const label = useMemo((): ReactNode => {
       const option = TYPE_OPTIONS[value];
-      if (option && option.highlight) {
+      if (option?.highlight) {
         return (
           <>
             {originalLabel} <Highlight>{option.highlight}</Highlight>

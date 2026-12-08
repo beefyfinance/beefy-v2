@@ -40,7 +40,7 @@ export const Migration = memo(function Migration({ vaultId }: MigrationProps) {
   );
   const isActive = useAppSelector(state => isVaultActive(selectVaultById(state, vaultId)));
 
-  if (!isActive || !walletAddress || !migrationIds || !migrationIds.length || !strategyAddress) {
+  if (!isActive || !walletAddress || !migrationIds?.length || !strategyAddress) {
     return null;
   }
 

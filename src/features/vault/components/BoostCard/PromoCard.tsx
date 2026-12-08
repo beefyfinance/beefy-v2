@@ -106,16 +106,16 @@ export const PromoCard = memo<PromoCardProps>(function PromoCard({
       <Content>
         {title && <CampaignTitle>{title}</CampaignTitle>}
         {text && <MarkdownText className={campaignTextClass} text={text} />}
-        {partnerIds &&
-          partnerIds.map(partnerId => <Partner key={partnerId} partnerId={partnerId} />)}
-        {tokens &&
-          tokens.map(rewardToken => (
-            <RewardTokenDetails
-              key={rewardToken.address}
-              address={rewardToken.address}
-              chainId={rewardToken.chainId}
-            />
-          ))}
+        {partnerIds?.map(partnerId => (
+          <Partner key={partnerId} partnerId={partnerId} />
+        ))}
+        {tokens?.map(rewardToken => (
+          <RewardTokenDetails
+            key={rewardToken.address}
+            address={rewardToken.address}
+            chainId={rewardToken.chainId}
+          />
+        ))}
       </Content>
     </div>
   );

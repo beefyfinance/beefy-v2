@@ -16,7 +16,7 @@ export const resolveAddressToDomain = createAppAsyncThunk<
 >(
   'resolver/addressToDomain',
   async ({ address }) => {
-    if (!address || !address.length) {
+    if (!address?.length) {
       throw new Error('No address provided');
     }
 
@@ -58,7 +58,7 @@ export const resolveDomainToAddress = createAppAsyncThunk<
 >(
   'resolver/domainToAddress',
   async ({ domain }) => {
-    if (!domain || !domain.length) {
+    if (!domain?.length) {
       throw new Error('No domain provided');
     }
 
