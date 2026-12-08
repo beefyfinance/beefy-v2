@@ -138,7 +138,7 @@ function buildSortedConfig(
     return block + (isLast ? '' : ',');
   });
 
-  return body.join('\n') + '\n';
+  return `${body.join('\n')}\n`;
 }
 
 async function main() {

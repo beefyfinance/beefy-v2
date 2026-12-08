@@ -182,7 +182,7 @@ export class WalletConnectionApi implements IWalletConnectionApi {
           eth_chainId: async ({ baseRequest }) => {
             const value = await baseRequest({ method: 'eth_chainId' });
             return isHex(value, { strict: true }) ? value : (
-                `0x${parseInt(value + '', 10).toString(16)}`
+                `0x${parseInt(`${value}`, 10).toString(16)}`
               );
           },
         });
@@ -195,7 +195,7 @@ export class WalletConnectionApi implements IWalletConnectionApi {
               // call original handler with modified value -- chainId: Dec->Hex
               (listener as ChainListener)(
                 isHex(value, { strict: true }) ? value : (
-                  `0x${parseInt(value + '', 10).toString(16)}`
+                  `0x${parseInt(`${value}`, 10).toString(16)}`
                 )
               );
             });

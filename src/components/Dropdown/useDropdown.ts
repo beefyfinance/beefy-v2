@@ -71,12 +71,11 @@ export function useDropdown<TRef extends ReferenceType = Element>({
           padding: placementPadding,
           apply({ availableWidth, availableHeight, elements }) {
             if (autoWidth) {
-              elements.floating.style.width =
-                elements.reference.getBoundingClientRect().width + 'px';
-              elements.floating.style.maxWidth = availableWidth + 'px';
+              elements.floating.style.width = `${elements.reference.getBoundingClientRect().width}px`;
+              elements.floating.style.maxWidth = `${availableWidth}px`;
             }
             if (autoHeight) {
-              elements.floating.style.maxHeight = availableHeight + 'px';
+              elements.floating.style.maxHeight = `${availableHeight}px`;
             }
           },
         })

@@ -42,7 +42,7 @@ export function getDepositTokenFromLegacyVaultConfig(
       oracleId: vaultConfig.oracleId,
       address:
         vaultConfig.type === 'cowcentrated' ?
-          vaultConfig.tokenAddress + '-' + vaultConfig.id
+          `${vaultConfig.tokenAddress}-${vaultConfig.id}`
         : vaultConfig.tokenAddress,
       decimals: vaultConfig.tokenDecimals,
       symbol: vaultConfig.token,

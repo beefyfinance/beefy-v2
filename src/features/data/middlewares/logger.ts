@@ -7,7 +7,7 @@ export const loggerMiddleware =
   ({ getState }: MiddlewareAPI<Dispatch, BeefyState>) =>
   (next: Dispatch) =>
   (action: AnyAction) => {
-    let prefix = '[' + new Date().toISOString().slice(11, 11 + 8 + 4) + '] ';
+    let prefix = `[${new Date().toISOString().slice(11, 11 + 8 + 4)}] `;
     let suffix = '';
 
     if (action.type) {

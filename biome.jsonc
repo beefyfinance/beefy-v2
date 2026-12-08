@@ -130,7 +130,6 @@
         "useConst": "error",
         "useImportType": "error",
         "useSpreadOverApply": "error",
-        "useTemplate": "warn",
         "useThrowOnlyError": "error"
       },
       "suspicious": {

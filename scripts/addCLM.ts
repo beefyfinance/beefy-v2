@@ -167,19 +167,19 @@ async function generateVault() {
   const vault = await vaultData(chain, clmAddress, id);
   const token0 = vault.token0;
   const token1 = vault.token1;
-  const symbol = token0 + '-' + token1;
+  const symbol = `${token0}-${token1}`;
 
   const newVault: VaultConfig | undefined =
     vaultAddress === '0x' ? undefined : (
       {
-        id: id + '-vault',
+        id: `${id}-vault`,
         name: symbol,
         type: 'standard' as const,
         token: symbol,
         tokenAddress: clmAddress,
         tokenDecimals: 18,
         tokenProviderId: vault.provider,
-        earnedToken: 'mooC' + vault.mooToken.substring(1),
+        earnedToken: `mooC${vault.mooToken.substring(1)}`,
         earnedTokenAddress: vaultAddress,
         earnContractAddress: vaultAddress,
         oracle: 'lps',
@@ -203,8 +203,8 @@ async function generateVault() {
     );
 
   const newRewardPool: VaultConfig = {
-    id: id + '-rp',
-    name: symbol + ' Reward Pool',
+    id: `${id}-rp`,
+    name: `${symbol} Reward Pool`,
     type: 'gov' as const,
     version: 2,
     token: vault.mooToken,
@@ -213,7 +213,7 @@ async function generateVault() {
     tokenProviderId: vault.provider,
     earnedTokenAddresses: vault.earnedTokenAddress,
     earnedTokenDecimals: 18,
-    earnedToken: 'rC' + vault.mooToken.substring(1),
+    earnedToken: `rC${vault.mooToken.substring(1)}`,
     earnContractAddress: rewardPoolAddress,
     oracle: 'lps',
     oracleId: id,
@@ -239,7 +239,7 @@ async function generateVault() {
   const newClm: VaultConfig = {
     id: id,
     name: symbol,
-    token: symbol + ' ' + vault.provider,
+    token: `${symbol} ${vault.provider}`,
     tokenAddress: vault.want,
     tokenDecimals: 18,
     depositTokenAddresses: [vault.wants[0], vault.wants[1]],

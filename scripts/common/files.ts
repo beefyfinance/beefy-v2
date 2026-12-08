@@ -129,10 +129,10 @@ export async function saveCsv<T extends Record<string, unknown>>(
 
   const stream = createWriteStream(path);
   if (withHeader) {
-    stream.write(columns.map(key => escapeCsvValue(key.toString())).join(',') + '\n');
+    stream.write(`${columns.map(key => escapeCsvValue(key.toString())).join(',')}\n`);
   }
   for (const row of data) {
-    stream.write(columns.map(column => escapeCsvValue(String(row[column]))).join(',') + '\n');
+    stream.write(`${columns.map(column => escapeCsvValue(String(row[column]))).join(',')}\n`);
   }
   stream.end();
 }

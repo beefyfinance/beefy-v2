@@ -83,9 +83,9 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
       sizeMiddleware({
         padding: 16,
         apply({ availableWidth, availableHeight, elements }) {
-          elements.floating.style.width = elements.reference.getBoundingClientRect().width + 'px';
-          elements.floating.style.maxWidth = availableWidth + 'px';
-          elements.floating.style.maxHeight = availableHeight + 'px';
+          elements.floating.style.width = `${elements.reference.getBoundingClientRect().width}px`;
+          elements.floating.style.maxWidth = `${availableWidth}px`;
+          elements.floating.style.maxHeight = `${availableHeight}px`;
         },
       }),
     ],
