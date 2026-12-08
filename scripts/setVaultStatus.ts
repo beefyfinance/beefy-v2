@@ -198,7 +198,7 @@ async function updateVaults(vaultsToUpdate: VaultConfig[], chainId: string) {
   const modified = existingVaults.map(oldVault => vaultsToUpdateById[oldVault.id] ?? oldVault);
   const changed = modified.filter((vault, i) => !isEqual(vault, existingVaults[i])).length;
   const unchanged = Object.keys(vaultsToUpdateById).length - changed;
-  await saveJson(`./src/config/vault/${addressBookToAppId(chainId)}.json`, modified, 'prettier');
+  await saveJson(`./src/config/vault/${addressBookToAppId(chainId)}.json`, modified, 'biome');
   console.log(
     `[INFO] ${chainId}: ${changed} vaults modified${unchanged > 0 ? `, ${unchanged} already up to date` : ''}`
   );

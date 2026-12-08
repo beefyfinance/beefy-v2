@@ -44,7 +44,7 @@ async function start() {
     });
 
     if (shouldSave) {
-      await saveJson(vaultsFile, modifiedVaults, 'prettier');
+      await saveJson(vaultsFile, modifiedVaults, 'biome');
     }
   }
 }

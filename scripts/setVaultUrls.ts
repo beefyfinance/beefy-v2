@@ -310,7 +310,7 @@ async function start() {
     if (URLS[chainId]?.['curve']) {
       await getCurvePools(chainId, false, false);
     }
-    await saveJson(`./src/config/vault/${chainId}.json`, modified[i], 'prettier');
+    await saveJson(`./src/config/vault/${chainId}.json`, modified[i], 'biome');
   }
 }
 

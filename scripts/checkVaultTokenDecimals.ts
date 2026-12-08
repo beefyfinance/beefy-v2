@@ -88,7 +88,7 @@ async function start() {
       console.error(`Failed to fetch decimals for chain ${allChainIds[i]}:`, result.reason);
       continue;
     }
-    await saveJson(`./src/config/vault/${allChainIds[i]}.json`, result.value, 'prettier');
+    await saveJson(`./src/config/vault/${allChainIds[i]}.json`, result.value, 'biome');
   }
 }
 

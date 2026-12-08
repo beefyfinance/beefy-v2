@@ -219,7 +219,7 @@ async function main() {
     await saveJson(
       `./${configVaultDir}/${appChainId}.json`,
       existing.filter(vault => !removedIds.has(vault.id)),
-      'prettier'
+      'biome'
     );
     console.log(`[INFO] ${appChainId}: removed ${chainRemoved.map(vault => vault.id).join(', ')}`);
     if (excludedChainIds.includes(chainId)) {

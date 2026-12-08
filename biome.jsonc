@@ -6,13 +6,40 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**/*.{ts,tsx}"]
+    "includes": ["**/*.{ts,tsx,js,cjs,mjs,json,jsonc,css,html,md,yml,yaml}"],
+    "maxSize": 4194304
   },
   "formatter": {
-    "enabled": false
+    "enabled": true,
+    "indentStyle": "space",
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "trailingCommas": "es5",
+      "arrowParentheses": "asNeeded"
+    }
+  },
+  "css": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "html": {
+    "formatter": {
+      "enabled": true,
+      "selfCloseVoidElements": "always"
+    }
   },
   "linter": {
     "enabled": true,
+    "includes": ["**/*.{ts,tsx}"],
     "domains": {
       "react": "recommended",
       "types": "recommended"
@@ -208,6 +235,7 @@
     }
   ],
   "assist": {
+    "includes": ["**/*.{ts,tsx}"],
     "actions": {
       "source": {
         "organizeImports": {

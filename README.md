@@ -14,10 +14,6 @@ Official frontend repo of Beefy, The Multichain Yield Optimizer - [app.beefy.com
 
 `npm run lint:fix` - biome checks with safe fixes applied
 
-`npm run prettier` - prettier checks
-
-`npm run prettier:fix` - prettier checks with fixes enabled
-
 ### Prod
 
 `npm run validate` - validates vault config files
@@ -34,4 +30,4 @@ Beefy.com exists thanks to its contributors. There are many ways you can partici
 
 ## License
 
-[MIT](LICENSE) 
+[MIT](LICENSE)

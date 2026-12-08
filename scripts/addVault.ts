@@ -168,7 +168,7 @@ async function generateVault() {
   const newVault = sortVaultKeys(vault);
   const vaults = await loadJson<VaultConfig[]>(vaultsFile);
   const newVaults = [newVault, ...vaults];
-  await saveJson(vaultsFile, newVaults, 'prettier');
+  await saveJson(vaultsFile, newVaults, 'biome');
 }
 
 generateVault().catch(err => {

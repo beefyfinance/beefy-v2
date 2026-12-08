@@ -1,7 +1,7 @@
 import { createWriteStream } from 'node:fs';
 import { access, constants, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import * as prettier from 'prettier';
+import { spawn } from 'cross-spawn';
 
 // biome-ignore lint/suspicious/noExplicitAny: type from JSON.stringify
 type JsonReplacer = (key: string, value: any) => any;
@@ -33,17 +33,40 @@ export async function saveString(path: string, data: string) {
   return writeFile(path, data, 'utf-8');
 }
 
+export async function formatWithBiome(path: string, content: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const child = spawn('npx', ['biome', 'format', `--stdin-file-path=${path}`], {
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout?.setEncoding('utf-8').on('data', (chunk: string) => {
+      stdout += chunk;
+    });
+    child.stderr?.setEncoding('utf-8').on('data', (chunk: string) => {
+      stderr += chunk;
+    });
+    child.on('error', reject);
+    child.on('close', code => {
+      if (code === 0) {
+        resolve(stdout);
+      } else {
+        reject(new Error(`biome format failed for ${path} (exit code ${code})\n${stderr}`));
+      }
+    });
+    child.stdin?.end(content);
+  });
+}
+
 async function formatJson<DataType>(
   path: string,
   json: DataType,
-  pretty: boolean | 'prettier' = false,
+  pretty: boolean | 'biome' = false,
   replacer?: JsonReplacer
 ): Promise<string> {
   switch (pretty) {
-    case 'prettier': {
-      const config = await prettier.resolveConfig(path);
-      return prettier.format(JSON.stringify(json, replacer, 2), { ...config, filepath: path });
-    }
+    case 'biome':
+      return formatWithBiome(path, JSON.stringify(json, replacer, 2));
     case true:
       return JSON.stringify(json, replacer, 2);
     default:
@@ -54,7 +77,7 @@ async function formatJson<DataType>(
 export async function saveJson<DataType>(
   path: string,
   json: DataType,
-  pretty: boolean | 'prettier' = false,
+  pretty: boolean | 'biome' = false,
   replacer?: JsonReplacer
 ) {
   return saveString(path, await formatJson(path, json, pretty, replacer));
@@ -105,7 +128,7 @@ export function parseBigInt(_key: string, value: any): any {
 export async function saveJsonSupportingBigInt<DataType>(
   path: string,
   json: DataType,
-  pretty: boolean | 'prettier' = false
+  pretty: boolean | 'biome' = false
 ) {
   return saveJson(path, json, pretty, stringifyBigInt);
 }

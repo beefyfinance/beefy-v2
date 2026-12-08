@@ -271,7 +271,7 @@ async function generateVault() {
   );
   const vaults = await loadJson<VaultConfig[]>(vaultsFile);
   const newVaults = [...vaultsToAdd, ...vaults];
-  await saveJson(vaultsFile, newVaults, 'prettier');
+  await saveJson(vaultsFile, newVaults, 'biome');
   console.log(`Added ${id} to ${chain} vault config`);
 }
 

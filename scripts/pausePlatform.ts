@@ -18,7 +18,7 @@ async function pause() {
         v.retiredAt = timestamp;
       }
     });
-    await saveJson(vaultsFile, vaults, 'prettier');
+    await saveJson(vaultsFile, vaults, 'biome');
   }
 }
 

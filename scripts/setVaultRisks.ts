@@ -161,7 +161,7 @@ async function updateVaults(vaultsToUpdate: VaultConfig[], chainId: string) {
   const existingVaults = await getVaultsForChain(chainId);
   const vaultsToUpdateById = keyBy(vaultsToUpdate, 'id');
   const modified = existingVaults.map(oldVault => vaultsToUpdateById[oldVault.id] ?? oldVault);
-  await saveJson(`./src/config/vault/${chainId}.json`, modified, 'prettier');
+  await saveJson(`./src/config/vault/${chainId}.json`, modified, 'biome');
   console.info(`[INFO] ${vaultsToUpdate.length} vaults modified on chain ${chainId}`);
 }
 

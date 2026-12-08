@@ -53,8 +53,6 @@
     "analyze:source": "madge --extensions ts,tsx --ts-config tsconfig.app.json ./src --image ./analyze-source.svg",
     "analyze:source:unused": "echo 'DOES NOT ACCOUNT FOR DYNAMIC IMPORTS / VITE GLOBS' && madge --extensions ts,tsx --ts-config tsconfig.app.json ./src --orphans",
     "analyze:source:circular": "madge --extensions ts,tsx --ts-config tsconfig.app.json ./src --circular",
-    "prettier": "prettier --check src/**/*.{ts,tsx,json}",
-    "prettier:fix": "prettier --write src/**/*.{ts,tsx,json}",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "packages:update": "node ./scripts/updatePackages.js"
@@ -140,7 +138,6 @@
     "esbuild": "^0.25.9",
     "lefthook": "^2.3.2",
     "madge": "^8.0.0",
-    "prettier": "^3.6.2",
     "rollup": "^4.50.2",
     "rollup-plugin-polyfill-node": "^0.13.0",
     "rollup-plugin-visualizer": "^5.14.0",

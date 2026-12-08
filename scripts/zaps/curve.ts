@@ -1007,5 +1007,5 @@ export async function saveCurveZap(
     throw new Error(`Vault ${vaultId} not found`);
   }
 
-  await saveJson(path, modified, 'prettier');
+  await saveJson(path, modified, 'biome');
 }

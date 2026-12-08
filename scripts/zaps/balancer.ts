@@ -843,5 +843,5 @@ export async function saveBalancerZap(
     throw new Error(`Vault ${vaultId} not found`);
   }
 
-  await saveJson(path, modified, 'prettier');
+  await saveJson(path, modified, 'biome');
 }
