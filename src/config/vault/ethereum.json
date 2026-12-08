@@ -56,7 +56,6 @@
     "createdAt": 1796621063,
     "platformId": "pendle",
     "assets": ["reUSDxyz"],
-    "icons": ["reUSDxyz"],
     "pointStructureIds": ["re.xyz"],
     "migrationIds": [],
     "risks": {
@@ -839,7 +838,6 @@
     "createdAt": 1787559000,
     "platformId": "stakedao",
     "assets": ["sUSG", "reUSDxyz"],
-    "icons": ["sUSG", "reUSDxyz"],
     "pointStructureIds": ["re.xyz"],
     "migrationIds": ["ethereum-convex", "ethereum-curve"],
     "risks": {
@@ -1243,7 +1241,6 @@
     "createdAt": 1782299143,
     "platformId": "pendle",
     "assets": ["reUSDxyz"],
-    "icons": ["reUSDxyz"],
     "pointStructureIds": ["re.xyz"],
     "migrationIds": [],
     "risks": {
@@ -3996,7 +3993,6 @@
     "removeLiquidityUrl": "https://app.pendle.finance/trade/pools/0xf5929a1C332ceaB7918A4593a43Db2B9aC20095f/zap/out?chain=ethereum",
     "pointStructureIds": ["re.xyz", "ethena"],
     "network": "ethereum",
-    "icons": ["reUSDxyz"],
     "zaps": [
       {
         "strategyId": "pendle-v2",
