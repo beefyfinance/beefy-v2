@@ -15531,7 +15531,7 @@
     "createdAt": 1780091497,
     "platformId": "aave",
     "assets": ["cbETH"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v3"],
     "risks": {
       "complex": false,
       "curated": false,

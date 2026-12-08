@@ -1096,7 +1096,7 @@
     "createdAt": 1768320940,
     "platformId": "neverland",
     "assets": ["WMON"],
-    "migrationIds": [],
+    "migrationIds": ["neverland"],
     "risks": {
       "updatedAt": 1768320940,
       "complex": false,
@@ -1132,7 +1132,7 @@
     "createdAt": 1768320940,
     "platformId": "neverland",
     "assets": ["WBTC"],
-    "migrationIds": [],
+    "migrationIds": ["neverland"],
     "risks": {
       "updatedAt": 1768320940,
       "complex": false,
@@ -1168,7 +1168,7 @@
     "createdAt": 1768320940,
     "platformId": "neverland",
     "assets": ["WETH"],
-    "migrationIds": [],
+    "migrationIds": ["neverland"],
     "risks": {
       "updatedAt": 1768320940,
       "complex": false,
@@ -1204,7 +1204,7 @@
     "createdAt": 1768320940,
     "platformId": "neverland",
     "assets": ["USDC"],
-    "migrationIds": [],
+    "migrationIds": ["neverland"],
     "risks": {
       "updatedAt": 1768320940,
       "complex": false,
@@ -1240,7 +1240,7 @@
     "createdAt": 1783024408,
     "platformId": "aave",
     "assets": ["USDT0"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v3"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1275,7 +1275,7 @@
     "createdAt": 1783028982,
     "platformId": "aave",
     "assets": ["USDC"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v3"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1310,7 +1310,7 @@
     "createdAt": 1783029044,
     "platformId": "aave",
     "assets": ["WETH"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v3"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1345,7 +1345,7 @@
     "createdAt": 1783115185,
     "platformId": "aave",
     "assets": ["AUSD"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v3"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1380,7 +1380,7 @@
     "createdAt": 1783447200,
     "platformId": "aave",
     "assets": ["GHO"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v3"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1415,7 +1415,7 @@
     "createdAt": 1783447199,
     "platformId": "aave",
     "assets": ["mUSD"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v3"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1488,7 +1488,7 @@
     "createdAt": 1768320940,
     "platformId": "neverland",
     "assets": ["AUSD"],
-    "migrationIds": [],
+    "migrationIds": ["neverland"],
     "risks": {
       "updatedAt": 1768320940,
       "complex": false,
