@@ -1,5 +1,83 @@
 [
   {
+    "id": "pancake-cow-bsc-usdt-qntb-rp",
+    "name": "QNTB-USDT Reward Pool",
+    "type": "gov",
+    "version": 2,
+    "token": "cowPancakeBscUSDT-QNTB",
+    "tokenAddress": "0x2D0Aa5D75C61E46CC0EB25B151Fd6F81e621632b",
+    "tokenDecimals": 18,
+    "tokenProviderId": "pancakeswap",
+    "earnContractAddress": "0x381cACb3CBcD041BA83ef40bee5812506aa5E2f4",
+    "earnedToken": "rCowPancakeBscUSDT-QNTB",
+    "earnedTokenDecimals": 18,
+    "earnedTokenAddresses": [],
+    "oracle": "lps",
+    "oracleId": "pancake-cow-bsc-usdt-qntb",
+    "status": "active",
+    "createdAt": 1796710028,
+    "platformId": "pancakeswap",
+    "assets": ["QNTB", "USDT"],
+    "risks": {
+      "complex": true,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": true,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "compounds",
+    "network": "bsc",
+    "zaps": [
+      {
+        "strategyId": "gov-composer"
+      }
+    ]
+  },
+  {
+    "id": "pancake-cow-bsc-usdt-qntb",
+    "name": "USDT-QNTB",
+    "type": "cowcentrated",
+    "token": "USDT-QNTB pancakeswap",
+    "tokenAddress": "0xDd5f8b75c6dcBeCb48D4B969765C85E448445EA2",
+    "tokenDecimals": 18,
+    "tokenProviderId": "pancakeswap",
+    "depositTokenAddresses": [
+      "0x55d398326f99059fF775485246999027B3197955",
+      "0xd721c192d612Db77621DF57A9fAb38418033c02E"
+    ],
+    "earnContractAddress": "0x2D0Aa5D75C61E46CC0EB25B151Fd6F81e621632b",
+    "earnedToken": "cowPancakeBscUSDT-QNTB",
+    "earnedTokenAddress": "0x2D0Aa5D75C61E46CC0EB25B151Fd6F81e621632b",
+    "oracle": "lps",
+    "oracleId": "pancake-cow-bsc-usdt-qntb",
+    "status": "active",
+    "createdAt": 1796710028,
+    "platformId": "beefy",
+    "feeTier": "0.25",
+    "tickSpacing": 50,
+    "assets": ["USDT", "QNTB"],
+    "risks": {
+      "complex": true,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": true,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "compounds",
+    "network": "bsc",
+    "zaps": [
+      {
+        "strategyId": "cowcentrated"
+      }
+    ]
+  },
+  {
     "id": "pancake-cow-bsc-antb-usdt-rp",
     "name": "ANTB-USDT Reward Pool",
     "type": "gov",
