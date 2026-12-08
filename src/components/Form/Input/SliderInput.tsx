@@ -42,7 +42,7 @@ export const SliderInput = memo(function SliderInput({
 
   const handleSliderChange = useCallback<ChangeEventHandler<HTMLInputElement>>(
     e => {
-      handlePercentChange(parseInt(e.target.value) || 0);
+      handlePercentChange(parseInt(e.target.value, 10) || 0);
     },
     [handlePercentChange]
   );

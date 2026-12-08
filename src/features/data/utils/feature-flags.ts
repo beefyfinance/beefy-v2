@@ -64,12 +64,12 @@ export function featureFlag_getContractDataApiChunkSize(chain: ChainEntity['id']
 
   const chainChunkSize = params.get(`__contract_data_api_chunk_size_${chain}`);
   if (chainChunkSize) {
-    return parseInt(chainChunkSize);
+    return parseInt(chainChunkSize, 10);
   }
 
   const globalChunkSize = params.get('__contract_data_api_chunk_size');
   if (globalChunkSize) {
-    return parseInt(globalChunkSize);
+    return parseInt(globalChunkSize, 10);
   }
 
   if (chain in DEFAULT_CONTRACT_DATA_CHUNK_SIZE_BY_CHAIN) {
@@ -98,12 +98,12 @@ export function featureFlag_getBalanceApiChunkSize(chain: ChainEntity['id']): nu
 
   const chainChunkSize = params.get(`__balance_api_chunk_size_${chain}`);
   if (chainChunkSize) {
-    return parseInt(chainChunkSize);
+    return parseInt(chainChunkSize, 10);
   }
 
   const globalChunkSize = params.get('__balance_api_chunk_size');
   if (globalChunkSize) {
-    return parseInt(globalChunkSize);
+    return parseInt(globalChunkSize, 10);
   }
 
   if (chain in DEFAULT_BALANCE_CHUNK_SIZE_BY_CHAIN) {
@@ -149,12 +149,12 @@ export function featureFlag_getAllowanceApiChunkSize(chain: ChainEntity['id']): 
 
   const chainChunkSize = params.get(`__allowance_api_chunk_size_${chain}`);
   if (chainChunkSize) {
-    return parseInt(chainChunkSize);
+    return parseInt(chainChunkSize, 10);
   }
 
   const globalChunkSize = params.get('__allowance_api_chunk_size');
   if (globalChunkSize) {
-    return parseInt(globalChunkSize);
+    return parseInt(globalChunkSize, 10);
   }
 
   if (chain in DEFAULT_ALLOWANCE_CHUNK_SIZE_BY_CHAIN) {
@@ -169,12 +169,12 @@ export function featureFlag_getMulticallBatchSize(chain: ChainEntity['id']): num
 
   const chainBatchSize = params.get(`__multicall_batch_size_${chain}`);
   if (chainBatchSize) {
-    return parseInt(chainBatchSize);
+    return parseInt(chainBatchSize, 10);
   }
 
   const globalBatchSize = params.get('__multicall_batch_size');
   if (globalBatchSize) {
-    return parseInt(globalBatchSize);
+    return parseInt(globalBatchSize, 10);
   }
 
   if (chain in DEFAULT_MULTICALL_BATCH_SIZE_BY_CHAIN) {

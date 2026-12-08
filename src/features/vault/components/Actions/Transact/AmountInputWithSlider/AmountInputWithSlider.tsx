@@ -63,14 +63,14 @@ export const AmountInputWithSlider = memo(function AmountInputWithSlider({
 
   const handleSliderChange = useCallback<ChangeEventHandler<HTMLInputElement>>(
     e => {
-      handlePercentChange(parseInt(e.target.value) || 0);
+      handlePercentChange(parseInt(e.target.value, 10) || 0);
     },
     [handlePercentChange]
   );
 
   const handleButtonClick = useCallback<MouseEventHandler<HTMLButtonElement>>(
     e => {
-      handlePercentChange(parseInt(e.currentTarget.value) || 0);
+      handlePercentChange(parseInt(e.currentTarget.value, 10) || 0);
     },
     [handlePercentChange]
   );

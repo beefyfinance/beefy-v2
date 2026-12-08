@@ -48,7 +48,7 @@ export const FormStep = memo(function FormStep() {
   const Component = modeToComponent[mode];
   const handleModeChange = useCallback(
     (newMode: string) => {
-      dispatch(transactSwitchMode(parseInt(newMode)));
+      dispatch(transactSwitchMode(parseInt(newMode, 10)));
     },
     [dispatch]
   );

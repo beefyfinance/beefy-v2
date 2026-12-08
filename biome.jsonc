@@ -56,7 +56,6 @@
         "noVoidElementsWithChildren": "error",
         "useImportExtensions": "error",
         "useIsNan": "error",
-        "useParseIntRadix": "warn",
         "useValidForDirection": "error",
         "useValidTypeof": "error",
         "useYield": "error"

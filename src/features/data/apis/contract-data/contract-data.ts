@@ -417,7 +417,7 @@ export class ContractDataAPI<T extends ChainEntity> implements IContractDataApi 
       return undefined;
     }
 
-    const epochSeconds = parseInt(periodFinish);
+    const epochSeconds = parseInt(periodFinish, 10);
     if (isFiniteNumber(epochSeconds)) {
       return new Date(epochSeconds * 1000);
     }
