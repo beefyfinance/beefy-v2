@@ -34,9 +34,11 @@ export const MintBurnCard = memo(function MintBurn({ vaultId, minterId }: Minter
   return (
     <Card>
       <CardHeaderTabs selected={mintBurn} options={options} onChange={setMintBurn} />
-      {mintBurn === 'mint' ?
+      {mintBurn === 'mint' ? (
         <Mint vaultId={vaultId} minterId={minterId} />
-      : <Burn vaultId={vaultId} minterId={minterId} />}
+      ) : (
+        <Burn vaultId={vaultId} minterId={minterId} />
+      )}
     </Card>
   );
 });

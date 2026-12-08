@@ -145,15 +145,17 @@ function getRequestUrlInit(request: FetchCommonJsonRequest): {
   init: FetchRequestInit;
 } {
   const signal: AbortSignal | undefined =
-    'signal' in request && request.signal !== undefined ? request.signal
-    : 'timeout' in request && request.timeout !== undefined ? getTimeoutAbortSignal(request.timeout)
-    : getTimeoutAbortSignal(DEFAULT_FETCH_TIMEOUT_MS);
+    'signal' in request && request.signal !== undefined
+      ? request.signal
+      : 'timeout' in request && request.timeout !== undefined
+        ? getTimeoutAbortSignal(request.timeout)
+        : getTimeoutAbortSignal(DEFAULT_FETCH_TIMEOUT_MS);
 
   const headers = request.headers ? new Headers(request.headers) : new Headers();
 
-  const params =
-    request.params ?
-      isURLSearchParamsInit(request.params) ? new URLSearchParams(request.params)
+  const params = request.params
+    ? isURLSearchParamsInit(request.params)
+      ? new URLSearchParams(request.params)
       : getUrlSearchParams(request.params, request.paramsOptions)
     : new URLSearchParams();
   if (request.cacheBuster) {

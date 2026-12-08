@@ -159,7 +159,7 @@ export const Burn = memo(function Burn({ vaultId, minterId }: MinterCardParams) 
           }
         )}
       </div>
-      {minter.canBurn === 'reserves' ?
+      {minter.canBurn === 'reserves' ? (
         <div className={css(styles.boxReserves)}>
           <div className={css(styles.reservesText)}>
             {t('reserves', { token: minter.depositToken.symbol })}
@@ -169,7 +169,7 @@ export const Burn = memo(function Burn({ vaultId, minterId }: MinterCardParams) 
             {reserves.shiftedBy(-depositToken.decimals).toFixed(2)} {depositToken.symbol}
           </div>
         </div>
-      : null}
+      ) : null}
       <div className={css(styles.inputContainer)}>
         <div className={css(styles.balances)}>
           <div className={css(styles.label)}>
@@ -221,12 +221,13 @@ export const Burn = memo(function Burn({ vaultId, minterId }: MinterCardParams) 
           startAdornment={<AssetsImage assets={[depositToken]} size={24} />}
         />
       </div>
-      {isWalletConnected ?
-        !isWalletOnVaultChain ?
+      {isWalletConnected ? (
+        !isWalletOnVaultChain ? (
           <Button onClick={handleNetworkChange} borderless={true} css={styles.btn}>
             {t('Network-Change', { network: chain.name.toUpperCase() })}
           </Button>
-        : <Button
+        ) : (
+          <Button
             disabled={
               formData.amount.isGreaterThan(reserves.shiftedBy(-mintedToken.decimals)) ||
               formData.amount.isLessThanOrEqualTo(0) ||
@@ -238,11 +239,12 @@ export const Burn = memo(function Burn({ vaultId, minterId }: MinterCardParams) 
           >
             {t('action', { action: t('burn'), token: minter.mintedToken.symbol })}
           </Button>
-
-      : <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
+        )
+      ) : (
+        <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
           {t('Network-ConnectWallet')}
         </Button>
-      }
+      )}
       {formData.amount.isGreaterThan(reserves.shiftedBy(-mintedToken.decimals)) && (
         <AlertWarning css={styles.noReserves}>
           {t('noreserves', { token: minter.depositToken.symbol })}

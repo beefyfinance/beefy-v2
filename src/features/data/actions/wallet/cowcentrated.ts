@@ -92,9 +92,8 @@ export const v3Withdraw = (vault: VaultCowcentrated, withdrawAmount: BigNumber, 
       dispatch,
       chain: selectChainById(state, vault.chainId),
       account: address,
-      call:
-        max ?
-          contractCall({
+      call: max
+        ? contractCall({
             ...contract,
             functionName: 'withdrawAll',
             args: [BigInt(minOutputsWei[0]), BigInt(minOutputsWei[1])],

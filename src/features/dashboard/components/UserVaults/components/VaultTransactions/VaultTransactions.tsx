@@ -107,9 +107,10 @@ export const VaultTransactions = memo(function VaultTransactions({
   return (
     <TransactionsGrid>
       <TransactionsFilter sortOptions={sortedOptions} handleSort={handleSort} />
-      {sortedTimeline.length === 0 ?
+      {sortedTimeline.length === 0 ? (
         <TransactionsEmpty>{t('Dashboard-Transactions-Empty')}</TransactionsEmpty>
-      : <Transactions style={{ height: `${containerHeight}px` }}>
+      ) : (
+        <Transactions style={{ height: `${containerHeight}px` }}>
           <GroupedVirtuoso
             className={scrollerClass}
             groupCounts={groupCounts}
@@ -121,7 +122,7 @@ export const VaultTransactions = memo(function VaultTransactions({
             increaseViewportBy={increaseViewportBy}
           />
         </Transactions>
-      }
+      )}
     </TransactionsGrid>
   );
 });

@@ -249,9 +249,8 @@ export class TransactApi implements ITransactApi {
     );
 
     // if not disabled by a zap strategy, add the vault deposit option as the first item
-    const deduped: DepositOption[] =
-      vaultDepositOption ?
-        [
+    const deduped: DepositOption[] = vaultDepositOption
+      ? [
           vaultDepositOption,
           ...dropSingleIdentityOption(allowedOptions, vaultDepositOption.inputs[0].address),
         ]
@@ -286,18 +285,18 @@ export class TransactApi implements ITransactApi {
       isCrossChainOption(option) ||
       isVaultToVaultSingleTokenOption(option) ||
       composableStrategyIds.has(option.strategyId);
-    const identityOptions =
-      options.some(option => option.strategyId === 'vault') ?
-        await fetchIdentityOptions(
+    const identityOptions = options.some(option => option.strategyId === 'vault')
+      ? await fetchIdentityOptions(
           await this.buildZapStrategy({ strategyId: 'vault-identity' }, helpers, false)
         )
       : [];
 
     return options.flatMap(option =>
-      option.strategyId === 'vault' ?
-        [option, ...identityOptions.map(identity => boostedCounterpart(identity, boost.id))]
-      : canBoost(option) ? [option, boostedCounterpart(option, boost.id)]
-      : [option]
+      option.strategyId === 'vault'
+        ? [option, ...identityOptions.map(identity => boostedCounterpart(identity, boost.id))]
+        : canBoost(option)
+          ? [option, boostedCounterpart(option, boost.id)]
+          : [option]
     );
   }
 
@@ -451,9 +450,8 @@ export class TransactApi implements ITransactApi {
     );
 
     // if not disabled by a zap strategy, add the vault withdraw option as the first item
-    const deduped: WithdrawOption[] =
-      vaultWithdrawOption ?
-        [
+    const deduped: WithdrawOption[] = vaultWithdrawOption
+      ? [
           vaultWithdrawOption,
           ...dropSingleIdentityOption(allowedOptions, vaultWithdrawOption.inputs[0].address),
         ]
@@ -781,8 +779,8 @@ export class TransactApi implements ITransactApi {
     const routeHelpers = withBoostShares(helpers, option.boostId, quotedAllowances);
     const strategy = await this.getStrategyById(option.strategyId, routeHelpers);
     // cross-chain / v2v orchestrator are not composable; their destination handler wraps instead
-    return isComposableStrategy(strategy) ?
-        withBoost(strategy, routeHelpers, option.boostId)
+    return isComposableStrategy(strategy)
+      ? withBoost(strategy, routeHelpers, option.boostId)
       : strategy;
   }
 

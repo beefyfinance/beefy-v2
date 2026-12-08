@@ -103,23 +103,23 @@ export class EIP1559GasPricer implements IGasPricer {
     this.baseMaximum =
       'baseMaximum' in gas && gas.baseMaximum ? new BigNumber(gas.baseMaximum) : BIG_MAX_UINT256;
     this.baseSafetyMultiplier = BIG_ONE.plus(
-      'baseSafetyMargin' in gas && gas.baseSafetyMargin ?
-        new BigNumber(gas.baseSafetyMargin)
-      : BIG_ZERO
+      'baseSafetyMargin' in gas && gas.baseSafetyMargin
+        ? new BigNumber(gas.baseSafetyMargin)
+        : BIG_ZERO
     );
 
     this.priorityMinimum =
-      'priorityMinimum' in gas && gas.priorityMinimum ?
-        new BigNumber(gas.priorityMinimum)
-      : BIG_ZERO;
+      'priorityMinimum' in gas && gas.priorityMinimum
+        ? new BigNumber(gas.priorityMinimum)
+        : BIG_ZERO;
     this.priorityMaximum =
-      'priorityMaximum' in gas && gas.priorityMaximum ?
-        new BigNumber(gas.priorityMaximum)
-      : BIG_MAX_UINT256;
+      'priorityMaximum' in gas && gas.priorityMaximum
+        ? new BigNumber(gas.priorityMaximum)
+        : BIG_MAX_UINT256;
     this.prioritySafetyMultiplier = BIG_ONE.plus(
-      'prioritySafetyMargin' in gas && gas.prioritySafetyMargin ?
-        new BigNumber(gas.prioritySafetyMargin)
-      : BIG_ZERO
+      'prioritySafetyMargin' in gas && gas.prioritySafetyMargin
+        ? new BigNumber(gas.prioritySafetyMargin)
+        : BIG_ZERO
     );
   }
 
@@ -142,11 +142,11 @@ export class EIP1559GasPricer implements IGasPricer {
       feeHistory.reward.map(reward => reward[0]),
       compareBigNumber
     );
-    const medianPriorityFee =
-      sortedPriorityFees.length ? itemAtPercentile(sortedPriorityFees, 0.5) : BIG_ZERO;
-    const initialPriorityFee =
-      medianPriorityFee.isZero() ?
-        await getBeefyMaxPriorityFeePerGas(client).catch(() => BIG_ZERO)
+    const medianPriorityFee = sortedPriorityFees.length
+      ? itemAtPercentile(sortedPriorityFees, 0.5)
+      : BIG_ZERO;
+    const initialPriorityFee = medianPriorityFee.isZero()
+      ? await getBeefyMaxPriorityFeePerGas(client).catch(() => BIG_ZERO)
       : medianPriorityFee;
 
     const baseFee = multiplyAndClamp(

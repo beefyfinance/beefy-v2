@@ -58,9 +58,8 @@ const mapBalances = (
         selectIsTokenLoadedOnChain(state, token.address, chainId)
       ) {
         const key = token.assetType === 'validator' ? token.id : token.address;
-        totals[key] =
-          isVaultHoldingConfig(token) ?
-            {
+        totals[key] = isVaultHoldingConfig(token)
+          ? {
               ...token,
               usdValue: new BigNumber(token.usdValue),
               balance: new BigNumber(token.balance),

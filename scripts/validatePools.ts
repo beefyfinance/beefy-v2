@@ -1369,9 +1369,9 @@ const populateVaultsData = async (
             address: pool.earnContractAddress as Address,
           });
           return await Promise.all([
-            pool.type === 'erc4626' ?
-              Promise.resolve(pool.earnContractAddress as Address)
-            : vaultContract.read.strategy(),
+            pool.type === 'erc4626'
+              ? Promise.resolve(pool.earnContractAddress as Address)
+              : vaultContract.read.strategy(),
             vaultContract.read.owner().catch(e => catchRevertErrorIntoUndefined(e)),
             vaultContract.read.totalSupply(),
           ]);

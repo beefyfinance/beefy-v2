@@ -29,22 +29,18 @@ export const SuccessContentDisplay = memo(function SuccessContentDisplay({
       <Title text={title} />
       <Content variant="success">
         <Message>{message}</Message>
-        {messageHighlight ?
-          <MessageHighlight>{messageHighlight}</MessageHighlight>
-        : null}
+        {messageHighlight ? <MessageHighlight>{messageHighlight}</MessageHighlight> : null}
         <TransactionLink />
       </Content>
-      {rememberTitle && rememberMessage ?
+      {rememberTitle && rememberMessage ? (
         <RememberContainer>
           <Message>
             <span>{rememberTitle}</span> {rememberMessage}
           </Message>
         </RememberContainer>
-      : null}
+      ) : null}
       <Buttons>
-        {shareVaultId ?
-          <ShareButton vaultId={shareVaultId} placement="bottom-start" />
-        : null}
+        {shareVaultId ? <ShareButton vaultId={shareVaultId} placement="bottom-start" /> : null}
         <CloseAndResetButton />
       </Buttons>
     </>

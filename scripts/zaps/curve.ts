@@ -228,9 +228,8 @@ async function fetchCurvePools(
   const abChainId = appToAddressBookId(chainId);
   const curveChainId = chainIdToCurveChainId(abChainId);
 
-  const url =
-    isCurveLite(curveChainId) ?
-      `https://api-core.curve.finance/v1/getPools/${curveChainId}/${endpoint}`
+  const url = isCurveLite(curveChainId)
+    ? `https://api-core.curve.finance/v1/getPools/${curveChainId}/${endpoint}`
     : `https://api.curve.finance/api/getPools/${curveChainId}/${endpoint}`;
   if (!quiet) {
     console.log(`Fetching ${url}...`);
@@ -284,9 +283,8 @@ export async function getCurvePools(
   const endpoints = isCurveLite(chainId) ? liteEndpoints : curveEndpoints;
   for (const endpoint of endpoints) {
     const cacheFile = path.join(cachePath, `${endpoint}.json`);
-    let pools =
-      updateCache ?
-        await fetchCurvePools(chainId, endpoint, quiet)
+    let pools = updateCache
+      ? await fetchCurvePools(chainId, endpoint, quiet)
       : await loadCurvePool(cacheFile);
     let writeCache: boolean = updateCache;
     // fetch if cache is empty and not already fetched
@@ -516,8 +514,8 @@ function makeFixedDeposit(
   coins: string[],
   indexType: 'int128' | 'uint256'
 ): CurveFixedDepositInt128 | CurveFixedDepositUint256 {
-  return indexType === 'uint256' ?
-      makeFixedDepositUint256(target, coins)
+  return indexType === 'uint256'
+    ? makeFixedDepositUint256(target, coins)
     : makeFixedDepositInt128(target, coins);
 }
 
@@ -624,16 +622,16 @@ async function factoryPoolToZap(pool: CurveApiPoolWithChain): Promise<CurveMetho
   );
 
   const methods: CurveMethods[] = [
-    depositQuoteNeedsIsDepositFlag ?
-      makeFixedDeposit(
-        pool.address,
-        pool.coins.map(coin => coin.address),
-        poolEndpointToIndexType(pool.metadata.endpoint)
-      )
-    : makeFixed(
-        pool.address,
-        pool.coins.map(coin => coin.address)
-      ),
+    depositQuoteNeedsIsDepositFlag
+      ? makeFixedDeposit(
+          pool.address,
+          pool.coins.map(coin => coin.address),
+          poolEndpointToIndexType(pool.metadata.endpoint)
+        )
+      : makeFixed(
+          pool.address,
+          pool.coins.map(coin => coin.address)
+        ),
   ];
   const hasUnderlying = !!pool.underlyingCoins?.length;
   const hasZap = !!pool.zapAddress;
@@ -668,9 +666,9 @@ async function factoryPoolToZap(pool: CurveApiPoolWithChain): Promise<CurveMetho
         );
       } else if (basePool.underlyingCoins) {
         underlyingCoins = pool.coins.flatMap(coin =>
-          coin.isBasePoolLpToken ?
-            basePool.underlyingCoins!.map(coin => coin.address)
-          : [coin.address]
+          coin.isBasePoolLpToken
+            ? basePool.underlyingCoins!.map(coin => coin.address)
+            : [coin.address]
         );
       } else {
         underlyingCoins = pool.coins.flatMap(coin =>
@@ -789,16 +787,16 @@ async function cryptoToZap(pool: CurveApiPoolWithChain): Promise<CurveMethods[]>
   );
 
   const methods: CurveMethods[] = [
-    depositQuoteNeedsIsDepositFlag ?
-      makeFixedDeposit(
-        pool.address,
-        pool.coins.map(coin => coin.address),
-        poolEndpointToIndexType(pool.metadata.endpoint)
-      )
-    : makeFixed(
-        pool.address,
-        pool.coins.map(coin => coin.address)
-      ),
+    depositQuoteNeedsIsDepositFlag
+      ? makeFixedDeposit(
+          pool.address,
+          pool.coins.map(coin => coin.address),
+          poolEndpointToIndexType(pool.metadata.endpoint)
+        )
+      : makeFixed(
+          pool.address,
+          pool.coins.map(coin => coin.address)
+        ),
   ];
   const hasUnderlying = !!pool.underlyingCoins?.length;
   const hasZap = !!pool.zapAddress;
@@ -827,9 +825,9 @@ async function cryptoToZap(pool: CurveApiPoolWithChain): Promise<CurveMethods[]>
         );
       } else if (basePool.underlyingCoins) {
         underlyingCoins = pool.coins.flatMap(coin =>
-          coin.isBasePoolLpToken ?
-            basePool.underlyingCoins!.map(coin => coin.address)
-          : [coin.address]
+          coin.isBasePoolLpToken
+            ? basePool.underlyingCoins!.map(coin => coin.address)
+            : [coin.address]
         );
       } else {
         underlyingCoins = pool.coins.flatMap(coin =>

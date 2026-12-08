@@ -53,7 +53,7 @@ export const PlatformStats = memo(function PlatformStats() {
         onClose={handleClose}
         scrollable={false}
       >
-        {openMetric ?
+        {openMetric ? (
           <PlatformStatsModal
             metric={openMetric}
             onMetricChange={setOpenMetric}
@@ -62,7 +62,7 @@ export const PlatformStats = memo(function PlatformStats() {
             onBuybackUnitChange={setBuybackUnit}
             close={handleClose}
           />
-        : null}
+        ) : null}
       </Modal>
     </PlatformStatsContainer>
   );
@@ -90,20 +90,22 @@ const MetricStat = memo(function MetricStat({
     <Stat
       label={t(METRIC_CONFIG[metric].label)}
       value={
-        metric === 'buyback' ?
+        metric === 'buyback' ? (
           <BuybackAmountStat
             value={data.value}
             unit={buybackUnit}
             onUnitChange={onBuybackUnitChange}
           />
-        : <ValueWithChevron value={formatMetricValue(metric, data.value, buybackUnit)} />
+        ) : (
+          <ValueWithChevron value={formatMetricValue(metric, data.value, buybackUnit)} />
+        )
       }
       onClick={handleClick}
       loading={data.loading}
       trend={
-        data.trend.length > 1 ?
+        data.trend.length > 1 ? (
           <Sparkline values={data.trend} variant={METRIC_CONFIG[metric].trend} />
-        : undefined
+        ) : undefined
       }
     />
   );

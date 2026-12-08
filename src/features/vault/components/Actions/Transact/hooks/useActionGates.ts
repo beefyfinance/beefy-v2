@@ -18,9 +18,9 @@ import type { BeefyState } from '../../../../../data/store/types.ts';
 
 export function useNotEnoughDisabled(mode: 'deposit' | 'withdraw'): boolean {
   const inputAmountExceedsBalance = useAppSelector(
-    mode === 'deposit' ?
-      selectTransactDepositInputAmountExceedsBalance
-    : selectTransactWithdrawInputAmountExceedsBalance
+    mode === 'deposit'
+      ? selectTransactDepositInputAmountExceedsBalance
+      : selectTransactWithdrawInputAmountExceedsBalance
   );
   const stepContent = useAppSelector(selectStepperStepContent);
   const isBridging =

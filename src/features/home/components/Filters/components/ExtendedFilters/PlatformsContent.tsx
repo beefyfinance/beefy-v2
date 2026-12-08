@@ -37,11 +37,11 @@ export const PlatformsButton = memo<FilterContentProps>(function PlatformsButton
   }, [platforms, platformsIds]);
 
   const label = useMemo(() => {
-    return (
-      platformsIds.length === 0 ? t('All')
-      : platformsIds.length === 1 && platformLabel ? platformLabel.name
-      : t('Select-CountSelected', { count: platformsIds.length })
-    );
+    return platformsIds.length === 0
+      ? t('All')
+      : platformsIds.length === 1 && platformLabel
+        ? platformLabel.name
+        : t('Select-CountSelected', { count: platformsIds.length });
   }, [platformLabel, platformsIds.length, t]);
 
   return (
@@ -66,14 +66,14 @@ export const Platforms = memo<FilterContentProps>(function Platforms({ handleCon
   const isDesktop = useBreakpoint({ from: 'lg' });
   return (
     <>
-      {isDesktop ?
+      {isDesktop ? (
         <ContentHeader>
           <BackButton onClick={() => handleContent(FilterContent.Filter)}>
             <ArrowBack />
           </BackButton>
           <Title>{t('Platforms')}</Title>
         </ContentHeader>
-      : null}
+      ) : null}
 
       <Scrollable autoHeight={isDesktop ? 340 : true}>
         <ScrollableContainer>

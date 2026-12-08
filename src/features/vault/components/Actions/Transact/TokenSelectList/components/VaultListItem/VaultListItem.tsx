@@ -81,20 +81,20 @@ export const VaultListItem = memo(function VaultListItem({
         </ListItemName>
       </ListItemSide>
       <ListItemRightSide>
-        {mode === 'vault-src' && balance ?
+        {mode === 'vault-src' && balance ? (
           <ListItemBalanceColumn>
             <ListItemBalanceAmount>
               {formatTokenDisplayCondensed(balance, decimals, 8)}
             </ListItemBalanceAmount>
-            {balanceValueFormatted != null ?
+            {balanceValueFormatted != null ? (
               <ListItemBalanceUsd>{balanceValueFormatted}</ListItemBalanceUsd>
-            : null}
+            ) : null}
           </ListItemBalanceColumn>
-        : mode === 'vault-dst' && apyFormatted ?
+        ) : mode === 'vault-dst' && apyFormatted ? (
           <ListItemBalanceColumn>
             <ListItemBalanceAmount>{apyFormatted} APY</ListItemBalanceAmount>
           </ListItemBalanceColumn>
-        : null}
+        ) : null}
         <ChevronRight className={cx('list-item-arrow', css(listItemArrow))} />
       </ListItemRightSide>
     </ListItemButton>

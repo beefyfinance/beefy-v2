@@ -68,19 +68,17 @@ export const TooltipContent = memo(function TooltipContent<TStat extends ChartSt
       <Item>
         <Label>{label}:</Label>
         <Value>
-          {isClmTooltip ?
-            <RangeIndicator ranges={payload.ranges} value={value} />
-          : null}
+          {isClmTooltip ? <RangeIndicator ranges={payload.ranges} value={value} /> : null}
           {valueFormatter(value)}
         </Value>
       </Item>
-      {toggles.average ?
+      {toggles.average ? (
         <Item>
           <Label>{t('Average')}:</Label>
           <Value>{valueFormatter(avg)}</Value>
         </Item>
-      : null}
-      {toggles.movingAverage ?
+      ) : null}
+      {toggles.movingAverage ? (
         <Item>
           <Label>
             <div>{t('Moving-Average')}:</div>
@@ -88,10 +86,8 @@ export const TooltipContent = memo(function TooltipContent<TStat extends ChartSt
           </Label>
           <Value>{valueFormatter(movingAverage)}</Value>
         </Item>
-      : null}
-      {isClmTooltip ?
-        <Ranges valueFormatter={valueFormatter} ranges={payload.ranges} />
-      : null}
+      ) : null}
+      {isClmTooltip ? <Ranges valueFormatter={valueFormatter} ranges={payload.ranges} /> : null}
     </Content>
   );
 });

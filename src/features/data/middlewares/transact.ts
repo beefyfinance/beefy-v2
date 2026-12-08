@@ -210,9 +210,8 @@ export function addTransactListeners() {
         return;
       }
 
-      const initialMode =
-        selectTransactShouldShowMigrate(getState(), action.payload.vaultId) ?
-          TransactMode.Migrate
+      const initialMode = selectTransactShouldShowMigrate(getState(), action.payload.vaultId)
+        ? TransactMode.Migrate
         : TransactMode.Deposit;
       dispatch(transactInitReady({ vaultId: action.payload.vaultId, mode: initialMode }));
     },
@@ -283,9 +282,9 @@ export function addTransactListeners() {
           vaultId,
           // claim/boost options can not be fetched: prefetch deposit options instead
           mode:
-            mode === TransactMode.Claim || mode === TransactMode.Boost ?
-              TransactMode.Deposit
-            : mode,
+            mode === TransactMode.Claim || mode === TransactMode.Boost
+              ? TransactMode.Deposit
+              : mode,
           // the wallet listener already refreshed all balances on this address change
           refreshBalances: false,
         })

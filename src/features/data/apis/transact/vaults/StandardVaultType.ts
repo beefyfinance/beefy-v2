@@ -94,8 +94,8 @@ export class StandardVaultType implements IStandardVaultType {
   protected calculateDepositFee(input: TokenAmount, state: BeefyState): BigNumber {
     const fees = selectFeesByVaultId(state, this.vault.id);
     const depositFeePercent = fees?.deposit || 0;
-    return depositFeePercent > 0 ?
-        input.amount
+    return depositFeePercent > 0
+      ? input.amount
           .multipliedBy(depositFeePercent)
           .decimalPlaces(input.token.decimals, BigNumber.ROUND_FLOOR)
       : BIG_ZERO;
@@ -134,9 +134,8 @@ export class StandardVaultType implements IStandardVaultType {
       inputs: request.inputs,
       outputs,
       minOutputs: outputs,
-      zap:
-        isTokenNative(input.token) ?
-          this.fetchNativeZapDeposit(this.vault.contractAddress, input.token, input.amount)
+      zap: isTokenNative(input.token)
+        ? this.fetchNativeZapDeposit(this.vault.contractAddress, input.token, input.amount)
         : this.fetchErc20ZapDeposit(
             this.vault.contractAddress,
             input.token,
@@ -278,9 +277,8 @@ export class StandardVaultType implements IStandardVaultType {
       token: input.token,
       amount: input.amount.minus(fee),
     };
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,
@@ -418,9 +416,8 @@ export class StandardVaultType implements IStandardVaultType {
       inputs,
       outputs,
       minOutputs: outputs,
-      zap:
-        isTokenNative(this.depositToken) ?
-          this.fetchNativeZapWithdraw(
+      zap: isTokenNative(this.depositToken)
+        ? this.fetchNativeZapWithdraw(
             this.vault.contractAddress,
             this.shareToken,
             sharesToWithdrawWei,

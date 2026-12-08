@@ -114,9 +114,8 @@ class VaultIdentityStrategyImpl implements IComposableStrategy<StrategyId> {
       throw new Error('Input token is not the deposit token');
     }
 
-    const allowances =
-      isTokenErc20(input.token) ?
-        [{ token: input.token, amount: input.amount, spenderAddress: zap.manager }]
+    const allowances = isTokenErc20(input.token)
+      ? [{ token: input.token, amount: input.amount, spenderAddress: zap.manager }]
       : [];
     const outputs = [{ token: input.token, amount: input.amount }];
 

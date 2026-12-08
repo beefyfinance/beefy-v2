@@ -75,8 +75,8 @@ const selectVaultDepositStat = createSelector(
   (state: BeefyState) => selectIsPricesAvailable(state),
   (state: BeefyState, vaultId: VaultEntity['id'], w?: string) => {
     const address = w || selectWalletAddress(state);
-    return address ?
-        selectIsBalanceAvailableForChainUser(
+    return address
+      ? selectIsBalanceAvailableForChainUser(
           state,
           selectVaultById(state, vaultId).chainId,
           address
@@ -192,9 +192,11 @@ export const VaultDepositStat = memo(function VaultDepositStat({
       blur={data.hideBalance}
       loading={false}
       tooltip={
-        hasDisplacedDeposit ?
+        hasDisplacedDeposit ? (
           <VaultDepositedTooltip vaultId={vaultId} walletAddress={walletAddress} />
-        : <BasicTooltipContent title={depositFormattedFull} />
+        ) : (
+          <BasicTooltipContent title={depositFormattedFull} />
+        )
       }
       {...passthrough}
     />

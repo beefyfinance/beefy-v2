@@ -92,9 +92,8 @@ export const initPromos = createAppAsyncThunk<FulfilledInitPromosPayload>(
           oracle: reward.oracle || 'tokens',
         }));
 
-        const promoPartners =
-          promo.partners ?
-            promo.partners.filter(partner => {
+        const promoPartners = promo.partners
+          ? promo.partners.filter(partner => {
               const exists = !!partnersById[partner];
               if (!exists) {
                 console.warn(`Partner ${partner} not found for promo ${promo.id}`);
@@ -233,18 +232,13 @@ export const promosRecalculatePinned = createAppAsyncThunk<FulfilledVaultsPinned
     const allVaultIds = selectAllVisibleVaultIds(state);
 
     for (const config of configs) {
-      const ids =
-        config.id ?
-          (Array.isArray(config.id) ? config.id : [config.id]).filter(id =>
+      const ids = config.id
+        ? (Array.isArray(config.id) ? config.id : [config.id]).filter(id =>
             allVaultIds.includes(id)
           )
         : allVaultIds;
       const excludedIds = new Set(
-        config.exclude ?
-          Array.isArray(config.exclude) ?
-            config.exclude
-          : [config.exclude]
-        : []
+        config.exclude ? (Array.isArray(config.exclude) ? config.exclude : [config.exclude]) : []
       );
       const eligibleIds = ids.filter(id => !excludedIds.has(id));
       if (!eligibleIds.length) {

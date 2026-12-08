@@ -263,9 +263,8 @@ export class AeroV2SolidlyPool extends SolidlyPool {
     const deadline = Math.floor(Date.now() / 1000) + 10 * 60; // 10 minutes
     const minOutputs = slipAllBy(outputs, maxSlippage);
     // Metarouter mins are in pool token order, not output order
-    const [min0, min1] =
-      this.isToken0(minOutputs[0].token.address) ?
-        [minOutputs[0], minOutputs[1]]
+    const [min0, min1] = this.isToken0(minOutputs[0].token.address)
+      ? [minOutputs[0], minOutputs[1]]
       : [minOutputs[1], minOutputs[0]];
     const liquidity = bigNumberToBigInt(toWei(input.amount, input.token.decimals));
 
@@ -292,9 +291,8 @@ export class AeroV2SolidlyPool extends SolidlyPool {
       tokens: [
         {
           token: this.address,
-          index:
-            insertBalance ?
-              findInsertIndex(encode(PLACEHOLDER_AMOUNT_A), PLACEHOLDER_AMOUNT_A)
+          index: insertBalance
+            ? findInsertIndex(encode(PLACEHOLDER_AMOUNT_A), PLACEHOLDER_AMOUNT_A)
             : -1,
         },
       ],

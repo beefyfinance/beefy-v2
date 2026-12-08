@@ -145,17 +145,17 @@ const ConfirmReady = memo(function ConfirmReady() {
             />
             <div> {toChain.name}</div>
           </div>
-          {quote.receiver ?
+          {quote.receiver ? (
             <>
               <div className={classes.via}>{t('Bridge-At')}</div>
               <div className={classes.receiver}>{quote.receiver}</div>
             </>
-          : null}
+          ) : null}
         </div>
       </div>
       <div className={classes.buttonsContainer}>
-        {isWalletConnected ?
-          isWalletOnFromChain ?
+        {isWalletConnected ? (
+          isWalletOnFromChain ? (
             <Button
               onClick={handleBridge}
               disabled={isStepping || isExecuting}
@@ -165,14 +165,16 @@ const ConfirmReady = memo(function ConfirmReady() {
             >
               {t('Confirm')}
             </Button>
-          : <Button onClick={handleNetworkChange} variant="cta" fullWidth={true} borderless={true}>
+          ) : (
+            <Button onClick={handleNetworkChange} variant="cta" fullWidth={true} borderless={true}>
               {t('Network-Change', { network: fromChain.name })}
             </Button>
-
-        : <Button onClick={handleConnectWallet} variant="cta" fullWidth={true} borderless={true}>
+          )
+        ) : (
+          <Button onClick={handleConnectWallet} variant="cta" fullWidth={true} borderless={true}>
             {t('Network-ConnectWallet')}
           </Button>
-        }
+        )}
       </div>
     </>
   );

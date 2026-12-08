@@ -80,17 +80,10 @@ const WithChange = memo(function WithChange({
   const diffAbs = diff.abs();
   const isPositive = diff.gt(BIG_ZERO);
   const isNegative = diff.lt(BIG_ZERO);
-  const tooltipContent = t(
-    `Price-Change-${
-      isPositive ? 'Up'
-      : isNegative ? 'Down'
-      : 'Flat'
-    }`,
-    {
-      change: formatUsd(diffAbs, diffAbs.gte(0.01) ? 2 : 4),
-      date: formatDateTime(previousDate),
-    }
-  );
+  const tooltipContent = t(`Price-Change-${isPositive ? 'Up' : isNegative ? 'Down' : 'Flat'}`, {
+    change: formatUsd(diffAbs, diffAbs.gte(0.01) ? 2 : 4),
+    date: formatDateTime(previousDate),
+  });
 
   return (
     <DivWithTooltip
@@ -126,11 +119,7 @@ export const PercentChange = memo(function PercentChange({
         cssProp
       )}
     >
-      {isPositive ?
-        '+'
-      : isNegative ?
-        '-'
-      : ''}
+      {isPositive ? '+' : isNegative ? '-' : ''}
       {formatLargePercent(change.abs(), 2)}
     </span>
   );

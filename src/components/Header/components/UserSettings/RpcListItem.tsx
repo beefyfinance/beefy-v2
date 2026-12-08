@@ -33,9 +33,7 @@ export const ChainRpcItem = memo(function ChainRpcItem({
     >
       <NameContainer>
         <Name>
-          {isMobile ?
-            <ChainIcon size={20} chainId={id} />
-          : null}
+          {isMobile ? <ChainIcon size={20} chainId={id} /> : null}
           {chain.name}
         </Name>
         {error && (
@@ -45,25 +43,26 @@ export const ChainRpcItem = memo(function ChainRpcItem({
           </>
         )}
       </NameContainer>
-      {isHover ?
+      {isHover ? (
         <EditContainer>
           <span>Modify RPC</span>
           <EditIconContainer>
             <Edit />
           </EditIconContainer>
         </EditContainer>
-      : isMobile ?
+      ) : isMobile ? (
         <ModifiedContainer>
           {hasModifiedRpc && <span>Modified RPC</span>}
           <FowardIconContainer>
             <ForwardArrowIcon />
           </FowardIconContainer>
         </ModifiedContainer>
-      : <ModifiedContainer>
+      ) : (
+        <ModifiedContainer>
           {hasModifiedRpc && <span>Modified RPC</span>}
           <ChainIcon size={20} chainId={id} />
         </ModifiedContainer>
-      }
+      )}
     </Container>
   );
 });

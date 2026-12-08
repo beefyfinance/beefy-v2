@@ -171,15 +171,17 @@ export const TransactQuote = memo(function TransactQuote({
       autoRefresh={showAutoRefresh}
       autoRefreshSeconds={autoRefreshSeconds}
     >
-      {status === TransactStatus.Fulfilled ?
+      {status === TransactStatus.Fulfilled ? (
         <QuoteFulfilledBody />
-      : status === TransactStatus.Idle ?
+      ) : status === TransactStatus.Idle ? (
         <QuoteIdleBody vault={vault} mode={mode} />
-      : stickyRetry ?
+      ) : stickyRetry ? (
         <QuoteRetryAlert retry={stickyRetry} />
-      : status === TransactStatus.Pending ?
+      ) : status === TransactStatus.Pending ? (
         <TokenAmountIconLoader />
-      : <QuoteError />}
+      ) : (
+        <QuoteError />
+      )}
     </QuotePanel>
   );
 });
@@ -282,20 +284,19 @@ const QuoteLoaded = memo(function QuoteLoaded({ quote, effectiveQuote }: QuoteLo
     () => quote.returned.filter(r => r.amount.gt(BIG_ZERO)),
     [quote.returned]
   );
-  const cowcentratedDepositQuote =
-    isCowcentratedDepositQuote(effectiveQuote) ? effectiveQuote : null;
+  const cowcentratedDepositQuote = isCowcentratedDepositQuote(effectiveQuote)
+    ? effectiveQuote
+    : null;
 
   return (
     <>
-      {cowcentratedDepositQuote ?
+      {cowcentratedDepositQuote ? (
         <CowcentratedYouReceiveSection quote={cowcentratedDepositQuote} returned={returned} />
-      : <YouReceiveSection outputs={quote.outputs} returned={returned} />}
-      {isZap ?
-        <ZapRoute quote={quote} css={styles.route} />
-      : null}
-      {needsSlippage ?
-        <ZapSlippage css={styles.slippage} />
-      : null}
+      ) : (
+        <YouReceiveSection outputs={quote.outputs} returned={returned} />
+      )}
+      {isZap ? <ZapRoute quote={quote} css={styles.route} /> : null}
+      {needsSlippage ? <ZapSlippage css={styles.slippage} /> : null}
     </>
   );
 });
@@ -384,7 +385,7 @@ const YouReceiveCard = memo(function YouReceiveCard({
   return (
     <div className={classes.youReceiveCard}>
       {children}
-      {showDust ?
+      {showDust ? (
         <>
           <CardDivider />
           <button
@@ -401,18 +402,18 @@ const YouReceiveCard = memo(function YouReceiveCard({
               <Icon />
             </span>
           </button>
-          {open ?
+          {open ? (
             <div id={dustRowsId} className={classes.dustRows}>
               <TokenAmountList items={returned} variant="bare" />
             </div>
-          : null}
+          ) : null}
           <CardDivider />
           <div className={classes.totalRow}>
             <span className={classes.totalText}>{t('Transact-Total')}</span>
             <span className={classes.totalText}>{totalUsdFormatted}</span>
           </div>
         </>
-      : null}
+      ) : null}
     </div>
   );
 });
@@ -460,9 +461,7 @@ const CowcentratedYouReceiveSection = memo(function CowcentratedYouReceiveSectio
       <div className={classes.clmPositionGrid}>
         {quote.position.map((pos, i) => (
           <Fragment key={tokenKey(pos.token)}>
-            {i > 0 ?
-              <div className={classes.clmPositionCellDivider} />
-            : null}
+            {i > 0 ? <div className={classes.clmPositionCellDivider} /> : null}
             <TokenAmountIcon
               amount={pos.amount}
               chainId={pos.token.chainId}

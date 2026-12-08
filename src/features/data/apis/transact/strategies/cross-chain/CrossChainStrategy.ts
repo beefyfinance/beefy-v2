@@ -214,9 +214,10 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
   }
 
   private async resolveHelpersForVault(vaultId: VaultEntity['id']): Promise<ZapTransactHelpers> {
-    const helpers = await (
-      await getTransactApi()
-    ).getHelpersForVault(vaultId, this.helpers.getState);
+    const helpers = await (await getTransactApi()).getHelpersForVault(
+      vaultId,
+      this.helpers.getState
+    );
     if (!isZapTransactHelpers(helpers)) {
       throw new Error(`Vault ${vaultId} has no zap helpers configured`);
     }
@@ -246,12 +247,12 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
 
     const sourceConfig = getChainConfig(sourceChainId);
     const maxFee =
-      sourceConfig.fastFeeBps !== undefined ?
-        toWeiBigInt(
-          computeMaxFee(minBridgeToken, sourceConfig.fastFeeBps, bridgeToken.decimals),
-          bridgeToken.decimals
-        )
-      : 0n;
+      sourceConfig.fastFeeBps !== undefined
+        ? toWeiBigInt(
+            computeMaxFee(minBridgeToken, sourceConfig.fastFeeBps, bridgeToken.decimals),
+            bridgeToken.decimals
+          )
+        : 0n;
 
     const destSteps = await destHandler.fetchZapSteps(destHandlerQuote, destCtx);
     const dustOutputs = buildDustOutputs(destHandlerQuote.dustTokens);
@@ -444,16 +445,14 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
     // Fee charged once on the source bridge token, after the source handler and before bridging. Matching
     // endpoints come from the option; the skim stays the runtime bridge token / amount.
     const feeCtx = optionFeeEndpoints(option);
-    const fee =
-      feeCtx ?
-        resolveZapFee(state, feeCtx, srcCtx.outputToken, srcHandlerQuote.outputAmount)
+    const fee = feeCtx
+      ? resolveZapFee(state, feeCtx, srcCtx.outputToken, srcHandlerQuote.outputAmount)
       : undefined;
     const netBridgeToken = fee?.step?.netAmount ?? srcHandlerQuote.outputAmount;
 
     // CCTP bridge — slip only when src produced the bridge token via swap/withdraw.
-    const bridgeUsdcAmount =
-      srcHandlerQuote.slippageAppliesToOutput ?
-        slipBy(netBridgeToken, srcCtx.slippage, srcCtx.outputToken.decimals)
+    const bridgeUsdcAmount = srcHandlerQuote.slippageAppliesToOutput
+      ? slipBy(netBridgeToken, srcCtx.slippage, srcCtx.outputToken.decimals)
       : netBridgeToken;
     const bridgeQuote = fetchBridgeQuote(
       srcCtx.sourceChainId,
@@ -488,9 +487,8 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
       bridgeQuote,
       destCtx.inputToken
     );
-    const destSteps: ZapQuoteStep[] =
-      destSlippageReturn ?
-        [
+    const destSteps: ZapQuoteStep[] = destSlippageReturn
+      ? [
           ...destHandlerQuote.destSteps,
           { type: 'unused', outputs: [destSlippageReturn] } satisfies ZapQuoteStepUnused,
         ]
@@ -503,9 +501,9 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
     );
 
     const inputForPricing =
-      option.srcHandlerKind === 'vault' ?
-        convertVaultShareToDepositTokenAmount(state, option.srcVaultId, input.amount)
-      : input;
+      option.srcHandlerKind === 'vault'
+        ? convertVaultShareToDepositTokenAmount(state, option.srcVaultId, input.amount)
+        : input;
 
     return {
       bridgeQuote,
@@ -586,9 +584,8 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
 
     // Fee re-derived on the slippage-floored bridge amount; the quote shows the pre-slippage amount.
     const feeStep = quote.sourceSteps.find(isZapQuoteStepFee);
-    const feeZaps =
-      feeStep ?
-        buildFeeZapSteps({
+    const feeZaps = feeStep
+      ? buildFeeZapSteps({
           state,
           token: bridgeToken,
           grossAmount: minBridgeToken,

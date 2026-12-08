@@ -84,9 +84,9 @@ export function useSortedTransactionHistory(
         return orderBy(
           vaultTimelineFixed,
           tx =>
-            isTimelineEntryStandard(tx) ?
-              tx.shareBalance.times(tx.shareToUnderlyingPrice).toNumber()
-            : tx.usdBalance,
+            isTimelineEntryStandard(tx)
+              ? tx.shareBalance.times(tx.shareToUnderlyingPrice).toNumber()
+              : tx.usdBalance,
           sortedOptions.sortDirection
         );
       case 'mooTokenBal':

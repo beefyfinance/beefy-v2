@@ -771,9 +771,8 @@ export async function discoverBalancerZap(args: RunArgs) {
     console.log('Vault:', amm.vaultAddress);
   }
 
-  const swapConfig: OptionalStrategySwapConfig =
-    tokens.some(isAaveToken) ?
-      {
+  const swapConfig: OptionalStrategySwapConfig = tokens.some(isAaveToken)
+    ? {
         swap: {
           blockProviders: ['kyber'],
         },
@@ -813,8 +812,8 @@ export async function discoverBalancerZap(args: RunArgs) {
   }
 }
 
-type TransformPoolType<T extends string> =
-  T extends `${infer Head}_${infer Tail}` ? `${Lowercase<Head>}-${TransformPoolType<Tail>}`
+type TransformPoolType<T extends string> = T extends `${infer Head}_${infer Tail}`
+  ? `${Lowercase<Head>}-${TransformPoolType<Tail>}`
   : Lowercase<T>;
 
 function transformPoolType<T extends string>(input: T): TransformPoolType<T> {

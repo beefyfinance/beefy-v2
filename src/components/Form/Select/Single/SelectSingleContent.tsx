@@ -6,9 +6,8 @@ import { OptionIcon } from '../OptionIcon.tsx';
 import { OptionLabel } from '../OptionLabel.tsx';
 import type { CommonProps, SelectItem } from '../types.ts';
 
-interface SelectSingleContentProps<
-  TItem extends SelectItem = SelectItem,
-> extends CommonProps<TItem> {
+interface SelectSingleContentProps<TItem extends SelectItem = SelectItem>
+  extends CommonProps<TItem> {
   options: TItem[];
   selectedIndex: number | null;
   activeIndex: number | null;
@@ -40,9 +39,8 @@ export const SelectSingleContent = memo(function SelectSingleContent<
   return (
     <div>
       {options.map((item, index) =>
-        disabledIndexes?.includes(index) ?
-          null
-        : <OptionComponent
+        disabledIndexes?.includes(index) ? null : (
+          <OptionComponent
             key={item.value}
             item={item}
             index={index}
@@ -58,6 +56,7 @@ export const SelectSingleContent = memo(function SelectSingleContent<
             StartAdornmentComponent={OptionStartAdornmentComponent}
             EndAdornmentComponent={OptionEndAdornmentComponent}
           />
+        )
       )}
     </div>
   );

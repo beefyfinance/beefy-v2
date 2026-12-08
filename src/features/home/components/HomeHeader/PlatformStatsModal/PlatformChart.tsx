@@ -47,15 +47,17 @@ export const PlatformChart = memo(function PlatformChart({
   compact,
 }: PlatformChartProps) {
   const height = compact ? 280 : 250;
-  return metric === 'tvl' ?
-      <TvlChart toggles={toggles} compact={compact} height={height} />
-    : <WeeklyChart
-        metric={metric}
-        buybackUnit={buybackUnit}
-        toggles={toggles}
-        compact={compact}
-        height={height}
-      />;
+  return metric === 'tvl' ? (
+    <TvlChart toggles={toggles} compact={compact} height={height} />
+  ) : (
+    <WeeklyChart
+      metric={metric}
+      buybackUnit={buybackUnit}
+      toggles={toggles}
+      compact={compact}
+      height={height}
+    />
+  );
 });
 
 type ChartProps = {

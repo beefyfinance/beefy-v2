@@ -25,12 +25,8 @@ export const VaultTag = memo(
         className={css(styles.vaultTag, cssProp, order === 'text-icon' && styles.inverted)}
         ref={ref}
       >
-        {icon ?
-          <div className={classes.vaultTagIcon}>{icon}</div>
-        : null}
-        {text ?
-          <div className={classes.vaultTagText}>{text}</div>
-        : null}
+        {icon ? <div className={classes.vaultTagIcon}>{icon}</div> : null}
+        {text ? <div className={classes.vaultTagText}>{text}</div> : null}
       </div>
     );
   })
@@ -52,12 +48,8 @@ export const VaultTagWithTooltip = memo(
         ref={ref}
         {...rest}
       >
-        {icon ?
-          <div className={classes.vaultTagIcon}>{icon}</div>
-        : null}
-        {text ?
-          <div className={classes.vaultTagText}>{text}</div>
-        : null}
+        {icon ? <div className={classes.vaultTagIcon}>{icon}</div> : null}
+        {text ? <div className={classes.vaultTagText}>{text}</div> : null}
       </DivWithTooltip>
     );
   })

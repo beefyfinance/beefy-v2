@@ -139,9 +139,9 @@ async function makeStrategy(pageVault: typeof rewardPool | typeof mooClmVault = 
   const state = makeState();
   const getState = () => state;
   const vaultType =
-    pageVault === rewardPool ?
-      new GovVaultType(rewardPool as unknown as VaultGovCowcentrated, getState)
-    : new StandardVaultType(mooClmVault as unknown as VaultStandardCowcentrated, getState);
+    pageVault === rewardPool
+      ? new GovVaultType(rewardPool as unknown as VaultGovCowcentrated, getState)
+      : new StandardVaultType(mooClmVault as unknown as VaultStandardCowcentrated, getState);
   const strategy = new RewardPoolToVaultStrategy(
     { strategyId: 'reward-pool-to-vault' },
     {

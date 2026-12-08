@@ -45,7 +45,7 @@ export const DetailsMobile = memo(function DetailsMobile({
         <>
           <div>{footer}</div>
           <ActionButtons>
-            {editChainId ?
+            {editChainId ? (
               <>
                 <ChainRpcReset onBack={() => setEditChainId(null)} value={editChainId} />
                 <Button
@@ -57,10 +57,11 @@ export const DetailsMobile = memo(function DetailsMobile({
                   {t('RpcModal-Cancel')}
                 </Button>
               </>
-            : <Button variant="dark" fullWidth={true} borderless={true} onClick={handleClose}>
+            ) : (
+              <Button variant="dark" fullWidth={true} borderless={true} onClick={handleClose}>
                 {t('RpcModal-Close')}
               </Button>
-            }
+            )}
           </ActionButtons>
         </>
       }

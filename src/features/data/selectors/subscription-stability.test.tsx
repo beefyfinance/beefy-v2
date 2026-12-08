@@ -79,8 +79,8 @@ function withTransactFormReady(
       wantedOutputs: selection.tokens,
     };
     // `isZapOption` is `strategyId !== 'vault'`, so the first selection makes `MaybeZapFees` render
-    return index === 0 ?
-        ({ ...base, strategyId: 'single', feeable: true, mode } satisfies TransactOption)
+    return index === 0
+      ? ({ ...base, strategyId: 'single', feeable: true, mode } satisfies TransactOption)
       : ({ ...base, strategyId: 'vault', vaultType: 'standard', mode } satisfies TransactOption);
   });
 

@@ -30,9 +30,11 @@ export const SaveButton = memo(function SaveButton({ vaultId, css: cssProp }: Sa
 
   return (
     <Button borderless={true} css={css.raw(styles.shareButton, cssProp)} onClick={handleSave}>
-      {isSaved ?
+      {isSaved ? (
         <Bookmark className={classes.icon} />
-      : <BookmarkBorder className={classes.icon} />}
+      ) : (
+        <BookmarkBorder className={classes.icon} />
+      )}
     </Button>
   );
 });

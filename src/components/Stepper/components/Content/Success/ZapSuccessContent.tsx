@@ -56,19 +56,16 @@ const SameChainZapSuccessContent = memo(function SameChainZapSuccessContent({
   const claimed = useAppSelector(selectStepperHasBoostClaim);
   const poolClaimed = useAppSelector(selectStepperHasPoolClaim);
   // the vault the zap ends in, whose shares the user receives
-  const sharesVaultId =
-    vaultToVault ? vaultToVault.destVaultId
-    : isDeposit ? vaultId
-    : undefined;
+  const sharesVaultId = vaultToVault ? vaultToVault.destVaultId : isDeposit ? vaultId : undefined;
   const vault = useAppSelector(state => selectVaultById(state, vaultId));
   const unstaked = useAppSelector(
     state => selectZapUnstaked(state, isDeposit ? undefined : boostId, vaultId),
     tokenAmountsEqual
   );
   const boost =
-    boostId && (isDeposit || unstaked.length > 0) ?
-      boostCopy(t, isDeposit, claimed, false, withLpSymbol(unstaked, vault))
-    : undefined;
+    boostId && (isDeposit || unstaked.length > 0)
+      ? boostCopy(t, isDeposit, claimed, false, withLpSymbol(unstaked, vault))
+      : undefined;
   const note = boost?.line ?? (poolClaimed ? t('Stepper-Zap-Pool-Claimed') : undefined);
   const chain = useAppSelector(state => selectChainById(state, vault.chainId));
   const srcVault = useAppSelector(state =>
@@ -132,10 +129,11 @@ const SameChainZapSuccessContent = memo(function SameChainZapSuccessContent({
       <Trans
         t={t}
         i18nKey={
-          sharesVault ? 'Stepper-Zap-Deposit-Received'
-          : received.length === 1 ?
-            'Stepper-Zap-Withdraw-Received'
-          : 'Stepper-Zap-Withdraw-Received-Multi'
+          sharesVault
+            ? 'Stepper-Zap-Deposit-Received'
+            : received.length === 1
+              ? 'Stepper-Zap-Withdraw-Received'
+              : 'Stepper-Zap-Withdraw-Received-Multi'
         }
         components={{ received: formatTokenAmountsList(withLpSymbol(received, sharesVault)) }}
       />
@@ -178,9 +176,9 @@ function withLpSymbol(items: TokenAmount[], vault: VaultEntity | undefined) {
   }
   const lpAddress = vault.depositTokenAddress.toLowerCase();
   return items.map(item =>
-    item.token.address.toLowerCase() === lpAddress ?
-      { ...item, token: { ...item.token, symbol: 'LP' } }
-    : item
+    item.token.address.toLowerCase() === lpAddress
+      ? { ...item, token: { ...item.token, symbol: 'LP' } }
+      : item
   );
 }
 
@@ -192,20 +190,20 @@ function boostCopy(
   crossChain: boolean,
   unstaked: TokenAmount[]
 ) {
-  return isDeposit ?
-      {
+  return isDeposit
+    ? {
         title: t(
-          crossChain ?
-            'Stepper-CrossChain-Boost-Deposit-Success-Title'
-          : 'Stepper-Zap-Boost-Deposit-Success-Title'
+          crossChain
+            ? 'Stepper-CrossChain-Boost-Deposit-Success-Title'
+            : 'Stepper-Zap-Boost-Deposit-Success-Title'
         ),
         line: t('Stepper-Zap-Boost-Staked'),
       }
     : {
         title: t(
-          crossChain ?
-            'Stepper-CrossChain-Boost-Withdraw-Success-Title'
-          : 'Stepper-Zap-Boost-Withdraw-Success-Title'
+          crossChain
+            ? 'Stepper-CrossChain-Boost-Withdraw-Success-Title'
+            : 'Stepper-Zap-Boost-Withdraw-Success-Title'
         ),
         line: (
           <Trans
@@ -232,13 +230,13 @@ function ZapSuccessMessage({ main, note, received, dust }: ZapSuccessMessageProp
         {note ? ' ' : null}
         {note}
       </div>
-      {received || dust ?
+      {received || dust ? (
         <Details>
           {received}
           {received && dust ? ' ' : null}
           {dust}
         </Details>
-      : null}
+      ) : null}
     </>
   );
 }
@@ -295,9 +293,9 @@ const CrossChainZapSuccessContent = memo(function CrossChainZapSuccessContent({
     tokenAmountsEqual
   );
   const boost =
-    isCrossChain && pendingOpBoostId(pendingOp) && (isDeposit || unstaked.length > 0) ?
-      boostCopy(t, isDeposit, claimed, true, unstaked)
-    : undefined;
+    isCrossChain && pendingOpBoostId(pendingOp) && (isDeposit || unstaked.length > 0)
+      ? boostCopy(t, isDeposit, claimed, true, unstaked)
+      : undefined;
   const poolClaimed = useAppSelector(selectStepperHasPoolClaim);
   const note = boost?.line ?? (poolClaimed ? t('Stepper-Zap-Pool-Claimed') : undefined);
 
@@ -331,8 +329,8 @@ const CrossChainZapSuccessContent = memo(function CrossChainZapSuccessContent({
       return boost.title;
     }
     if (isCrossChain) {
-      return pendingOp.direction === 'withdraw' ?
-          t('Stepper-CrossChain-Withdraw-Success-Title')
+      return pendingOp.direction === 'withdraw'
+        ? t('Stepper-CrossChain-Withdraw-Success-Title')
         : t('Stepper-CrossChain-Deposit-Success-Title');
     }
     return t(`Stepper-${step.step}-Success-Title`);
@@ -360,9 +358,9 @@ const CrossChainZapSuccessContent = memo(function CrossChainZapSuccessContent({
         <Trans
           t={t}
           i18nKey={
-            pendingOp.direction === 'withdraw' ?
-              'Stepper-Zap-Withdraw-Received'
-            : 'Stepper-Zap-Deposit-Received'
+            pendingOp.direction === 'withdraw'
+              ? 'Stepper-Zap-Withdraw-Received'
+              : 'Stepper-Zap-Deposit-Received'
           }
           components={{ received }}
         />
@@ -394,22 +392,22 @@ const CrossChainZapSuccessContent = memo(function CrossChainZapSuccessContent({
       const vaultChain = pendingOp.direction === 'deposit' ? destChain : srcChain;
 
       const mainText =
-        pendingOp.direction === 'withdraw' ?
-          t('Stepper-CrossChain-Withdraw-Success-Content', {
-            amount: inputAmount,
-            token: sourceInput.token.symbol,
-            vaultName: vault.names.singleMeta,
-            vaultChain: vaultChain.name,
-            outputToken: expectedOutput.token.symbol,
-            destChain: destChain.name,
-          })
-        : t('Stepper-CrossChain-Deposit-Success-Content', {
-            amount: inputAmount,
-            token: sourceInput.token.symbol,
-            srcChain: srcChain.name,
-            vaultName: vault.names.singleMeta,
-            vaultChain: vaultChain.name,
-          });
+        pendingOp.direction === 'withdraw'
+          ? t('Stepper-CrossChain-Withdraw-Success-Content', {
+              amount: inputAmount,
+              token: sourceInput.token.symbol,
+              vaultName: vault.names.singleMeta,
+              vaultChain: vaultChain.name,
+              outputToken: expectedOutput.token.symbol,
+              destChain: destChain.name,
+            })
+          : t('Stepper-CrossChain-Deposit-Success-Content', {
+              amount: inputAmount,
+              token: sourceInput.token.symbol,
+              srcChain: srcChain.name,
+              vaultName: vault.names.singleMeta,
+              vaultChain: vaultChain.name,
+            });
 
       return (
         <ZapSuccessMessage main={mainText} note={note} received={receivedLine} dust={dustLine} />

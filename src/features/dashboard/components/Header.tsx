@@ -38,9 +38,7 @@ const TitleSearchRow = memo(function TitleSearchRow({ address, addressLabel }: A
           {t('Dashboard-Title')}
           {address && <Slash> /</Slash>}
         </TitlePrefix>
-        {address ?
-          <ShortAddress address={address} addressLabel={addressLabel} />
-        : null}
+        {address ? <ShortAddress address={address} addressLabel={addressLabel} /> : null}
       </Title>
       <AddressInput variant="transparent" active={expanded} setActive={setExpanded} />
     </TitleSearch>

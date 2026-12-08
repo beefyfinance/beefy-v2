@@ -130,12 +130,13 @@ export const fetchHistoricalCowcentratedRanges = createAppAsyncThunk<
   const state = getState();
   const vault = selectCowcentratedLikeVaultById(state, vaultId);
   const api = await getClmApi();
-  const bucketToUse =
-    isMoreThanDurationAgoUnix(vault.createdAt, { days: 30 }) ? bucket : ('1h_1M' as const);
+  const bucketToUse = isMoreThanDurationAgoUnix(vault.createdAt, { days: 30 })
+    ? bucket
+    : ('1h_1M' as const);
   const { range, maPeriod } = getDataApiBucket(bucketToUse);
-  const clmPeriod = bucketToUse.split('_')[0] as typeof bucketToUse extends `${infer T}_${string}` ?
-    T
-  : never;
+  const clmPeriod = bucketToUse.split('_')[0] as typeof bucketToUse extends `${infer T}_${string}`
+    ? T
+    : never;
 
   const clmAddress = getCowcentratedAddressFromCowcentratedLikeVault(vault);
   const rawData = await api.getPriceHistoryForVaultSince(

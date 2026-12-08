@@ -106,9 +106,8 @@ export class CurvePool {
         abi: methodAbi,
         args: methodParams,
       }),
-      tokens:
-        insertBalance ?
-          [
+      tokens: insertBalance
+        ? [
             {
               token: getTokenAddress(this.option.token),
               index: tokenIndexes[this.option.index],
@@ -263,9 +262,8 @@ export class CurvePool {
         abi: methodAbi,
         args: methodParams,
       }),
-      tokens:
-        insertBalance ?
-          [
+      tokens: insertBalance
+        ? [
             {
               token: this.depositToken.address,
               index: this.typeToRemoveLiquidityTokenIndex(this.option.type),

@@ -102,10 +102,9 @@ export const Scrollable = memo(function Scrollable({
   // but let the browser handle scrolling naturally
   // Note: Shadows are not rendered in native scroll mode since we don't have scroll events
   if (!scrollContainer) {
-    const containerHeight =
-      autoHeight ?
-        typeof autoHeight === 'number' ?
-          `${autoHeight}px`
+    const containerHeight = autoHeight
+      ? typeof autoHeight === 'number'
+        ? `${autoHeight}px`
         : '100%'
       : '100%';
 
@@ -132,10 +131,7 @@ export const Scrollable = memo(function Scrollable({
         onUpdate={handleUpdate}
         autoHeight={!!autoHeight}
         autoHeightMax={
-          !autoHeight ? undefined
-          : typeof autoHeight === 'boolean' ?
-            99999999
-          : autoHeight
+          !autoHeight ? undefined : typeof autoHeight === 'boolean' ? 99999999 : autoHeight
         }
       >
         {children}

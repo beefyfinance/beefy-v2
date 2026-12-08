@@ -54,7 +54,7 @@ export const ReceiverSelector = memo(function ReceiverSelector({
         checked={receiverIsDifferent}
         onChange={handleReceiverToggle}
       />
-      {receiverIsDifferent ?
+      {receiverIsDifferent ? (
         <BaseInput
           className={css(styles.input)}
           value={receiverAddress || ''}
@@ -62,7 +62,7 @@ export const ReceiverSelector = memo(function ReceiverSelector({
           error={addressError !== undefined}
           placeholder="0x...."
         />
-      : null}
+      ) : null}
     </div>
   );
 });

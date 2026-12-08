@@ -284,9 +284,8 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
         vaultId: this.vault.id,
         chainId: this.vault.chainId,
         selectionId,
-        selectionOrder:
-          tokenInList(token, this.poolTokensincludingWrappedNative) ?
-            SelectionOrder.TokenOfPool
+        selectionOrder: tokenInList(token, this.poolTokensincludingWrappedNative)
+          ? SelectionOrder.TokenOfPool
           : SelectionOrder.Other,
         inputs,
         wantedOutputs: outputs,
@@ -348,9 +347,8 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
         vaultId: this.vault.id,
         chainId: this.vault.chainId,
         selectionId,
-        selectionOrder:
-          tokenInList(token, this.poolTokensincludingWrappedNative) ?
-            SelectionOrder.TokenOfPool
+        selectionOrder: tokenInList(token, this.poolTokensincludingWrappedNative)
+          ? SelectionOrder.TokenOfPool
           : SelectionOrder.Other,
         inputs,
         wantedOutputs: outputs,
@@ -418,9 +416,8 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
     // Token allowances
     const { zap, getState } = this.helpers;
     const state = getState();
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,
@@ -555,9 +552,9 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
     const inputAmountWei = toWeiFromTokenAmount(input);
     const lastIndex = ratios.length - 1;
     const swapAmounts = ratios.map((ratio, i) =>
-      i === lastIndex ? BIG_ZERO : (
-        inputAmountWei.multipliedBy(ratio).integerValue(BigNumber.ROUND_FLOOR)
-      )
+      i === lastIndex
+        ? BIG_ZERO
+        : inputAmountWei.multipliedBy(ratio).integerValue(BigNumber.ROUND_FLOOR)
     );
     swapAmounts[swapAmounts.length - 1] = swapAmounts.reduce(
       (acc, amount) => acc.minus(amount),
@@ -609,14 +606,14 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
     // Swap quotes
     const quoteRequestsPerLpToken: (QuoteRequest | undefined)[] = swapInAmounts.map(
       ({ from, to }) =>
-        isTokenEqual(from.token, to) ? undefined : (
-          {
-            vaultId: this.vault.id,
-            fromToken: from.token,
-            fromAmount: from.amount,
-            toToken: to,
-          }
-        )
+        isTokenEqual(from.token, to)
+          ? undefined
+          : {
+              vaultId: this.vault.id,
+              fromToken: from.token,
+              fromAmount: from.amount,
+              toToken: to,
+            }
     );
 
     const quotesPerLpToken = await Promise.all(
@@ -761,9 +758,8 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
   ): Promise<ZapStepResponse> {
     const { liquidity, usedInput, unusedInput } = await this.quoteAddLiquidity(minInputs);
     const pool = this.getPool();
-    const minLiquidity =
-      pool.supportsFeature(BalancerFeature.AddSlippage) ?
-        slipTokenAmountBy(liquidity, zapHelpers.slippage)
+    const minLiquidity = pool.supportsFeature(BalancerFeature.AddSlippage)
+      ? slipTokenAmountBy(liquidity, zapHelpers.slippage)
       : liquidity;
 
     return {
@@ -973,9 +969,8 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
         vaultId: this.vault.id,
         chainId: this.vault.chainId,
         selectionId,
-        selectionOrder:
-          tokenInList(token, this.poolTokensincludingWrappedNative) ?
-            SelectionOrder.TokenOfPool
+        selectionOrder: tokenInList(token, this.poolTokensincludingWrappedNative)
+          ? SelectionOrder.TokenOfPool
           : SelectionOrder.Other,
         inputs,
         wantedOutputs: outputs,
@@ -1039,9 +1034,8 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
         vaultId: this.vault.id,
         chainId: this.vault.chainId,
         selectionId,
-        selectionOrder:
-          tokenInList(token, this.poolTokensincludingWrappedNative) ?
-            SelectionOrder.TokenOfPool
+        selectionOrder: tokenInList(token, this.poolTokensincludingWrappedNative)
+          ? SelectionOrder.TokenOfPool
           : SelectionOrder.Other,
         inputs,
         wantedOutputs: outputs,
@@ -1353,9 +1347,8 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
     const input = onlyOneTokenAmount(inputs);
     const { outputs } = await this.quoteRemoveLiquidity(input);
     const pool = this.getPool();
-    const minOutputs =
-      pool.supportsFeature(BalancerFeature.RemoveSlippage) ?
-        outputs.map(output => slipTokenAmountBy(output, slippage))
+    const minOutputs = pool.supportsFeature(BalancerFeature.RemoveSlippage)
+      ? outputs.map(output => slipTokenAmountBy(output, slippage))
       : outputs;
 
     return {
@@ -1392,9 +1385,8 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
     const { slippage } = zapHelpers;
     const input = onlyOneTokenAmount(inputs);
     const { outputs } = await this.quoteRemoveLiquidityOneToken(input, viaToken);
-    const minOutputs =
-      pool.supportsFeature(BalancerFeature.RemoveSlippage) ?
-        outputs.map(output => slipTokenAmountBy(output, slippage))
+    const minOutputs = pool.supportsFeature(BalancerFeature.RemoveSlippage)
+      ? outputs.map(output => slipTokenAmountBy(output, slippage))
       : outputs;
     const minOutput = minOutputs[viaTokenIndex];
     if (!minOutput) {

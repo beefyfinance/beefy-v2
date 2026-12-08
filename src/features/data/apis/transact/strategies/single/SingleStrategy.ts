@@ -208,9 +208,8 @@ class SingleStrategyImpl implements IComposableStrategy<StrategyId> {
     }
 
     // Token Allowances
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,
@@ -361,9 +360,9 @@ class SingleStrategyImpl implements IComposableStrategy<StrategyId> {
     // Token Allowances
     const state = getState();
     const { withdrawnAmountAfterFeeWei, withdrawnToken, shareToken, sharesToWithdrawWei } =
-      isGovVaultType(this.vaultType) ?
-        getGovVaultWithdrawnFromState(input, this.vaultType.vault, state)
-      : getVaultWithdrawnFromState(input, this.vaultType, state);
+      isGovVaultType(this.vaultType)
+        ? getGovVaultWithdrawnFromState(input, this.vaultType.vault, state)
+        : getVaultWithdrawnFromState(input, this.vaultType, state);
     const withdrawnAmountAfterFee = fromWei(withdrawnAmountAfterFeeWei, withdrawnToken.decimals);
     const allowances = [
       {
@@ -377,9 +376,9 @@ class SingleStrategyImpl implements IComposableStrategy<StrategyId> {
     const withdrawOutputs = [{ token: withdrawnToken, amount: withdrawnAmountAfterFee }];
     const steps: ZapQuoteStep[] = [
       // tagging the pool lets a full exit claim its rewards first (see maybeClaimStep)
-      isNonCowcentratedMultiGovVault(vault) ?
-        { type: 'unstake', outputs: withdrawOutputs, govVaultId: vault.id }
-      : { type: 'withdraw', outputs: withdrawOutputs },
+      isNonCowcentratedMultiGovVault(vault)
+        ? { type: 'unstake', outputs: withdrawOutputs, govVaultId: vault.id }
+        : { type: 'withdraw', outputs: withdrawOutputs },
     ];
 
     // Step 2. Wrap native if needed

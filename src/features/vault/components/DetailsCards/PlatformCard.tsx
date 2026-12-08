@@ -60,7 +60,7 @@ function PlatformCardDisplay({ platform }: { platform: PlatformEntity }) {
           )}
         </Links>
         <AssetsBridgePrice>
-          {platform.type ?
+          {platform.type ? (
             <TagWithTooltip
               tooltip={
                 <TagTooltip content={t(`Details-Platform-Type-Description-${platform.type}`)} />
@@ -68,7 +68,7 @@ function PlatformCardDisplay({ platform }: { platform: PlatformEntity }) {
             >
               {t(`Details-Platform-Type-${platform.type}`)}
             </TagWithTooltip>
-          : null}
+          ) : null}
         </AssetsBridgePrice>
       </TitleContainer>
       <Description className={css(!platform.description && styles.descriptionPending)}>

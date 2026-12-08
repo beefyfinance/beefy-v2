@@ -37,9 +37,9 @@ export class VaultDestHandler implements IDestHandler<VaultDestState> {
     ctx: DestHandlerContext
   ): Promise<DestHandlerQuote<VaultDestState>> {
     const destHelpers = await ctx.resolveHelpersForVault(this.destVaultId);
-    const destStrategies = await (
-      await getTransactApi()
-    ).getInnerZapStrategiesForVault(destHelpers);
+    const destStrategies = await (await getTransactApi()).getInnerZapStrategiesForVault(
+      destHelpers
+    );
 
     const candidates = await VaultDestHandler.findDepositCandidates(destStrategies, ctx.inputToken);
     if (!candidates.length) {
@@ -75,9 +75,9 @@ export class VaultDestHandler implements IDestHandler<VaultDestState> {
     ctx: DestHandlerContext
   ): Promise<DestHandlerSteps> {
     const destHelpers = await ctx.resolveHelpersForVault(this.destVaultId);
-    const destStrategies = await (
-      await getTransactApi()
-    ).getInnerZapStrategiesForVault(destHelpers);
+    const destStrategies = await (await getTransactApi()).getInnerZapStrategiesForVault(
+      destHelpers
+    );
 
     const { destQuote } = quote.state;
     const found = destStrategies.find(s => s.id === destQuote.strategyId);

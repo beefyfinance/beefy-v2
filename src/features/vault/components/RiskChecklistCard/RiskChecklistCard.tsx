@@ -24,10 +24,12 @@ function RiskChecklist({ vaultId }: RiskChecklistProps) {
     () => format(fromUnixTime(checklist.updatedAt), 'MMM d, yyyy'),
     [checklist.updatedAt]
   );
-  const passed =
-    checklist.passed.length ? <RiskList risks={checklist.passed} mode="passed" /> : undefined;
-  const failed =
-    checklist.failed.length ? <RiskList risks={checklist.failed} mode="failed" /> : undefined;
+  const passed = checklist.passed.length ? (
+    <RiskList risks={checklist.passed} mode="passed" />
+  ) : undefined;
+  const failed = checklist.failed.length ? (
+    <RiskList risks={checklist.failed} mode="failed" />
+  ) : undefined;
   const passedInCollapse = !!passed && !!failed;
 
   return (
@@ -40,9 +42,7 @@ function RiskChecklist({ vaultId }: RiskChecklistProps) {
         <LastUpdated>Last Update: {lastUpdated}</LastUpdated>
         <Results>
           {failed}
-          {passedInCollapse ?
-            <Other title="Other checks">{passed}</Other>
-          : passed}
+          {passedInCollapse ? <Other title="Other checks">{passed}</Other> : passed}
         </Results>
       </CardContent>
     </Card>

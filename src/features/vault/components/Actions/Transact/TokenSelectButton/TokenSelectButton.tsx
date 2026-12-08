@@ -59,10 +59,9 @@ export const TokenSelectButton = memo(function TokenSelectButton({
   const selectedVaultId = index === 0 ? inputVaultId : undefined;
 
   const tokenSymbol = useMemo(() => {
-    return (
-        vault.assetIds.length > 1 && vault.depositTokenAddress === selection.tokens[index].address
-      ) ?
-        'LP'
+    return vault.assetIds.length > 1 &&
+      vault.depositTokenAddress === selection.tokens[index].address
+      ? 'LP'
       : selection.tokens[index].symbol;
   }, [selection.tokens, vault.assetIds.length, vault.depositTokenAddress, index]);
 
@@ -90,15 +89,16 @@ export const TokenSelectButton = memo(function TokenSelectButton({
         !!selectedVaultId && styles.vaultButton
       )}
     >
-      {forceSelection && hasCrossChainZap ?
+      {forceSelection && hasCrossChainZap ? (
         <div className={css(styles.select, styles.forceSelection)}>{t('Transact-SelectChain')}</div>
-      : forceSelection ?
+      ) : forceSelection ? (
         <div className={css(styles.select, styles.forceSelection)}>{t('Transact-SelectToken')}</div>
-      : isBreakLp ?
+      ) : isBreakLp ? (
         <BreakLp tokens={selection.tokens} />
-      : selectedVaultId ?
+      ) : selectedVaultId ? (
         <SelectedVault vaultId={selectedVaultId} />
-      : <div className={classes.select}>
+      ) : (
+        <div className={classes.select}>
           <TokensImageWithChain
             chainId={selection.tokens[index].chainId}
             tokens={isMultiDeposit ? [selection.tokens[index]] : selection.tokens}
@@ -106,10 +106,8 @@ export const TokenSelectButton = memo(function TokenSelectButton({
           />
           {tokenSymbol}
         </div>
-      }
-      {canSwitchToTokenSelect ?
-        <ExpandMore className={classes.iconMore} />
-      : null}
+      )}
+      {canSwitchToTokenSelect ? <ExpandMore className={classes.iconMore} /> : null}
     </button>
   );
 });
@@ -139,12 +137,13 @@ const VaultSelectButton = memo(function VaultSelectButton({ cssProp }: VaultSele
         !fromVaultId && styles.buttonForceSelection
       )}
     >
-      {fromVaultId ?
+      {fromVaultId ? (
         <SelectedVault vaultId={fromVaultId} />
-      : <div className={css(styles.select, styles.forceSelection)}>
+      ) : (
+        <div className={css(styles.select, styles.forceSelection)}>
           {t('Transact-DepositFromVault-Select')}
         </div>
-      }
+      )}
       <ExpandMore className={classes.iconMore} />
     </button>
   );

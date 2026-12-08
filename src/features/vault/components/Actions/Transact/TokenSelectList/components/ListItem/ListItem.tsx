@@ -59,21 +59,19 @@ export const ListItem = memo(function ListItem({
         <ListItemName>
           <ListJoin items={tokenSymbols} />
         </ListItemName>
-        {tag ?
-          <ListItemTag>{tag}</ListItemTag>
-        : null}
+        {tag ? <ListItemTag>{tag}</ListItemTag> : null}
       </ListItemSide>
       <ListItemRightSide>
-        {balance ?
+        {balance ? (
           <ListItemBalanceColumn>
             <ListItemBalanceAmount>
               {formatTokenDisplayCondensed(balance, decimals, 8)}
             </ListItemBalanceAmount>
-            {balanceValueFormatted != null ?
+            {balanceValueFormatted != null ? (
               <ListItemBalanceUsd>{balanceValueFormatted}</ListItemBalanceUsd>
-            : null}
+            ) : null}
           </ListItemBalanceColumn>
-        : null}
+        ) : null}
         <ChevronRight className={cx('list-item-arrow', css(listItemArrow))} />
       </ListItemRightSide>
     </ListItemButton>

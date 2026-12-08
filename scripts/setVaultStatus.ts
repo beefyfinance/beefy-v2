@@ -205,9 +205,8 @@ async function updateVaults(vaultsToUpdate: VaultConfig[], chainId: string) {
 }
 
 async function getVaultsByIds(vaultIds: string[], chain?: string) {
-  const existingVaultsByChainId =
-    chain ?
-      { [appToAddressBookId(chain)]: await getVaultsForChain(chain) }
+  const existingVaultsByChainId = chain
+    ? { [appToAddressBookId(chain)]: await getVaultsForChain(chain) }
     : await getAllVaultConfigsByChainId();
   const res: typeof existingVaultsByChainId = {};
   const notFound = new Set(vaultIds);

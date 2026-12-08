@@ -31,15 +31,17 @@ export const Details = memo(function Details({ onClose, isMobile }: DetailsProps
   );
   const footer = t('RpcModal-Footnote');
 
-  return isMobile ?
-      <DetailsMobile
-        header={header}
-        content={content}
-        footer={footer}
-        open={true}
-        handleClose={onClose}
-        editChainId={editChainId}
-        setEditChainId={setEditChainId}
-      />
-    : <DetailsDesktop header={header} content={content} footer={footer} />;
+  return isMobile ? (
+    <DetailsMobile
+      header={header}
+      content={content}
+      footer={footer}
+      open={true}
+      handleClose={onClose}
+      editChainId={editChainId}
+      setEditChainId={setEditChainId}
+    />
+  ) : (
+    <DetailsDesktop header={header} content={content} footer={footer} />
+  );
 });

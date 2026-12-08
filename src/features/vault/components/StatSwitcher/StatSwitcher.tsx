@@ -17,13 +17,15 @@ export const StatSwitcher = memo(function StatSwitcher<T extends string = string
 }: StatSwitcherProps<T>) {
   const mobileView = useBreakpoint({ to: 'xs' });
 
-  return mobileView ?
-      <SelectSingle
-        fullWidth={true}
-        options={options}
-        selected={stat}
-        onChange={onChange}
-        variant="middle"
-      />
-    : <ToggleButtons value={stat} options={options} onChange={onChange} variant="filter" />;
+  return mobileView ? (
+    <SelectSingle
+      fullWidth={true}
+      options={options}
+      selected={stat}
+      onChange={onChange}
+      variant="middle"
+    />
+  ) : (
+    <ToggleButtons value={stat} options={options} onChange={onChange} variant="filter" />
+  );
 });

@@ -65,11 +65,13 @@ const TokenRow = memo<TooltipTokenProps>(function TokenRow({ token }) {
           href={explorer.url}
           title={`View at ${explorer.name}`}
         >
-          {isMobile ?
+          {isMobile ? (
             <ChainMobileContainer>
               <ChainSquareIcon chainId={chainId} />
             </ChainMobileContainer>
-          : `${chain.name}`}
+          ) : (
+            `${chain.name}`
+          )}
           <ExternalLinkRegularIcon />
         </ChainLink>
       </LeftContainer>
@@ -81,12 +83,12 @@ const TokenRow = memo<TooltipTokenProps>(function TokenRow({ token }) {
           tokenAddress={address}
           customIconUrl={walletIconUrl}
         />
-        {buyLink ?
+        {buyLink ? (
           <ActionLink link href={buyLink.url} title={buyPlatforms[buyLink.platform].title}>
             Buy
             <ExternalLinkRegularIcon />
           </ActionLink>
-        : null}
+        ) : null}
       </RightContainer>
     </TokenRowContainer>
   );

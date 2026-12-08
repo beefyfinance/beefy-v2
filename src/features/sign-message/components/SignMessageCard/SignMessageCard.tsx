@@ -64,10 +64,7 @@ export const SignMessageCard = memo(function SignMessageCard() {
   }, []);
 
   const isSigned = !!signature;
-  const step =
-    isSigned ? 'copy'
-    : isWalletConnected ? 'sign'
-    : 'connect';
+  const step = isSigned ? 'copy' : isWalletConnected ? 'sign' : 'connect';
 
   return (
     <Container>

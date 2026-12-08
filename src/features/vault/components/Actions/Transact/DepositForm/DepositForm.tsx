@@ -114,15 +114,17 @@ const DepositFormLoader = memo(function DepositFormLoader() {
 
   return (
     <Container noPadding={isLoading && isVaultActive(vault) && geoStatus !== 'blocked'}>
-      {!isVaultActive(vault) ?
+      {!isVaultActive(vault) ? (
         <RetirePauseReason vaultId={vaultId} />
-      : geoStatus === 'blocked' ?
+      ) : geoStatus === 'blocked' ? (
         <GeoRestrictedReason vaultId={vaultId} />
-      : isLoading ?
+      ) : isLoading ? (
         <LoadingIndicator text={t('Transact-Loading')} height={468} />
-      : isError ?
+      ) : isError ? (
         <AlertError>{t('Transact-Options-Error', { error: errorToString(error) })}</AlertError>
-      : <DepositForm />}
+      ) : (
+        <DepositForm />
+      )}
     </Container>
   );
 });
@@ -169,9 +171,11 @@ const DepositFormInputs = memo(function DepositFormInputs() {
       token={token}
       selectLabel={!multipleInputs && index === 0 ? firstSelectLabel : token.symbol}
       tokenAvailable={
-        fromVaultId ?
+        fromVaultId ? (
           <VaultBalance index={0} vaultId={fromVaultId} />
-        : <TokenInWallet token={token} index={index} />
+        ) : (
+          <TokenInWallet token={token} index={index} />
+        )
       }
     />
   ));
@@ -197,12 +201,12 @@ const DepositFormInput = memo(function DepositFormInput({
     <div>
       <div className={classes.labels}>
         <div className={classes.selectLabel}>{selectLabel}</div>
-        {tokenAvailable ?
+        {tokenAvailable ? (
           <div className={classes.availableLabel}>
             {t('Transact-Available')}{' '}
             <span className={classes.availableLabelAmount}>{tokenAvailable}</span>
           </div>
-        : null}
+        ) : null}
       </div>
       <div className={classes.amount}>
         <DepositTokenAmountInput token={token} index={index} />

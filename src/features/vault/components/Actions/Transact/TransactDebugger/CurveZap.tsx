@@ -29,17 +29,14 @@ type CurveZapProps = {
 export const CurveZap = memo(function CurveZap({ vaultId }: CurveZapProps) {
   const classes = useStyles();
   const vault = useAppSelector(state => selectVaultById(state, vaultId));
-  const zap =
-    isStandardVault(vault) ?
-      vault.zaps.find((zap): zap is CurveStrategyConfig => zap.strategyId === 'curve')
+  const zap = isStandardVault(vault)
+    ? vault.zaps.find((zap): zap is CurveStrategyConfig => zap.strategyId === 'curve')
     : undefined;
 
   return (
     <div className={classes.item}>
       <h1>Curve Zap</h1>
-      {zap && isStandardVault(vault) ?
-        <ZapLoader vault={vault} zap={zap} />
-      : <NoZap />}
+      {zap && isStandardVault(vault) ? <ZapLoader vault={vault} zap={zap} /> : <NoZap />}
     </div>
   );
 });

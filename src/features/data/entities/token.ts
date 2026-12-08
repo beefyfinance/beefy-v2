@@ -120,8 +120,8 @@ export function sharedPrecisionDecimals(
   token: TokenEntity,
   sharedWnative: SharedBalanceWnative | undefined
 ): number {
-  return isSharedBalanceToken(token, sharedWnative) ?
-      Math.min(token.decimals, sharedWnative.decimals)
+  return isSharedBalanceToken(token, sharedWnative)
+    ? Math.min(token.decimals, sharedWnative.decimals)
     : token.decimals;
 }
 

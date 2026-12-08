@@ -373,9 +373,9 @@ function selectZapRouterOutputs(state: BeefyState, expected: boolean): TokenAmou
   const tokenAmounts: TokenAmount[] = returnEvents
     .map(e => {
       const token =
-        e.args.token === ZERO_ADDRESS ?
-          native
-        : selectTokenByAddressOrUndefined(state, vault.chainId, e.args.token);
+        e.args.token === ZERO_ADDRESS
+          ? native
+          : selectTokenByAddressOrUndefined(state, vault.chainId, e.args.token);
 
       return {
         amount: token ? fromWei(e.args.amount.toString(10), token.decimals) : BIG_ZERO,
@@ -458,9 +458,9 @@ function selectDstTokensReturned(
   return events
     .map(e => {
       const token =
-        e.tokenAddress === ZERO_ADDRESS ?
-          native
-        : selectTokenByAddressOrUndefined(state, chainId, e.tokenAddress);
+        e.tokenAddress === ZERO_ADDRESS
+          ? native
+          : selectTokenByAddressOrUndefined(state, chainId, e.tokenAddress);
       return {
         amount: token ? fromWei(e.amount, token.decimals) : BIG_ZERO,
         token,

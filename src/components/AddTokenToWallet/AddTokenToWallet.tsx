@@ -106,9 +106,7 @@ export const AddTokenToWallet = memo(function AddTokenToWallet() {
     <Modal scrollable={false} layer={1} open={isOpen} onClose={handleClose}>
       <Card>
         <CardHeader>
-          {status === 'fulfilled' ?
-            <FulfilledCardTitle />
-          : <PendingCardTitle />}
+          {status === 'fulfilled' ? <FulfilledCardTitle /> : <PendingCardTitle />}
           <CardIconButton onClick={handleClose} aria-label="close">
             <CloseIcon />
           </CardIconButton>

@@ -56,12 +56,12 @@ export const BoostPastActionCard = memo(function BoostPastActionCard({
         <BoostStaked boostId={boostId} />
         {canClaim && <Rewards isInBoost={true} rewards={rewards} />}
       </CardBoostContainer>
-      {canClaim || canUnstake ?
+      {canClaim || canUnstake ? (
         <ActionConnectSwitch chainId={vault.chainId}>
           {canClaimOnly && <Claim boostId={boostId} chainId={boost.chainId} />}
           {canUnstake && <Unstake boostId={boostId} chainId={boost.chainId} canClaim={canClaim} />}
         </ActionConnectSwitch>
-      : null}
+      ) : null}
     </BoostPastActionCardContainer>
   );
 });

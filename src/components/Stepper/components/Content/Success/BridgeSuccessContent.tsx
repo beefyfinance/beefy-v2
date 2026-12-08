@@ -36,9 +36,9 @@ export const BridgeSuccessContent = memo<SuccessContentProps>(function BridgeSuc
           <Trans
             t={t}
             i18nKey={
-              bridgeExplorerUrl ?
-                'Stepper-bridge-Success-Track-Incoming'
-              : 'Stepper-bridge-Success-Track-Outgoing'
+              bridgeExplorerUrl
+                ? 'Stepper-bridge-Success-Track-Incoming'
+                : 'Stepper-bridge-Success-Track-Outgoing'
             }
             components={{
               Link: <TrackingLink href={explorerUrl} />,

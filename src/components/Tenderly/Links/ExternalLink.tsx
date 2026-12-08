@@ -24,9 +24,7 @@ export const ExternalLink = memo(function ExternalLink({
   return (
     <BaseExternalLink className={css(styles.link, cssProp)} href={href}>
       {children}
-      {icon ?
-        <OpenInNewRoundedIcon width={16} height={16} className={classes.icon} />
-      : null}
+      {icon ? <OpenInNewRoundedIcon width={16} height={16} className={classes.icon} /> : null}
     </BaseExternalLink>
   );
 });

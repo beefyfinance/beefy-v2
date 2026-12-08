@@ -95,9 +95,9 @@ export const WithdrawTokenSelectList = memo(function WithdrawTokenSelectList({
       </SelectListSearch>
       <Scrollable css={selectListScrollable}>
         <SelectListItems noGap={true}>
-          {filteredOptions.length ?
+          {filteredOptions.length ? (
             filteredOptions.map(option =>
-              option.vaultRefId ?
+              option.vaultRefId ? (
                 <VaultListItem
                   key={option.id}
                   selectionId={option.id}
@@ -106,7 +106,8 @@ export const WithdrawTokenSelectList = memo(function WithdrawTokenSelectList({
                   mode="vault-dst"
                   onSelect={handleTokenSelect}
                 />
-              : <ListItem
+              ) : (
+                <ListItem
                   key={option.id}
                   selectionId={option.id}
                   tokens={option.tokens}
@@ -117,8 +118,11 @@ export const WithdrawTokenSelectList = memo(function WithdrawTokenSelectList({
                   chainId={selectedChain}
                   onSelect={handleTokenSelect}
                 />
+              )
             )
-          : <SelectListNoResults>{t('Transact-TokenSelect-NoResults')}</SelectListNoResults>}
+          ) : (
+            <SelectListNoResults>{t('Transact-TokenSelect-NoResults')}</SelectListNoResults>
+          )}
         </SelectListItems>
       </Scrollable>
     </SelectListContainer>

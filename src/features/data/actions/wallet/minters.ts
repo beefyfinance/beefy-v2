@@ -40,19 +40,19 @@ export const mintDeposit = (
       dispatch,
       chain: selectChainById(state, chainId),
       account: address,
-      call:
-        isNative ?
-          contractCall({
+      call: isNative
+        ? contractCall({
             ...contract,
             functionName: 'depositNative',
             value: BigInt(amountInWeiString),
           })
-        : max ? contractCall({ ...contract, functionName: 'depositAll' })
-        : contractCall({
-            ...contract,
-            functionName: 'deposit',
-            args: [BigInt(amountInWeiString)],
-          }),
+        : max
+          ? contractCall({ ...contract, functionName: 'depositAll' })
+          : contractCall({
+              ...contract,
+              functionName: 'deposit',
+              args: [BigInt(amountInWeiString)],
+            }),
       additionalData: {
         amount: amount,
         token: mintedToken,

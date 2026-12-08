@@ -85,15 +85,15 @@ export class SwapSourceHandler implements ISourceHandler<SwapSourceState> {
     }
 
     const allowances =
-      input.amount.gt(BIG_ZERO) && isTokenErc20(input.token) ?
-        [
-          {
-            token: input.token,
-            amount: input.amount,
-            spenderAddress: sourceZap.manager,
-          },
-        ]
-      : [];
+      input.amount.gt(BIG_ZERO) && isTokenErc20(input.token)
+        ? [
+            {
+              token: input.token,
+              amount: input.amount,
+              spenderAddress: sourceZap.manager,
+            },
+          ]
+        : [];
 
     const dustTokens = collectIntermediateTokens({
       anchorToken: outputToken,

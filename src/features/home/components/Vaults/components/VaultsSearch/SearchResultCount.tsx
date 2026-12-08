@@ -32,10 +32,7 @@ export const SearchResultCount = memo(function SearchResultCount({
   }, [settled, hasQuery, count]);
 
   // settled renders the live count directly: no stale frame while the effect catches up
-  const shown =
-    !hasQuery ? undefined
-    : settled ? count
-    : held;
+  const shown = !hasQuery ? undefined : settled ? count : held;
 
   return (
     <>

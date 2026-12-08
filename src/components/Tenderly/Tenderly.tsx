@@ -35,9 +35,7 @@ const FallbackMode = memo(function FallbackMode() {
     <>
       <div>{mode}</div>
       <div>{status}</div>
-      {error ?
-        <div>{error.message || error.name || 'unknown error'}</div>
-      : null}
+      {error ? <div>{error.message || error.name || 'unknown error'}</div> : null}
     </>
   );
 });
@@ -93,9 +91,7 @@ export const Tenderly = memo(function Tenderly() {
 
   return (
     <Modal open={open} onClose={handleClose}>
-      {open ?
-        <TenderlyModal mode={mode} onClose={handleClose} />
-      : null}
+      {open ? <TenderlyModal mode={mode} onClose={handleClose} /> : null}
     </Modal>
   );
 });

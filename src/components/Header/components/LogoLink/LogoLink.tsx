@@ -9,11 +9,7 @@ export const LogoLink = memo(function LogoLink() {
   const showSmallLogo = useMediaQuery('(max-width: 450px)', false);
 
   return (
-    <StyledLink to="/">
-      {showSmallLogo ?
-        <HeaderLogoMobile />
-      : <HeaderLogoDesktop />}
-    </StyledLink>
+    <StyledLink to="/">{showSmallLogo ? <HeaderLogoMobile /> : <HeaderLogoDesktop />}</StyledLink>
   );
 });
 

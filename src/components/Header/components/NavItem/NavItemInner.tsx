@@ -20,18 +20,12 @@ export const NavItemInner = memo<NavItemInnerProps>(function NavItemInner({
         </IconWrapper>
         <Title>
           {t(title)}
-          {externalLink ?
-            <ExternalLinkIcon />
-          : null}
-          {Badge ?
-            <Badge />
-          : null}
+          {externalLink ? <ExternalLinkIcon /> : null}
+          {Badge ? <Badge /> : null}
         </Title>
       </IconTitleContainer>
 
-      {Arrow ?
-        <Arrow />
-      : null}
+      {Arrow ? <Arrow /> : null}
     </>
   );
 });

@@ -123,7 +123,7 @@ const Suggestions = memo(function Suggestions({ suggestions }: { suggestions: st
       title="NoResults-NoResultsFound"
       text={hasSuggestions ? undefined : 'NoResults-TryDifferent'}
       body={
-        hasSuggestions ?
+        hasSuggestions ? (
           <Chips>
             <ChipsLabel>{t('NoResults-DidYouMean')}</ChipsLabel>
             {suggestions.map(suggestion => (
@@ -136,7 +136,7 @@ const Suggestions = memo(function Suggestions({ suggestions }: { suggestions: st
               </Chip>
             ))}
           </Chips>
-        : undefined
+        ) : undefined
       }
     >
       <Actions>

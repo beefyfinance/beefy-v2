@@ -84,20 +84,22 @@ export const OverviewGraph = memo(function OverviewGraph({
     <CardContent css={styles.content}>
       <OverviewGraphHeader vaultId={vaultId} address={address} />
       <div className={classes.graphContainer}>
-        {canShowGraph ?
+        {canShowGraph ? (
           <ErrorBoundary>
             <CLMOverviewGraph period={period} address={address} vaultId={vaultId} />
           </ErrorBoundary>
-        : <GraphNoData reason="wait-collect" />}
+        ) : (
+          <GraphNoData reason="wait-collect" />
+        )}
       </div>
-      {canShowGraph ?
+      {canShowGraph ? (
         <OverviewFooter
           labels={labels}
           period={period}
           handlePeriod={setPeriod}
           position={isCowcentratedStandardVault(vault)}
         />
-      : null}
+      ) : null}
     </CardContent>
   );
 });
@@ -112,13 +114,15 @@ export const FeesGraph = memo(function FeesGraph({ vaultId, address }: Cowcentra
     <CardContent css={styles.content}>
       <FeesGraphHeader vaultId={vaultId} address={address} />
       <div className={classes.graphContainer}>
-        {canShowGraph ?
+        {canShowGraph ? (
           <CLMFeesGraph vaultId={vaultId} period={period} address={address} />
-        : <GraphNoData reason="wait-collect" />}
+        ) : (
+          <GraphNoData reason="wait-collect" />
+        )}
       </div>
-      {canShowGraph ?
+      {canShowGraph ? (
         <FeesFooter labels={labels} vaultId={vaultId} period={period} handlePeriod={setPeriod} />
-      : null}
+      ) : null}
     </CardContent>
   );
 });
@@ -166,9 +170,9 @@ export const CowcentratedPnlGraph = memo(function CowcentratedPnlGraph({
     <Card css={styles.card}>
       <CardHeader>
         <CardTitle>{t('Graph-PositionPerformance')}</CardTitle>
-        {Object.keys(options).length > 1 ?
+        {Object.keys(options).length > 1 ? (
           <StatSwitcher<ChartType> stat={stat} options={options} onChange={setStat} />
-        : null}
+        ) : null}
       </CardHeader>
       <ErrorBoundary>
         <GraphComponent vaultId={vaultId} address={address} />
@@ -189,7 +193,7 @@ export const DashboardOverviewGraph = memo(function DashboardOverviewGraph({
 
   return (
     <div className={classes.dashboardPnlContainer}>
-      {canShowGraph ?
+      {canShowGraph ? (
         <>
           <CLMOverviewGraph address={address} period={period} vaultId={vaultId} />
           <OverviewFooter
@@ -200,7 +204,9 @@ export const DashboardOverviewGraph = memo(function DashboardOverviewGraph({
             position={isCowcentratedStandardVault(vault)}
           />
         </>
-      : <GraphNoData reason="wait-collect" />}
+      ) : (
+        <GraphNoData reason="wait-collect" />
+      )}
     </div>
   );
 });
@@ -216,7 +222,7 @@ export const DashboardFeesGraph = memo(function DashboardFeesGraph({
 
   return (
     <div className={classes.dashboardPnlContainer}>
-      {canShowGraph ?
+      {canShowGraph ? (
         <>
           <CLMFeesGraph address={address} period={period} vaultId={vaultId} />
           <FeesFooter
@@ -227,7 +233,9 @@ export const DashboardFeesGraph = memo(function DashboardFeesGraph({
             handlePeriod={setPeriod}
           />
         </>
-      : <GraphNoData reason="wait-collect" />}
+      ) : (
+        <GraphNoData reason="wait-collect" />
+      )}
     </div>
   );
 });

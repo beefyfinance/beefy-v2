@@ -38,13 +38,14 @@ export const VaultDepositNowStat = memo(function VaultDepositNowStat({
     selectVaultDepositNowStat(state, vaultId, pnlData, walletAddress)
   );
   const tooltipContent: undefined | ReactNode =
-    tooltip?.type === 'amount' ? <BasicTooltipContent title={tooltip.balance} />
-    : tooltip?.type === 'pending-index' ?
+    tooltip?.type === 'amount' ? (
+      <BasicTooltipContent title={tooltip.balance} />
+    ) : tooltip?.type === 'pending-index' ? (
       <BasicTooltipContent
         title={t('VaultStat-Now-Tooltip-PendingIndex-Title')}
         content={t('VaultStat-Now-Tooltip-PendingIndex-Content', tooltip)}
       />
-    : undefined;
+    ) : undefined;
 
   return (
     <VaultValueStat label={t(label)} tooltip={tooltipContent} {...statProps} {...passthrough} />

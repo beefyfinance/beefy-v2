@@ -114,7 +114,7 @@ export const LastHarvestCowcentratedVault = memo(function LastHarvestCowcentrate
       value={data.harvests[0].formatted}
       usdValue={t(`Vault-LastHarvest-Label-${data.harvests[0].type}`)}
       tooltip={
-        data.showTooltip ?
+        data.showTooltip ? (
           <div className={classes.tooltip}>
             {data.harvests.map(({ type, formatted }) => (
               <Fragment key={type}>
@@ -123,7 +123,7 @@ export const LastHarvestCowcentratedVault = memo(function LastHarvestCowcentrate
               </Fragment>
             ))}
           </div>
-        : undefined
+        ) : undefined
       }
     />
   );

@@ -63,8 +63,11 @@ export const ToggleButtons = memo(function ToggleButtons<
     >
       {options.map(({ value: optionValue, label, subtitle }) => {
         const active = value === optionValue;
-        const content =
-          isCard ? <CardContent label={label} subtitle={subtitle} active={active} /> : label;
+        const content = isCard ? (
+          <CardContent label={label} subtitle={subtitle} active={active} />
+        ) : (
+          label
+        );
         return (
           <ToggleButton
             key={optionValue}
@@ -94,16 +97,10 @@ const CardContent = memo(function CardContent({ label, subtitle, active }: CardC
   return (
     <>
       <CardHeader>
-        <CardRadio>
-          {active ?
-            <CardRadioDot />
-          : null}
-        </CardRadio>
+        <CardRadio>{active ? <CardRadioDot /> : null}</CardRadio>
         <CardTitle>{label}</CardTitle>
       </CardHeader>
-      {subtitle ?
-        <CardSubtitle active={active}>{subtitle}</CardSubtitle>
-      : null}
+      {subtitle ? <CardSubtitle active={active}>{subtitle}</CardSubtitle> : null}
     </>
   );
 });

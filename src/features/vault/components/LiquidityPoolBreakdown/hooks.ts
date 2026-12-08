@@ -55,9 +55,8 @@ export function useCalculatedBreakdown(
       ...asset,
       color: chartColors[i % assets.length],
       percent: totalValue.gt(BIG_ZERO) ? asset.totalValue.dividedBy(totalValue).toNumber() : 0,
-      underlyingPercent:
-        totalUnderlyingValue.gt(BIG_ZERO) ?
-          asset.totalUnderlyingValue.dividedBy(totalUnderlyingValue).toNumber()
+      underlyingPercent: totalUnderlyingValue.gt(BIG_ZERO)
+        ? asset.totalUnderlyingValue.dividedBy(totalUnderlyingValue).toNumber()
         : 0,
     }));
   }, [assets, totalUnderlyingValue, totalValue]);

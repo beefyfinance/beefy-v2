@@ -69,9 +69,8 @@ const config = buildConfig(
     // Use lightningcss instead of postcss
     lightningcss: true,
     // Browserslist for lightningcss
-    browserslist:
-      isProduction ?
-        [
+    browserslist: isProduction
+      ? [
           '>0.1% and fully supports es6-module and fully supports es6-module-dynamic-import',
           'not dead',
           'not op_mini all',

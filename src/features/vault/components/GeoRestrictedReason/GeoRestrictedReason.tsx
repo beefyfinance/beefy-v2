@@ -35,9 +35,9 @@ export const GeoRestrictedReason = memo(function GeoRestrictedReason({
   const restriction = useAppSelector(state => selectVaultGeoRestriction(state, vaultId));
   const countryCode = useAppSelector(selectUserCountryCode);
   const matchedToken = useAppSelector(state =>
-    restriction?.tokenAddress ?
-      selectTokenByAddressOrUndefined(state, vault.chainId, restriction.tokenAddress)
-    : undefined
+    restriction?.tokenAddress
+      ? selectTokenByAddressOrUndefined(state, vault.chainId, restriction.tokenAddress)
+      : undefined
   );
   const asset = matchedToken?.symbol ?? restriction?.assetId ?? t('Vault-GeoRestricted-ThisAsset');
   const region = countryCode && getRegionDisplayName(countryCode);
@@ -47,18 +47,15 @@ export const GeoRestrictedReason = memo(function GeoRestrictedReason({
       <Trans
         t={t}
         i18nKey={
-          region ?
-            [`Vault-GeoRestricted-${restriction?.profileId}`, 'Vault-GeoRestricted-default']
-          : [
-              `Vault-GeoRestricted-${restriction?.profileId}-UnknownRegion`,
-              'Vault-GeoRestricted-default-UnknownRegion',
-            ]
+          region
+            ? [`Vault-GeoRestricted-${restriction?.profileId}`, 'Vault-GeoRestricted-default']
+            : [
+                `Vault-GeoRestricted-${restriction?.profileId}-UnknownRegion`,
+                'Vault-GeoRestricted-default-UnknownRegion',
+              ]
         }
         values={{
-          type:
-            vault.type === 'cowcentrated' ? 'CLM'
-            : vault.type === 'gov' ? 'pool'
-            : 'vault',
+          type: vault.type === 'cowcentrated' ? 'CLM' : vault.type === 'gov' ? 'pool' : 'vault',
           asset,
           region,
         }}

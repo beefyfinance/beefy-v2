@@ -23,9 +23,9 @@ export const PlatformsCard = memo(function PlatformsCard({ vaultId }: PlatformsC
 
   return (
     <>
-      {provider && provider.id !== platform.id ?
+      {provider && provider.id !== platform.id ? (
         <PlatformCard key={provider.id} platformId={provider.id} />
-      : null}
+      ) : null}
       <PlatformCard key={platform.id} platformId={platform.id} />
       {isStandardVault(vault) && vault.curatorId && (
         <CuratorCard key={vault.curatorId} curatorId={vault.curatorId} />

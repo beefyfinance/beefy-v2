@@ -76,9 +76,9 @@ export const fetchAllowanceAction = createAppAsyncThunk<
     const api = await getAllowanceApi(chain);
 
     const allowanceRes =
-      userAddress && spenderAddress ?
-        await api.fetchTokensAllowance(getState(), tokens, userAddress, spenderAddress)
-      : [];
+      userAddress && spenderAddress
+        ? await api.fetchTokensAllowance(getState(), tokens, userAddress, spenderAddress)
+        : [];
 
     return { chainId, data: allowanceRes };
   }

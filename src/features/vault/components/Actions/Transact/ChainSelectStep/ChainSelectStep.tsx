@@ -53,9 +53,9 @@ export const ChainSelectStep = memo(function ChainSelectStep() {
   return (
     <div>
       <StepHeader onBack={handleBack}>
-        {mode === TransactMode.Deposit ?
-          t('Transact-SelectChain-Deposit')
-        : t('Transact-SelectChain-Withdraw')}
+        {mode === TransactMode.Deposit
+          ? t('Transact-SelectChain-Deposit')
+          : t('Transact-SelectChain-Withdraw')}
       </StepHeader>
       <ChainList />
     </div>
@@ -98,7 +98,7 @@ const ChainList = memo(function ChainList() {
       </SelectListSearch>
       <Scrollable css={selectListScrollable}>
         <SelectListItems noGap={true}>
-          {filteredChains.length ?
+          {filteredChains.length ? (
             filteredChains.map(({ chainId, chainName, balanceUsd, tokens }) => (
               <ChainListRow
                 key={chainId}
@@ -109,7 +109,9 @@ const ChainList = memo(function ChainList() {
                 onSelect={handleSelect}
               />
             ))
-          : <SelectListNoResults>{t('NoMatches')}</SelectListNoResults>}
+          ) : (
+            <SelectListNoResults>{t('NoMatches')}</SelectListNoResults>
+          )}
         </SelectListItems>
       </Scrollable>
     </SelectListContainer>
@@ -163,11 +165,7 @@ const ChainListRow = memo(function ChainListRow({
       </TokenIcons>
       <ListItemRightSide className={rightSideClass}>
         <ListItemBalance className={balanceTextClass}>
-          {balanceUsd ?
-            balanceUsd.gt(0.01) ?
-              formatLargeUsd(balanceUsd)
-            : '<$0.01'
-          : null}
+          {balanceUsd ? (balanceUsd.gt(0.01) ? formatLargeUsd(balanceUsd) : '<$0.01') : null}
         </ListItemBalance>
         <ChevronRight className={cx('list-item-arrow', css(listItemArrow))} />
       </ListItemRightSide>

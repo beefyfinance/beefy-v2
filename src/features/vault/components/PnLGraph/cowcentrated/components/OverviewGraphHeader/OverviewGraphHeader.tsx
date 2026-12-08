@@ -96,7 +96,7 @@ export const OverviewGraphHeader = memo(function OverviewGraphHeader({
             tokens[1].token.symbol
           )}
           value2={
-            hasPnlTooltip ?
+            hasPnlTooltip ? (
               <DivWithTooltip
                 tooltip={<ClmPnlTooltipContent userPnl={userPnl} />}
                 variant="dark"
@@ -114,12 +114,14 @@ export const OverviewGraphHeader = memo(function OverviewGraphHeader({
                   <HelpOutline />
                 </div>
               </DivWithTooltip>
-            : <span
+            ) : (
+              <span
                 className={pnl.withClaimedPending.usd.gt(BIG_ZERO) ? classes.green : classes.red}
               >
                 {formatLargeUsd(pnl.withClaimedPending.usd, { positivePrefix: '+$' })}
                 {' PNL'}
               </span>
+            )
           }
           subValue2={
             <DivWithTooltip

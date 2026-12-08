@@ -140,9 +140,7 @@ describe('the trees the sibling file does not reach', () => {
         {fixture.vaultIds.map(id => (
           <VaultTvl key={id} vaultId={id} />
         ))}
-        {govVaultId ?
-          <GovVaultRewards vaultId={govVaultId} />
-        : null}
+        {govVaultId ? <GovVaultRewards vaultId={govVaultId} /> : null}
       </>,
       fixture.state
     );
@@ -212,8 +210,9 @@ describe('the trees the sibling file does not reach', () => {
     // imported here rather than at the top of the file: this component's module graph reaches
     // `store.ts`, which calls `addListeners()` at module scope and reads `window.location` there.
     // A static import would run that before `beforeAll` can stub `window`.
-    const { CurveZap } =
-      await import('../../vault/components/Actions/Transact/TransactDebugger/CurveZap.tsx');
+    const { CurveZap } = await import(
+      '../../vault/components/Actions/Transact/TransactDebugger/CurveZap.tsx'
+    );
     const vaultId = Object.keys(fixture.state.entities.vaults.byId).find(id => {
       const vault = fixture.state.entities.vaults.byId[id];
       return !!vault && 'zaps' in vault && vault.zaps.some(zap => zap.strategyId === 'curve');

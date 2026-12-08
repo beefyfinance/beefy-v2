@@ -97,9 +97,8 @@ export function typedDefaults<T extends object>(
 }
 
 // @dev does not handle arrays, Maps, Sets etc
-type DeepPartial<T> =
-  T extends object ?
-    {
+type DeepPartial<T> = T extends object
+  ? {
       [P in keyof T]?: DeepPartial<T[P]>;
     }
   : T;

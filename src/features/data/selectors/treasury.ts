@@ -194,9 +194,8 @@ export const selectTreasuryStats = (state: BeefyState) => {
             }
 
             if (isTokenHoldingEntity(token) && token.usdValue.gt(10)) {
-              const symbol =
-                token.symbol ?
-                  selectWrappedToNativeSymbolOrTokenSymbol(state, token.symbol)
+              const symbol = token.symbol
+                ? selectWrappedToNativeSymbolOrTokenSymbol(state, token.symbol)
                 : token.name;
               holdingAssets.add(symbol);
             }
@@ -279,9 +278,9 @@ export const selectTreasuryTokensExposure = (state: BeefyState) => {
                 totals['BIFI'] = (totals['BIFI'] || BIG_ZERO).plus(tokenBalanceUsd);
               } else {
                 const assetId =
-                  isTokenHoldingEntity(token) && token.symbol ?
-                    selectWrappedToNativeSymbolOrTokenSymbol(state, token.symbol)
-                  : token.name;
+                  isTokenHoldingEntity(token) && token.symbol
+                    ? selectWrappedToNativeSymbolOrTokenSymbol(state, token.symbol)
+                    : token.name;
                 totals[assetId] = (totals[assetId] || BIG_ZERO).plus(tokenBalanceUsd);
               }
             }

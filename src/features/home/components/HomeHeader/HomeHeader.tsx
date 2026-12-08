@@ -100,9 +100,7 @@ const VisibilityToggle = memo(function VisibilityToggle() {
       onClick={updateHideBalance}
     >
       {isDesktop && isHovered ? hoverText : null}
-      {showIcon ?
-        <VisibilityOffIcon active={true} />
-      : <VisibilityOnIcon active={isHovered} />}
+      {showIcon ? <VisibilityOffIcon active={true} /> : <VisibilityOnIcon active={isHovered} />}
     </ToggleButton>
   );
 });

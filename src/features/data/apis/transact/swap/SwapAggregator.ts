@@ -158,9 +158,7 @@ export class SwapAggregator implements ISwapAggregator {
       (a, b) =>
         b.native - a.native ||
         b.score - a.score ||
-        (a.symbol < b.symbol ? -1
-        : a.symbol > b.symbol ? 1
-        : 0)
+        (a.symbol < b.symbol ? -1 : a.symbol > b.symbol ? 1 : 0)
     );
 
     return ranked.map(({ token }) => token);

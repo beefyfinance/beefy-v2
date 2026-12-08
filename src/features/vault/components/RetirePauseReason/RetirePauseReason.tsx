@@ -47,10 +47,7 @@ export const RetirePauseReason = memo(function RetirePauseReason({
         Link: <ExternalLink className={linkClass} />,
       };
       const values: Record<string, string> = {
-        type:
-          vault.type === 'cowcentrated' ? 'CLM'
-          : vault.type === 'gov' ? 'pool'
-          : 'vault',
+        type: vault.type === 'cowcentrated' ? 'CLM' : vault.type === 'gov' ? 'pool' : 'vault',
       };
 
       if (reasonCode) {

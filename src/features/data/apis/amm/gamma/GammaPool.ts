@@ -261,9 +261,8 @@ export class GammaPool implements IGammaPool {
         ] as const satisfies Abi,
         args: [spender as Address, bigNumberToBigInt(amountWei)],
       }),
-      tokens:
-        insertBalance ?
-          [
+      tokens: insertBalance
+        ? [
             {
               token,
               index: getInsertIndex(1), // this has side effect of approving the token to spend itself

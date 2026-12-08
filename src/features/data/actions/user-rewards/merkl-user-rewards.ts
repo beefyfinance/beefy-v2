@@ -157,8 +157,9 @@ export const fetchUserMerklRewardsAction = createAppAsyncThunk<
     const response = await api.fetchRewards({
       user: walletAddress,
       chainId: supportedChains.map(chain => chain.networkChainId),
-      reloadChainId:
-        reloadChainId ? selectChainById(state, reloadChainId).networkChainId : undefined,
+      reloadChainId: reloadChainId
+        ? selectChainById(state, reloadChainId).networkChainId
+        : undefined,
     });
     const byVaultId: Record<string, MerklVaultReward[]> = {};
     const byChainId: Record<string, MerklTokenReward[]> = {};

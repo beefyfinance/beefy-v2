@@ -191,9 +191,8 @@ async function getVaultsByIds(
       filtered.forEach(vault => {
         remainingVaultIds.delete(vault.id);
       });
-      res[chainId] =
-        includeRelated ?
-          uniqBy(
+      res[chainId] = includeRelated
+        ? uniqBy(
             filtered.flatMap(vault => getVaultWithRelated(vault, chainVaults)),
             'id'
           )
@@ -270,9 +269,8 @@ async function getForcedRisksFor(vault: VaultConfig) {
       }
     }
   }
-  const tokenTags =
-    vault.assets?.length ?
-      vault.assets
+  const tokenTags = vault.assets?.length
+    ? vault.assets
         .map(a => {
           const tags = chainTokenTags.get(a);
           return tags ? { id: a, tags } : undefined;
@@ -308,9 +306,8 @@ async function askForChangesViaUI(vault: VaultConfig) {
         choices: riskKeys.map((key, i) => {
           const forced = forcedRisks.get(key);
           const names = riskNames[key];
-          const forcedName =
-            forced ?
-              ` [${i + 1}] ${forced.value ? names.failed : names.passed} {from ${forced.source}}`
+          const forcedName = forced
+            ? ` [${i + 1}] ${forced.value ? names.failed : names.passed} {from ${forced.source}}`
             : undefined;
 
           return {
@@ -330,13 +327,16 @@ async function askForChangesViaUI(vault: VaultConfig) {
         }),
       })
     );
-    const changes = riskKeys.reduce((acc, key) => {
-      const value = selected.has(key) || forcedRisks.get(key)?.value === true;
-      if (value !== vault.risks[key]) {
-        acc.push({ key, value });
-      }
-      return acc;
-    }, [] as Array<RiskChange>);
+    const changes = riskKeys.reduce(
+      (acc, key) => {
+        const value = selected.has(key) || forcedRisks.get(key)?.value === true;
+        if (value !== vault.risks[key]) {
+          acc.push({ key, value });
+        }
+        return acc;
+      },
+      [] as Array<RiskChange>
+    );
     if (changes.length > 0) {
       return changes;
     }
@@ -367,13 +367,16 @@ async function main() {
     onlyChainId: args.chain,
     includeRelated: args.includeRelated,
   });
-  const changes = riskKeys.reduce((acc, key) => {
-    const value = args[key];
-    if (typeof value === 'boolean') {
-      acc.push({ key, value });
-    }
-    return acc;
-  }, [] as Array<RiskChange>);
+  const changes = riskKeys.reduce(
+    (acc, key) => {
+      const value = args[key];
+      if (typeof value === 'boolean') {
+        acc.push({ key, value });
+      }
+      return acc;
+    },
+    [] as Array<RiskChange>
+  );
   const uiAvailable = args.ui && Object.keys(changes).length === 0 && process.stdin.isTTY;
   if (!Object.keys(changes).length && !uiAvailable) {
     console.log('No changes specified');

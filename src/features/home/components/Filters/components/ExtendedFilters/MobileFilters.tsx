@@ -80,13 +80,14 @@ export const MobileFilters = memo<MobileFiltersProps>(function MobileFilters({ o
       footerChildren={
         <>
           <ClearButton borderless={true} onClick={handleReset}>
-            {content !== FilterContent.Filter ?
+            {content !== FilterContent.Filter ? (
               t('Filter-Cancel')
-            : <>
+            ) : (
+              <>
                 {t('Filter-Clear')}
                 <ClearIcon />
               </>
-            }
+            )}
           </ClearButton>
           <Button style={{ width: '70%' }} variant="cta" borderless={true} onClick={handleShow}>
             {t('Filter-ShownVaults', { number: filteredVaultCount })}

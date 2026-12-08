@@ -177,15 +177,15 @@ export const MigrateActions = memo(function MigrateActions({
               disabled={isDisabled}
               onClick={isComplete ? handleClose : handleMigrate}
             >
-              {isComplete ?
-                t('Transactn-Close')
-              : isCreating ?
-                t('Transact-CreatingTransaction')
-              : isStepping ?
-                t('Transact-DepositInProgress')
-              : confirmNeededWithChanges ?
-                t('ReplacementVault-Confirm')
-              : t('ReplacementVault-Action')}
+              {isComplete
+                ? t('Transactn-Close')
+                : isCreating
+                  ? t('Transact-CreatingTransaction')
+                  : isStepping
+                    ? t('Transact-DepositInProgress')
+                    : confirmNeededWithChanges
+                      ? t('ReplacementVault-Confirm')
+                      : t('ReplacementVault-Action')}
             </AnimatedButton>
           </ActionConnectSwitch>
           <VaultFees />
@@ -197,21 +197,15 @@ export const MigrateActions = memo(function MigrateActions({
   return (
     <>
       <ZapRoutePlaceholder
-        enableRefresh={
-          retrying ?
-            isQuotePending ?
-              'disabled'
-            : true
-          : false
-        }
+        enableRefresh={retrying ? (isQuotePending ? 'disabled' : true) : false}
         autoRefresh={showAutoRefresh}
         autoRefreshSeconds={autoRefreshSeconds}
       />
-      {quoteStatus === TransactStatus.Rejected && quoteError ?
+      {quoteStatus === TransactStatus.Rejected && quoteError ? (
         <QuoteErrorAlert error={quoteError} action="deposit" fallbackKey="ReplacementVault-Error" />
-      : stickyRetry ?
+      ) : stickyRetry ? (
         <QuoteRetryAlert retry={stickyRetry} />
-      : null}
+      ) : null}
       <ActionsContainer>
         <ActionConnectSwitch chainId={newVault.chainId}>
           <Button

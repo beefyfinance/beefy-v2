@@ -64,24 +64,28 @@ export const VaultValueStat = memo(function VaultValueStat({
       {showLabel !== false && <Label to={showLabel === true ? 'never' : showLabel}>{label}</Label>}
       <Values tooltip={tooltip} disabled={!tooltip}>
         <ValueHolder kind="primary" textWrap={textWrap} boosted={boosted}>
-          {loading ?
+          {loading ? (
             <TextLoader placeholder="Loading..." />
-          : value ?
+          ) : value ? (
             <>
               {Icon && <Icon className={iconClass} />}
               <ValueContent blur={blur}>{value}</ValueContent>
             </>
-          : '???'}
+          ) : (
+            '???'
+          )}
         </ValueHolder>
         {showSubValue && (
           <ValueHolder kind="secondary" textWrap={textWrap}>
-            {loading ?
+            {loading ? (
               <TextLoader placeholder="Loading..." />
-            : subValue ?
+            ) : subValue ? (
               <ValueContent strike={boosted} blur={blur}>
                 {subValue}
               </ValueContent>
-            : '???'}
+            ) : (
+              '???'
+            )}
           </ValueHolder>
         )}
       </Values>

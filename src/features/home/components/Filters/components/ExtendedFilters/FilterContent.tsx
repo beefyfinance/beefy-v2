@@ -19,9 +19,11 @@ export interface FilterContentProps {
 export const Filter = memo<FilterContentProps>(function Filter({ handleContent }) {
   const desktop = useBreakpoint({ from: 'lg' });
 
-  return desktop ?
-      <DesktopFilter handleContent={handleContent} />
-    : <MobileFilter handleContent={handleContent} />;
+  return desktop ? (
+    <DesktopFilter handleContent={handleContent} />
+  ) : (
+    <MobileFilter handleContent={handleContent} />
+  );
 });
 
 export const MobileFilter = memo<FilterContentProps>(function MobileFilter({ handleContent }) {

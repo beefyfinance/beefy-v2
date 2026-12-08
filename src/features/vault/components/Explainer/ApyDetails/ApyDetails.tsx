@@ -52,12 +52,12 @@ export const ApyDetails = memo(function ApyDetails({
         </div>
         {yearly.map(key => (
           <Fragment key={key}>
-            {values[key] ?
+            {values[key] ? (
               <div>
                 <div className={classes.apyLabel}>{t(labels[key])}</div>
                 <div className={classes.apyValue}>{formatted[key]}</div>
               </div>
-            : null}
+            ) : null}
           </Fragment>
         ))}
       </div>

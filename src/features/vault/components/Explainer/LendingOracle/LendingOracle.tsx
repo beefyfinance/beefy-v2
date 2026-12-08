@@ -39,15 +39,16 @@ export const LendingOracle = memo(function LendingOracle({ vaultId }: LendingOra
       <div className={classes.apys}>
         <div>
           <div className={classes.apyLabel}>{t('Oracle')}</div>
-          {vault.lendingOracle.address ?
+          {vault.lendingOracle.address ? (
             <ExternalLink
               className={classes.oracleLink}
               href={explorerAddressUrl(chain, vault.lendingOracle.address)}
             >
               {oraclesMapToText[vault.lendingOracle.provider]}
             </ExternalLink>
-          : <div className={classes.apyValue}>{oraclesMapToText[vault.lendingOracle.provider]}</div>
-          }
+          ) : (
+            <div className={classes.apyValue}>{oraclesMapToText[vault.lendingOracle.provider]}</div>
+          )}
         </div>
         {vault.lendingOracle.loops && (
           <div>

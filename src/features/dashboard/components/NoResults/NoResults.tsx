@@ -39,9 +39,9 @@ export const InvalidAddress = memo(function InvalidAddress() {
     <EmptyState
       title={t('Dashboard-Title-InvalidAddress')}
       text={t(
-        connectedAddress ?
-          'Dashboard-Text-InvalidAddress-Connected'
-        : 'Dashboard-Text-InvalidAddress'
+        connectedAddress
+          ? 'Dashboard-Text-InvalidAddress-Connected'
+          : 'Dashboard-Text-InvalidAddress'
       )}
       connectedAction={'dashboard'}
     />
@@ -68,9 +68,11 @@ export const NoResults = memo(function NoResults({ title, address }: NoResultsPr
     <EmptyState
       title={title}
       text={t(
-        requestForConnectedWallet ? 'Dashboard-Text-NoData-ViewingConnected'
-        : connectedAddress ? 'Dashboard-Text-NoData-Connected'
-        : 'Dashboard-Text-NoData'
+        requestForConnectedWallet
+          ? 'Dashboard-Text-NoData-ViewingConnected'
+          : connectedAddress
+            ? 'Dashboard-Text-NoData-Connected'
+            : 'Dashboard-Text-NoData'
       )}
       connectedAction={!requestForConnectedWallet ? 'dashboard' : 'vaults'}
     />
@@ -103,9 +105,7 @@ const EmptyState = memo(function EmptyState({
         </div>
         <div className={classes.textContainer}>
           <div className={classes.title}>{wrappedTitle}</div>
-          {text ?
-            <div className={classes.text}>{text}</div>
-          : null}
+          {text ? <div className={classes.text}>{text}</div> : null}
         </div>
         <Actions connectedAction={connectedAction} />
       </div>
@@ -133,19 +133,21 @@ const Actions = memo(function Actions({ connectedAction }: ActionProps) {
   return (
     <div className={classes.actionsContainer}>
       <div className={classes.center}>
-        {connectedAddress ?
-          connectedAction === 'dashboard' ?
+        {connectedAddress ? (
+          connectedAction === 'dashboard' ? (
             <ButtonLink css={styles.btn} to={`/dashboard/${connectedAddress}`} variant="cta">
               {t('NoResults-ViewConnectedDashboard')}
             </ButtonLink>
-          : <ButtonLink css={styles.btn} to="/" variant="cta">
+          ) : (
+            <ButtonLink css={styles.btn} to="/" variant="cta">
               {t('NoResults-ViewAllVaults')}
             </ButtonLink>
-
-        : <Button css={styles.btn} onClick={handleWalletConnect} variant="cta">
+          )
+        ) : (
+          <Button css={styles.btn} onClick={handleWalletConnect} variant="cta">
             {t('NoResults-ConnectWallet')}
           </Button>
-        }
+        )}
       </div>
       <Divider />
       <AddressInput />

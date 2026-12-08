@@ -79,11 +79,11 @@ export const Graph = memo(function Graph<TStat extends ChartStat>({
   }, [data.length, isMobile]);
 
   const yTickFormatter = useMemo(() => {
-    return (
-      stat === 'apy' ? (value: number) => formatLargePercent(value)
-      : stat === 'clm' ? (value: number) => formatTokenDisplayCondensed(value, 18)
-      : (value: number) => formatUsd(value)
-    );
+    return stat === 'apy'
+      ? (value: number) => formatLargePercent(value)
+      : stat === 'clm'
+        ? (value: number) => formatTokenDisplayCondensed(value, 18)
+        : (value: number) => formatUsd(value);
   }, [stat]);
 
   const diff = useMemo(() => {
@@ -149,29 +149,27 @@ export const Graph = memo(function Graph<TStat extends ChartStat>({
             fill={token('colors.graph.area.amount.fill')}
             fillOpacity={isClm ? 0 : 100}
           />
-          {isClm ?
-            <Bar dataKey="ranges" fill={token('colors.graph.bar.range')} />
-          : null}
+          {isClm ? <Bar dataKey="ranges" fill={token('colors.graph.bar.range')} /> : null}
           <Tooltip
             content={tooltipContentCreator}
             wrapperStyle={{ outline: 'none', zIndex: token('zIndex.tooltip') }}
           />
-          {!isClm && toggles.movingAverage ?
+          {!isClm && toggles.movingAverage ? (
             <Area
               dataKey="ma"
               stroke={token('colors.graph.line.movingAverage')}
               strokeWidth={1.5}
               fill="none"
             />
-          : null}
-          {!isClm && toggles.average ?
+          ) : null}
+          {!isClm && toggles.average ? (
             <ReferenceLine
               y={avg}
               stroke={token('colors.graph.line.average')}
               strokeWidth={1.5}
               strokeDasharray="3 3"
             />
-          : null}
+          ) : null}
           <YAxis
             dataKey="v"
             tickFormatter={yTickFormatter}

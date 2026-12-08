@@ -61,9 +61,7 @@ export const Vault = memo(function Vault({ vaultId, address }: VaultProps) {
           <VaultDashboardStats vaultId={vaultId} address={address} />
         </div>
       </div>
-      {open ?
-        <CollapseComponent address={address} vaultId={vaultId} />
-      : null}
+      {open ? <CollapseComponent address={address} vaultId={vaultId} /> : null}
     </div>
   );
 });

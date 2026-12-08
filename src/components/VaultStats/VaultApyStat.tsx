@@ -29,10 +29,13 @@ export const VaultApyStat = memo(function VaultApyStat({
   const subSortApy = useAppSelector(selectFilterAppliedAvgApySort);
 
   const label =
-    type === 'daily' ? t('VaultStat-DAILY')
-    : data.type === 'apr' ? t('VaultStat-APR')
-    : subSortApy !== 'default' ? t('VaultStat-AvgAPY', { count: subSortApy })
-    : t('VaultStat-APY');
+    type === 'daily'
+      ? t('VaultStat-DAILY')
+      : data.type === 'apr'
+        ? t('VaultStat-APR')
+        : subSortApy !== 'default'
+          ? t('VaultStat-AvgAPY', { count: subSortApy })
+          : t('VaultStat-APY');
   const formatted = useMemo(
     () => (data.status === 'available' ? formatTotalApy(data.values, '???') : undefined),
     [data]
@@ -62,14 +65,16 @@ export const VaultApyStat = memo(function VaultApyStat({
   const hasAverageWarning = showAverage && !averages?.periods[subSortApy]?.full;
 
   const boostedPercent =
-    data.boosted === 'prestake' ? t('PRE-STAKE')
-    : data.boosted === 'active' ? formatted[boostedTotalKey]
-    : undefined;
+    data.boosted === 'prestake'
+      ? t('PRE-STAKE')
+      : data.boosted === 'active'
+        ? formatted[boostedTotalKey]
+        : undefined;
   const currentPercent = formatted[totalKey];
   const averagePercent =
-    showAverage && averages?.periods[subSortApy]?.partial ?
-      averages.periods[subSortApy].formatted
-    : undefined;
+    showAverage && averages?.periods[subSortApy]?.partial
+      ? averages.periods[subSortApy].formatted
+      : undefined;
 
   const value = boostedPercent ?? averagePercent ?? currentPercent;
   const subValue = isBoosted ? (averagePercent ?? currentPercent) : undefined;

@@ -160,7 +160,7 @@ const CustomSlippageInput = memo(function CustomSlippageInput({
         disabled={disabled}
         ref={inputRef}
       />
-      {showPlaceholder ?
+      {showPlaceholder ? (
         <button
           type="button"
           className={css(styles.option, styles.button, styles.customPlaceholder)}
@@ -169,7 +169,7 @@ const CustomSlippageInput = memo(function CustomSlippageInput({
         >
           {placeholder}
         </button>
-      : null}
+      ) : null}
     </div>
   );
 });
@@ -238,7 +238,7 @@ export const ZapSlippage = memo(function ZapSlippage({ css: cssProp }: ZapSlippa
               slippage >= SLIPPAGE_DANGER && styles.danger
             )}
           >
-            {slippage >= SLIPPAGE_WARNING ?
+            {slippage >= SLIPPAGE_WARNING ? (
               <IconWithBasicTooltip
                 iconSize={16}
                 title={t(
@@ -251,13 +251,13 @@ export const ZapSlippage = memo(function ZapSlippage({ css: cssProp }: ZapSlippa
                 )}
                 Icon={slippage >= SLIPPAGE_DANGER ? ReportProblemOutlined : ErrorOutline}
               />
-            : null}
+            ) : null}
             {formatPercent(slippage, 1)}
           </div>
           <Icon />
         </div>
       </button>
-      {open ?
+      {open ? (
         <div className={classes.selector}>
           {SLIPPAGE_PRESETS.map((percent, i) => (
             <SlippageButton
@@ -283,7 +283,7 @@ export const ZapSlippage = memo(function ZapSlippage({ css: cssProp }: ZapSlippa
             disabled={isStepping}
           />
         </div>
-      : null}
+      ) : null}
     </div>
   );
 });

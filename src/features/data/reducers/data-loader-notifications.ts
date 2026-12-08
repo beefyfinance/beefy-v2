@@ -149,8 +149,9 @@ export function getNotifications(
   walletAddress?: string
 ): { common: LoaderNotification[]; user?: LoaderNotification[] } {
   const ignoredChains = new Set(sliceState.statusIndicator.excludeChainIds);
-  const addressState =
-    walletAddress ? sliceState.byAddress[walletAddress.toLowerCase()] : undefined;
+  const addressState = walletAddress
+    ? sliceState.byAddress[walletAddress.toLowerCase()]
+    : undefined;
   const commonErrors = new Map<LoaderNotificationKey, LoaderNotification>();
   const userErrors = new Map<LoaderNotificationKey, LoaderNotification>();
   const addError = (

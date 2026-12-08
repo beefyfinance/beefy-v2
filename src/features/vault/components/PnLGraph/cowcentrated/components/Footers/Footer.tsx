@@ -45,12 +45,12 @@ export const OverviewFooter = memo(function OverviewFooter({
   return (
     <div className={css(styles.footer, cssProp)}>
       <div className={classes.legendContainer}>
-        {position ?
+        {position ? (
           <div className={classes.legendItem}>
             <div className={classes.positionReferenceLine} />
             {t('Position')}
           </div>
-        : null}
+        ) : null}
         <div className={classes.legendItem}>
           <div className={classes.usdReferenceLine} />
           {t('Position Value')}

@@ -72,9 +72,8 @@ export function getGovVaultWithdrawnFromState(
   }
   const withdrawnToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
   const shareToken = selectErc20TokenByAddress(state, vault.chainId, vault.receiptTokenAddress);
-  const amountWei =
-    userInput.max ?
-      toWei(selectUserBalanceOfToken(state, vault.chainId, shareToken.address), shareToken.decimals)
+  const amountWei = userInput.max
+    ? toWei(selectUserBalanceOfToken(state, vault.chainId, shareToken.address), shareToken.decimals)
     : toWei(userInput.amount, shareToken.decimals);
 
   return {

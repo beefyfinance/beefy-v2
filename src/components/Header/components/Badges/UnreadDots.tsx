@@ -8,9 +8,9 @@ export const UnreadDots = memo(function UnreadDots({ mobileMenu }: { mobileMenu?
   const haveUnreadArticle = useHaveUnreadArticle();
   const haveUnreadProposal = useHaveUnreadProposal();
 
-  return haveUnreadArticle || haveUnreadProposal ?
-      <CustomNotificationDot mobileMenu={mobileMenu} />
-    : null;
+  return haveUnreadArticle || haveUnreadProposal ? (
+    <CustomNotificationDot mobileMenu={mobileMenu} />
+  ) : null;
 });
 
 export const UnreadArticleDot = memo(function UnreadArticleDot() {

@@ -84,13 +84,13 @@ export const AppVersionCheck = memo(function AppVersionCheck() {
     <div className={classes.positioner}>
       <div className={classes.alert}>
         <div className={classes.message}>{message}</div>
-        {!app.reloadFailed ?
+        {!app.reloadFailed ? (
           <div className={classes.action}>
             <Button onClick={handleReload} size={'sm'} variant={'cta'} css={styles.button}>
               {t('Update-Reload')}
             </Button>
           </div>
-        : null}
+        ) : null}
       </div>
     </div>
   );

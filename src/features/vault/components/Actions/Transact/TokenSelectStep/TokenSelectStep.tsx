@@ -36,15 +36,13 @@ export const TokenSelectStep = memo(function TokenSelectStep() {
     <div>
       <StepHeader onBack={handleBack}>
         <TitleWithIcon>
-          {mode === TransactMode.Deposit ?
-            t('Transact-SelectToken-Deposit')
-          : t('Transact-SelectToken-Withdraw')}
+          {mode === TransactMode.Deposit
+            ? t('Transact-SelectToken-Deposit')
+            : t('Transact-SelectToken-Withdraw')}
           <ChainIcon chainId={selectedChainId} />
         </TitleWithIcon>
       </StepHeader>
-      {mode === TransactMode.Deposit ?
-        <DepositTokenSelectList />
-      : <WithdrawTokenSelectList />}
+      {mode === TransactMode.Deposit ? <DepositTokenSelectList /> : <WithdrawTokenSelectList />}
     </div>
   );
 });

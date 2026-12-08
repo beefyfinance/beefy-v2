@@ -25,9 +25,9 @@ export const NotEnoughNotice = memo(function NotEnoughNotice({
   const { t } = useTranslation();
   const isWalletKnown = useAppSelector(selectIsWalletKnown);
   const inputAmountExceedsBalance = useAppSelector(
-    mode === 'deposit' ?
-      selectTransactDepositInputAmountExceedsBalance
-    : selectTransactWithdrawInputAmountExceedsBalance
+    mode === 'deposit'
+      ? selectTransactDepositInputAmountExceedsBalance
+      : selectTransactWithdrawInputAmountExceedsBalance
   );
   const quote = useAppSelector(selectTransactSelectedQuote);
   const isInvalidCowcentratedDeposit =

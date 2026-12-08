@@ -42,9 +42,9 @@ const CalmAlert = memo(function CalmAlert({
       <Trans
         t={t}
         i18nKey={
-          autoRetry ?
-            `Transact-Quote-Error-Calm-Retry-${action}`
-          : `Transact-Quote-Error-Calm-${action}`
+          autoRetry
+            ? `Transact-Quote-Error-Calm-Retry-${action}`
+            : `Transact-Quote-Error-Calm-${action}`
         }
         values={{ interval: NOT_CALM_REFRESH_SECONDS }}
         components={{ LinkCalm: <CalmLink href={CALM_DOCS_URL} /> }}
@@ -66,8 +66,9 @@ const NotActionableAlert = memo(function NotActionableAlert({
 }: NotActionableAlertProps) {
   const { t } = useTranslation();
   const Alert = autoRetry ? AlertWarning : AlertError;
-  const keyPrefix =
-    autoRetry ? 'Transact-Quote-Error-NotActionable-Retry' : 'Transact-Quote-Error-NotActionable';
+  const keyPrefix = autoRetry
+    ? 'Transact-Quote-Error-NotActionable-Retry'
+    : 'Transact-Quote-Error-NotActionable';
   // actionableAt is an unbounded uint256, so it may not fit in a Date
   const deadline = useMemo(() => {
     const date = actionableAt === undefined ? undefined : fromUnixTime(actionableAt);
@@ -81,7 +82,7 @@ const NotActionableAlert = memo(function NotActionableAlert({
 
   return (
     <Alert css={cssProp}>
-      {deadline ?
+      {deadline ? (
         <TimeUntil
           key={actionableAt}
           time={deadline}
@@ -91,7 +92,9 @@ const NotActionableAlert = memo(function NotActionableAlert({
           renderFuture={renderCountdown}
           renderPast={withoutCountdown}
         />
-      : withoutCountdown}
+      ) : (
+        withoutCountdown
+      )}
     </Alert>
   );
 });
@@ -106,9 +109,11 @@ export const QuoteRetryAlert = memo(function QuoteRetryAlert({
   retry,
   css: cssProp,
 }: QuoteRetryAlertProps) {
-  return retry.kind === 'not-calm' ?
-      <CalmAlert action={retry.action} css={cssProp} />
-    : <NotActionableAlert action={retry.action} actionableAt={retry.actionableAt} css={cssProp} />;
+  return retry.kind === 'not-calm' ? (
+    <CalmAlert action={retry.action} css={cssProp} />
+  ) : (
+    <NotActionableAlert action={retry.action} actionableAt={retry.actionableAt} css={cssProp} />
+  );
 });
 
 export type QuoteErrorAlertProps = {
@@ -168,9 +173,7 @@ export const QuoteErrorAlert = memo(function QuoteErrorAlert({
   return (
     <AlertError css={cssProp}>
       <p>{t(fallbackKey)}</p>
-      {error?.message ?
-        <p>{error.message}</p>
-      : null}
+      {error?.message ? <p>{error.message}</p> : null}
     </AlertError>
   );
 });

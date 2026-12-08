@@ -265,9 +265,8 @@ function countChangedChainFiles(base: string, head: string | undefined): number 
 /** Only an omitted ref means the working tree; an empty one is a caller bug, not a default */
 async function loadSide(ref: string | undefined): Promise<SideLoad> {
   const fromDisk = ref === undefined;
-  const listed =
-    fromDisk ?
-      { paths: await listChainFilesOnDisk(), skipped: new Map<string, string>() }
+  const listed = fromDisk
+    ? { paths: await listChainFilesOnDisk(), skipped: new Map<string, string>() }
     : listChainFilesAtRef(ref);
   const vaults: VaultsByKey = new Map();
   const broken = new Map(listed.skipped);
@@ -439,8 +438,8 @@ function renderValue(value: unknown, path: string, start = 0, showType = false):
     }
     // json quoted when the type is in question, so "0" cannot look like the number 0, and whenever
     // the string has edge whitespace, which a code span would otherwise swallow
-    return showType || value !== value.trim() ?
-        `${code(JSON.stringify(value), start)}${suffix}`
+    return showType || value !== value.trim()
+      ? `${code(JSON.stringify(value), start)}${suffix}`
       : code(value, start);
   }
   if (typeof value === 'number' && isTimestampPath(path)) {
@@ -497,9 +496,9 @@ function renderModifiedVault({ chain, vault, changes }: ModifiedVault): string {
     ...changes
       .slice(0, maxRowsPerVault)
       .map(change => `| ${cell(code(change.path))} | ${renderChangePair(change).join(' | ')} |`),
-    ...(changes.length > maxRowsPerVault ?
-      [`| _… and ${changes.length - maxRowsPerVault} more fields not shown_ | | |`]
-    : []),
+    ...(changes.length > maxRowsPerVault
+      ? [`| _… and ${changes.length - maxRowsPerVault} more fields not shown_ | | |`]
+      : []),
     '',
     '</details>',
     '',
@@ -621,11 +620,11 @@ function renderStatusGroup({ shared, columns, vaults }: StatusGroup): string {
       });
       return `| ${cell(code(vault.id))} | ${cell(code(chain))} |${cells.join('')}`;
     }),
-    ...(vaults.length > maxVaultsPerStatusGroup ?
-      [
-        `| _… and ${vaults.length - maxVaultsPerStatusGroup} more not shown_ | |${columns.map(() => ' |').join('')}`,
-      ]
-    : []),
+    ...(vaults.length > maxVaultsPerStatusGroup
+      ? [
+          `| _… and ${vaults.length - maxVaultsPerStatusGroup} more not shown_ | |${columns.map(() => ' |').join('')}`,
+        ]
+      : []),
     '',
     '</details>',
     '',
@@ -781,9 +780,9 @@ function renderDiff(
 
   if (!changed && problems.length === 0) {
     parts.push(
-      filesTouched > 0 ?
-        `No vault config changes detected, though ${filesTouched} file(s) under \`${vaultConfigDir}\` differ. Check the diff for renames, reordering or files this tool does not read.`
-      : 'No vault config changes detected.',
+      filesTouched > 0
+        ? `No vault config changes detected, though ${filesTouched} file(s) under \`${vaultConfigDir}\` differ. Check the diff for renames, reordering or files this tool does not read.`
+        : 'No vault config changes detected.',
       ''
     );
     return parts.join('\n');
@@ -816,9 +815,9 @@ function renderDiff(
       '> [!CAUTION]',
       `> ${problems.length} problem(s) found; affected entries are missing from this summary.`,
       ...problems.slice(0, maxListedProblems).map(problem => `> - ${code(problem)}`),
-      ...(problems.length > maxListedProblems ?
-        [`> - _… and ${problems.length - maxListedProblems} more_`]
-      : []),
+      ...(problems.length > maxListedProblems
+        ? [`> - _… and ${problems.length - maxListedProblems} more_`]
+        : []),
       ''
     );
   }

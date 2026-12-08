@@ -664,9 +664,8 @@ export async function discoverBeraSwapZap(args: RunArgs) {
     console.log('Vault:', amm.vaultAddress);
   }
 
-  const swapConfig: OptionalStrategySwapConfig =
-    tokens.some(isAaveToken) ?
-      {
+  const swapConfig: OptionalStrategySwapConfig = tokens.some(isAaveToken)
+    ? {
         swap: {
           blockProviders: ['kyber'],
         },
@@ -703,13 +702,13 @@ export async function discoverBeraSwapZap(args: RunArgs) {
   }
 }
 
-type Hyphenate<T extends string> =
-  T extends `${infer Head}${infer Tail}` ?
-    `${Head extends Capitalize<Head> ? '-' : ''}${Lowercase<Head>}${Hyphenate<Tail>}`
+type Hyphenate<T extends string> = T extends `${infer Head}${infer Tail}`
+  ? `${Head extends Capitalize<Head> ? '-' : ''}${Lowercase<Head>}${Hyphenate<Tail>}`
   : Lowercase<T>;
 
-type TransformPoolType<T extends string> =
-  T extends `${infer First}${infer Rest}` ? Hyphenate<`${Lowercase<First>}${Rest}`> : Hyphenate<T>;
+type TransformPoolType<T extends string> = T extends `${infer First}${infer Rest}`
+  ? Hyphenate<`${Lowercase<First>}${Rest}`>
+  : Hyphenate<T>;
 
 function transformPoolType<T extends BeraSwapPoolType>(input: T): TransformPoolType<T> {
   return input

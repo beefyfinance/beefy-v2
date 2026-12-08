@@ -94,7 +94,7 @@ export const WeeklyStatChart = memo(function WeeklyStatChart({
             tick={XAxisTick}
             padding="no-gap"
           />
-          {series === 'bar' ?
+          {series === 'bar' ? (
             <Bar
               dataKey="v"
               fill={token('colors.graph.bar.range')}
@@ -102,7 +102,8 @@ export const WeeklyStatChart = memo(function WeeklyStatChart({
               radius={[2, 2, 0, 0]}
               isAnimationActive={false}
             />
-          : <Area
+          ) : (
+            <Area
               dataKey="v"
               stroke={token('colors.graph.bar.range')}
               strokeWidth={1.5}
@@ -111,8 +112,8 @@ export const WeeklyStatChart = memo(function WeeklyStatChart({
               fillOpacity={1}
               isAnimationActive={false}
             />
-          }
-          {toggles.movingAverage ?
+          )}
+          {toggles.movingAverage ? (
             <Area
               dataKey="ma"
               stroke={token('colors.graph.line.movingAverage')}
@@ -120,15 +121,15 @@ export const WeeklyStatChart = memo(function WeeklyStatChart({
               fill="none"
               isAnimationActive={false}
             />
-          : null}
-          {toggles.average ?
+          ) : null}
+          {toggles.average ? (
             <ReferenceLine
               y={avg}
               stroke={token('colors.graph.line.average')}
               strokeWidth={1.5}
               strokeDasharray="3 3"
             />
-          : null}
+          ) : null}
           <Tooltip
             content={tooltipContent}
             cursor={series === 'bar' ? false : { stroke: token('colors.graph.axis') }}

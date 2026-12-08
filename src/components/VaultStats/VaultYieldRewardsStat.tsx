@@ -40,16 +40,13 @@ export const VaultYieldRewardsStat = memo(function VaultYieldRewardsStat({
         r => r.token.chainId === vault.chainId && r.token.address === vault.depositTokenAddress
       );
       const depositToken =
-        (
-          !data.claimed.has &&
-          compoundedDepositRewards.length &&
-          compoundedDepositRewards.length === data.compounded.rewards.length
-        ) ?
-          compoundedDepositRewards[0].token
-        : undefined;
-      const totalDepositYield =
-        depositToken ?
-          compoundedDepositRewards.reduce((sum, r) => sum.plus(r.amount), BIG_ZERO)
+        !data.claimed.has &&
+        compoundedDepositRewards.length &&
+        compoundedDepositRewards.length === data.compounded.rewards.length
+          ? compoundedDepositRewards[0].token
+          : undefined;
+      const totalDepositYield = depositToken
+        ? compoundedDepositRewards.reduce((sum, r) => sum.plus(r.amount), BIG_ZERO)
         : BIG_ZERO;
 
       return {
@@ -93,13 +90,13 @@ export const VaultYieldRewardsStat = memo(function VaultYieldRewardsStat({
               className={css(styles.tooltipTrigger, styles.textGreen, styles.textOverflow)}
               data-x={1}
             >
-              {received.depositToken ?
-                formatTokenDisplayCondensed(
-                  received.totalDepositYield,
-                  received.depositToken.decimals,
-                  6
-                )
-              : formatLargeUsd(received.usd)}
+              {received.depositToken
+                ? formatTokenDisplayCondensed(
+                    received.totalDepositYield,
+                    received.depositToken.decimals,
+                    6
+                  )
+                : formatLargeUsd(received.usd)}
             </DivWithTooltip>
             {data.pending.has && (
               <>

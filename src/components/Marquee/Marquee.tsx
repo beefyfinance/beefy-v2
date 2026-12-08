@@ -80,11 +80,11 @@ export const Marquee = memo(function Marquee({
         <Content ref={innerRef} overflowing={isOverflowing} className={className}>
           {children}
         </Content>
-        {isOverflowing ?
+        {isOverflowing ? (
           <Content aria-hidden="true" overflowing className={className}>
             {children}
           </Content>
-        : null}
+        ) : null}
       </Track>
     </Viewport>
   );

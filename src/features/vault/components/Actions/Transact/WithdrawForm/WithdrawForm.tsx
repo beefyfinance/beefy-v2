@@ -76,11 +76,13 @@ const WithdrawFormLoader = memo(function WithdrawFormLoader() {
 
   return (
     <Container noPadding={isLoading}>
-      {isLoading ?
+      {isLoading ? (
         <LoadingIndicator text={t('Transact-Loading')} height={468} />
-      : isError ?
+      ) : isError ? (
         <AlertError>{t('Transact-Options-Error', { error: errorToString(error) })}</AlertError>
-      : <WithdrawForm />}
+      ) : (
+        <WithdrawForm />
+      )}
     </Container>
   );
 });

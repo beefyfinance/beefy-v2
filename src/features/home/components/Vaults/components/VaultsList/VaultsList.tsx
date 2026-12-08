@@ -11,9 +11,11 @@ export const VaultsList = memo(function VaultsList() {
 
   return (
     <div className={listClass}>
-      {deferredVaultIds.length === 0 ?
+      {deferredVaultIds.length === 0 ? (
         <NoResults />
-      : <VirtualVaultsList vaultIds={deferredVaultIds} />}
+      ) : (
+        <VirtualVaultsList vaultIds={deferredVaultIds} />
+      )}
     </div>
   );
 });

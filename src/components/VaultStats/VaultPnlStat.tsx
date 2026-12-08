@@ -53,9 +53,9 @@ export const VaultPnlStat = memo(function VaultPnlStat({
       blur={false}
       loading={!isLoaded}
       tooltip={
-        hasValue && showClmPnlTooltip(pnlData) ?
+        hasValue && showClmPnlTooltip(pnlData) ? (
           <ClmPnlTooltipContent userPnl={pnlData} />
-        : undefined
+        ) : undefined
       }
       {...passthrough}
     />

@@ -357,9 +357,8 @@ class PendleStrategyImpl implements IComposableStrategy<StrategyId> {
       throw new Error('Pendle strategy: Quote called with 0 input amount');
     }
 
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,

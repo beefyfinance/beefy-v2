@@ -328,9 +328,9 @@ export function serializeFilterState(
 ): string {
   // don't serialize `sort` if in relevance sort mode
   return serializeFilters(
-    isRelevanceSortActive({ searchText: filters.searchText, sortPickedDuringSearch }) ?
-      { ...filters, sort: 'default' }
-    : filters
+    isRelevanceSortActive({ searchText: filters.searchText, sortPickedDuringSearch })
+      ? { ...filters, sort: 'default' }
+      : filters
   );
 }
 

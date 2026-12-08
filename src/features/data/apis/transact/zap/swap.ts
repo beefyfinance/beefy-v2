@@ -83,14 +83,14 @@ export async function fetchZapAggregatorSwap(
         data: swap.tx.data,
         value: swap.tx.value,
         tokens:
-          isFromNative && (!insertBalance || swap.tx.exactValue) ?
-            []
-          : [
-              {
-                token: getTokenAddress(swap.fromToken),
-                index: insertBalance && !isFromNative ? swap.tx.inputPosition : -1, // use all balance : set allowance only
-              },
-            ],
+          isFromNative && (!insertBalance || swap.tx.exactValue)
+            ? []
+            : [
+                {
+                  token: getTokenAddress(swap.fromToken),
+                  index: insertBalance && !isFromNative ? swap.tx.inputPosition : -1, // use all balance : set allowance only
+                },
+              ],
       },
     ],
   };

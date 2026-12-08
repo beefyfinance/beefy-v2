@@ -119,9 +119,10 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
   }
 
   private async resolveHelpersForVault(vaultId: VaultEntity['id']): Promise<ZapTransactHelpers> {
-    const helpers = await (
-      await getTransactApi()
-    ).getHelpersForVault(vaultId, this.helpers.getState);
+    const helpers = await (await getTransactApi()).getHelpersForVault(
+      vaultId,
+      this.helpers.getState
+    );
     if (!isZapTransactHelpers(helpers)) {
       throw new Error(`Vault ${vaultId} has no zap helpers configured`);
     }
@@ -244,13 +245,13 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
     // Fee charged once on the routing token, between source and dest handlers. Matching endpoints come from
     // the option; the skim stays the runtime routing token / amount.
     const feeCtx = optionFeeEndpoints(option);
-    const fee =
-      feeCtx ? resolveZapFee(state, feeCtx, routingToken, srcHandlerQuote.outputAmount) : undefined;
+    const fee = feeCtx
+      ? resolveZapFee(state, feeCtx, routingToken, srcHandlerQuote.outputAmount)
+      : undefined;
     const netRoutingAmount = fee?.step?.netAmount ?? srcHandlerQuote.outputAmount;
 
-    const inputAmount =
-      srcHandlerQuote.slippageAppliesToOutput ?
-        slipBy(netRoutingAmount, slippage, routingToken.decimals)
+    const inputAmount = srcHandlerQuote.slippageAppliesToOutput
+      ? slipBy(netRoutingAmount, slippage, routingToken.decimals)
       : netRoutingAmount;
 
     const destHandlerQuote = await destHandler.fetchQuote(inputAmount, destCtx);
@@ -312,9 +313,8 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
 
     // Fee re-derived on the slippage-floored routing amount
     const feeStep = quote.sourceSteps.find(isZapQuoteStepFee);
-    const feeZaps =
-      feeStep ?
-        buildFeeZapSteps({
+    const feeZaps = feeStep
+      ? buildFeeZapSteps({
           state,
           token: routingToken,
           grossAmount: findBridgeTokenMin(srcSteps.orderOutputs, routingToken),

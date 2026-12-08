@@ -105,9 +105,8 @@ export class LiquidSwapSwapProvider implements ISwapProvider {
         fromAddress: fromAddress,
         toAddress: swap.execution.to,
         data: swap.execution.calldata,
-        value:
-          isTokenNative(quote.fromToken) ?
-            toWeiString(quote.fromAmount, quote.fromToken.decimals)
+        value: isTokenNative(quote.fromToken)
+          ? toWeiString(quote.fromAmount, quote.fromToken.decimals)
           : '0',
         inputPosition: -1, // not supported
       },
@@ -134,8 +133,8 @@ export class LiquidSwapSwapProvider implements ISwapProvider {
       chainId,
       'liquid-swap'
     );
-    return config.blockedTokens.length ?
-        possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
+    return config.blockedTokens.length
+      ? possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
       : possibleTokens;
   }
 

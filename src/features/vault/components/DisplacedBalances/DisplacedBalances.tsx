@@ -122,9 +122,9 @@ const DisplacedBalancesList = memo(function DisplacedBalancesList({
 
   return (
     <div className={classes.container}>
-      {byType.bridged ?
+      {byType.bridged ? (
         <BridgedEntries entries={byType.bridged} depositToken={depositToken} />
-      : null}
+      ) : null}
     </div>
   );
 });

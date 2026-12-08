@@ -9,8 +9,9 @@ import type {
   ErrorBoundaryState,
 } from './types.ts';
 
-const DefaultFallbackComponent: FC<ErrorBoundaryHasErrorState> =
-  import.meta.env.DEV ? DevDefaultFallback : DefaultFallback;
+const DefaultFallbackComponent: FC<ErrorBoundaryHasErrorState> = import.meta.env.DEV
+  ? DevDefaultFallback
+  : DefaultFallback;
 
 function isReactDevTools(): boolean {
   try {
@@ -68,9 +69,8 @@ export class ErrorBoundary extends PureComponent<ErrorBoundaryProps, ErrorBounda
     if (import.meta.env.DEV) {
       if (isReactDevTools()) return;
 
-      const title =
-        this.state.hasError ?
-          this.state.error.message || this.state.error.name || error.name
+      const title = this.state.hasError
+        ? this.state.error.message || this.state.error.name || error.name
         : error.name;
 
       console.group(`%c❌❌❌ ErrorBoundary caught an error ⤵️⤵️⤵️`, `background: #4a3535;`);

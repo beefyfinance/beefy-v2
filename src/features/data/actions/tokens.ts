@@ -127,22 +127,22 @@ export const reloadBalanceAndAllowanceAndGovRewardsAndBoostData = createAppAsync
         walletAddress
       ),
       allowanceApi.fetchTokensAllowance(getState(), erc20Tokens, walletAddress, spenderAddress),
-      govVault ?
-        contractDataApi.fetchAllContractData(getState(), {
-          govVaults: govVaultSingle ? [govVaultSingle] : [],
-          govVaultsMulti: govVaultMulti ? [govVaultMulti] : [],
-          boosts: boostSingle ? [boostSingle] : [],
-          boostsMulti: boostMulti ? [boostMulti] : [],
-          erc4626Vaults: erc4626Vault ? [erc4626Vault] : [],
-        })
-      : Promise.resolve<FetchAllContractDataResult>({
-          boosts: [],
-          govVaults: [],
-          govVaultsMulti: [],
-          standardVaults: [],
-          cowVaults: [],
-          erc4626Vaults: [],
-        }),
+      govVault
+        ? contractDataApi.fetchAllContractData(getState(), {
+            govVaults: govVaultSingle ? [govVaultSingle] : [],
+            govVaultsMulti: govVaultMulti ? [govVaultMulti] : [],
+            boosts: boostSingle ? [boostSingle] : [],
+            boostsMulti: boostMulti ? [boostMulti] : [],
+            erc4626Vaults: erc4626Vault ? [erc4626Vault] : [],
+          })
+        : Promise.resolve<FetchAllContractDataResult>({
+            boosts: [],
+            govVaults: [],
+            govVaultsMulti: [],
+            standardVaults: [],
+            cowVaults: [],
+            erc4626Vaults: [],
+          }),
     ]);
 
     return {

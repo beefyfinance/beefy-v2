@@ -19,12 +19,13 @@ export const RpcSettingsPanel = memo(function RpcSettingsPanel({
 
   return (
     <Container edit={!!editChainId}>
-      {editChainId ?
+      {editChainId ? (
         <RpcEdit chainId={editChainId} onBack={onBack} />
-      : <PanelContent>
+      ) : (
+        <PanelContent>
           <RpcMenu chainsWithErrors={chainsWithErrors} onSelect={setEditChainId} />
         </PanelContent>
-      }
+      )}
     </Container>
   );
 });

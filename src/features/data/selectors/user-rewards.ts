@@ -97,10 +97,11 @@ function buildUnifiedMerklRewards(
 
 export const selectUserMerklUnifiedRewardsForVault = createSelector(
   (state: BeefyState, vaultId: VaultEntity['id'], walletAddress?: string) =>
-    walletAddress ?
-      state.user.rewards.byUser[walletAddress.toLowerCase()]?.byProvider.merkl.byVaultId[vaultId] ||
-      undefined
-    : undefined,
+    walletAddress
+      ? state.user.rewards.byUser[walletAddress.toLowerCase()]?.byProvider.merkl.byVaultId[
+          vaultId
+        ] || undefined
+      : undefined,
   (state: BeefyState, vaultId: VaultEntity['id'], _walletAddress?: string) =>
     selectVaultActiveMerklCampaigns(state, vaultId),
   (state: BeefyState, _vaultId: VaultEntity['id'], _walletAddress?: string) =>
@@ -112,9 +113,8 @@ export const selectUserMerklUnifiedRewardsForVault = createSelector(
       return undefined;
     }
 
-    const rewards: UnifiedReward[] =
-      isNonEmptyArray(unclaimedRewards) ?
-        buildUnifiedMerklRewards(tokensByChainId, priceLookup, unclaimedRewards)
+    const rewards: UnifiedReward[] = isNonEmptyArray(unclaimedRewards)
+      ? buildUnifiedMerklRewards(tokensByChainId, priceLookup, unclaimedRewards)
       : [];
 
     if (isNonEmptyArray(activeCampaigns)) {
@@ -194,9 +194,8 @@ export const selectUserGovVaultUnifiedRewards = createSelector(
   (state: BeefyState, vaultId: VaultEntity['id'], _walletAddress?: string) =>
     selectVaultActiveGovRewards(state, vaultId),
   (pendingRewards, activeRewards): UnifiedReward[] => {
-    const rewards: UnifiedReward[] =
-      pendingRewards?.length ?
-        pendingRewards.map(r => ({
+    const rewards: UnifiedReward[] = pendingRewards?.length
+      ? pendingRewards.map(r => ({
           ...r,
           amount: r.amount,
           active: false,

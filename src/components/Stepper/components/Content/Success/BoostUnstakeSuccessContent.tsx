@@ -32,9 +32,9 @@ export const BoostUnstakeSuccessContent = memo(function BoostUnstakeSuccessConte
       title={t(`Stepper-${step.step}-Success-Title`)}
       message={t(`Stepper-${step.step}-Success-Content`, { amount, token })}
       messageHighlight={
-        claimed ?
+        claimed ? (
           <Trans t={t} i18nKey={`Stepper-boost-claim-Rewards`} components={{ claimed }} />
-        : undefined
+        ) : undefined
       }
     />
   );

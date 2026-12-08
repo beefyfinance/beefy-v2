@@ -93,9 +93,9 @@ const CowcentratedExplainer = memo(function CowcentratedExplainer({
       links={links}
       description={<CowcentratedLikeDescription vaultId={vaultId} />}
       details={
-        showApy ?
+        showApy ? (
           <ApyDetails type={getApyLabelsTypeForVault(vault, apys.totalType)} values={apys} />
-        : null
+        ) : null
       }
     />
   );

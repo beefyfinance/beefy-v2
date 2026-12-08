@@ -29,8 +29,9 @@ export const UserVaults = memo(function UserVaults({ address }: UserVaultsProps)
     useSortedDashboardVaults(address);
   const mdDown = useBreakpoint({ to: 'sm' });
   const isMobile = useBreakpoint({ to: 'xs' });
-  const subTitle =
-    mdDown ? 'Dashboard-Your-Vaults-Subtitle-Mobile' : 'Dashboard-Your-Vaults-Subtitle';
+  const subTitle = mdDown
+    ? 'Dashboard-Your-Vaults-Subtitle-Mobile'
+    : 'Dashboard-Your-Vaults-Subtitle';
 
   return (
     <Section
@@ -46,9 +47,11 @@ export const UserVaults = memo(function UserVaults({ address }: UserVaultsProps)
           handleSearchText={setSearchText}
           searchText={searchText}
         />
-        {sortedFilteredVaults.length === 0 ?
+        {sortedFilteredVaults.length === 0 ? (
           <NoVaults />
-        : <VirtualList address={address} vaultIds={sortedFilteredVaults} />}
+        ) : (
+          <VirtualList address={address} vaultIds={sortedFilteredVaults} />
+        )}
       </div>
     </Section>
   );

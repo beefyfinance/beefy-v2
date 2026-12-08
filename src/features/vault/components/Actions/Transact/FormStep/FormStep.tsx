@@ -55,34 +55,34 @@ export const FormStep = memo(function FormStep() {
   const modeOptions = useMemo(
     () =>
       [
-        ...(showMigrate ?
-          [{ value: TransactMode.Migrate.toString(), label: t('Transact-Migrate') }]
-        : []),
+        ...(showMigrate
+          ? [{ value: TransactMode.Migrate.toString(), label: t('Transact-Migrate') }]
+          : []),
         { value: TransactMode.Deposit.toString(), label: t('Transact-Deposit') },
-        ...(showClaim ?
-          [
-            {
-              value: TransactMode.Claim.toString(),
-              label: t('Transact-Claim'),
-              context: {
-                shouldHighlight: (state: BeefyState) =>
-                  selectTransactShouldShowClaimsNotification(state, vaultId),
+        ...(showClaim
+          ? [
+              {
+                value: TransactMode.Claim.toString(),
+                label: t('Transact-Claim'),
+                context: {
+                  shouldHighlight: (state: BeefyState) =>
+                    selectTransactShouldShowClaimsNotification(state, vaultId),
+                },
               },
-            },
-          ]
-        : []),
-        ...(showBoost ?
-          [
-            {
-              value: TransactMode.Boost.toString(),
-              label: t('Transact-Boost'),
-              context: {
-                shouldHighlight: (state: BeefyState) =>
-                  selectTransactShouldShowBoostNotification(state, vaultId),
+            ]
+          : []),
+        ...(showBoost
+          ? [
+              {
+                value: TransactMode.Boost.toString(),
+                label: t('Transact-Boost'),
+                context: {
+                  shouldHighlight: (state: BeefyState) =>
+                    selectTransactShouldShowBoostNotification(state, vaultId),
+                },
               },
-            },
-          ]
-        : []),
+            ]
+          : []),
         {
           value: TransactMode.Withdraw.toString(),
           label: t('Transact-Withdraw'),

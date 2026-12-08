@@ -76,15 +76,15 @@ export class SwapDestHandler implements IDestHandler<SwapDestState> {
     }
 
     const allowances =
-      inputAmount.gt(BIG_ZERO) && isTokenErc20(inputToken) ?
-        [
-          {
-            token: inputToken,
-            amount: inputAmount,
-            spenderAddress: destZap.manager,
-          },
-        ]
-      : [];
+      inputAmount.gt(BIG_ZERO) && isTokenErc20(inputToken)
+        ? [
+            {
+              token: inputToken,
+              amount: inputAmount,
+              spenderAddress: destZap.manager,
+            },
+          ]
+        : [];
 
     return {
       destSteps: [swapStep],

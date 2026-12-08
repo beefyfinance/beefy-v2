@@ -86,13 +86,13 @@ export const SearchInput = memo(function SearchInput({
   const showClear = value.length > 0;
   const showSlash = focusOnSlash && !isFocused && !isTouch && value.length === 0;
   const endAdornment = useMemo(() => {
-    const suffix =
-      showSlash ? <SlashIcon />
-      : showClear ?
-        <button type="button" onClick={handleClear} className={cx(buttonCss, pointerCss)}>
-          <CloseRounded />
-        </button>
-      : null;
+    const suffix = showSlash ? (
+      <SlashIcon />
+    ) : showClear ? (
+      <button type="button" onClick={handleClear} className={cx(buttonCss, pointerCss)}>
+        <CloseRounded />
+      </button>
+    ) : null;
     if (!extraEndAdornment) {
       return suffix ?? undefined;
     }

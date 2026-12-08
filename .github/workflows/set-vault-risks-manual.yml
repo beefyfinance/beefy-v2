@@ -8,69 +8,69 @@ on:
   workflow_dispatch:
     inputs:
       synthAsset:
-        description: "synthAsset"
+        description: 'synthAsset'
         required: true
         type: choice
         options:
-          - "unchanged"
-          - "false"
-          - "true"
+          - 'unchanged'
+          - 'false'
+          - 'true'
       complex:
-        description: "complex"
+        description: 'complex'
         required: true
         type: choice
         options:
-          - "unchanged"
-          - "false"
-          - "true"
+          - 'unchanged'
+          - 'false'
+          - 'true'
       curated:
-        description: "curated"
+        description: 'curated'
         required: true
         type: choice
         options:
-          - "unchanged"
-          - "false"
-          - "true"
+          - 'unchanged'
+          - 'false'
+          - 'true'
       notCorrelated:
-        description: "notCorrelated"
+        description: 'notCorrelated'
         required: true
         type: choice
         options:
-          - "unchanged"
-          - "false"
-          - "true"
+          - 'unchanged'
+          - 'false'
+          - 'true'
       notAudited:
-        description: "notAudited"
+        description: 'notAudited'
         required: true
         type: choice
         options:
-          - "unchanged"
-          - "false"
-          - "true"
+          - 'unchanged'
+          - 'false'
+          - 'true'
       notBattleTested:
-        description: "notBattleTested"
+        description: 'notBattleTested'
         required: true
         type: choice
         options:
-          - "unchanged"
-          - "false"
-          - "true"
+          - 'unchanged'
+          - 'false'
+          - 'true'
       notTimelocked:
-        description: "notTimelocked"
+        description: 'notTimelocked'
         required: true
         type: choice
         options:
-          - "unchanged"
-          - "false"
-          - "true"
+          - 'unchanged'
+          - 'false'
+          - 'true'
       notVerified:
-        description: "notVerified"
+        description: 'notVerified'
         required: true
         type: choice
         options:
-          - "unchanged"
-          - "false"
-          - "true"
+          - 'unchanged'
+          - 'false'
+          - 'true'
       vaults:
         description: 'Comma-separated list of vault IDs'
         required: true

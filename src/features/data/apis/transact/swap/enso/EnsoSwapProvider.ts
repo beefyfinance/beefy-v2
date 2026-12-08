@@ -70,9 +70,9 @@ export class EnsoSwapProvider implements ISwapProvider {
         tokenIn: this.getTokenAddress(request.fromToken),
         tokenOut: this.getTokenAddress(request.toToken),
         amountIn: toWeiString(request.fromAmount, request.fromToken.decimals),
-        ...(config.excludedSources?.length ?
-          { ignoreAggregators: config.excludedSources.join(',') }
-        : {}),
+        ...(config.excludedSources?.length
+          ? { ignoreAggregators: config.excludedSources.join(',') }
+          : {}),
       },
       QUOTE_TIMEOUT_MS
     );
@@ -105,9 +105,9 @@ export class EnsoSwapProvider implements ISwapProvider {
       amountIn,
       fromAddress,
       minAmountOut: toWeiString(minAmountOut, quote.toToken.decimals),
-      ...(config.excludedSources?.length ?
-        { ignoreAggregators: config.excludedSources.join(',') }
-      : {}),
+      ...(config.excludedSources?.length
+        ? { ignoreAggregators: config.excludedSources.join(',') }
+        : {}),
     });
 
     const route = this.validateSwapTx(swap.tx, config, quote.fromToken, amountIn);
@@ -207,9 +207,8 @@ export class EnsoSwapProvider implements ISwapProvider {
     receiver: string
   ): Hex {
     const min = BigInt(minAmountOut);
-    const tokenOut =
-      isTokenNative(toToken) ?
-        {
+    const tokenOut = isTokenNative(toToken)
+      ? {
           tokenType: TOKEN_TYPE_NATIVE,
           data: encodeAbiParameters([{ type: 'uint256' }], [min]),
         }
@@ -247,8 +246,8 @@ export class EnsoSwapProvider implements ISwapProvider {
       chainId,
       'enso'
     );
-    return config.blockedTokens.length ?
-        possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
+    return config.blockedTokens.length
+      ? possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
       : possibleTokens;
   }
 

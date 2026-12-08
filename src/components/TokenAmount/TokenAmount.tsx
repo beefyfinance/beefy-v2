@@ -25,22 +25,24 @@ export const TokenAmount = memo(function TokenAmount({
   const shortAmount = formatTokenDisplayCondensed(amount, decimals);
   const needTooltip = shortAmount.length < fullAmount.length;
 
-  return (
-    needTooltip ?
-      disableTooltip ?
-        <span onClick={onClick} className={css(cssProp, onClick && styles.withOnClick)}>
-          {shortAmount}
-        </span>
-      : <DivWithTooltip
-          onClick={onClick}
-          className={css(styles.withTooltip, onClick && styles.withOnClick, cssProp)}
-          tooltip={<BasicTooltipContent title={fullAmount} />}
-        >
-          {shortAmount}
-        </DivWithTooltip>
-    : <span onClick={onClick} className={css(cssProp, onClick && styles.withOnClick)}>
-        {fullAmount}
+  return needTooltip ? (
+    disableTooltip ? (
+      <span onClick={onClick} className={css(cssProp, onClick && styles.withOnClick)}>
+        {shortAmount}
       </span>
+    ) : (
+      <DivWithTooltip
+        onClick={onClick}
+        className={css(styles.withTooltip, onClick && styles.withOnClick, cssProp)}
+        tooltip={<BasicTooltipContent title={fullAmount} />}
+      >
+        {shortAmount}
+      </DivWithTooltip>
+    )
+  ) : (
+    <span onClick={onClick} className={css(cssProp, onClick && styles.withOnClick)}>
+      {fullAmount}
+    </span>
   );
 });
 

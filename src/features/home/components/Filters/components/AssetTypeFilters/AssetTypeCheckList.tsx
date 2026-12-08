@@ -39,9 +39,8 @@ export const AssetTypeCheckList = memo(function AssetTypeCheckList() {
       onClick: () => {
         const option = options[index];
         if (option) {
-          const newSelected =
-            value.includes(option.value) ?
-              value.filter(id => id !== option.value)
+          const newSelected = value.includes(option.value)
+            ? value.filter(id => id !== option.value)
             : [...value, option.value];
           handleChange(newSelected);
         }

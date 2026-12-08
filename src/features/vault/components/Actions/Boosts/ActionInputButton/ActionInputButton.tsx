@@ -90,9 +90,7 @@ export const ActionInputButton = memo(function ActionInputButton({
     <div className={classes.container}>
       <div className={classes.title} onClick={onToggle}>
         <button type="button" className={classes.iconButton}>
-          {open ?
-            <ExpandLess />
-          : <ExpandMore />}
+          {open ? <ExpandLess /> : <ExpandMore />}
         </button>
         <div className={classes.text}>{title}</div>
         <div className={classes.balance}>

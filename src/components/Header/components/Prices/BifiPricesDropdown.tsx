@@ -41,11 +41,7 @@ export const BifiPricesContent = memo(function BifiPricesContent() {
       <PricesContainer>
         <Tokens />
       </PricesContainer>
-      <Footer>
-        {vaultLoaded ?
-          <PricePerFullShare />
-        : null}
-      </Footer>
+      <Footer>{vaultLoaded ? <PricePerFullShare /> : null}</Footer>
     </>
   );
 });

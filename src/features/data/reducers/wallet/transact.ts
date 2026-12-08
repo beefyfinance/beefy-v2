@@ -195,9 +195,9 @@ const transactSlice = createSlice({
         }
         const currentEntered = sliceState.inputEnteredAmounts[index];
         const enteredUnchanged =
-          currentEntered && enteredAmount ?
-            currentEntered.isEqualTo(enteredAmount)
-          : currentEntered === enteredAmount;
+          currentEntered && enteredAmount
+            ? currentEntered.isEqualTo(enteredAmount)
+            : currentEntered === enteredAmount;
         if (!enteredUnchanged) {
           sliceState.inputEnteredAmounts[index] = enteredAmount;
         }
@@ -410,9 +410,8 @@ const transactSlice = createSlice({
 });
 
 function clearInputs(sliceState: Draft<TransactState>) {
-  const selection =
-    sliceState.selectedSelectionId ?
-      sliceState.selections.bySelectionId[sliceState.selectedSelectionId]
+  const selection = sliceState.selectedSelectionId
+    ? sliceState.selections.bySelectionId[sliceState.selectedSelectionId]
     : undefined;
   if (selection) {
     sliceState.inputAmounts = selection.tokens.map(() => BIG_ZERO);
@@ -513,10 +512,11 @@ function addOptionsToState(sliceState: Draft<TransactState>, options: TransactOp
 
     // Cross-chain options are indexed by the chain the user interacts with:
     // deposits by sourceChainId, withdrawals by destChainId
-    const chainKey =
-      isCrossChainDepositOption(option) ? option.sourceChainId
-      : isCrossChainWithdrawOption(option) ? option.destChainId
-      : option.chainId;
+    const chainKey = isCrossChainDepositOption(option)
+      ? option.sourceChainId
+      : isCrossChainWithdrawOption(option)
+        ? option.destChainId
+        : option.chainId;
     const byChainId = sliceState.selections.byChainId[chainKey];
     if (!byChainId) {
       sliceState.selections.byChainId[chainKey] = [option.selectionId];

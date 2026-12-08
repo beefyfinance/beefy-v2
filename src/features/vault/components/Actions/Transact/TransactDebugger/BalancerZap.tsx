@@ -27,17 +27,14 @@ type BalancerZapProps = {
 export const BalancerZap = memo(function BalancerZap({ vaultId }: BalancerZapProps) {
   const classes = useStyles();
   const vault = useAppSelector(state => selectVaultById(state, vaultId));
-  const zap =
-    isStandardVault(vault) ?
-      vault.zaps.find((zap): zap is BalancerStrategyConfig => zap.strategyId === 'balancer')
+  const zap = isStandardVault(vault)
+    ? vault.zaps.find((zap): zap is BalancerStrategyConfig => zap.strategyId === 'balancer')
     : undefined;
 
   return (
     <div className={classes.item}>
       <h1>Balancer Zap</h1>
-      {zap && isStandardVault(vault) ?
-        <ZapLoader vault={vault} zap={zap} />
-      : <NoZap />}
+      {zap && isStandardVault(vault) ? <ZapLoader vault={vault} zap={zap} /> : <NoZap />}
     </div>
   );
 });

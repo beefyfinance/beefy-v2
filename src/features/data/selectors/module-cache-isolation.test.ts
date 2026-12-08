@@ -90,8 +90,9 @@ function makeState(filters: FilterValues, wallet?: { address: string; deposited:
     user: {
       wallet: { address: wallet?.address, connectedAddress: wallet?.address },
       balance: {
-        byAddress:
-          wallet ? { [wallet.address.toLowerCase()]: { depositedVaultIds: wallet.deposited } } : {},
+        byAddress: wallet
+          ? { [wallet.address.toLowerCase()]: { depositedVaultIds: wallet.deposited } }
+          : {},
       },
     },
     ui: {
@@ -120,8 +121,9 @@ function withWallet(
       wallet: { ...state.user.wallet, address: wallet?.address, connectedAddress: wallet?.address },
       balance: {
         ...state.user.balance,
-        byAddress:
-          wallet ? { [wallet.address.toLowerCase()]: { depositedVaultIds: wallet.deposited } } : {},
+        byAddress: wallet
+          ? { [wallet.address.toLowerCase()]: { depositedVaultIds: wallet.deposited } }
+          : {},
       },
     },
   } as unknown as BeefyState;
@@ -138,11 +140,7 @@ describe('selectWalletAddress module cache', () => {
       [b, a, b],
     ]) {
       expect(order.map(s => selectWalletAddress(s))).toEqual(
-        order.map(s =>
-          s === none ? undefined
-          : s === a ? WALLET
-          : OTHER_WALLET
-        )
+        order.map(s => (s === none ? undefined : s === a ? WALLET : OTHER_WALLET))
       );
     }
   });

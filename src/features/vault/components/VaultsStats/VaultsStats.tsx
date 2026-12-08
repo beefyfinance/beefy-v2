@@ -38,14 +38,15 @@ function VaultsStatsComponent({ vaultId }: { vaultId: VaultEntity['id'] }) {
         <div className={classes.stat}>
           <VaultDeposited vaultId={vaultId} />
         </div>
-        {isGovVault(vault) && !isGovVaultCowcentrated(vault) ?
+        {isGovVault(vault) && !isGovVaultCowcentrated(vault) ? (
           <div className={classes.stat}>
             <GovVaultRewards vaultId={vaultId} />
           </div>
-        : <div className={classes.stat}>
+        ) : (
+          <div className={classes.stat}>
             <LastHarvest vaultId={vaultId} />
           </div>
-        }
+        )}
       </div>
     </div>
   );

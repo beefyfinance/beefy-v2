@@ -136,9 +136,8 @@ class YieldBasisStrategyImpl implements IZapStrategy<StrategyId> {
     const state = getState();
     const input = onlyOneInput(inputs);
 
-    const allowances =
-      isTokenErc20(input.token) ?
-        [{ token: input.token, amount: input.amount, spenderAddress: zap.manager }]
+    const allowances = isTokenErc20(input.token)
+      ? [{ token: input.token, amount: input.amount, spenderAddress: zap.manager }]
       : [];
 
     let ybTokenAmount: bigint;

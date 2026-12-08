@@ -28,12 +28,10 @@ const TransactDebugger = memo(function TransactDebugger({ vaultId }: TransactDeb
 
   return (
     <div className={classes.container}>
-      {depositToken && depositToken.providerId === 'curve' ?
-        <CurveZap vaultId={vaultId} />
-      : null}
-      {depositToken?.providerId && ['balancer', 'beethovenx'].includes(depositToken.providerId) ?
+      {depositToken && depositToken.providerId === 'curve' ? <CurveZap vaultId={vaultId} /> : null}
+      {depositToken?.providerId && ['balancer', 'beethovenx'].includes(depositToken.providerId) ? (
         <BalancerZap vaultId={vaultId} />
-      : null}
+      ) : null}
       <TransactState />
     </div>
   );

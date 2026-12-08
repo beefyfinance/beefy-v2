@@ -65,9 +65,9 @@ export function getBridgeFeeForUsdcAmount(
   const fromConfig = getChainConfig(fromChainId);
   const toConfig = getChainConfig(toChainId);
   const cctpFee =
-    fromConfig.fastFeeBps !== undefined ?
-      computeMaxFee(usdcAmount, fromConfig.fastFeeBps, usdcDecimals)
-    : new BigNumber(0);
+    fromConfig.fastFeeBps !== undefined
+      ? computeMaxFee(usdcAmount, fromConfig.fastFeeBps, usdcDecimals)
+      : new BigNumber(0);
   return cctpFee.plus(toConfig.beefyBridgeFeeUsd);
 }
 

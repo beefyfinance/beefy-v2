@@ -65,8 +65,8 @@ function PreviewImpl() {
         <QuoteSelector />
       </div>
       <div className={classes.footer}>
-        {isWalletConnected ?
-          isWalletOnFromChain ?
+        {isWalletConnected ? (
+          isWalletOnFromChain ? (
             <Button
               onClick={handleStep}
               disabled={isConfirmDisabled}
@@ -76,14 +76,16 @@ function PreviewImpl() {
             >
               {t('Bridge-Review')}
             </Button>
-          : <Button onClick={handleNetworkChange} variant="cta" fullWidth={true} borderless={true}>
+          ) : (
+            <Button onClick={handleNetworkChange} variant="cta" fullWidth={true} borderless={true}>
               {t('Network-Change', { network: fromChain.name })}
             </Button>
-
-        : <Button onClick={handleConnectWallet} variant="cta" fullWidth={true} borderless={true}>
+          )
+        ) : (
+          <Button onClick={handleConnectWallet} variant="cta" fullWidth={true} borderless={true}>
             {t('Network-ConnectWallet')}
           </Button>
-        }
+        )}
       </div>
     </div>
   );

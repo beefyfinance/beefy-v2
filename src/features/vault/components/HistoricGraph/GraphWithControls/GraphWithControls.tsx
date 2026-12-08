@@ -49,7 +49,7 @@ export const GraphWithControls = memo(function GraphWithControls({
   return (
     <div className={classes.container}>
       <div className={classes.graph}>
-        {hasData ?
+        {hasData ? (
           <ErrorBoundary>
             <Graph
               vaultId={vaultId}
@@ -60,14 +60,18 @@ export const GraphWithControls = memo(function GraphWithControls({
               inverted={inverted}
             />
           </ErrorBoundary>
-        : loading ?
+        ) : loading ? (
           <GraphLoader imgHeight={250} />
-        : <GraphNoData reason={willRetry ? 'error-retry' : 'wait-collect'} />}
+        ) : (
+          <GraphNoData reason={willRetry ? 'error-retry' : 'wait-collect'} />
+        )}
       </div>
       <div className={classes.footer}>
-        {stat === 'clm' ?
+        {stat === 'clm' ? (
           <CowcentratedLegend />
-        : <LineToggles toggles={lineToggles} onChange={setLineToggles} />}
+        ) : (
+          <LineToggles toggles={lineToggles} onChange={setLineToggles} />
+        )}
         <RangeSwitcher range={range} availableRanges={availableRanges} onChange={setRange} />
       </div>
     </div>

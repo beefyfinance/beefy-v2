@@ -139,7 +139,7 @@ export const DepositTokenSelectList = memo(function DepositTokenSelectList({
       </SelectListSearch>
       <Scrollable css={selectListScrollable}>
         <SelectListItems noGap={true}>
-          {normalOptions.length ?
+          {normalOptions.length ? (
             normalOptions.map(option => (
               <ListItem
                 key={option.id}
@@ -153,9 +153,9 @@ export const DepositTokenSelectList = memo(function DepositTokenSelectList({
                 onSelect={handleTokenSelect}
               />
             ))
-          : !dustOptions.length ?
+          ) : !dustOptions.length ? (
             <SelectListNoResults>{t('Transact-TokenSelect-NoResults')}</SelectListNoResults>
-          : null}
+          ) : null}
           {dustOptions.length > 0 && (
             <DustList dustTotalUsd={dustTotalUsd}>
               {dustOptions.map(option => (

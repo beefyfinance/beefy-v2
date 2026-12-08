@@ -66,20 +66,20 @@ export function useDropdown<TRef extends ReferenceType = Element>({
       }),
       shiftMiddleware({ padding: placementPadding }),
       arrowEnabled ? arrowMiddleware({ element: arrowRef, padding: placementPadding }) : undefined,
-      autoWidth || autoHeight ?
-        sizeMiddleware({
-          padding: placementPadding,
-          apply({ availableWidth, availableHeight, elements }) {
-            if (autoWidth) {
-              elements.floating.style.width = `${elements.reference.getBoundingClientRect().width}px`;
-              elements.floating.style.maxWidth = `${availableWidth}px`;
-            }
-            if (autoHeight) {
-              elements.floating.style.maxHeight = `${availableHeight}px`;
-            }
-          },
-        })
-      : undefined,
+      autoWidth || autoHeight
+        ? sizeMiddleware({
+            padding: placementPadding,
+            apply({ availableWidth, availableHeight, elements }) {
+              if (autoWidth) {
+                elements.floating.style.width = `${elements.reference.getBoundingClientRect().width}px`;
+                elements.floating.style.maxWidth = `${availableWidth}px`;
+              }
+              if (autoHeight) {
+                elements.floating.style.maxHeight = `${availableHeight}px`;
+              }
+            },
+          })
+        : undefined,
     ].filter(isDefined);
   }, [offset, arrowHeight, placement, arrowEnabled, autoWidth, autoHeight]);
 
@@ -115,9 +115,9 @@ export function useDropdown<TRef extends ReferenceType = Element>({
   const interactions = useInteractions([click, hover, dismiss, role]);
   const arrow = useMemo(
     () =>
-      arrowEnabled ?
-        { width: arrowWidth, height: arrowHeight, ref: arrowRef, staticOffset: arrowOffset }
-      : false,
+      arrowEnabled
+        ? { width: arrowWidth, height: arrowHeight, ref: arrowRef, staticOffset: arrowOffset }
+        : false,
     [arrowEnabled, arrowWidth, arrowHeight, arrowOffset]
   );
 

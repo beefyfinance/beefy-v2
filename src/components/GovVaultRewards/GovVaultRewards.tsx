@@ -53,12 +53,12 @@ const selectGovVaultRewardsData = (
   }
 
   if (isLoaded) {
-    const userRewards =
-      walletAddress ?
-        selectGovVaultPendingRewardsWithPrice(state, vault.id, walletAddress)
+    const userRewards = walletAddress
+      ? selectGovVaultPendingRewardsWithPrice(state, vault.id, walletAddress)
       : undefined;
-    const userReward =
-      userRewards?.length ? userRewards.find(r => r.amount.gt(0)) || userRewards[0] : undefined; // TODO: support multiple earned tokens [empty = ok, not used when clm-like]
+    const userReward = userRewards?.length
+      ? userRewards.find(r => r.amount.gt(0)) || userRewards[0]
+      : undefined; // TODO: support multiple earned tokens [empty = ok, not used when clm-like]
 
     if (userReward) {
       const {
@@ -76,16 +76,17 @@ const selectGovVaultRewardsData = (
           earnedToken.decimals,
           4
         ),
-        rewardsEarnedUsd:
-          rewardsEarnedPrice.isZero() ? undefined : formatLargeUsd(rewardsEarnedUsd),
+        rewardsEarnedUsd: rewardsEarnedPrice.isZero()
+          ? undefined
+          : formatLargeUsd(rewardsEarnedUsd),
       };
     }
   }
 
   const earnedToken =
-    vault.earnedTokenAddresses.length > 0 ?
-      selectTokenByAddress(state, vault.chainId, vault.earnedTokenAddresses[0])
-    : undefined;
+    vault.earnedTokenAddresses.length > 0
+      ? selectTokenByAddress(state, vault.chainId, vault.earnedTokenAddresses[0])
+      : undefined;
 
   return {
     status: 'no-rewards',

@@ -361,9 +361,8 @@ class CurveStrategyImpl implements IComposableStrategy<StrategyId> {
     }
 
     // Token allowances
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,

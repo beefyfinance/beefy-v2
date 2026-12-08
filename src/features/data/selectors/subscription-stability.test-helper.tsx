@@ -189,9 +189,11 @@ export async function buildFixture() {
   for (const vaultId of vaultIds) {
     const vault = configured.entities.vaults.byId[vaultId]!;
     const addresses =
-      'depositTokenAddresses' in vault ? vault.depositTokenAddresses
-      : 'depositTokenAddress' in vault ? [vault.depositTokenAddress]
-      : [];
+      'depositTokenAddresses' in vault
+        ? vault.depositTokenAddresses
+        : 'depositTokenAddress' in vault
+          ? [vault.depositTokenAddress]
+          : [];
     breakdowns[vault.breakdownId] = {
       price: 2.5,
       tokens: addresses,

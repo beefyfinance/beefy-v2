@@ -45,9 +45,8 @@ export function useChartData<TStat extends ChartStat>(
             min: inverted ? 1 / point.max : point.min,
             max: inverted ? 1 / point.min : point.max,
             ma: inverted ? 1 / ma.next(point.v) : ma.next(point.v),
-            ranges:
-              inverted ?
-                ([1 / point.max, 1 / point.min] as [number, number])
+            ranges: inverted
+              ? ([1 / point.max, 1 / point.min] as [number, number])
               : ([point.min, point.max] as [number, number]),
           }))
           .filter(d => d.t >= startEpoch);

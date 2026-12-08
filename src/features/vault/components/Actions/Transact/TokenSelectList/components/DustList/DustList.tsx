@@ -24,9 +24,11 @@ export const DustList = memo(function DustList({
 
   const lowValueLabel = t(labelKey);
   const rawTitle =
-    dustExpanded && isDustHovered ? `Hide ${lowValueLabel}`
-    : !dustExpanded && isDustHovered ? `Show ${lowValueLabel}`
-    : lowValueLabel;
+    dustExpanded && isDustHovered
+      ? `Hide ${lowValueLabel}`
+      : !dustExpanded && isDustHovered
+        ? `Show ${lowValueLabel}`
+        : lowValueLabel;
   const dustTitle = rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1).toLowerCase();
 
   const handleMouseEnter = useCallback(() => {

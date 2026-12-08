@@ -96,9 +96,8 @@ const uiReducer = combineReducers({
   filteredVaults: filteredVaultsSlice.reducer,
   savedVaults: persistReducer({ key: 'savedVaults', storage }, savedVaultsSlice.reducer),
   stepperState: stepperSlice.reducer,
-  tenderly:
-    import.meta.env.DEV ?
-      persistReducer(
+  tenderly: import.meta.env.DEV
+    ? persistReducer(
         {
           key: 'tenderly',
           storage,

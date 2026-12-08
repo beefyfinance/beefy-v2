@@ -361,9 +361,8 @@ export class Vault {
       target: this.config.vaultAddress,
       value: '0',
       data: this.encodeSwap(request.swap),
-      tokens:
-        request.insertBalance ?
-          [{ token: request.swap.singleSwap.assetIn, index: amountInIndex }]
+      tokens: request.insertBalance
+        ? [{ token: request.swap.singleSwap.assetIn, index: amountInIndex }]
         : [],
     };
   }

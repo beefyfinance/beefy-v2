@@ -52,11 +52,7 @@ export const MinterCard = memo(function MinterCard({ vaultId, minterId }: Minter
   }, [minterId, walletAddress, dispatch, minter.chainId, shouldInitAddresBook]);
 
   return (
-    <>
-      {isFormReady ?
-        <MintBurnCard vaultId={vaultId} minterId={minterId} />
-      : <LoadingCard />}
-    </>
+    <>{isFormReady ? <MintBurnCard vaultId={vaultId} minterId={minterId} /> : <LoadingCard />}</>
   );
 });
 

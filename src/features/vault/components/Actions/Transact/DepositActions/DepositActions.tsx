@@ -111,9 +111,9 @@ const ActionDepositPending = memo(function ActionDepositPending() {
   const { t } = useTranslation();
   const classes = useStyles();
   const connectSwitchChainId =
-    hasCrossChainZap && forceSelection ? undefined : (
-      (fromVaultChainId ?? selectedChainId ?? vault.chainId)
-    );
+    hasCrossChainZap && forceSelection
+      ? undefined
+      : (fromVaultChainId ?? selectedChainId ?? vault.chainId);
 
   return (
     <div className={classes.feesContainer}>
@@ -137,8 +137,9 @@ const ActionDepositSelectFlow = memo(function ActionDepositSelectFlow() {
   const fromVaultChainId = useFromVaultChainId();
   const classes = useStyles();
   const { ctaLabel, openSelectStep, isSelecting } = useTransactSelectFlowCta();
-  const connectSwitchChainId =
-    isSelecting ? undefined : (fromVaultChainId ?? selectedChainId ?? vault.chainId);
+  const connectSwitchChainId = isSelecting
+    ? undefined
+    : (fromVaultChainId ?? selectedChainId ?? vault.chainId);
 
   const hasInputAmount = useMemo(
     () => inputAmounts.some(amount => amount.gt(BIG_ZERO)),
@@ -237,26 +238,28 @@ const ActionDeposit = memo(function ActionDeposit({ option, quote }: ActionDepos
             borderless={true}
             onClick={isComplete ? handleClose : handleDeposit}
           >
-            {isComplete ?
-              t('Transactn-Close')
-            : isCreating ?
-              t('Transact-CreatingTransaction')
-            : isTxInProgress ?
-              t('Transact-DepositInProgress')
-            : confirmNeededWithChanges ?
-              t(
-                isMaxAll && !isCowDepositQuote ?
-                  'Transact-ConfirmDepositAll'
-                : 'Transact-ConfirmDeposit'
-              )
-            : boostCta ?
-              t('Transact-DepositAndBoost')
-            : t(isMaxAll && !isCowDepositQuote ? 'Transact-DepositAll' : 'Transact-Deposit')}
+            {isComplete
+              ? t('Transactn-Close')
+              : isCreating
+                ? t('Transact-CreatingTransaction')
+                : isTxInProgress
+                  ? t('Transact-DepositInProgress')
+                  : confirmNeededWithChanges
+                    ? t(
+                        isMaxAll && !isCowDepositQuote
+                          ? 'Transact-ConfirmDepositAll'
+                          : 'Transact-ConfirmDeposit'
+                      )
+                    : boostCta
+                      ? t('Transact-DepositAndBoost')
+                      : t(
+                          isMaxAll && !isCowDepositQuote
+                            ? 'Transact-DepositAll'
+                            : 'Transact-Deposit'
+                        )}
           </AnimatedButton>
         </ActionConnectSwitch>
-        {import.meta.env.DEV ?
-          <TenderlyTransactButton option={option} quote={quote} />
-        : null}
+        {import.meta.env.DEV ? <TenderlyTransactButton option={option} quote={quote} /> : null}
         <VaultFees />
       </div>
     </>

@@ -36,11 +36,13 @@ export const FeaturedVaults = memo(function FeaturedVaults() {
   const isSideBySide = useMediaQuery(MEDIA_SIDE_BY_SIDE);
   const isTablet = useMediaQuery(MEDIA_TABLET);
   const isDesktop = useMediaQuery(MEDIA_DESKTOP);
-  const pageSize =
-    isDesktop ? PAGE_SIZE_DESKTOP
-    : isTablet ? PAGE_SIZE_TABLET
-    : isSideBySide ? PAGE_SIZE_SMALL
-    : PAGE_SIZE_STACKED;
+  const pageSize = isDesktop
+    ? PAGE_SIZE_DESKTOP
+    : isTablet
+      ? PAGE_SIZE_TABLET
+      : isSideBySide
+        ? PAGE_SIZE_SMALL
+        : PAGE_SIZE_STACKED;
 
   const pageCount = Math.ceil(ids.length / pageSize);
   const isListing = pageCount > 1;
@@ -61,9 +63,9 @@ export const FeaturedVaults = memo(function FeaturedVaults() {
       // first card is pinned to the right edge), so stride-rounding never reaches
       // the last index. Snap the active page to the last when scrolled to the end.
       const idx =
-        scroller.scrollLeft >= maxScroll - 1 ?
-          pageCount - 1
-        : Math.min(pageCount - 1, Math.max(0, Math.round(scroller.scrollLeft / stride)));
+        scroller.scrollLeft >= maxScroll - 1
+          ? pageCount - 1
+          : Math.min(pageCount - 1, Math.max(0, Math.round(scroller.scrollLeft / stride)));
       setActivePage(idx);
     };
     const onScroll = () => {
@@ -191,9 +193,8 @@ export const FeaturedVaults = memo(function FeaturedVaults() {
             listing={isListing}
             pageStart={index % pageSize === 0}
             style={{
-              flexBasis:
-                isSideBySide ?
-                  `calc((100% - ${pageSize - 1} * ${GAP_PX}px) / ${pageSize})`
+              flexBasis: isSideBySide
+                ? `calc((100% - ${pageSize - 1} * ${GAP_PX}px) / ${pageSize})`
                 : '100%',
             }}
           >

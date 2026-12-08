@@ -196,12 +196,13 @@ export const Mint = memo(function Mint({ vaultId, minterId }: MinterCardParams) 
           startAdornment={<AssetsImage assets={[mintedToken]} size={24} />}
         />
       </div>
-      {isWalletConnected ?
-        !isWalletOnVaultChain ?
+      {isWalletConnected ? (
+        !isWalletOnVaultChain ? (
           <Button onClick={handleNetworkChange} borderless={true} css={styles.btn}>
             {t('Network-Change', { network: chain.name.toUpperCase() })}
           </Button>
-        : <Button
+        ) : (
+          <Button
             disabled={formData.amount.isLessThanOrEqualTo(0) || isStepping}
             onClick={handleDeposit}
             borderless={true}
@@ -209,11 +210,12 @@ export const Mint = memo(function Mint({ vaultId, minterId }: MinterCardParams) 
           >
             {t('action', { action: t('mint'), token: minter.mintedToken.symbol })}
           </Button>
-
-      : <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
+        )
+      ) : (
+        <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
           {t('Network-ConnectWallet')}
         </Button>
-      }
+      )}
     </CardContent>
   );
 });

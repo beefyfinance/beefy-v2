@@ -65,20 +65,22 @@ export const StandardPnLGraph = memo(function StandardPnLGraph({
     <Card css={styles.card}>
       <CardHeader>
         <CardTitle>{t('Graph-PositionPerformance')}</CardTitle>
-        {options.length > 1 ?
+        {options.length > 1 ? (
           <StatSwitcher<ChartType> stat={stat} options={options} onChange={setStat} />
-        : null}
+        ) : null}
       </CardHeader>
       <CardContent css={styles.content}>
         <Header vaultId={vaultId} address={address} />
         <div className={classes.graphContainer}>
-          {canShowGraph ?
+          {canShowGraph ? (
             <Graph vaultId={vaultId} period={period} address={address} />
-          : <GraphNoData reason="wait-collect" />}
+          ) : (
+            <GraphNoData reason="wait-collect" />
+          )}
         </div>
-        {canShowGraph ?
+        {canShowGraph ? (
           <Footer labels={labels} vaultId={vaultId} period={period} handlePeriod={setPeriod} />
-        : null}
+        ) : null}
       </CardContent>
     </Card>
   );
@@ -95,7 +97,7 @@ export const DashboardPnLGraph = memo(function DashboardPnLGraph({
 
   return (
     <div className={classes.dashboardPnlContainer}>
-      {canShowGraph ?
+      {canShowGraph ? (
         <>
           <Graph address={address} period={period} vaultId={vaultId} />
           <Footer
@@ -106,7 +108,9 @@ export const DashboardPnLGraph = memo(function DashboardPnLGraph({
             handlePeriod={setPeriod}
           />
         </>
-      : <GraphNoData reason="wait-collect" />}
+      ) : (
+        <GraphNoData reason="wait-collect" />
+      )}
     </div>
   );
 });

@@ -131,12 +131,12 @@ class VaultComposerStrategyImpl implements IComposerStrategy<StrategyId> {
 
     // Fall back to the vault's 2-token deposit when cowcentrated-dual produced no option.
     const baseOptions =
-      dualOptions.length > 0 ?
-        allOptions
-      : [
-          (await this.underlyingVaultType.fetchDepositOption()) as CowcentratedVaultDepositOption,
-          ...allOptions,
-        ];
+      dualOptions.length > 0
+        ? allOptions
+        : [
+            (await this.underlyingVaultType.fetchDepositOption()) as CowcentratedVaultDepositOption,
+            ...allOptions,
+          ];
     return baseOptions.map(option => ({
       ...option,
       strategyId,

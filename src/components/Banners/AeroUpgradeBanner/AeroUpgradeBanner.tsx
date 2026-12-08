@@ -58,11 +58,11 @@ export const AeroUpgradeBannerDashboard = memo(function AeroUpgradeBannerDashboa
   address: string;
 }) {
   const show = useAppSelector(state => selectUserHasDepositInAeroUpgradeSoonVault(state, address));
-  return show ?
-      <BannerWrapper>
-        <BannerContainer maxWidth="lg">
-          <AeroUpgradeBanner />
-        </BannerContainer>
-      </BannerWrapper>
-    : null;
+  return show ? (
+    <BannerWrapper>
+      <BannerContainer maxWidth="lg">
+        <AeroUpgradeBanner />
+      </BannerContainer>
+    </BannerWrapper>
+  ) : null;
 });

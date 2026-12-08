@@ -401,8 +401,8 @@ export class RewardPoolToVaultStrategy implements IZapStrategy<StrategyId> {
   ): Promise<Step> {
     await this.connectSecondVaultEntity();
 
-    return isCowcentratedStandardVault(this.mainVault) ?
-        this.fetchRewardPoolToVaultDepositStep(quote, t)
+    return isCowcentratedStandardVault(this.mainVault)
+      ? this.fetchRewardPoolToVaultDepositStep(quote, t)
       : this.fetchVaultToRewardPoolDepositStep(quote, t);
   }
 

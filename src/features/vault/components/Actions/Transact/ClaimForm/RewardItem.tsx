@@ -39,11 +39,11 @@ export const RewardItem = memo(function RewardItem({ chainId, reward }: RewardIt
       <TokenImageFromEntity token={token} size={24} />
       {showChain && <ClaimableChain symbol={token.symbol} chainId={token.chainId} />}
       <PullRight>
-        {showValue ?
-          formatUsd(price.multipliedBy(amount))
-        : showApr ?
-          t('Boost-APR', { apr: formatLargePercent(apr) })
-        : '-'}
+        {showValue
+          ? formatUsd(price.multipliedBy(amount))
+          : showApr
+            ? t('Boost-APR', { apr: formatLargePercent(apr) })
+            : '-'}
       </PullRight>
     </Row>
   );

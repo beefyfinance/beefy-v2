@@ -32,9 +32,7 @@ export const CheckboxFilter = memo(function CheckboxFilter({
     <LabelledCheckbox
       label={
         <>
-          {icon ?
-            <IconContainer>{icon}</IconContainer>
-          : null}
+          {icon ? <IconContainer>{icon}</IconContainer> : null}
           {label}
         </>
       }

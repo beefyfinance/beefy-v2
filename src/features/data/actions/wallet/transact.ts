@@ -60,9 +60,8 @@ type PendingClaim = {
 
 /** Rewards a zap leaves behind: they accrue to the user's address, so the router can't claim them */
 function pendingClaimOf(quote: TransactQuote, state: BeefyState): PendingClaim | undefined {
-  const unstake =
-    isZapQuote(quote) ?
-      quote.steps.filter(isZapQuoteStepUnstake).find(step => step.boostId || step.govVaultId)
+  const unstake = isZapQuote(quote)
+    ? quote.steps.filter(isZapQuoteStepUnstake).find(step => step.boostId || step.govVaultId)
     : undefined;
 
   if (unstake?.boostId) {

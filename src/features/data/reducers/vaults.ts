@@ -70,9 +70,9 @@ export const vaultsSlice = createSlice({
     builder.addCase(fetchClmFeesAction.fulfilled, (sliceState, action) => {
       for (const [id, fee] of Object.entries(action.payload.byVaultId)) {
         const range =
-          fee.min !== undefined && fee.max !== undefined ?
-            { min: fee.min, max: fee.max }
-          : undefined;
+          fee.min !== undefined && fee.max !== undefined
+            ? { min: fee.min, max: fee.max }
+            : undefined;
         const next = {
           swapFee: fee.current,
           isDynamic: fee.dynamic,

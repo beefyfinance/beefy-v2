@@ -106,9 +106,8 @@ export function pollCCTPBridgeStatus({
           // Now that the bridge is confirmed, route to recovery so the user can execute
           // the destination deposit/swap as a separate transaction.
           const bridgeStatus = selectStepperBridgeStatus(getState());
-          const op =
-            bridgeStatus?.opId ?
-              getState().ui.transact.crossChain.pendingOps[bridgeStatus.opId]
+          const op = bridgeStatus?.opId
+            ? getState().ui.transact.crossChain.pendingOps[bridgeStatus.opId]
             : undefined;
           if (op?.twoStep) {
             dispatch(handleDestinationRecovery(message.dstAmountIn, getState));
@@ -251,15 +250,16 @@ export const fetchCCTPDstTokensReturned = createAppAsyncThunk<
 
   const state: BeefyState = getState();
   const bridgeStatus = selectStepperBridgeStatus(state);
-  const op =
-    bridgeStatus?.opId ? state.ui.transact.crossChain.pendingOps[bridgeStatus.opId] : undefined;
+  const op = bridgeStatus?.opId
+    ? state.ui.transact.crossChain.pendingOps[bridgeStatus.opId]
+    : undefined;
 
   if (op) {
     const vault = selectVaultById(state, op.vaultId);
     const receiptAddress =
-      op.direction === 'deposit' ?
-        vault.contractAddress.toLowerCase()
-      : op.expectedOutput.token.address.toLowerCase();
+      op.direction === 'deposit'
+        ? vault.contractAddress.toLowerCase()
+        : op.expectedOutput.token.address.toLowerCase();
 
     const alreadyCaptured = results.some(r => r.tokenAddress.toLowerCase() === receiptAddress);
 
@@ -334,8 +334,9 @@ function fetchVaultChainBalances(getState: () => BeefyState): BeefyThunk {
     if (vaultChainCctp) {
       vaultChainTokens.push(selectTokenByAddress(state, vault.chainId, vaultChainCctp.usdcAddress));
     }
-    const recovery =
-      bridgeStatus.opId ? selectCrossChainOpById(state, bridgeStatus.opId)?.recovery : undefined;
+    const recovery = bridgeStatus.opId
+      ? selectCrossChainOpById(state, bridgeStatus.opId)?.recovery
+      : undefined;
     const boostId = recovery?.destHandlerKind === 'vault' ? recovery.boostId : undefined;
     dispatch(
       fetchBalanceAction({

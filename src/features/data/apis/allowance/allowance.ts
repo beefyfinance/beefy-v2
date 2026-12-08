@@ -97,11 +97,11 @@ export class AllowanceAPI<T extends ChainEntity> implements IAllowanceApi {
             tokenAddress: spendersCalls.tokenAddress,
             spenderAddress,
             allowance:
-              allowance === 0n ? BIG_ZERO : (
-                new BigNumber(allowance.toString(10)).shiftedBy(
-                  -tokensByAddress[spendersCalls.tokenAddress.toLowerCase()].decimals
-                )
-              ),
+              allowance === 0n
+                ? BIG_ZERO
+                : new BigNumber(allowance.toString(10)).shiftedBy(
+                    -tokensByAddress[spendersCalls.tokenAddress.toLowerCase()].decimals
+                  ),
           });
 
           resIdx++;
@@ -180,11 +180,11 @@ export class AllowanceAPI<T extends ChainEntity> implements IAllowanceApi {
             tokenAddress: spendersCalls.tokenAddress,
             spenderAddress,
             allowance:
-              allowance === 0n ? BIG_ZERO : (
-                new BigNumber(allowance.toString(10)).shiftedBy(
-                  -tokensByAddress[spendersCalls.tokenAddress.toLowerCase()].decimals
-                )
-              ),
+              allowance === 0n
+                ? BIG_ZERO
+                : new BigNumber(allowance.toString(10)).shiftedBy(
+                    -tokensByAddress[spendersCalls.tokenAddress.toLowerCase()].decimals
+                  ),
           });
 
           resIdx++;

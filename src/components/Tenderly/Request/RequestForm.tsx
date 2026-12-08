@@ -59,9 +59,7 @@ export const RequestForm = memo(function RequestForm() {
 
   return (
     <VerticalLayout>
-      {status === 'rejected' ?
-        <ErrorMessage />
-      : null}
+      {status === 'rejected' ? <ErrorMessage /> : null}
       <div>
         <div className={classes.label}>Calls</div>
         <div className={classes.calls}>

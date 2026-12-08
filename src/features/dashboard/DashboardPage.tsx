@@ -33,9 +33,7 @@ const DashboardPage = memo(function Dashboard({ mode }: DashboardProps) {
   return (
     <>
       <DashboardMeta />
-      {mode === 'url' ?
-        <DashboardFromUrl />
-      : <DashboardFromWallet />}
+      {mode === 'url' ? <DashboardFromUrl /> : <DashboardFromWallet />}
     </>
   );
 });
@@ -62,9 +60,7 @@ const DashboardFromUrl = memo(function DashboardFromWallet() {
       }
       content={
         <Content>
-          {addressOrDomain?.toLowerCase().startsWith('0x') ?
-            <InvalidAddress />
-          : <InvalidDomain />}
+          {addressOrDomain?.toLowerCase().startsWith('0x') ? <InvalidAddress /> : <InvalidDomain />}
         </Content>
       }
     />
@@ -147,22 +143,22 @@ const DashboardForAddress = memo(function DashboardForAddress({
             <UnstakedClmBannerDashboard address={address} />
             <AeroUpgradeBannerDashboard address={address} />
             <Header address={address} addressLabel={addressLabel}>
-              {loading ?
-                <DepositSummaryPlaceholder />
-              : <DepositSummary address={address} />}
+              {loading ? <DepositSummaryPlaceholder /> : <DepositSummary address={address} />}
             </Header>
           </>
         }
         content={
           <Content>
-            {loading ?
+            {loading ? (
               <TechLoader />
-            : userVaults.length > 0 ?
+            ) : userVaults.length > 0 ? (
               <UserInfoContainer>
                 <UserExposure address={address} />
                 <UserVaults address={address} />
               </UserInfoContainer>
-            : <NoResults title={addressLabel || address} address={address} />}
+            ) : (
+              <NoResults title={addressLabel || address} address={address} />
+            )}
           </Content>
         }
       />

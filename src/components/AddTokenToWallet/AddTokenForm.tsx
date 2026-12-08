@@ -73,10 +73,11 @@ export const AddTokenForm = memo(function AddTokenForm() {
     dispatch(askForNetworkChange({ chainId }));
   }, [dispatch, chainId]);
 
-  const handleClick =
-    isWalletConnectedCorrectChain ? handleAddToken
-    : isWalletConnected ? handleNetworkChange
-    : handleConnect;
+  const handleClick = isWalletConnectedCorrectChain
+    ? handleAddToken
+    : isWalletConnected
+      ? handleNetworkChange
+      : handleConnect;
 
   return (
     <>
@@ -90,11 +91,11 @@ export const AddTokenForm = memo(function AddTokenForm() {
       </div>
       <div className={classes.buttons}>
         <Button variant="cta" fullWidth={true} borderless={true} onClick={handleClick}>
-          {isWalletConnectedCorrectChain ?
-            t('Add-To-Wallet')
-          : isWalletConnected ?
-            t('Network-Change', { network: chain.name })
-          : t('Network-ConnectWallet')}
+          {isWalletConnectedCorrectChain
+            ? t('Add-To-Wallet')
+            : isWalletConnected
+              ? t('Network-Change', { network: chain.name })
+              : t('Network-ConnectWallet')}
         </Button>
       </div>
     </>

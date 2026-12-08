@@ -17,9 +17,11 @@ export const LinkIcon: FC<LinkIconProps> = ({ href, logo, alt }) => {
 
   return (
     <ExternalLink className={classes.link} href={href}>
-      {typeof logo === 'string' ?
+      {typeof logo === 'string' ? (
         <img alt={alt} src={logo} />
-      : <IconComponent className={classes.svgIcon} />}
+      ) : (
+        <IconComponent className={classes.svgIcon} />
+      )}
     </ExternalLink>
   );
 };

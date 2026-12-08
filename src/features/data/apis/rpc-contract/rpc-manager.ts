@@ -42,9 +42,9 @@ export const getBeefyFeeHistory = async (
   rewardPercentiles: number[]
 ): Promise<BeefyFeeHistory> => {
   const blockNumberParam =
-    typeof newestBlock === 'number' ?
-      { blockNumber: BigInt(newestBlock) }
-    : { blockTag: newestBlock };
+    typeof newestBlock === 'number'
+      ? { blockNumber: BigInt(newestBlock) }
+      : { blockTag: newestBlock };
   const feeHistory = await getFeeHistory(client, {
     blockCount: blockCount,
     ...blockNumberParam,

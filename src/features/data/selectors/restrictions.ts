@@ -118,9 +118,9 @@ export const selectVaultGeoStatus = (
   vaultId: VaultEntity['id']
 ): UserGeoStatus => {
   const restriction = selectVaultGeoRestriction(state, vaultId);
-  return restriction === undefined ? 'allowed' : (
-      selectUserGeoStatusForProfile(state, restriction.profileId)
-    );
+  return restriction === undefined
+    ? 'allowed'
+    : selectUserGeoStatusForProfile(state, restriction.profileId);
 };
 
 /** fail-closed boolean for consumers without a loading state (loading counts as blocked) */

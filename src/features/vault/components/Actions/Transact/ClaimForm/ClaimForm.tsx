@@ -45,14 +45,14 @@ const ClaimFormLoader = memo(function ClaimFormLoader() {
   return (
     <div className={classes.container}>
       <div className={classes.description}>{t(descriptionKey)}</div>
-      {isGovVault(vault) ?
+      {isGovVault(vault) ? (
         <GovRewards
           vaultId={vault.id}
           chainId={vault.chainId}
           walletAddress={walletAddress}
           deposited={deposited}
         />
-      : null}
+      ) : null}
       {maybeHasMerklRewards(vault) && (
         <MerklRewards
           vaultId={vault.id}

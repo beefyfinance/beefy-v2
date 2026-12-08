@@ -79,9 +79,11 @@ const VaultPromoTag = memo(function VaultBoostTag({ promoId, onlyIcon }: VaultPr
       ref={ref}
       order="text-icon"
       icon={
-        iconSrc ?
+        iconSrc ? (
           <img src={iconSrc} alt="" className={classes.vaultTagBoostIcon} width={12} height={12} />
-        : <BoostIcon style={{ width: '12px', height: '12px' }} />
+        ) : (
+          <BoostIcon style={{ width: '12px', height: '12px' }} />
+        )
       }
       text={!onlyIcon && tag.text}
     />
@@ -163,9 +165,9 @@ const BaseVaultClmTag = memo(function BaseVaultClmTag({
 }) {
   const classes = useStyles();
   const tooltipContent = [
-    fee !== undefined ?
-      `${platformName} trading fee: ${fee}${isFeeDynamic ? ' (dynamic)' : ''}`
-    : undefined,
+    fee !== undefined
+      ? `${platformName} trading fee: ${fee}${isFeeDynamic ? ' (dynamic)' : ''}`
+      : undefined,
     feeRange !== undefined ? `Fee range: ${feeRange}` : undefined,
     firstSwapFee !== undefined ? `First swap in a block: ${firstSwapFee}` : undefined,
     tickSpacing !== undefined ? `Pool tick spacing: ${tickSpacing}` : undefined,
@@ -189,7 +191,7 @@ const BaseVaultClmTag = memo(function BaseVaultClmTag({
         />
       }
       text={
-        !onlyIcon && (!hideLabel || (!hideFee && fee)) ?
+        !onlyIcon && (!hideLabel || (!hideFee && fee)) ? (
           <>
             {!hideLabel && (
               <div
@@ -207,7 +209,7 @@ const BaseVaultClmTag = memo(function BaseVaultClmTag({
               </>
             )}
           </>
-        : undefined
+        ) : undefined
       }
     />
   );
@@ -223,14 +225,13 @@ function useClmSwapFee(clm: VaultCowcentrated) {
   }
   return {
     // a moving fee's last digits are noise
-    fee:
-      isFeeDynamic ?
-        formatPercentTrim(new BigNumber(swapFee).precision(2, BigNumber.ROUND_HALF_UP), 6)
+    fee: isFeeDynamic
+      ? formatPercentTrim(new BigNumber(swapFee).precision(2, BigNumber.ROUND_HALF_UP), 6)
       : formatPercentTrim(swapFee, 4),
     feeRange:
-      isFeeDynamic && range ?
-        `${formatPercentTrim(range.min, 4)} – ${formatPercentTrim(range.max, 4)}`
-      : undefined,
+      isFeeDynamic && range
+        ? `${formatPercentTrim(range.min, 4)} – ${formatPercentTrim(range.max, 4)}`
+        : undefined,
     firstSwapFee: firstSwapFee !== undefined ? formatPercentTrim(firstSwapFee, 4) : undefined,
     isFeeDynamic,
   };
@@ -455,25 +456,27 @@ export const VaultTags = memo(function VaultTags({
   return (
     <VaultTagsContainer isVaultPage={hidePlatform}>
       {!hidePlatform && <VaultPlatformTag vaultId={vaultId} />}
-      {isCowcentratedLike ?
+      {isCowcentratedLike ? (
         <VaultClmLikeTag vault={vault} hideFee={!isVaultActive(vault)} />
-      : isGov ?
+      ) : isGov ? (
         <VaultTag css={styles.vaultTagPool} text={t('VaultTag-Pool')} />
-      : <VaultTag css={styles.vaultTagVault} text={t('VaultTag-Vault')} />}
+      ) : (
+        <VaultTag css={styles.vaultTagVault} text={t('VaultTag-Vault')} />
+      )}
       {isStock && <VaultTag css={styles.vaultTagStocks} text={t('VaultTag-Stocks')} />}
       {zapCampaign && <VaultFreeZapTag />}
-      {isMigratable ?
+      {isMigratable ? (
         <VaultMigrateTag text={t('VaultTag-Migrate')} />
-      : isMigrateSoon ?
+      ) : isMigrateSoon ? (
         <VaultMigrateTag text={t('VaultTag-MigrateSoon')} />
-      : null}
-      {isVaultRetired(vault) ?
+      ) : null}
+      {isVaultRetired(vault) ? (
         <VaultTag css={styles.vaultTagRetired} text={t('VaultTag-Retired')} />
-      : isVaultPaused(vault) ?
+      ) : isVaultPaused(vault) ? (
         !isMigrateSoon && <VaultTag css={styles.vaultTagPaused} text={t('VaultTag-Paused')} />
-      : promo ?
+      ) : promo ? (
         <VaultPromoTag onlyIcon={onlyShowIcon} promoId={promo.id} />
-      : null}
+      ) : null}
       {isVaultEarningPoints(vault) && <PointsTag vault={vault} />}
     </VaultTagsContainer>
   );

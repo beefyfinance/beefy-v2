@@ -8,11 +8,13 @@ export const mapValuesDeep = (
   obj: unknown,
   fn: (val: unknown, key: string | number, obj: unknown) => unknown
 ): unknown =>
-  typeof obj !== 'object' ? obj
-  : isArray(obj) ? obj.map((item: unknown): unknown => mapValuesDeep(item, fn))
-  : mapValues(obj, (val, key) =>
-      isPlainObject(val) || isArray(val) ? mapValuesDeep(val, fn) : fn(val, key, obj)
-    );
+  typeof obj !== 'object'
+    ? obj
+    : isArray(obj)
+      ? obj.map((item: unknown): unknown => mapValuesDeep(item, fn))
+      : mapValues(obj, (val, key) =>
+          isPlainObject(val) || isArray(val) ? mapValuesDeep(val, fn) : fn(val, key, obj)
+        );
 
 export function createIdMap<
   T extends {

@@ -38,9 +38,9 @@ export const VaultHeader = memo(function VaultHeader({ vaultId }: VaultHeaderPro
       <VaultTagsAndShareHolder>
         <VaultTags vaultId={vaultId} hidePlatform={true} />
         <ShareHolder>
-          {vault.status === 'active' ?
+          {vault.status === 'active' ? (
             <ShareButton hideText={true} vaultId={vaultId} mobileAlternative={true} />
-          : null}
+          ) : null}
           <SaveButton vaultId={vaultId} />
         </ShareHolder>
       </VaultTagsAndShareHolder>

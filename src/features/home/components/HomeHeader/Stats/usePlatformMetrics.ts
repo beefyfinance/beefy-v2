@@ -86,8 +86,8 @@ export function formatMetricValue(
   buybackUnit: BuybackUnit
 ): string {
   if (value === undefined) return '-';
-  return metric === 'buyback' && buybackUnit === 'bifi' ?
-      formatTokenDisplayCondensed(value, 18, 6)
+  return metric === 'buyback' && buybackUnit === 'bifi'
+    ? formatTokenDisplayCondensed(value, 18, 6)
     : formatLargeUsd(value);
 }
 

@@ -19,9 +19,11 @@ export const ApyStats = memo(function ApyStats({ vaultId, type }: ApyStatsProps)
   const label = useMemo(
     () =>
       t(
-        type === 'daily' ? 'VaultStat-DAILY'
-        : data.type === 'apr' ? 'VaultStat-APR'
-        : 'VaultStat-APY'
+        type === 'daily'
+          ? 'VaultStat-DAILY'
+          : data.type === 'apr'
+            ? 'VaultStat-APR'
+            : 'VaultStat-APY'
       ),
     [t, type, data.type]
   );
@@ -51,10 +53,11 @@ export const ApyStats = memo(function ApyStats({ vaultId, type }: ApyStatsProps)
       value={
         <LabeledStat
           boosted={
-            data.boosted === 'prestake' ? t('PRE-STAKE')
-            : data.boosted === 'active' ?
-              formatted[boostedTotalKey]
-            : undefined
+            data.boosted === 'prestake'
+              ? t('PRE-STAKE')
+              : data.boosted === 'active'
+                ? formatted[boostedTotalKey]
+                : undefined
           }
           value={formatted[totalKey]}
         />

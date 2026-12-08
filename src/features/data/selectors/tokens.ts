@@ -186,9 +186,9 @@ export const selectSharedBalanceWrappedToken = (
   state: BeefyState,
   chainId: ChainEntity['id']
 ): SharedBalanceWnative | undefined =>
-  selectIsChainNativeSharedWithWrapped(state, chainId) ?
-    (selectChainWrappedNativeToken(state, chainId) as SharedBalanceWnative)
-  : undefined;
+  selectIsChainNativeSharedWithWrapped(state, chainId)
+    ? (selectChainWrappedNativeToken(state, chainId) as SharedBalanceWnative)
+    : undefined;
 
 /** as selectSharedBalanceWrappedToken, but the balance api runs before the addressbook loads */
 export const selectSharedBalanceWrappedTokenIfLoaded = (
@@ -206,8 +206,8 @@ export const selectSharedBalanceWrappedTokenIfLoaded = (
 
 /** arc's native USDC is spent through its 6 decimal erc20 view, so finer input is only dust */
 export const selectTokenInputDecimals = (state: BeefyState, token: TokenEntity): number => {
-  return isTokenNative(token) ?
-      sharedPrecisionDecimals(token, selectSharedBalanceWrappedToken(state, token.chainId))
+  return isTokenNative(token)
+    ? sharedPrecisionDecimals(token, selectSharedBalanceWrappedToken(state, token.chainId))
     : token.decimals;
 };
 
@@ -561,8 +561,8 @@ export const selectVaultTokenImageAssets = createCachedSelector(
   ({ chainId, assetIds }, tokensByChainId): SingleAsset[] =>
     assetIds.map(assetId => {
       const token = resolveAssetToken(tokensByChainId, chainId, assetId);
-      return token ?
-          { id: token.id, symbol: token.symbol, chainId }
+      return token
+        ? { id: token.id, symbol: token.symbol, chainId }
         : { id: assetId, symbol: assetId, chainId };
     }),
   {

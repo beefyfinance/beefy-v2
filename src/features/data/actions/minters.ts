@@ -68,9 +68,8 @@ export const initiateMinterForm = createAppAsyncThunk<InitMinterFormPayload, Ini
     const allowanceApi = await getAllowanceApi(chain);
     const mintersApi = await getMintersApi(chain);
 
-    const balanceRes: FetchAllBalancesResult =
-      walletAddress ?
-        await balanceApi.fetchAllBalances(
+    const balanceRes: FetchAllBalancesResult = walletAddress
+      ? await balanceApi.fetchAllBalances(
           getState(),
           { tokens: [depositToken, mintedToken] },
           walletAddress
@@ -78,14 +77,14 @@ export const initiateMinterForm = createAppAsyncThunk<InitMinterFormPayload, Ini
       : { tokens: [], govVaults: [], boosts: [], erc4626Pending: [] };
 
     const allowanceRes =
-      walletAddress && spenderAddress && isTokenErc20(depositToken) ?
-        await allowanceApi.fetchTokensAllowance(
-          getState(),
-          [depositToken],
-          walletAddress,
-          spenderAddress
-        )
-      : [];
+      walletAddress && spenderAddress && isTokenErc20(depositToken)
+        ? await allowanceApi.fetchTokensAllowance(
+            getState(),
+            [depositToken],
+            walletAddress,
+            spenderAddress
+          )
+        : [];
 
     const reservesRes = await mintersApi.fetchMinterReserves(minter);
 

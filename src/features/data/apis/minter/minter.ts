@@ -23,11 +23,11 @@ export class MinterApi implements IMinterApi {
 
     const [totalSupply, reserves] = await Promise.all([
       tokenContract.read.totalSupply(),
-      fetchReserves ?
-        fetchContract(minter.burnerAddress!, MinterAbi, this.chain.id).read[
-          minter.reserveBalanceMethod!
-        ]()
-      : Promise.resolve(0n),
+      fetchReserves
+        ? fetchContract(minter.burnerAddress!, MinterAbi, this.chain.id).read[
+            minter.reserveBalanceMethod!
+          ]()
+        : Promise.resolve(0n),
     ]);
 
     return {

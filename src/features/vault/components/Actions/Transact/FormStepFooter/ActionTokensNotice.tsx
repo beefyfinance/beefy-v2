@@ -39,16 +39,17 @@ export const ActionTokensNotice = memo(function ActionTokensNotice({
           aria-checked={isCheckbox ? checked : undefined}
           aria-disabled={disabled}
         >
-          {isCheckbox ?
+          {isCheckbox ? (
             <CheckboxRow>
               <CheckIcon className={checkIcon} />
               <CheckboxLabel>{children}</CheckboxLabel>
             </CheckboxRow>
-          : <>
+          ) : (
+            <>
               {children}
               <ChevronRight preserveAspectRatio="xMaxYMid" className={inlineIcon} />
             </>
-          }
+          )}
         </FooterNotificationButton>
       </FooterNotification>
     );

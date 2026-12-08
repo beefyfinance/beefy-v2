@@ -92,28 +92,38 @@ async function vaultData(chain: AppChainId, vaultAddress: string, id: string) {
 
   const tokens = { token0, token1, feeTier, tickSpacing: Number(tickSpacing) };
 
-  const provider =
-    params.mooToken.startsWith('cowAerodrome') ? 'aerodrome'
-    : params.mooToken.startsWith('cowVelodrome') ? 'velodrome'
-    : params.mooToken.startsWith('cowUniswap') ? 'uniswap'
-    : params.mooToken.startsWith('cowRamses') ? 'ramses'
-    : params.mooToken.startsWith('cowPancake') ? 'pancakeswap'
-    : id.substring(0, id.indexOf('-'));
+  const provider = params.mooToken.startsWith('cowAerodrome')
+    ? 'aerodrome'
+    : params.mooToken.startsWith('cowVelodrome')
+      ? 'velodrome'
+      : params.mooToken.startsWith('cowUniswap')
+        ? 'uniswap'
+        : params.mooToken.startsWith('cowRamses')
+          ? 'ramses'
+          : params.mooToken.startsWith('cowPancake')
+            ? 'pancakeswap'
+            : id.substring(0, id.indexOf('-'));
   const platform = providerToPlatformId(provider);
 
   const earnedToken =
-    provider === 'aerodrome' ? ['AERO']
-    : provider === 'velodrome' ? ['VELOV2']
-    : provider === 'nuri' ? ['NURI']
-    : [];
+    provider === 'aerodrome'
+      ? ['AERO']
+      : provider === 'velodrome'
+        ? ['VELOV2']
+        : provider === 'nuri'
+          ? ['NURI']
+          : [];
 
   const earnedTokenAddress =
-    provider === 'aerodrome' ? ['0x940181a94A35A4569E4529A3CDfB74e38FD98631']
-    : provider === 'velodrome' && chain === 'optimism' ?
-      ['0x9560e827aF36c94D2Ac33a39bCE1Fe78631088Db']
-    : provider === 'velodrome' ? ['0x7f9AdFbd38b669F03d1d11000Bc76b9AaEA28A81']
-    : provider === 'nuri' ? ['0xAAAE8378809bb8815c08D3C59Eb0c7D1529aD769']
-    : [];
+    provider === 'aerodrome'
+      ? ['0x940181a94A35A4569E4529A3CDfB74e38FD98631']
+      : provider === 'velodrome' && chain === 'optimism'
+        ? ['0x9560e827aF36c94D2Ac33a39bCE1Fe78631088Db']
+        : provider === 'velodrome'
+          ? ['0x7f9AdFbd38b669F03d1d11000Bc76b9AaEA28A81']
+          : provider === 'nuri'
+            ? ['0xAAAE8378809bb8815c08D3C59Eb0c7D1529aD769']
+            : [];
 
   const strategyTypeId = poolPlatforms.includes(provider) ? 'pool' : 'compounds';
 
@@ -170,37 +180,37 @@ async function generateVault() {
   const symbol = `${token0}-${token1}`;
 
   const newVault: VaultConfig | undefined =
-    vaultAddress === '0x' ? undefined : (
-      {
-        id: `${id}-vault`,
-        name: symbol,
-        type: 'standard' as const,
-        token: symbol,
-        tokenAddress: clmAddress,
-        tokenDecimals: 18,
-        tokenProviderId: vault.provider,
-        earnedToken: `mooC${vault.mooToken.substring(1)}`,
-        earnedTokenAddress: vaultAddress,
-        earnContractAddress: vaultAddress,
-        oracle: 'lps',
-        oracleId: id,
-        status: 'active',
-        platformId: vault.platform,
-        assets: [token0, token1],
-        risks: defaultRisks,
-        strategyTypeId: vault.strategyTypeId,
-        network: chain,
-        createdAt: createdAt + 1,
-        zaps: [
-          {
-            strategyId: 'vault-composer' as const,
-          },
-          {
-            strategyId: 'reward-pool-to-vault' as const,
-          },
-        ],
-      }
-    );
+    vaultAddress === '0x'
+      ? undefined
+      : {
+          id: `${id}-vault`,
+          name: symbol,
+          type: 'standard' as const,
+          token: symbol,
+          tokenAddress: clmAddress,
+          tokenDecimals: 18,
+          tokenProviderId: vault.provider,
+          earnedToken: `mooC${vault.mooToken.substring(1)}`,
+          earnedTokenAddress: vaultAddress,
+          earnContractAddress: vaultAddress,
+          oracle: 'lps',
+          oracleId: id,
+          status: 'active',
+          platformId: vault.platform,
+          assets: [token0, token1],
+          risks: defaultRisks,
+          strategyTypeId: vault.strategyTypeId,
+          network: chain,
+          createdAt: createdAt + 1,
+          zaps: [
+            {
+              strategyId: 'vault-composer' as const,
+            },
+            {
+              strategyId: 'reward-pool-to-vault' as const,
+            },
+          ],
+        };
 
   const newRewardPool: VaultConfig = {
     id: `${id}-rp`,

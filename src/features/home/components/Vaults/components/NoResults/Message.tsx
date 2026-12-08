@@ -22,13 +22,9 @@ export const Message = memo(function Message({
   return (
     <MessageContainer>
       <Title>{t(title)}</Title>
-      {text ?
-        <Text>{t(text, textParams)}</Text>
-      : null}
+      {text ? <Text>{t(text, textParams)}</Text> : null}
       {body}
-      {children ?
-        <Extra>{children}</Extra>
-      : null}
+      {children ? <Extra>{children}</Extra> : null}
     </MessageContainer>
   );
 });

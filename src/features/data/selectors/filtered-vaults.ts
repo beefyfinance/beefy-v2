@@ -76,13 +76,11 @@ export const selectFilterEffectiveSort = (state: BeefyState): EffectiveSortType 
   const fv = state.ui.filteredVaults;
   // relevance ranking follows the settled (applied) result set; searchRanked keeps the label
   // honest, so all-tied results still order by the selected sort
-  return (
-      isRelevanceSortActive({
-        searchText: fv.applied.searchText,
-        sortPickedDuringSearch: fv.sortPickedDuringSearch,
-      }) && fv.searchRanked
-    ) ?
-      'relevance'
+  return isRelevanceSortActive({
+    searchText: fv.applied.searchText,
+    sortPickedDuringSearch: fv.sortPickedDuringSearch,
+  }) && fv.searchRanked
+    ? 'relevance'
     : fv.pending.sort;
 };
 export const selectFilterSortDirection = (state: BeefyState) =>
@@ -253,8 +251,8 @@ export const selectFilterPlatformIdsForVault = createCachedSelector(
       vault.chainId,
       vault.depositTokenAddress
     );
-    return depositToken?.providerId ?
-        selectPlatformIdForFilter(state, depositToken.providerId)
+    return depositToken?.providerId
+      ? selectPlatformIdForFilter(state, depositToken.providerId)
       : undefined;
   },
   (vaultPlatform, depositTokenPlatform): string[] => {

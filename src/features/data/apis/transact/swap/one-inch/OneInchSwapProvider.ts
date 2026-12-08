@@ -49,9 +49,9 @@ export class OneInchSwapProvider implements ISwapProvider {
       src: this.getTokenAddress(request.fromToken),
       dst: this.getTokenAddress(request.toToken),
       amount: toWeiString(request.fromAmount, request.fromToken.decimals),
-      ...(config.excludedSources?.length ?
-        { excludedProtocols: config.excludedSources.join(',') }
-      : {}),
+      ...(config.excludedSources?.length
+        ? { excludedProtocols: config.excludedSources.join(',') }
+        : {}),
       ...(request.options?.excludeRfq ? { excludePMMs: true } : {}),
     });
 
@@ -86,9 +86,9 @@ export class OneInchSwapProvider implements ISwapProvider {
       origin: fromAddress,
       // compatibility wraps order fills in swap(); with excludeRfq they must still fail to decode
       ...(options?.excludeRfq ? { excludePMMs: true } : { compatibility: true }),
-      ...(config.excludedSources?.length ?
-        { excludedProtocols: config.excludedSources.join(',') }
-      : {}),
+      ...(config.excludedSources?.length
+        ? { excludedProtocols: config.excludedSources.join(',') }
+        : {}),
     });
 
     const toAmountMin = fromWei(
@@ -138,8 +138,8 @@ export class OneInchSwapProvider implements ISwapProvider {
       chainId,
       'one-inch'
     );
-    return config.blockedTokens.length ?
-        possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
+    return config.blockedTokens.length
+      ? possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
       : possibleTokens;
   }
 

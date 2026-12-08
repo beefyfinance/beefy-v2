@@ -87,9 +87,9 @@ export const ChainCheckList = memo(function ChainCheckList() {
       dispatch(
         filteredVaultsActions.update({
           chainIds:
-            selected.length === activeChains.length ?
-              []
-            : selected.filter((id): id is ChainId => id !== 'all'),
+            selected.length === activeChains.length
+              ? []
+              : selected.filter((id): id is ChainId => id !== 'all'),
         })
       );
     },
@@ -101,9 +101,8 @@ export const ChainCheckList = memo(function ChainCheckList() {
       onClick: () => {
         const option = options[index];
         if (option) {
-          const newSelected =
-            selectedChainIds.includes(option.value as ChainId) ?
-              selectedChainIds.filter(id => id !== option.value)
+          const newSelected = selectedChainIds.includes(option.value as ChainId)
+            ? selectedChainIds.filter(id => id !== option.value)
             : [...selectedChainIds, option.value as ChainEntity['id'] | 'all'];
           handleChange(newSelected);
         }

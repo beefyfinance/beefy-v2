@@ -49,12 +49,7 @@ const Price = memo(function Price({ spacing }: { spacing: 'desktop' | 'mobile' }
           spacing={spacing}
           key={i}
           token={token}
-          mode={
-            i === current ? 'current'
-            : i === next ?
-              'next'
-            : 'hidden'
-          }
+          mode={i === current ? 'current' : i === next ? 'next' : 'hidden'}
         />
       ))}
     </PriceContainer>

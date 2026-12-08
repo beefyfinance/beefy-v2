@@ -42,9 +42,7 @@ const ChainButton = memo(function ChainButton({
       className={css(styles.button, isAllSelected && styles.selected, selected && styles.active)}
       variant="dark"
     >
-      {chain.new ?
-        <NewBadge css={styles.badge} />
-      : null}
+      {chain.new ? <NewBadge css={styles.badge} /> : null}
       <Icon
         className={cx(classes.icon, !isAllSelected && classes.unselectedIcon)}
         width={24}

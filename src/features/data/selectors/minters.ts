@@ -39,9 +39,9 @@ export const selectMinterVaultsType = (state: BeefyState, minterId: MinterEntity
     },
     { vaultsCount: 0, govsCount: 0 }
   );
-  return (
-    vaultsCount > 0 && govsCount > 0 ? 'WithEarnings'
-    : vaultsCount > 0 && govsCount === 0 ? 'WithoutEarnings'
-    : 'OnlyEarnings'
-  );
+  return vaultsCount > 0 && govsCount > 0
+    ? 'WithEarnings'
+    : vaultsCount > 0 && govsCount === 0
+      ? 'WithoutEarnings'
+      : 'OnlyEarnings';
 };

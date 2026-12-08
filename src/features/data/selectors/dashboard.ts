@@ -428,9 +428,9 @@ const withCompanyOnSharedLabels = (
 ) => {
   const labelCounts = countBy(entries, entry => entry.label);
   return entries.map(entry =>
-    entry.company && labelCounts[entry.label] > 1 ?
-      { ...entry, label: `${entry.label} (${entry.company})` }
-    : entry
+    entry.company && labelCounts[entry.label] > 1
+      ? { ...entry, label: `${entry.label} (${entry.company})` }
+      : entry
   );
 };
 const top6TokensByPercentageSummarizer = (

@@ -128,9 +128,9 @@ type TvlShareTooltipProps = {
 
 export const TvlShareTooltip = memo(function TvlShareTooltip({ breakdown }: TvlShareTooltipProps) {
   const platform = useAppSelector(state =>
-    breakdown.underlyingPlatformId ?
-      selectPlatformById(state, breakdown.underlyingPlatformId)
-    : undefined
+    breakdown.underlyingPlatformId
+      ? selectPlatformById(state, breakdown.underlyingPlatformId)
+      : undefined
   );
 
   const rows = useMemo(() => {

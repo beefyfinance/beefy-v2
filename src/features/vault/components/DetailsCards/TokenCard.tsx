@@ -75,11 +75,11 @@ function TokenCardDisplay({ token }: { token: TokenEntity }) {
           )}
         </Links>
         <AssetsBridgePrice>
-          {isNative ?
+          {isNative ? (
             <NativeTag chain={chain} />
-          : bridge ?
+          ) : bridge ? (
             <BridgeTag bridge={bridge} chain={chain} />
-          : null}
+          ) : null}
           {chain.features.price && <PriceWithChange oracleId={token.oracleId} />}
         </AssetsBridgePrice>
       </TitleContainer>

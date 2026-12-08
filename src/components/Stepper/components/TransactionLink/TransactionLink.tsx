@@ -32,9 +32,11 @@ export function TransactionLink() {
     }
 
     const hash =
-      walletActionsState.result === 'success' ? walletActionsState.data.receipt.transactionHash
-      : walletActionsState.result === 'success_pending' ? walletActionsState.data.hash
-      : '';
+      walletActionsState.result === 'success'
+        ? walletActionsState.data.receipt.transactionHash
+        : walletActionsState.result === 'success_pending'
+          ? walletActionsState.data.hash
+          : '';
 
     if (hash && srcChain) {
       return { chain: srcChain, hash };

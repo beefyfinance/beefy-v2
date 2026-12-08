@@ -53,11 +53,11 @@ const Reward = memo(function Reward({ reward, apr }: { reward: Reward; apr: numb
 
   return (
     <RewardOrApy>
-      {pending.gt(BIG_ZERO) ?
-        pendingUsd
-      : apr !== 0 ?
-        t('Boost-APR', { apr: formatLargePercent(apr) })
-      : null}
+      {pending.gt(BIG_ZERO)
+        ? pendingUsd
+        : apr !== 0
+          ? t('Boost-APR', { apr: formatLargePercent(apr) })
+          : null}
     </RewardOrApy>
   );
 });

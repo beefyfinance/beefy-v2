@@ -143,9 +143,10 @@ export const DepositFromVaultSelectList = memo(function DepositFromVaultSelectLi
       </SelectListSearch>
       <Scrollable css={selectListScrollable}>
         <SelectListItems noGap={true}>
-          {totalVisible === 0 ?
+          {totalVisible === 0 ? (
             <SelectListNoResults>{t('Transact-DepositFromVault-NoResults')}</SelectListNoResults>
-          : groups.map(group => (
+          ) : (
+            groups.map(group => (
               <Group key={group.id}>
                 <GroupHeader variant={group.id}>{group.label}</GroupHeader>
                 {group.entries.map(entry => (
@@ -161,7 +162,7 @@ export const DepositFromVaultSelectList = memo(function DepositFromVaultSelectLi
                 ))}
               </Group>
             ))
-          }
+          )}
         </SelectListItems>
       </Scrollable>
     </SelectListContainer>
@@ -214,9 +215,9 @@ const VaultListItem = memo(function VaultListItem({
           <ListItemBalanceAmount className="vault-row-balance">
             {formatTokenDisplayCondensed(balance, decimals, 8)}
           </ListItemBalanceAmount>
-          {balanceUsdFormatted != null ?
+          {balanceUsdFormatted != null ? (
             <ListItemBalanceUsd>{balanceUsdFormatted}</ListItemBalanceUsd>
-          : null}
+          ) : null}
         </BalanceColumn>
         <ChevronRight className={cx('list-item-arrow', css(listItemArrow))} />
       </ListItemRightSide>

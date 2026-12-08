@@ -23,8 +23,9 @@ import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.
 
 type SortKey = FilterValues['sort'];
 type SortKeysWithSubSort = keyof SubSortsState;
-type SubSortValuesOf<T extends SortKey> =
-  T extends SortKeysWithSubSort ? SubSortsState[T] : 'default';
+type SubSortValuesOf<T extends SortKey> = T extends SortKeysWithSubSort
+  ? SubSortsState[T]
+  : 'default';
 type SortOptionKey = SortKey | 'avgApy';
 type SortOption = {
   label: string;
@@ -95,14 +96,14 @@ const SortContent = memo<SortContentProps>(function SortContent({ onClose, open 
   const sortField = useAppSelector(selectFilterSort);
   const subSortApy = useAppSelector(selectFilterAvgApySort);
   const [pendingState, setPendingState] = useState<PendingSort>(() =>
-    sortField === 'apy' ?
-      { changed: false, sort: 'apy', subSort: subSortApy }
-    : { changed: false, sort: sortField, subSort: 'default' }
+    sortField === 'apy'
+      ? { changed: false, sort: 'apy', subSort: subSortApy }
+      : { changed: false, sort: sortField, subSort: 'default' }
   );
   const selectedOption =
-    pendingState.sort === 'apy' && pendingState.subSort !== 'default' ?
-      'avgApy'
-    : pendingState.sort;
+    pendingState.sort === 'apy' && pendingState.subSort !== 'default'
+      ? 'avgApy'
+      : pendingState.sort;
 
   const handleChange = useCallback(<T extends SortKey>(sort: T, subSort?: SubSortValuesOf<T>) => {
     if (sort === 'apy') {
@@ -117,9 +118,9 @@ const SortContent = memo<SortContentProps>(function SortContent({ onClose, open 
       dispatch(
         filteredVaultsActions.update({
           sort: pendingState.sort,
-          ...(pendingState.sort === 'apy' ?
-            { subSort: { apy: pendingState.subSort || 'default' } }
-          : {}),
+          ...(pendingState.sort === 'apy'
+            ? { subSort: { apy: pendingState.subSort || 'default' } }
+            : {}),
         })
       );
     }

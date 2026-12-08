@@ -156,9 +156,8 @@ class ConicStrategyImp implements IZapStrategy<StrategyId> {
     }
 
     // Token Allowances
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,
@@ -220,9 +219,8 @@ class ConicStrategyImp implements IZapStrategy<StrategyId> {
         output.token.decimals
       );
       const isNative = isTokenNative(input.token);
-      const data =
-        isNative ?
-          this.encodeBeefInETHCall(this.vault.contractAddress, amountOutMin)
+      const data = isNative
+        ? this.encodeBeefInETHCall(this.vault.contractAddress, amountOutMin)
         : this.encodeBeefInCall(
             this.vault.contractAddress,
             amountOutMin,

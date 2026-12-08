@@ -37,18 +37,21 @@ const APY_LOADING = { label: LABEL, value: '-', subValue: null, blur: false, loa
 const NO_API_VALUES = { label: LABEL, value: '???', subValue: null, blur: false, loading: false };
 
 const selectDailyUsdStatus = (state: BeefyState, vaultId: VaultEntity['id']) =>
-  !selectVaultShouldShowInterest(state, vaultId) ? 'no-interest'
-  : !selectIsVaultApyAvailable(state, vaultId) ? 'loading'
-  : !selectDidAPIReturnValuesForVault(state, vaultId) ? 'no-api-values'
-  : 'ok';
+  !selectVaultShouldShowInterest(state, vaultId)
+    ? 'no-interest'
+    : !selectIsVaultApyAvailable(state, vaultId)
+      ? 'loading'
+      : !selectDidAPIReturnValuesForVault(state, vaultId)
+        ? 'no-api-values'
+        : 'ok';
 
 const selectVaultDailyUsdStat = createSelector(
   (state: BeefyState, vaultId: VaultEntity['id'], _walletAddress?: string) =>
     selectDailyUsdStatus(state, vaultId),
   (state: BeefyState, vaultId: VaultEntity['id'], walletAddress?: string) =>
-    selectDailyUsdStatus(state, vaultId) === 'ok' ?
-      selectYieldStatsByVaultId(state, vaultId, walletAddress).dailyUsd
-    : undefined,
+    selectDailyUsdStatus(state, vaultId) === 'ok'
+      ? selectYieldStatsByVaultId(state, vaultId, walletAddress).dailyUsd
+      : undefined,
   (status, dailyUsd) => {
     if (status === 'no-interest') {
       return NO_INTEREST;

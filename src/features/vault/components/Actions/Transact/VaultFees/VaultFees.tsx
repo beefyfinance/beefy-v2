@@ -34,21 +34,29 @@ export const VaultFees = memo(function VaultFees({ css: cssProp }: VaultFeesProp
           {t('Transact-Fee-Deposit')} <LabelTooltip title={t('Transact-Fee-Deposit-Explainer')} />
         </Label>
         <Value>
-          {areFeesLoaded ?
-            fees ?
+          {areFeesLoaded ? (
+            fees ? (
               formatLargePercent(fees.deposit ?? 0, 2, '0%')
-            : '?'
-          : <TextLoader placeholder={'0.0%'} />}
+            ) : (
+              '?'
+            )
+          ) : (
+            <TextLoader placeholder={'0.0%'} />
+          )}
         </Value>
         <Label>
           {t('Transact-Fee-Withdraw')} <LabelTooltip title={t('Transact-Fee-Withdraw-Explainer')} />
         </Label>
         <Value>
-          {areFeesLoaded ?
-            fees ?
+          {areFeesLoaded ? (
+            fees ? (
               formatLargePercent(fees.withdraw, 2, '0%')
-            : '?'
-          : <TextLoader placeholder={'0.0%'} />}
+            ) : (
+              '?'
+            )
+          ) : (
+            <TextLoader placeholder={'0.0%'} />
+          )}
         </Value>
         <MaybeZapFees />
       </div>
@@ -57,8 +65,11 @@ export const VaultFees = memo(function VaultFees({ css: cssProp }: VaultFeesProp
           t={t}
           i18nKey={'Transact-Fee-Performance-Explainer'}
           components={{
-            PerformanceTooltip:
-              fees ? <LabelCustomTooltip tooltip={<PerformanceFees fees={fees} />} /> : <span />,
+            PerformanceTooltip: fees ? (
+              <LabelCustomTooltip tooltip={<PerformanceFees fees={fees} />} />
+            ) : (
+              <span />
+            ),
           }}
         />
       </div>

@@ -277,11 +277,11 @@ const StepContentSwap = memo(function StepContentSwap({
   );
 
   const textKey =
-    via === 'aggregator' && providerId === 'wnative' ?
-      step.toToken.type === 'native' ?
-        'Transact-Route-Step-Unwrap'
-      : 'Transact-Route-Step-Wrap'
-    : 'Transact-Route-Step-Swap';
+    via === 'aggregator' && providerId === 'wnative'
+      ? step.toToken.type === 'native'
+        ? 'Transact-Route-Step-Unwrap'
+        : 'Transact-Route-Step-Wrap'
+      : 'Transact-Route-Step-Swap';
 
   return (
     <Trans
@@ -478,12 +478,12 @@ const StepFeeRate = memo(function StepFeeRate({
   return (
     <>
       {formatPercent(bps / 10000, 2)}
-      {discounted ?
+      {discounted ? (
         <>
           {' '}
           <span className={css(styles.feeOriginal)}>{formatPercent(originalBps / 10000, 2)}</span>
         </>
-      : null}
+      ) : null}
     </>
   );
 });
@@ -748,40 +748,39 @@ export const ZapRoute = memo(function ZapRoute({
   }
 
   const headerClickable = expandable || hasMultipleOptions;
-  const onHeaderClick =
-    expandable ? handleToggle
-    : hasMultipleOptions ? handleSwitch
-    : undefined;
+  const onHeaderClick = expandable ? handleToggle : hasMultipleOptions ? handleSwitch : undefined;
   const showContent = !expandable || open;
 
   return (
     <div className={css(cssProp)}>
-      {enableRefresh ?
+      {enableRefresh ? (
         <QuoteTitleRefresh
           title={t('Transact-ZapRoute')}
           enableRefresh={true}
           autoRefresh={autoRefresh}
           autoRefreshSeconds={autoRefreshSeconds}
         />
-      : <div className={css(styles.title)}>{t('Transact-ZapRoute')}</div>}
+      ) : (
+        <div className={css(styles.title)}>{t('Transact-ZapRoute')}</div>
+      )}
       <div className={css(styles.routeHolder)}>
         <div
           className={css(styles.routeHeader, headerClickable && styles.routerHeaderClickable)}
           onClick={onHeaderClick}
         >
           <QuoteTitle quote={quote} />
-          {expandable ?
+          {expandable ? (
             <Icon className={css(styles.expandIcon)} />
-          : hasMultipleOptions ?
+          ) : hasMultipleOptions ? (
             '>'
-          : undefined}
+          ) : undefined}
         </div>
-        {showContent ?
+        {showContent ? (
           <div className={css(styles.routeContent)}>
             <div className={css(styles.steps)}>
-              {claimRewards ?
+              {claimRewards ? (
                 <ClaimStep rewards={claimRewards} number={1} status={stepStatuses[0]} />
-              : null}
+              ) : null}
               {pendingAllowances.map((allowance, i) => (
                 <ApprovalStep
                   allowance={allowance}
@@ -800,7 +799,7 @@ export const ZapRoute = memo(function ZapRoute({
               ))}
             </div>
           </div>
-        : null}
+        ) : null}
       </div>
     </div>
   );
@@ -821,14 +820,16 @@ export const ZapRoutePlaceholder = memo(function ZapRoutePlaceholder({
   const { t } = useTranslation();
   return (
     <div className={css(cssProp)}>
-      {enableRefresh !== false ?
+      {enableRefresh !== false ? (
         <QuoteTitleRefresh
           title={t('Transact-ZapRoute')}
           enableRefresh={enableRefresh}
           autoRefresh={autoRefresh}
           autoRefreshSeconds={autoRefreshSeconds}
         />
-      : <div className={css(styles.title)}>{t('Transact-ZapRoute')}</div>}
+      ) : (
+        <div className={css(styles.title)}>{t('Transact-ZapRoute')}</div>
+      )}
       <div className={css(styles.routeHolder, styles.routeHolderDisabled)}>
         <div className={css(styles.routeHeader, styles.routeHeaderDisabled)}>
           <div className={css(styles.placeholderTitle)}>

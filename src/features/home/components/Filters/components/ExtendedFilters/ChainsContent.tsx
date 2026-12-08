@@ -42,11 +42,11 @@ export const ChainsContentButton = memo<FilterContentProps>(function ChainsConte
   }, [allChainsById, selectedChainIds]);
 
   const label = useMemo(() => {
-    return (
-      selectedChainIds.length === 0 ? t('All')
-      : selectedChainIds.length === 1 && chainNameLabel ? chainNameLabel.name
-      : t('Select-CountSelected', { count: selectedChainIds.length })
-    );
+    return selectedChainIds.length === 0
+      ? t('All')
+      : selectedChainIds.length === 1 && chainNameLabel
+        ? chainNameLabel.name
+        : t('Select-CountSelected', { count: selectedChainIds.length });
   }, [selectedChainIds.length, t, chainNameLabel]);
 
   return (

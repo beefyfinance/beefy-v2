@@ -55,8 +55,8 @@ export const AddressInput = memo(function AddressInput({
   const isMobile = useBreakpoint({ to: 'xs' });
 
   const placeholder = useMemo(() => {
-    return isMobile ?
-        t('Dashboard-SearchInput-Placeholder-Mobile')
+    return isMobile
+      ? t('Dashboard-SearchInput-Placeholder-Mobile')
       : t('Dashboard-SearchInput-Placeholder');
   }, [isMobile, t]);
 
@@ -146,11 +146,11 @@ export const AddressInput = memo(function AddressInput({
         fullWidth={true}
         onKeyDown={handleGoToDashboardOnEnterKey}
         startAdornment={
-          variant === 'default' ?
+          variant === 'default' ? (
             <IconDiv variant={variant} state="disabled">
               <Search />
             </IconDiv>
-          : null
+          ) : null
         }
         endAdornment={
           <SearchIndicatorButton
@@ -165,13 +165,11 @@ export const AddressInput = memo(function AddressInput({
         placeholder={placeholder}
       />
 
-      {(
-        hasFocus &&
-        !isValid &&
-        userInput.length > 0 &&
-        !isPendingStatus(resolverStatus) &&
-        !isFulfilledStatus(resolverStatus)
-      ) ?
+      {hasFocus &&
+      !isValid &&
+      userInput.length > 0 &&
+      !isPendingStatus(resolverStatus) &&
+      !isFulfilledStatus(resolverStatus) ? (
         <FloatingError
           userInput={userInput}
           reference={anchorEl}
@@ -180,7 +178,7 @@ export const AddressInput = memo(function AddressInput({
           isDomainValid={isDomainValid}
           isDomainResolving={isDomainResolving}
         />
-      : null}
+      ) : null}
     </>
   );
 });

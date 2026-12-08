@@ -34,7 +34,7 @@ export const ExtendedFiltersButtonMobileFilters = memo(
 
     return (
       <>
-        {active ?
+        {active ? (
           <ActiveFilterContainer>
             <FilterButton
               size="sm"
@@ -56,10 +56,11 @@ export const ExtendedFiltersButtonMobileFilters = memo(
               <ClearIcon />
             </FilterButton>
           </ActiveFilterContainer>
-        : <Button size="sm" variant="filter" fullWidth={true} onClick={handleOpen}>
+        ) : (
+          <Button size="sm" variant="filter" fullWidth={true} onClick={handleOpen}>
             {t('Filter-Btn')}
           </Button>
-        }
+        )}
         <MobileFilters open={isOpen} onClose={handleClose} />
       </>
     );

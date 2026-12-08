@@ -175,8 +175,8 @@ export const shouldLoaderLoadRecent = createShouldLoaderLoadRecentEvaluator(
 
 const createTimeCacheInvalidator = createCachedFactory(
   (invalidateCacheAfterSeconds: number | undefined): (() => number) => {
-    return invalidateCacheAfterSeconds === undefined ?
-        () => 0
+    return invalidateCacheAfterSeconds === undefined
+      ? () => 0
       : () => Math.trunc(Date.now() / 1000 / invalidateCacheAfterSeconds);
   },
   invalidateCacheAfterSeconds => invalidateCacheAfterSeconds?.toString() ?? 'undefined'
@@ -319,8 +319,8 @@ export const selectStatusNotifications = createSelector(
   (state: BeefyState) => state.ui.dataLoader.statusIndicator.notifications.common,
   (state: BeefyState) => {
     const address = selectWalletAddress(state);
-    return address ?
-        state.ui.dataLoader.statusIndicator.notifications.byAddress[address.toLowerCase()]
+    return address
+      ? state.ui.dataLoader.statusIndicator.notifications.byAddress[address.toLowerCase()]
       : undefined;
   },
   (common, byAddress) => {
@@ -337,15 +337,15 @@ export const selectUnreadStatusNotifications = createSelector(
   (state: BeefyState) => state.ui.dataLoader.statusIndicator.notifications.common,
   (state: BeefyState) => {
     const address = selectWalletAddress(state);
-    return address ?
-        state.ui.dataLoader.statusIndicator.notifications.byAddress[address.toLowerCase()]
+    return address
+      ? state.ui.dataLoader.statusIndicator.notifications.byAddress[address.toLowerCase()]
       : undefined;
   },
   (state: BeefyState) => state.ui.dataLoader.statusIndicator.ignored.common,
   (state: BeefyState) => {
     const address = selectWalletAddress(state);
-    return address ?
-        state.ui.dataLoader.statusIndicator.ignored.byAddress[address.toLowerCase()]
+    return address
+      ? state.ui.dataLoader.statusIndicator.ignored.byAddress[address.toLowerCase()]
       : undefined;
   },
   (common, byAddress, ignoredCommon, ignoredByAddress) => {

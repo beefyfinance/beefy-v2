@@ -36,9 +36,7 @@ export const ClearFiltersButton = memo(function ClearFiltersButton({
       onClick={handleReset}
     >
       {t('Filter-ClearAll')}
-      {count > 0 ?
-        <Count data-count={count} />
-      : <Clear />}
+      {count > 0 ? <Count data-count={count} /> : <Clear />}
     </ClearFilter>
   );
 });

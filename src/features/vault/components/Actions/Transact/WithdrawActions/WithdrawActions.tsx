@@ -124,9 +124,9 @@ export const WithdrawActionsGov = memo(function WithdrawActionsGov() {
 
   return (
     <>
-      {showWithdraw ?
+      {showWithdraw ? (
         <ActionClaimWithdraw quote={quote} vault={vault} />
-      : quoteStatus === TransactStatus.Pending ?
+      ) : quoteStatus === TransactStatus.Pending ? (
         <ActionConnectSwitch
           css={styles.feesContainer}
           FeesComponent={VaultFees}
@@ -139,7 +139,9 @@ export const WithdrawActionsGov = memo(function WithdrawActionsGov() {
             <VaultFees />
           </div>
         </ActionConnectSwitch>
-      : <ActionWithdrawGovSelectFlow vault={vault} />}
+      ) : (
+        <ActionWithdrawGovSelectFlow vault={vault} />
+      )}
     </>
   );
 });
@@ -303,26 +305,24 @@ const ActionWithdraw = memo(function ActionWithdraw({ option, quote }: ActionWit
             borderless={true}
             onClick={isComplete ? handleClose : handleWithdraw}
           >
-            {isComplete ?
-              t('Transactn-Close')
-            : isCreating ?
-              t('Transact-CreatingTransaction')
-            : isTxInProgress ?
-              t('Transact-WithdrawInProgress')
-            : confirmNeededWithChanges ?
-              t(isMaxAll ? 'Transact-ConfirmWithdrawAll' : 'Transact-ConfirmWithdraw')
-            : t(
-                isMaxAll ?
-                  willClaim ? 'Transact-Claim-WithdrawAll'
-                  : 'Transact-WithdrawAll'
-                : 'Transact-Withdraw'
-              )
-            }
+            {isComplete
+              ? t('Transactn-Close')
+              : isCreating
+                ? t('Transact-CreatingTransaction')
+                : isTxInProgress
+                  ? t('Transact-WithdrawInProgress')
+                  : confirmNeededWithChanges
+                    ? t(isMaxAll ? 'Transact-ConfirmWithdrawAll' : 'Transact-ConfirmWithdraw')
+                    : t(
+                        isMaxAll
+                          ? willClaim
+                            ? 'Transact-Claim-WithdrawAll'
+                            : 'Transact-WithdrawAll'
+                          : 'Transact-Withdraw'
+                      )}
           </AnimatedButton>
         </ActionConnectSwitch>
-        {import.meta.env.DEV ?
-          <TenderlyTransactButton option={option} quote={quote} />
-        : null}
+        {import.meta.env.DEV ? <TenderlyTransactButton option={option} quote={quote} /> : null}
         <VaultFees />
       </div>
     </>
@@ -409,27 +409,24 @@ const ActionClaimWithdraw = memo(function ActionClaimWithdraw({
             borderless={true}
             onClick={isComplete ? handleClose : handleWithdraw}
           >
-            {isComplete ?
-              t('Transactn-Close')
-            : isCreating ?
-              t('Transact-CreatingTransaction')
-            : isTxInProgress ?
-              t('Transact-WithdrawInProgress')
-            : confirmNeededWithChanges ?
-              t(isMaxAll ? 'Transact-ConfirmWithdrawAll' : 'Transact-ConfirmWithdraw')
-            : t(
-                isMaxAll ?
-                  (quote.outputs.length > 1 && showClaim) || willClaim ?
-                    'Transact-Claim-WithdrawAll'
-                  : 'Transact-WithdrawAll'
-                : 'Transact-Withdraw'
-              )
-            }
+            {isComplete
+              ? t('Transactn-Close')
+              : isCreating
+                ? t('Transact-CreatingTransaction')
+                : isTxInProgress
+                  ? t('Transact-WithdrawInProgress')
+                  : confirmNeededWithChanges
+                    ? t(isMaxAll ? 'Transact-ConfirmWithdrawAll' : 'Transact-ConfirmWithdraw')
+                    : t(
+                        isMaxAll
+                          ? (quote.outputs.length > 1 && showClaim) || willClaim
+                            ? 'Transact-Claim-WithdrawAll'
+                            : 'Transact-WithdrawAll'
+                          : 'Transact-Withdraw'
+                      )}
           </AnimatedButton>
 
-          {import.meta.env.DEV ?
-            <TenderlyTransactButton option={option} quote={quote} />
-          : null}
+          {import.meta.env.DEV ? <TenderlyTransactButton option={option} quote={quote} /> : null}
           <VaultFees />
         </ActionConnectSwitch>
       </div>

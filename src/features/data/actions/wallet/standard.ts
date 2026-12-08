@@ -42,19 +42,19 @@ export const deposit = (vault: VaultEntity, amount: BigNumber, max: boolean) => 
       dispatch,
       chain: selectChainById(state, vault.chainId),
       account: address,
-      call:
-        isNativeToken ?
-          contractCall({
+      call: isNativeToken
+        ? contractCall({
             ...contract,
             functionName: 'depositBNB',
             value: bigNumberToBigInt(rawAmount),
           })
-        : max ? contractCall({ ...contract, functionName: 'depositAll' })
-        : contractCall({
-            ...contract,
-            functionName: 'deposit',
-            args: [bigNumberToBigInt(rawAmount)],
-          }),
+        : max
+          ? contractCall({ ...contract, functionName: 'depositAll' })
+          : contractCall({
+              ...contract,
+              functionName: 'deposit',
+              args: [bigNumberToBigInt(rawAmount)],
+            }),
       additionalData: { spender: contractAddr, amount, token: depositToken },
       refreshOnSuccess: {
         walletAddress: address,
@@ -98,20 +98,21 @@ export const withdraw = (vault: VaultStandard, oracleAmount: BigNumber, max: boo
       dispatch,
       chain: selectChainById(state, vault.chainId),
       account: address,
-      call:
-        isNativeToken ?
-          max ? contractCall({ ...contract, functionName: 'withdrawAllBNB' })
+      call: isNativeToken
+        ? max
+          ? contractCall({ ...contract, functionName: 'withdrawAllBNB' })
           : contractCall({
               ...contract,
               functionName: 'withdrawBNB',
               args: [bigNumberToBigInt(sharesToWithdrawWei)],
             })
-        : max ? contractCall({ ...contract, functionName: 'withdrawAll' })
-        : contractCall({
-            ...contract,
-            functionName: 'withdraw',
-            args: [bigNumberToBigInt(sharesToWithdrawWei)],
-          }),
+        : max
+          ? contractCall({ ...contract, functionName: 'withdrawAll' })
+          : contractCall({
+              ...contract,
+              functionName: 'withdraw',
+              args: [bigNumberToBigInt(sharesToWithdrawWei)],
+            }),
       additionalData: { spender: vault.contractAddress, amount: oracleAmount, token: depositToken },
       refreshOnSuccess: {
         chainId: vault.chainId,

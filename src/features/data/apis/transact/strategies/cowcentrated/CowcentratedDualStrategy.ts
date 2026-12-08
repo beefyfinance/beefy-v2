@@ -165,9 +165,9 @@ class CowcentratedDualStrategyImpl implements IComposableStrategy<StrategyId> {
 
     // Token allowances for non-zero ERC20 inputs
     const allowances = inputs.flatMap(input =>
-      isTokenErc20(input.token) && input.amount.gt(BIG_ZERO) ?
-        [{ token: input.token, amount: input.amount, spenderAddress: zap.manager }]
-      : []
+      isTokenErc20(input.token) && input.amount.gt(BIG_ZERO)
+        ? [{ token: input.token, amount: input.amount, spenderAddress: zap.manager }]
+        : []
     );
 
     const steps: ZapQuoteStep[] = [];
@@ -275,9 +275,8 @@ class CowcentratedDualStrategyImpl implements IComposableStrategy<StrategyId> {
       allowances,
       steps,
       fee: ZERO_FEE,
-      lpQuotes:
-        rebalance.needsSwap ?
-          [steps.filter(isZapQuoteStepSwap).find(isZapQuoteStepSwapAggregator)?.quote]
+      lpQuotes: rebalance.needsSwap
+        ? [steps.filter(isZapQuoteStepSwap).find(isZapQuoteStepSwapAggregator)?.quote]
         : [],
       vaultType: 'cowcentrated',
       isCalm,
