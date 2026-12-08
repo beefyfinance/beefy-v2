@@ -20,12 +20,12 @@ export type SameChainVaultCandidate = {
   chainId: ChainEntity['id'];
 };
 
-export async function enumerateSameChainSrcCandidates(
+/** The user's other positions on the destination's chain that v2v may move */
+export function findSameChainSrcVaults(
   destVaultId: VaultEntity['id'],
   state: BeefyState,
-  walletAddress: string | undefined,
-  routingToken: TokenEntity
-): Promise<SameChainVaultCandidate[]> {
+  walletAddress: string | undefined
+): SameChainVaultCandidate[] {
   if (!walletAddress) return [];
   const destVault = selectVaultById(state, destVaultId);
   if (!destVault) return [];
@@ -41,6 +41,16 @@ export async function enumerateSameChainSrcCandidates(
     if (!userHasPositionIn(vaultId, state, walletAddress)) continue;
     survivors.push({ vaultId, chainId: vault.chainId });
   }
+  return survivors;
+}
+
+export async function enumerateSameChainSrcCandidates(
+  destVaultId: VaultEntity['id'],
+  state: BeefyState,
+  walletAddress: string | undefined,
+  routingToken: TokenEntity
+): Promise<SameChainVaultCandidate[]> {
+  const survivors = findSameChainSrcVaults(destVaultId, state, walletAddress);
 
   const verdicts = await Promise.allSettled(
     survivors.map(({ vaultId }) => vaultCanWithdrawToToken(vaultId, state, routingToken))

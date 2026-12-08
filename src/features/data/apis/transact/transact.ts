@@ -60,11 +60,16 @@ import {
   hasRoutingTokensForChain,
 } from '../../../../config/vault-to-vault/routing-tokens.ts';
 import { isVaultBlacklistedForV2V } from '../../../../config/vault-to-vault/blacklist.ts';
+import { isTokenNative } from '../../entities/token.ts';
 import { resolveOptionFeeCampaign } from './helpers/fee.ts';
 import { filterGeoBlockedOptions } from './helpers/geo.ts';
 import { boostedCounterpart } from './helpers/boost.ts';
 import { filterUnpricedSwapOptions } from './helpers/unpriced.ts';
-import { dropSingleIdentityOption, isOptionFeeable } from './helpers/options.ts';
+import {
+  dropSingleIdentityOption,
+  isSwaplessZapOption,
+  isOptionFeeable,
+} from './helpers/options.ts';
 import {
   type DepositOption,
   type DepositQuote,
@@ -943,7 +948,9 @@ export class TransactApi implements ITransactApi {
       if (!isFulfilledResult(result) || !isComposableStrategy(zapStrategies[i])) continue;
       if (
         result.value.some(
-          o => o.inputs.length === 1 && routingAddrs.has(o.inputs[0].address.toLowerCase())
+          o =>
+            (isSwaplessZapOption(o) && !o.inputs.some(isTokenNative)) ||
+            (o.inputs.length === 1 && routingAddrs.has(o.inputs[0].address.toLowerCase()))
         )
       ) {
         return true;
@@ -956,7 +963,7 @@ export class TransactApi implements ITransactApi {
   // Same-chain v2v withdraw gate — disabled along with the call site above.
   // /**
   //  * At least one of the page vault's composable strategies must be able to emit
-  //  * at least one of the chain's configured routing tokens as a single output.
+  //  * one of the chain's configured routing tokens, or any token directly, as a single output.
   //  */
   // private anyComposableStrategyAcceptsAnyRoutingWithdraw(
   //   helpers: ZapTransactHelpers,
@@ -982,8 +989,9 @@ export class TransactApi implements ITransactApi {
   //     if (
   //       result.value.some(
   //         o =>
-  //           o.wantedOutputs.length === 1 &&
-  //           routingAddrs.has(o.wantedOutputs[0].address.toLowerCase())
+  //           (isSwaplessZapOption(o) && !o.wantedOutputs.some(isTokenNative)) ||
+  //           (o.wantedOutputs.length === 1 &&
+  //             routingAddrs.has(o.wantedOutputs[0].address.toLowerCase()))
   //       )
   //     ) {
   //       return true;

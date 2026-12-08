@@ -50,3 +50,28 @@ describe('VaultDestHandler.fetchQuote', () => {
     );
   });
 });
+
+describe('VaultDestHandler swaplessOnly', () => {
+  it('quotes only the options that need no aggregator swap', async () => {
+    const quoted: string[] = [];
+    strategies.splice(0, Infinity, {
+      ...failingStrategy([]),
+      fetchDepositOptions: async () =>
+        (['direct', 'aggregator'] as const).map(via => ({
+          id: via,
+          strategyId: 'curve',
+          via,
+          inputs: [inputToken],
+        })),
+      fetchDepositQuote: async (_inputs: unknown, option: { id: string }) => {
+        quoted.push(option.id);
+        throw new Error('No quotes found');
+      },
+    });
+
+    await expect(
+      new VaultDestHandler('dest').fetchQuote(new BigNumber(1), { ...ctx, swaplessOnly: true })
+    ).rejects.toThrow();
+    expect(quoted).toEqual(['direct']);
+  });
+});

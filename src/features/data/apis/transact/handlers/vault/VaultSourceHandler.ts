@@ -22,6 +22,7 @@ import {
   type IStrategy,
   type ZapTransactHelpers,
 } from '../../strategies/IStrategy.ts';
+import { isSwaplessZapOption } from '../../helpers/options.ts';
 import { collectIntermediateTokens } from '../dust.ts';
 import type {
   ISourceHandler,
@@ -58,7 +59,11 @@ export class VaultSourceHandler implements ISourceHandler<VaultSourceState> {
     );
     const strategies = await (await getTransactApi()).getInnerZapStrategiesForVault(srcHelpers);
 
-    const candidates = await VaultSourceHandler.findWithdrawCandidates(strategies, ctx.outputToken);
+    const candidates = await VaultSourceHandler.findWithdrawCandidates(
+      strategies,
+      ctx.outputToken,
+      ctx.swaplessOnly
+    );
     if (!candidates.length) {
       throw new Error(
         `[vault-source] No composable vault strategy can withdraw to output token on chain ${ctx.sourceChainId} for vault ${this.srcVaultId}`
@@ -215,7 +220,8 @@ export class VaultSourceHandler implements ISourceHandler<VaultSourceState> {
   /** Every composable src strategy option whose withdraw produces the output token; identity case is handled by SingleStrategy's identity option. */
   private static async findWithdrawCandidates(
     strategies: IStrategy[],
-    outputToken: TokenErc20 | { address: string }
+    outputToken: TokenErc20 | { address: string },
+    swaplessOnly?: boolean
   ): Promise<StrategyCandidates[]> {
     const candidates: StrategyCandidates[] = [];
     for (const strategy of strategies) {
@@ -225,7 +231,8 @@ export class VaultSourceHandler implements ISourceHandler<VaultSourceState> {
         const matched = options.filter(
           o =>
             o.wantedOutputs.length === 1 &&
-            o.wantedOutputs[0].address.toLowerCase() === outputToken.address.toLowerCase()
+            o.wantedOutputs[0].address.toLowerCase() === outputToken.address.toLowerCase() &&
+            (!swaplessOnly || isSwaplessZapOption(o))
         );
         if (matched.length) {
           candidates.push({ strategy, options: matched });

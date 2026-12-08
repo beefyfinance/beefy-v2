@@ -83,6 +83,8 @@ export type SourceHandlerContext = {
   resolveHelpersForVault: (vaultId: VaultEntity['id']) => Promise<ZapTransactHelpers>;
   /** unstake the source vault's shares from this boost (from the option's `boostId`) */
   boostId?: BoostPromoEntity['id'];
+  /** quote only options that need no aggregator swap */
+  swaplessOnly?: boolean;
 };
 
 /**
@@ -102,6 +104,8 @@ export type DestHandlerContext = {
   resolveHelpersForVault: (vaultId: VaultEntity['id']) => Promise<ZapTransactHelpers>;
   /** stake the destination vault's shares into this boost (from the option's `boostId`) */
   boostId?: BoostPromoEntity['id'];
+  /** quote only options that need no aggregator swap */
+  swaplessOnly?: boolean;
 };
 
 export interface ISourceHandler<Q = unknown> {

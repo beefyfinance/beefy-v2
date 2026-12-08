@@ -8,13 +8,16 @@ import { selectVaultById } from '../../../../selectors/vaults.ts';
 import { selectWalletAddress } from '../../../../selectors/wallet.ts';
 import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
 import { getRoutingTokensForChain } from '../../../../../../config/vault-to-vault/routing-tokens.ts';
+import { allFulfilled } from '../../../../../../helpers/promises.ts';
 import { mergeTokenAmounts, slipBy } from '../../helpers/amounts.ts';
+import { mergeTokenLists, uniqueTokens } from '../../helpers/tokens.ts';
 import { boostIdForLeg, zapTxnNoun } from '../../helpers/boost.ts';
 import { buildFeeZapSteps, optionFeeEndpoints, resolveZapFee } from '../../helpers/fee.ts';
 import {
   createOptionId,
   createQuoteId,
   createSelectionId,
+  isSwaplessZapOption,
   onlyOneInput,
 } from '../../helpers/options.ts';
 import {
@@ -51,18 +54,59 @@ import {
 import type { UserlessZapRequest } from '../../zap/types.ts';
 import {
   type IZapStrategy,
+  isComposableStrategy,
   type IZapStrategyStatic,
   type ZapTransactHelpers,
   isZapTransactHelpers,
 } from '../IStrategy.ts';
 import type { VaultToVaultSingleTokenStrategyConfig } from '../strategy-configs.ts';
 import { getTransactApi } from '../../../instances.ts';
+import { createCachedFactory } from '../../../../utils/factory-utils.ts';
 import type { BoostPromoEntity } from '../../../../entities/promo.ts';
-import type { TokenEntity } from '../../../../entities/token.ts';
-import { enumerateSameChainDstCandidates, enumerateSameChainSrcCandidates } from './enumeration.ts';
+import { isTokenNative, type TokenEntity } from '../../../../entities/token.ts';
+import { tokenInList } from '../../../../../../helpers/tokens.ts';
+import {
+  enumerateSameChainDstCandidates,
+  enumerateSameChainSrcCandidates,
+  findSameChainSrcVaults,
+  type SameChainVaultCandidate,
+} from './enumeration.ts';
 
 const strategyId = 'vault-to-vault-single-token';
 type StrategyId = typeof strategyId;
+
+type SrcRoute = { candidate: SameChainVaultCandidate; routingToken: TokenEntity };
+
+type ZapTokens = { all: TokenEntity[]; swapless: TokenEntity[] };
+
+/** Single tokens a vault takes in / pays out via composable strategies; swapless = no aggregator */
+async function fetchZapTokens(
+  helpers: ZapTransactHelpers,
+  mode: TransactMode.Deposit | TransactMode.Withdraw
+): Promise<ZapTokens> {
+  const api = await getTransactApi();
+  const strategies = (await api.getInnerZapStrategiesForVault(helpers)).filter(
+    isComposableStrategy
+  );
+  const options =
+    mode === TransactMode.Deposit ?
+      (await allFulfilled(strategies.map(s => s.fetchDepositOptions())))
+        .flat()
+        .map(option => ({ option, tokens: option.inputs }))
+    : (await allFulfilled(strategies.map(s => s.fetchWithdrawOptions())))
+        .flat()
+        .map(option => ({ option, tokens: option.wantedOutputs }));
+  const single = options.filter(({ tokens }) => tokens.length === 1);
+  return {
+    all: uniqueTokens(single.flatMap(({ tokens }) => tokens)),
+    swapless: uniqueTokens(
+      single
+        .filter(({ option }) => isSwaplessZapOption(option))
+        .flatMap(({ tokens }) => tokens)
+        .filter(token => !isTokenNative(token))
+    ),
+  };
+}
 
 type V2VQuoteBody = {
   sourceSteps: ZapQuoteStep[];
@@ -88,6 +132,12 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
 
   // --- CONTEXT FACTORIES ---
 
+  // a shared-token route exists to skip swaps: its aggregator options would only add requests
+  private isSharedTokenRoute(routingToken: TokenEntity): boolean {
+    const { vault, getState } = this.helpers;
+    return !tokenInList(routingToken, getRoutingTokensForChain(vault.chainId, getState()));
+  }
+
   private makeSourceContext(
     routingToken: TokenEntity,
     boostId?: BoostPromoEntity['id']
@@ -100,6 +150,7 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
       pageVaultId: this.helpers.vault.id,
       resolveHelpersForVault: vaultId => this.resolveHelpersForVault(vaultId),
       boostId,
+      swaplessOnly: this.isSharedTokenRoute(routingToken),
     };
   }
 
@@ -115,6 +166,7 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
       pageVaultId: this.helpers.vault.id,
       resolveHelpersForVault: vaultId => this.resolveHelpersForVault(vaultId),
       boostId,
+      swaplessOnly: this.isSharedTokenRoute(routingToken),
     };
   }
 
@@ -130,50 +182,90 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
 
   // --- OPTIONS ---
 
+  private async fetchRoutingTokenRoutes(
+    routingTokens: TokenEntity[],
+    walletAddress: string
+  ): Promise<SrcRoute[]> {
+    const { vault, getState } = this.helpers;
+    const perToken = await Promise.all(
+      routingTokens.map(async routingToken =>
+        (
+          await enumerateSameChainSrcCandidates(vault.id, getState(), walletAddress, routingToken)
+        ).map(candidate => ({ candidate, routingToken }))
+      )
+    );
+    return perToken.flat();
+  }
+
+  // tokens both vaults handle without an aggregator swap: routing through one skips the round trip
+  private async fetchSharedTokenRoutes(
+    routingTokens: TokenEntity[],
+    destTokens: TokenEntity[],
+    walletAddress: string
+  ): Promise<SrcRoute[]> {
+    if (!destTokens.length) return [];
+    const { vault, getState } = this.helpers;
+    const candidates = findSameChainSrcVaults(vault.id, getState(), walletAddress);
+    if (!candidates.length) return [];
+
+    const perSource = await allFulfilled(
+      candidates.map(async candidate => {
+        const srcHelpers = await this.resolveHelpersForVault(candidate.vaultId);
+        const srcTokens = (await fetchZapTokens(srcHelpers, TransactMode.Withdraw)).swapless;
+        return srcTokens
+          .filter(token => tokenInList(token, destTokens) && !tokenInList(token, routingTokens))
+          .map(routingToken => ({ candidate, routingToken }));
+      })
+    );
+    return perSource.flat();
+  }
+
   async fetchDepositOptions(): Promise<VaultToVaultSingleTokenDepositOption[]> {
     const { vault, getState } = this.helpers;
     const state = getState();
     const walletAddress = selectWalletAddress(state);
     if (!walletAddress) return [];
 
-    const routingTokens = getRoutingTokensForChain(vault.chainId, state);
-    if (!routingTokens.length) return [];
+    const chainRoutingTokens = getRoutingTokensForChain(vault.chainId, state);
+    if (!chainRoutingTokens.length) return [];
+    const pageTokens = await fetchZapTokens(this.helpers, TransactMode.Deposit);
+    // the transact gate no longer ensures this vault takes the routing token
+    const routingTokens = chainRoutingTokens.filter(token => tokenInList(token, pageTokens.all));
+    const routes = (
+      await Promise.all([
+        this.fetchRoutingTokenRoutes(routingTokens, walletAddress),
+        this.fetchSharedTokenRoutes(chainRoutingTokens, pageTokens.swapless, walletAddress),
+      ])
+    ).flat();
 
     const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
     const results: VaultToVaultSingleTokenDepositOption[] = [];
 
-    for (const routingToken of routingTokens) {
-      const candidates = await enumerateSameChainSrcCandidates(
-        vault.id,
-        state,
-        walletAddress,
-        routingToken
+    for (const { candidate, routingToken } of routes) {
+      const srcVault = selectVaultById(state, candidate.vaultId);
+      if (!srcVault || !('contractAddress' in srcVault)) continue;
+      const shareToken = selectTokenByAddress(state, candidate.chainId, srcVault.contractAddress);
+      // one selection per source vault: its routes compete on quote
+      const selectionId = createSelectionId(
+        candidate.chainId,
+        [shareToken],
+        `v2v:${candidate.vaultId}`
       );
-      for (const candidate of candidates) {
-        const srcVault = selectVaultById(state, candidate.vaultId);
-        if (!srcVault || !('contractAddress' in srcVault)) continue;
-        const shareToken = selectTokenByAddress(state, candidate.chainId, srcVault.contractAddress);
-        const selectionId = createSelectionId(
-          candidate.chainId,
-          [shareToken],
-          `v2v:${candidate.vaultId}:${routingToken.address.toLowerCase()}`
-        );
-        results.push({
-          id: createOptionId(strategyId, vault.id, selectionId, candidate.vaultId),
-          strategyId,
-          mode: TransactMode.Deposit,
-          vaultId: vault.id,
-          chainId: vault.chainId,
-          selectionId,
-          selectionOrder: SelectionOrder.VaultToVault,
-          selectionHideIfZeroBalance: true,
-          inputs: [shareToken],
-          wantedOutputs: [depositToken],
-          srcVaultId: candidate.vaultId,
-          destVaultId: vault.id,
-          routingToken,
-        });
-      }
+      results.push({
+        id: createOptionId(strategyId, vault.id, selectionId, routingToken.address),
+        strategyId,
+        mode: TransactMode.Deposit,
+        vaultId: vault.id,
+        chainId: vault.chainId,
+        selectionId,
+        selectionOrder: SelectionOrder.VaultToVault,
+        selectionHideIfZeroBalance: true,
+        inputs: [shareToken],
+        wantedOutputs: [depositToken],
+        srcVaultId: candidate.vaultId,
+        destVaultId: vault.id,
+        routingToken,
+      });
     }
     return results;
   }
@@ -182,15 +274,39 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
     // if (true) return []; // --- withdrawals are disabled for the time being
     const { vault, getState } = this.helpers;
     const state = getState();
-    const routingTokens = getRoutingTokensForChain(vault.chainId, state);
-    if (!routingTokens.length) return [];
+    const chainRoutingTokens = getRoutingTokensForChain(vault.chainId, state);
+    if (!chainRoutingTokens.length) return [];
     if (!isVaultWithReceipt(vault)) return [];
+    const pageTokens = await fetchZapTokens(this.helpers, TransactMode.Withdraw);
+    const routingTokens = mergeTokenLists(
+      chainRoutingTokens.filter(token => tokenInList(token, pageTokens.all)),
+      pageTokens.swapless
+    );
+    // a destination's swapless deposit tokens, fetched once across routing tokens
+    const swaplessDepositsOf = createCachedFactory(
+      async (vaultId: VaultEntity['id']) =>
+        (await fetchZapTokens(await this.resolveHelpersForVault(vaultId), TransactMode.Deposit))
+          .swapless,
+      vaultId => vaultId
+    );
 
     const shareToken = selectTokenByAddress(state, vault.chainId, vault.receiptTokenAddress);
     const results: VaultToVaultSingleTokenWithdrawOption[] = [];
 
     for (const routingToken of routingTokens) {
-      const candidates = await enumerateSameChainDstCandidates(vault.id, state, routingToken);
+      let candidates = await enumerateSameChainDstCandidates(vault.id, state, routingToken);
+      if (this.isSharedTokenRoute(routingToken)) {
+        // shared-token routes quote swapless options only, so the destination must take it directly
+        candidates = (
+          await allFulfilled(
+            candidates.map(async candidate =>
+              tokenInList(routingToken, await swaplessDepositsOf(candidate.vaultId)) ?
+                [candidate]
+              : []
+            )
+          )
+        ).flat();
+      }
       for (const candidate of candidates) {
         const destVault = selectVaultById(state, candidate.vaultId);
         if (!destVault || !('contractAddress' in destVault)) continue;
@@ -199,13 +315,14 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
           candidate.chainId,
           destVault.contractAddress
         );
+        // one selection per destination vault: its routes compete on quote
         const selectionId = createSelectionId(
           candidate.chainId,
           [destShareToken],
-          `v2v-withdraw:${candidate.vaultId}:${routingToken.address.toLowerCase()}`
+          `v2v-withdraw:${candidate.vaultId}`
         );
         results.push({
-          id: createOptionId(strategyId, vault.id, selectionId, candidate.vaultId),
+          id: createOptionId(strategyId, vault.id, selectionId, routingToken.address),
           strategyId,
           mode: TransactMode.Withdraw,
           vaultId: vault.id,
