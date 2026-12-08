@@ -66,6 +66,7 @@ import { boostedCounterpart } from './helpers/boost.ts';
 import { filterUnpricedSwapOptions } from './helpers/unpriced.ts';
 import { dropSingleIdentityOption, isOptionFeeable } from './helpers/options.ts';
 import {
+  type AllowanceTokenAmount,
   type DepositOption,
   type DepositQuote,
   type InputTokenAmount,
@@ -546,7 +547,7 @@ export class TransactApi implements ITransactApi {
     t: TFunction<Namespace>
   ): Promise<Step> {
     const helpers = await this.getHelpersForVault(quote.option.vaultId, getState);
-    const strategy = await this.getStrategyForOption(quote.option, helpers);
+    const strategy = await this.getStrategyForOption(quote.option, helpers, quote.allowances);
 
     if (strategy.beforeStep) {
       await strategy.beforeStep();
@@ -770,13 +771,14 @@ export class TransactApi implements ITransactApi {
   /** the strategy for an option; a boosted option's route is wrapped to also stake into the boost */
   private async getStrategyForOption(
     option: TransactOption,
-    helpers: TransactHelpers
+    helpers: TransactHelpers,
+    quotedAllowances?: AllowanceTokenAmount[]
   ): Promise<IStrategy> {
     if (!option.boostId || !isZapTransactHelpers(helpers)) {
       return this.getStrategyById(option.strategyId, helpers);
     }
     // only withdraw reads the share source; a deposit route is built the same way for uniformity
-    const routeHelpers = withBoostShares(helpers, option.boostId);
+    const routeHelpers = withBoostShares(helpers, option.boostId, quotedAllowances);
     const strategy = await this.getStrategyById(option.strategyId, routeHelpers);
     // cross-chain / v2v orchestrator are not composable; their destination handler wraps instead
     return isComposableStrategy(strategy) ?

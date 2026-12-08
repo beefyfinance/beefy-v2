@@ -579,9 +579,10 @@ export const selectTransactOptionIdsForSelectionId = createSelector(
 
 export const selectTransactWithBoostChoice = (state: BeefyState) => state.ui.transact.withBoost;
 
-// on by default: a deposit stakes, a withdraw unstakes only what the wallet's shares can't cover
+// a deposit stakes unless unticked; a withdraw may always unstake what the wallet's shares can't cover
 export const selectTransactWithBoost = (state: BeefyState) =>
-  selectTransactWithBoostChoice(state) ?? true;
+  state.ui.transact.mode === TransactMode.Withdraw ||
+  (selectTransactWithBoostChoice(state) ?? true);
 
 // the vault's one boost a route can stake into (deposit) or unstake from (withdraw), if any fetched option does
 export const selectTransactLiveBoostId = createSelector(

@@ -20,7 +20,7 @@ import type { VaultEntity } from '../entities/vault.ts';
 import { selectPastBoostIdsWithUserBalance } from './balance.ts';
 import { selectLpBreakdownForVaultId } from './tokens.ts';
 import { selectVaultById } from './vaults.ts';
-import { TransactMode, TransactStep } from '../reducers/wallet/transact-types.ts';
+import { TransactMode, TransactStatus, TransactStep } from '../reducers/wallet/transact-types.ts';
 import {
   buildFixture,
   describeUnstable,
@@ -246,6 +246,8 @@ describe('the trees the sibling file does not reach', () => {
             vaultId: fixture.activeBoostVaultId ?? fixture.state.ui.transact.vaultId,
             mode: TransactMode.Withdraw,
             step: TransactStep.Form,
+            // routes loaded, none of them unstaking: the boost tab link shows
+            options: { ...fixture.state.ui.transact.options, status: TransactStatus.Fulfilled },
           },
         },
       }

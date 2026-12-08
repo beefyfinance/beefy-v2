@@ -71,6 +71,8 @@ export type ZapStepDetails = {
   };
   /** the zap also staked into / unstaked from this boost */
   boostId?: BoostPromoEntity['id'];
+  /** what the zap unstaked from that boost, as the vault's deposit token */
+  unstaked?: TokenAmount;
 };
 
 export type DstTokenReturned = {

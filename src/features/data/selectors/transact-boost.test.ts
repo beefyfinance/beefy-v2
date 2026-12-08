@@ -1,12 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { transactSetInputAmount, transactSetUnstake } from '../actions/transact.ts';
 import { baseWeth, bn, erc20Token } from '../apis/transact/helpers/same-balance.test-helper.ts';
 import { TransactMode } from '../reducers/wallet/transact-types.ts';
-import { transactReducer } from '../reducers/wallet/transact.ts';
-import type { BeefyDispatchFn, BeefyState } from '../store/types.ts';
+import type { BeefyState } from '../store/types.ts';
 import type * as walletSelectors from './wallet.ts';
 import {
-  selectTransactInputMaxes,
   selectTransactBoostAvailable,
   selectTransactOptionsForSelectionId,
   selectTransactRouteUsesBoost,
@@ -85,7 +82,7 @@ describe('selectTransactBoostAvailable', () => {
 const moo = erc20Token('base', 'moo', 'moo', '0x000000000000000000000000000000000000d001', 18);
 
 /** 4 shares in the wallet and 10 staked in the boost, each worth 2 WETH */
-function makeWithdrawState(withBoost: boolean | undefined, inWallet = '4'): BeefyState {
+function makeWithdrawState(withBoost: boolean | undefined): BeefyState {
   const state = makeState(withBoost);
   const usdc = { id: 'usdc', tokens: [baseWeth] };
   Object.assign(state.ui.transact, {
@@ -125,7 +122,7 @@ function makeWithdrawState(withBoost: boolean | undefined, inWallet = '4'): Beef
         byAddress: {
           [USER]: {
             tokenAmount: {
-              byChainId: { base: { byTokenAddress: { [moo.address]: { balance: bn(inWallet) } } } },
+              byChainId: { base: { byTokenAddress: { [moo.address]: { balance: bn('4') } } } },
               byBoostId: { live: { balance: bn('10') } },
             },
           },
@@ -136,25 +133,12 @@ function makeWithdrawState(withBoost: boolean | undefined, inWallet = '4'): Beef
   return state;
 }
 
-function makeStore(initial: BeefyState) {
-  let state = initial;
-  const getState = () => state;
-  const dispatch = ((action: Parameters<typeof transactReducer>[1]) => {
-    state = { ...state, ui: { ...state.ui, transact: transactReducer(state.ui.transact, action) } };
-  }) as unknown as BeefyDispatchFn;
-  return { getState, dispatch };
-}
-
 describe('selectTransactWithdrawAvailableInShareToken', () => {
-  it('adds the staked shares to the wallet shares when unstaking', () => {
-    expect(selectTransactWithdrawAvailableInShareToken(makeWithdrawState(false))).toEqual(bn('4'));
-    expect(selectTransactWithdrawAvailableInShareToken(makeWithdrawState(true))).toEqual(bn('14'));
-  });
-
-  it('unstakes by default, even with shares in the wallet', () => {
+  it('adds the staked shares to the wallet shares, whatever a deposit chose', () => {
     expect(selectTransactWithdrawAvailableInShareToken(makeWithdrawState(undefined))).toEqual(
       bn('14')
     );
+    expect(selectTransactWithdrawAvailableInShareToken(makeWithdrawState(false))).toEqual(bn('14'));
   });
 });
 
@@ -165,47 +149,12 @@ describe('selectTransactRouteUsesBoost', () => {
   };
 
   it('unstakes only when the wallet shares (8 WETH) do not cover the amount', () => {
-    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(true), '8'))).toBe(false);
-    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(true), '8.01'))).toBe(true);
-    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(true), '28', true))).toBe(true);
-    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(false), '28', true))).toBe(
-      false
+    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(undefined), '8'))).toBe(false);
+    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(undefined), '8.01'))).toBe(
+      true
     );
-  });
-});
-
-describe('transactSetUnstake', () => {
-  it('keeps MAX at what the new choice can spend, both ways', () => {
-    const { getState, dispatch } = makeStore(makeWithdrawState(false));
-    dispatch(transactSetInputAmount({ index: 0, amount: bn('8'), max: true }));
-
-    transactSetUnstake(true)(dispatch, getState, undefined as never);
-    expect(getState().ui.transact.inputAmounts).toEqual([bn('28')]);
-    expect(selectTransactInputMaxes(getState())).toEqual([true]);
-
-    transactSetUnstake(false)(dispatch, getState, undefined as never);
-    expect(getState().ui.transact.inputAmounts).toEqual([bn('8')]);
-    expect(selectTransactInputMaxes(getState())).toEqual([true]);
-  });
-
-  it('keeps MAX through a choice with nothing to spend', () => {
-    const { getState, dispatch } = makeStore(makeWithdrawState(true, '0'));
-    dispatch(transactSetInputAmount({ index: 0, amount: bn('20'), max: true }));
-
-    transactSetUnstake(false)(dispatch, getState, undefined as never);
-    expect(getState().ui.transact.inputAmounts[0].isZero()).toBe(true);
-
-    transactSetUnstake(true)(dispatch, getState, undefined as never);
-    expect(getState().ui.transact.inputAmounts).toEqual([bn('20')]);
-    expect(selectTransactInputMaxes(getState())).toEqual([true]);
-  });
-
-  it('clears a typed amount', () => {
-    const { getState, dispatch } = makeStore(makeWithdrawState(false));
-    dispatch(transactSetInputAmount({ index: 0, amount: bn('3'), max: false }));
-
-    transactSetUnstake(true)(dispatch, getState, undefined as never);
-    expect(getState().ui.transact.inputAmounts).toEqual([bn('0')]);
-    expect(selectTransactInputMaxes(getState())).toEqual([false]);
+    expect(selectTransactRouteUsesBoost(withInput(makeWithdrawState(undefined), '28', true))).toBe(
+      true
+    );
   });
 });

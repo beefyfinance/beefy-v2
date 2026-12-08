@@ -717,14 +717,6 @@ export const selectBoostUserBalanceInToken = (
   return walletBalance?.tokenAmount?.byBoostId[boostId]?.balance || BIG_ZERO;
 };
 
-export const selectBoostUserBalanceInDepositToken = createSelector(
-  (state: BeefyState, boostId: BoostPromoEntity['id'], maybeWalletAddress?: string) =>
-    selectBoostUserBalanceInToken(state, boostId, maybeWalletAddress),
-  (state: BeefyState, boostId: BoostPromoEntity['id']) =>
-    selectVaultSharesToDepositTokenData(state, selectBoostById(state, boostId).vaultId),
-  sharesToDepositToken
-);
-
 const NO_REWARDS: BoostReward[] = [];
 export const selectBoostUserRewardsInToken = (
   state: BeefyState,

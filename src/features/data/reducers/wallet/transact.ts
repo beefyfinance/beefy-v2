@@ -159,8 +159,7 @@ const transactSlice = createSlice({
               sliceState.selections.bySelectionId[selectionId]?.tokens[0]?.chainId;
           }
         }
-        // a withdraw's available balance changed (transactSetUnstake restores a MAX)
-        if (!keepsToken || sliceState.mode === TransactMode.Withdraw) {
+        if (!keepsToken) {
           clearInputs(sliceState);
         }
       })

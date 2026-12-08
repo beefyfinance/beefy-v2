@@ -173,6 +173,30 @@ describe('withZapDetails', () => {
     expect(details?.inputs).toEqual([{ token: want, amount: bn('6') }]);
   });
 
+  it('records what a boosted withdraw unstaked, as the deposit token', () => {
+    const quote = {
+      ...makeQuote(
+        {
+          strategyId: 'single',
+          vaultId: 'test-vault',
+          boostId: 'boost',
+          mode: TransactMode.Withdraw,
+        },
+        [{ token: want, amount: bn('20') }],
+        [{ token: usdc, amount: bn('20') }]
+      ),
+      steps: [
+        { type: 'unstake', boostId: 'boost', outputs: [{ token: mooVault, amount: bn('4') }] },
+      ],
+    } as unknown as TransactQuote;
+
+    const details = withZapDetails({ ...zapIn, step: 'zap-out' }, quote, makeState()).extraInfo
+      ?.zapDetails;
+
+    // 4 shares at a ppfs of 2
+    expect(details?.unstaked).toEqual({ token: want, amount: bn('8') });
+  });
+
   it('names both vaults for a pool to vault conversion', () => {
     const quote = makeQuote(
       {
