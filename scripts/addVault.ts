@@ -72,6 +72,8 @@ async function vaultData(
     : provider === 'swapx' ? ['sonic-swapx']
     : platform === 'berapaw' ? ['bera-kodiak']
     : provider === 'kodiak' ? ['bera-infrared', 'bera-kodiak']
+    : provider === 'aavev3' ? ['aave-v3']
+    : provider === 'neverland' ? ['neverland']
     : [];
 
   let tokenName = tokenSymbol.slice(tokenSymbol.lastIndexOf(' ') + 1);
