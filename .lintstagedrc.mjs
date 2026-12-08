@@ -54,12 +54,10 @@ export default {
     }
     cmds.push(makeCmd('tsc', ['--build', ...projects]));
 
-    // eslint
+    // biome
     const dirsToLint = dirs.filter(dir => !!changed[dir]);
     if (dirsToLint.length > 0) {
-      cmds.push(
-        makeCmd('eslint', ['-c', 'eslint.config.mjs', '--no-config-lookup', ...dirsToLint])
-      );
+      cmds.push(makeCmd('biome', ['check', ...dirsToLint]));
     }
 
     return onlyOnce(cmds);

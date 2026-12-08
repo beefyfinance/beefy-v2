@@ -38,6 +38,5 @@ const CloneTrigger = memo(function CloneTrigger({ element }: CloneTriggerProps) 
   }
   const { getReferenceProps, refs } = useTooltipContext();
   const mergedRef = useMergeRefs([refs.setReference, element.ref]);
-  // eslint-disable-next-line react-x/no-clone-element
   return cloneElement(element, { ...getReferenceProps(element.props), ref: mergedRef });
 });
