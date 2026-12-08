@@ -87,7 +87,7 @@ export const ActiveBoost = memo(function ActiveBoost({
               maxParts={3}
               padLength={2}
               renderFuture={renderFuture}
-              renderPast={<>{t('Finished')}</>}
+              renderPast={t('Finished')}
             />
           </BoostCountdown>
         )}

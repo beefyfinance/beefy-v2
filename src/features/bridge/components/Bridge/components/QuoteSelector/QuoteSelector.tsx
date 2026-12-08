@@ -184,14 +184,12 @@ const Quotes = memo(function Quotes() {
 
   return (
     <div className={classes.quotes}>
-      <>
-        {ids.map(id => (
-          <QuoteButton quoteId={id} key={id} selected={selectedId === id} />
-        ))}
-        {limitedIds.map(id => (
-          <QuoteLimited quoteId={id} key={id} />
-        ))}
-      </>
+      {ids.map(id => (
+        <QuoteButton quoteId={id} key={id} selected={selectedId === id} />
+      ))}
+      {limitedIds.map(id => (
+        <QuoteLimited quoteId={id} key={id} />
+      ))}
     </div>
   );
 });

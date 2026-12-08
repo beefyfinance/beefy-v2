@@ -68,6 +68,8 @@ import { QuoteTitle } from '../QuoteTitle/QuoteTitle.tsx';
 import { QuoteTitleRefresh } from '../QuoteTitleRefresh/QuoteTitleRefresh.tsx';
 import { styles } from './styles.ts';
 
+const noChain = <></>;
+
 export type StepStatusState = 'list' | 'finished' | 'inProgress' | 'notStarted' | 'failed';
 
 function isDisplayedStep(step: ZapQuoteStep, sharedChainIds: Set<ChainEntity['id']>): boolean {
@@ -256,7 +258,7 @@ const ClaimStep = memo(function ClaimStep({ rewards, number, status }: ClaimStep
           i18nKey="Transact-Route-Step-Claim"
           components={{
             tokenAmounts: <ListJoin items={tokenAmounts} />,
-            chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+            chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
           }}
         />
       </div>
@@ -293,7 +295,7 @@ const StepContentSwap = memo(function StepContentSwap({
       components={{
         fromAmount: <TokenAmountFromEntity amount={step.fromAmount} token={step.fromToken} />,
         toAmount: <TokenAmountFromEntity amount={step.toAmount} token={step.toToken} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -313,7 +315,7 @@ const StepContentBuild = memo(function StepContentBuild({
       i18nKey="Transact-Route-Step-Build"
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -332,7 +334,7 @@ const StepContentDeposit = memo(function StepContentDeposit({
       i18nKey="Transact-Route-Step-Deposit"
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -351,7 +353,7 @@ const StepContentStake = memo(function StepContentStake({
       i18nKey={step.boostId ? 'Transact-Route-Step-StakeBoost' : 'Transact-Route-Step-Stake'}
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -371,7 +373,7 @@ const StepContentUnstake = memo(function StepContentUnstake({
       i18nKey={step.boostId ? 'Transact-Route-Step-UnstakeBoost' : 'Transact-Route-Step-Unstake'}
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -391,7 +393,7 @@ const StepContentWithdraw = memo(function StepContentWithdraw({
       i18nKey="Transact-Route-Step-Withdraw"
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -410,7 +412,7 @@ const StepContentSplit = memo(function StepContentSplit({
       i18nKey="Transact-Route-Step-Split"
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -431,16 +433,14 @@ const StepContentUnused = memo(function StepContentUnused({
   }, [step]);
 
   return (
-    <>
-      <Trans
-        t={t}
-        i18nKey="Transact-Route-Step-Unused"
-        components={{
-          tokenAmounts: <ListJoin items={tokenAmounts} />,
-          chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
-        }}
-      />
-    </>
+    <Trans
+      t={t}
+      i18nKey="Transact-Route-Step-Unused"
+      components={{
+        tokenAmounts: <ListJoin items={tokenAmounts} />,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
+      }}
+    />
   );
 });
 
@@ -461,7 +461,7 @@ const StepContentBridge = memo(function StepContentBridge({
       }}
       components={{
         fromAmount: <TokenAmountFromEntity amount={step.fromAmount} token={step.fromToken} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -505,7 +505,7 @@ const StepContentFee = memo(function StepContentFee({
         feeAmount: <TokenAmountFromEntity amount={step.feeAmount} token={step.token} />,
         rate: <StepFeeRate bps={step.bps} originalBps={step.originalBps} />,
         recipient: <ExplorerAddressLink chainId={step.token.chainId} address={step.recipient} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );

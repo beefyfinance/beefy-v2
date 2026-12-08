@@ -196,26 +196,24 @@ export const Mint = memo(function Mint({ vaultId, minterId }: MinterCardParams) 
           startAdornment={<AssetsImage assets={[mintedToken]} size={24} />}
         />
       </div>
-      <>
-        {isWalletConnected ?
-          !isWalletOnVaultChain ?
-            <Button onClick={handleNetworkChange} borderless={true} css={styles.btn}>
-              {t('Network-Change', { network: chain.name.toUpperCase() })}
-            </Button>
-          : <Button
-              disabled={formData.amount.isLessThanOrEqualTo(0) || isStepping}
-              onClick={handleDeposit}
-              borderless={true}
-              css={styles.btn}
-            >
-              {t('action', { action: t('mint'), token: minter.mintedToken.symbol })}
-            </Button>
-
-        : <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
-            {t('Network-ConnectWallet')}
+      {isWalletConnected ?
+        !isWalletOnVaultChain ?
+          <Button onClick={handleNetworkChange} borderless={true} css={styles.btn}>
+            {t('Network-Change', { network: chain.name.toUpperCase() })}
           </Button>
-        }
-      </>
+        : <Button
+            disabled={formData.amount.isLessThanOrEqualTo(0) || isStepping}
+            onClick={handleDeposit}
+            borderless={true}
+            css={styles.btn}
+          >
+            {t('action', { action: t('mint'), token: minter.mintedToken.symbol })}
+          </Button>
+
+      : <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
+          {t('Network-ConnectWallet')}
+        </Button>
+      }
     </CardContent>
   );
 });

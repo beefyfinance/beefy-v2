@@ -120,7 +120,7 @@ function TokenCardComponent({
   // so we never know if a token will ever load or not
   // see: vault beets-sound-of-moosic
   if (!tokenLoaded || !token) {
-    return <></>;
+    return null;
   }
 
   return <TokenCardDisplay token={token} />;

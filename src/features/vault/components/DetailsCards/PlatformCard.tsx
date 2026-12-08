@@ -85,7 +85,7 @@ function PlatformCardComponent({ platformId }: { platformId: PlatformEntity['id'
   );
 
   if (!platformsLoaded || !platform) {
-    return <></>;
+    return null;
   }
 
   return <PlatformCardDisplay platform={platform} />;

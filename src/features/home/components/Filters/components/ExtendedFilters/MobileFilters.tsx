@@ -81,7 +81,7 @@ export const MobileFilters = memo<MobileFiltersProps>(function MobileFilters({ o
         <>
           <ClearButton borderless={true} onClick={handleReset}>
             {content !== FilterContent.Filter ?
-              <>{t('Filter-Cancel')}</>
+              t('Filter-Cancel')
             : <>
                 {t('Filter-Clear')}
                 <ClearIcon />

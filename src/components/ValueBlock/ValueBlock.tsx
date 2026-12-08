@@ -42,11 +42,15 @@ export const ValueBlock = memo(function ValueBlock({
       {textContent ?
         <div className={css(styles.value, valueCss, blurred && styles.blurred)}>
           {!loading ?
-            <>{blurred ? '....' : value}</>
+            blurred ?
+              '....'
+            : value
           : <ContentLoading />}
         </div>
       : !loading ?
-        <>{blurred ? '....' : value}</>
+        blurred ?
+          '....'
+        : value
       : <div className={classes.noTextContentLoader}>
           <ContentLoading />
         </div>
@@ -55,7 +59,9 @@ export const ValueBlock = memo(function ValueBlock({
       {usdValue && (
         <div className={css(styles.price, priceCss, blurred && styles.blurred)}>
           {!loading ?
-            <>{blurred ? '...' : usdValue}</>
+            blurred ?
+              '...'
+            : usdValue
           : <ContentLoading />}
         </div>
       )}

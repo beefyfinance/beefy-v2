@@ -59,10 +59,8 @@ export const AssetInfo = memo(function AssetInfo({ chainId, token }: AssetInfoPr
 
   return (
     <AssetContainer token={token}>
-      <>
-        <TokenImage size={24} address={token.address} chainId={chainId} />
-        <AssetName name={token.symbol ?? token.name} />
-      </>
+      <TokenImage size={24} address={token.address} chainId={chainId} />
+      <AssetName name={token.symbol ?? token.name} />
     </AssetContainer>
   );
 });

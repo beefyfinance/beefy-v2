@@ -207,11 +207,7 @@ describe('the detector itself', () => {
 describe('no subscription in a high-fanout tree is unstable', () => {
   it('the home vault row', () => {
     const result = renderTree(
-      <>
-        {fixture.vaultIds.map(id => (
-          <HomeVaultRow key={id} vaultId={id} />
-        ))}
-      </>,
+      fixture.vaultIds.map(id => <HomeVaultRow key={id} vaultId={id} />),
       fixture.state
     );
     expect(result.subscriptions).toBeGreaterThan(fixture.vaultIds.length);
@@ -222,11 +218,7 @@ describe('no subscription in a high-fanout tree is unstable', () => {
 
   it('VaultStats on its own', () => {
     const result = renderTree(
-      <>
-        {fixture.vaultIds.map(id => (
-          <VaultStats key={id} vaultId={id} />
-        ))}
-      </>,
+      fixture.vaultIds.map(id => <VaultStats key={id} vaultId={id} />),
       fixture.state
     );
     expect(result.subscriptions).toBeGreaterThan(fixture.vaultIds.length);
@@ -235,11 +227,9 @@ describe('no subscription in a high-fanout tree is unstable', () => {
 
   it('the dashboard vault row', () => {
     const result = renderTree(
-      <>
-        {fixture.vaultIds.map(id => (
-          <DashboardVaultRow key={id} vaultId={id} address={FIXTURE_WALLET} />
-        ))}
-      </>,
+      fixture.vaultIds.map(id => (
+        <DashboardVaultRow key={id} vaultId={id} address={FIXTURE_WALLET} />
+      )),
       fixture.state
     );
     expect(result.subscriptions).toBeGreaterThan(fixture.vaultIds.length);
@@ -248,11 +238,9 @@ describe('no subscription in a high-fanout tree is unstable', () => {
 
   it('VaultDashboardStats on its own', () => {
     const result = renderTree(
-      <>
-        {fixture.vaultIds.map(id => (
-          <VaultDashboardStats key={id} vaultId={id} address={FIXTURE_WALLET} />
-        ))}
-      </>,
+      fixture.vaultIds.map(id => (
+        <VaultDashboardStats key={id} vaultId={id} address={FIXTURE_WALLET} />
+      )),
       fixture.state
     );
     expect(result.subscriptions).toBeGreaterThan(fixture.vaultIds.length);
@@ -262,11 +250,9 @@ describe('no subscription in a high-fanout tree is unstable', () => {
 
   it('the mobile breakpoint of the dashboard row', () => {
     const result = renderTree(
-      <>
-        {fixture.vaultIds.map(id => (
-          <DashboardVaultRow key={id} vaultId={id} address={FIXTURE_WALLET} />
-        ))}
-      </>,
+      fixture.vaultIds.map(id => (
+        <DashboardVaultRow key={id} vaultId={id} address={FIXTURE_WALLET} />
+      )),
       fixture.state,
       MOBILE
     );
@@ -338,7 +324,7 @@ describe('no subscription in a high-fanout tree is unstable', () => {
     });
 
     expect(bodies.length).toBeGreaterThan(vaultIds.length);
-    const result = renderTree(<>{bodies}</>, state);
+    const result = renderTree(bodies, state);
     expect(result.subscriptions).toBeGreaterThan(20);
     expect(result.html.length).toBeGreaterThan(2000);
     expect(describeUnstable(result)).toEqual([]);
@@ -365,11 +351,7 @@ describe('no subscription in a high-fanout tree is unstable', () => {
       ]?.current ?? [];
     expect(txs.length).toBeGreaterThan(0);
     const result = renderTree(
-      <>
-        {txs.map((tx, i) => (
-          <Transaction key={i} tx={tx as never} />
-        ))}
-      </>,
+      txs.map((tx, i) => <Transaction key={i} tx={tx as never} />),
       fixture.state
     );
     expect(result.subscriptions).toBeGreaterThan(0);

@@ -27,30 +27,28 @@ type MigrateFormProps = {
 
 const MigrateForm = memo(function MigrateForm({ oldVaultId, newVaultId }: MigrateFormProps) {
   return (
-    <>
-      <Container>
-        <Section>
-          <MigrateNotice oldVaultId={oldVaultId} newVaultId={newVaultId} />
-        </Section>
+    <Container>
+      <Section>
+        <MigrateNotice oldVaultId={oldVaultId} newVaultId={newVaultId} />
+      </Section>
 
-        <Section background="light">
-          <FeaturedVaultCard
-            vaultId={newVaultId}
-            showChainBadge={false}
-            css={css.raw({
-              backgroundColor: 'background.content.light',
-              paddingBlock: '8px',
-              paddingInline: '0px',
-            })}
-          />
-        </Section>
+      <Section background="light">
+        <FeaturedVaultCard
+          vaultId={newVaultId}
+          showChainBadge={false}
+          css={css.raw({
+            backgroundColor: 'background.content.light',
+            paddingBlock: '8px',
+            paddingInline: '0px',
+          })}
+        />
+      </Section>
 
-        <Section>
-          <MigrateZapNotice />
-          <MigrateActions oldVaultId={oldVaultId} newVaultId={newVaultId} />
-        </Section>
-      </Container>
-    </>
+      <Section>
+        <MigrateZapNotice />
+        <MigrateActions oldVaultId={oldVaultId} newVaultId={newVaultId} />
+      </Section>
+    </Container>
   );
 });
 

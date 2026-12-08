@@ -2,6 +2,7 @@ import {
   type ChangeEvent,
   type KeyboardEvent,
   memo,
+  type ReactNode,
   useCallback,
   useEffect,
   useMemo,
@@ -208,7 +209,7 @@ const SearchIndicatorButton = memo(function SearchIndicatorButton({
     handleClear();
   }, [userInput, handleClear, navigate]);
 
-  let children = (
+  let children: ReactNode = (
     <IconDiv variant={variant} state="disabled">
       <Search />
     </IconDiv>
@@ -233,7 +234,7 @@ const SearchIndicatorButton = memo(function SearchIndicatorButton({
       </IconButton>
     );
   } else if (variant === 'default') {
-    children = <></>;
+    children = null;
   }
 
   return <SearchIndicatorLayout variant={variant}>{children}</SearchIndicatorLayout>;

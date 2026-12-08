@@ -154,11 +154,7 @@ describe('the trees the sibling file does not reach', () => {
 
   it('the share button', () => {
     const result = renderTree(
-      <>
-        {fixture.vaultIds.map(id => (
-          <ShareButton key={id} vaultId={id} />
-        ))}
-      </>,
+      fixture.vaultIds.map(id => <ShareButton key={id} vaultId={id} />),
       fixture.state
     );
     expect(result.subscriptions).toBeGreaterThan(fixture.vaultIds.length);
@@ -173,17 +169,15 @@ describe('the trees the sibling file does not reach', () => {
 
   it('the claim form reward lists', () => {
     const result = renderTree(
-      <>
-        {fixture.vaultIds.map(id => (
-          <MerklRewards
-            key={`merkl-${id}`}
-            vaultId={id}
-            chainId={FIXTURE_CHAIN}
-            walletAddress={FIXTURE_WALLET}
-            deposited={true}
-          />
-        ))}
-      </>,
+      fixture.vaultIds.map(id => (
+        <MerklRewards
+          key={`merkl-${id}`}
+          vaultId={id}
+          chainId={FIXTURE_CHAIN}
+          walletAddress={FIXTURE_WALLET}
+          deposited={true}
+        />
+      )),
       fixture.state
     );
     expect(result.subscriptions).toBeGreaterThan(fixture.vaultIds.length);
@@ -208,7 +202,7 @@ describe('the trees the sibling file does not reach', () => {
       ];
     });
     expect(probes.length).toBeGreaterThan(0);
-    const result = renderTree(<>{probes}</>, state);
+    const result = renderTree(probes, state);
     expect(result.html).toMatch(/assets:[1-9]/);
     expect(describeUnstable(result)).toEqual([]);
   });

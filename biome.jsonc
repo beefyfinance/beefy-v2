@@ -33,7 +33,6 @@
         "noExtraBooleanCast": "error",
         "noUselessCatch": "error",
         "noUselessEscapeInRegex": "error",
-        "noUselessFragments": "warn",
         "noUselessThisAlias": "error",
         "noUselessTypeConstraint": "error",
         "useArrowFunction": "warn",
