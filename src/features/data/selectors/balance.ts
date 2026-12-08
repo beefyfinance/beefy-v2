@@ -91,14 +91,6 @@ export const selectUserHasDepositedInAnyVault = createSelector(
   ids => ids.length > 0
 );
 
-export const selectUserDepositedVaultIdsForAsset = createSelector(
-  (state: BeefyState, _asset: string) => selectUserDepositedVaultIds(state),
-  (state: BeefyState, _asset: string) => state.entities.vaults.byId,
-  (_state: BeefyState, asset: string) => asset,
-  (vaultIds, vaultsById, asset) =>
-    arrayOrStaticEmpty(vaultIds.filter(vaultId => vaultsById[vaultId]?.assetIds.includes(asset)))
-);
-
 export const selectUserHasDepositInAeroUpgradeSoonVault = createSelector(
   selectUserDepositedVaultIds,
   (state: BeefyState, _walletAddress?: string) => state.entities.vaults.byId,
