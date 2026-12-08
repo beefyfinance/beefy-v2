@@ -21,7 +21,7 @@ export const InvalidDomain = memo(function InvalidDomain() {
   const connectedAddress = useAppSelector(selectWalletAddressIfKnown);
 
   return (
-    <Error
+    <EmptyState
       title={t('Dashboard-Title-InvalidDomain')}
       text={t(
         connectedAddress ? 'Dashboard-Text-InvalidDomain-Connected' : 'Dashboard-Text-InvalidDomain'
@@ -36,7 +36,7 @@ export const InvalidAddress = memo(function InvalidAddress() {
   const connectedAddress = useAppSelector(selectWalletAddressIfKnown);
 
   return (
-    <Error
+    <EmptyState
       title={t('Dashboard-Title-InvalidAddress')}
       text={t(
         connectedAddress ?
@@ -50,7 +50,7 @@ export const InvalidAddress = memo(function InvalidAddress() {
 
 export const NotConnected = memo(function NotConnected() {
   const { t } = useTranslation();
-  return <Error title={t('Dashboard-Title-NoAddress')} text={t('Dashboard-Text-NoAddress')} />;
+  return <EmptyState title={t('Dashboard-Title-NoAddress')} text={t('Dashboard-Text-NoAddress')} />;
 });
 
 export type NoResultsProps = {
@@ -65,7 +65,7 @@ export const NoResults = memo(function NoResults({ title, address }: NoResultsPr
   }, [address, connectedAddress]);
 
   return (
-    <Error
+    <EmptyState
       title={title}
       text={t(
         requestForConnectedWallet ? 'Dashboard-Text-NoData-ViewingConnected'
@@ -77,12 +77,16 @@ export const NoResults = memo(function NoResults({ title, address }: NoResultsPr
   );
 });
 
-type ErrorProps = {
+type EmptyStateProps = {
   title: string;
   text: string;
   connectedAction?: 'vaults' | 'dashboard';
 };
-const Error = memo(function Error({ title, text, connectedAction = 'vaults' }: ErrorProps) {
+const EmptyState = memo(function EmptyState({
+  title,
+  text,
+  connectedAction = 'vaults',
+}: EmptyStateProps) {
   const classes = useStyles();
 
   const smDown = useBreakpoint({ to: 'sm' });

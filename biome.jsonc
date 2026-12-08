@@ -144,6 +144,7 @@
         "noMisleadingInstantiator": "error",
         "noNonNullAssertedOptionalChain": "error",
         "noReactForwardRef": "error",
+        "noShadowRestrictedNames": "error",
         "noSparseArray": "error",
         "noUnsafeDeclarationMerging": "error",
         "noUnusedExpressions": "error",

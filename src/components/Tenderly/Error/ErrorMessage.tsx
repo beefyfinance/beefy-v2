@@ -8,7 +8,7 @@ export type ErrorProps = {
   css?: CssStyles;
 };
 
-export const ErrorMessage = memo(function Error({ css: cssProp }: ErrorProps) {
+export const ErrorMessage = memo(function ErrorMessage({ css: cssProp }: ErrorProps) {
   const error = useAppSelector(selectTenderlyErrorOrUndefined);
 
   return (

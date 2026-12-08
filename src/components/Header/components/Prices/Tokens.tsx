@@ -58,7 +58,7 @@ const TokenRow = memo<TooltipTokenProps>(function TokenRow({ token }) {
     <TokenRowContainer>
       <LeftContainer>
         <Icon alt={symbol} src={icon} first />
-        <Symbol>{symbol}</Symbol>
+        <TokenSymbol>{symbol}</TokenSymbol>
         <ChainLink
           target="_blank"
           rel="noopener"
@@ -102,7 +102,7 @@ const ChainMobileContainer = styled('div', {
   },
 });
 
-const Symbol = styled('div', {
+const TokenSymbol = styled('div', {
   base: {
     textStyle: 'body',
     color: 'text.light',
