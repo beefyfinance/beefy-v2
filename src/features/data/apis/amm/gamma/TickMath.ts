@@ -100,6 +100,7 @@ export class TickMath {
 
     if (tick > 0n) ratio = TickMath.uint256(TickMath.MAX_UINT256 / ratio);
 
+    // biome-ignore lint/nursery/noUnsafePlusOperands: both operands are bigint, Biome infers `>>` as number
     return TickMath.uint160((ratio >> 32n) + (ratio % TickMath.Q32 === 0n ? 0n : 1n));
   }
 

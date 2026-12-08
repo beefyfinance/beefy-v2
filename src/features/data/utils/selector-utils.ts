@@ -16,7 +16,7 @@ export function valueOrThrow<T>(
 export const EMPTY_ARRAY = Object.freeze([]) as never[];
 
 export function arrayOrStaticEmpty<T>(arr: T[] | undefined | null): T[] {
-  return !!arr && arr.length ? arr : EMPTY_ARRAY;
+  return arr && arr.length ? arr : EMPTY_ARRAY;
 }
 
 export function bigNumberOrStaticZero(value: BigNumber | undefined | null): BigNumber {

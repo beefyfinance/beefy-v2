@@ -100,9 +100,7 @@ export const RewardsTooltipContent = memo(function RewardsTooltipContent({
         ['pending', pending] as const,
       ]
         .map(([status, wanted]) =>
-          !!wanted && rewards[status]?.has ?
-            ([status, rewards[status].rewards] as const)
-          : undefined
+          wanted && rewards[status]?.has ? ([status, rewards[status].rewards] as const) : undefined
         )
         .filter(isDefined),
     [rewards, pending, claimed, compounded]

@@ -246,7 +246,7 @@ function rebuildVaultsState(sliceState: Draft<VaultsState>) {
     if (vault.status === 'active' && !vault.hidden) {
       allActiveIds.push(vault.id);
     }
-    if (isStandardVault(vault) && !!vault.bridged) {
+    if (isStandardVault(vault) && vault.bridged) {
       allBridgedIds.push(vault.id);
     }
 

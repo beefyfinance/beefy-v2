@@ -147,7 +147,7 @@ export function recordEqualBy<T>(valueEqual: (a: T, b: T) => boolean) {
       return false;
     }
     for (const key of keys) {
-      if (!Object.prototype.hasOwnProperty.call(b, key) || !valueEqual(a[key], b[key])) {
+      if (!Object.hasOwn(b, key) || !valueEqual(a[key], b[key])) {
         return false;
       }
     }

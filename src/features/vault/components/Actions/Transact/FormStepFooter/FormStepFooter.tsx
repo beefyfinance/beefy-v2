@@ -66,7 +66,7 @@ const selectBoostDepositNotice = createSelector(
     notInActiveBoost,
     available
   ): FooterNotice | undefined => {
-    if (!!rewardTokens && (available || inVaultAnywhere.isZero() || !notInActiveBoost.isZero())) {
+    if (rewardTokens && (available || inVaultAnywhere.isZero() || !notInActiveBoost.isZero())) {
       return { kind: 'boost-deposit', vaultId, rewardTokens };
     }
 
