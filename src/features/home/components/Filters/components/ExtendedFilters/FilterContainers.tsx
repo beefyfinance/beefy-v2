@@ -53,6 +53,7 @@ export const ContentHeader = styled('div', {
     gridTemplateColumns: '20px 1fr 20px',
     alignItems: 'center',
     width: '100%',
+    paddingInline: '16px',
   },
 });
 

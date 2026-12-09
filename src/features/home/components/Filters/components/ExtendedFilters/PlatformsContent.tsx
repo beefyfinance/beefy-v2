@@ -112,6 +112,7 @@ const ScrollableContainer = styled(MobileContentContainer, {
       paddingBottom: '16px',
       borderRadius: '0px',
       padding: '0px',
+      paddingInline: '16px',
     },
   },
 });

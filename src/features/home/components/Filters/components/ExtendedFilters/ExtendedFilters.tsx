@@ -54,7 +54,7 @@ const ExtendedFiltersContainer = styled('div', {
     customPadding: {
       true: {
         lg: {
-          padding: '16px 16px 0px 16px',
+          padding: '16px 0px 0px 0px',
         },
       },
     },
