@@ -235,16 +235,11 @@ export function withZapDetails(step: Step, quote: TransactQuote, state: BeefySta
   // neither what the user typed nor what the rest of the app calls that position
   const sourceVaultId = vaultToVault ? vaultToVault.srcVaultId : option.vaultId;
   const sent = inputs.map(input => toDepositTokenIfVaultShare(state, sourceVaultId, input));
-  const unstaked =
-    isZapQuote(quote) ?
-      quote.steps.filter(isZapQuoteStepUnstake).find(step => step.boostId)?.outputs[0]
-    : undefined;
   const zapDetails: ZapStepDetails = {
     inputs: sent,
     outputTokens,
     ...(vaultToVault && { vaultToVault }),
     ...(option.boostId && { boostId: option.boostId }),
-    ...(unstaked && { unstaked: toDepositTokenIfVaultShare(state, option.vaultId, unstaked) }),
   };
 
   return { ...step, extraInfo: { ...step.extraInfo, zapDetails } };
