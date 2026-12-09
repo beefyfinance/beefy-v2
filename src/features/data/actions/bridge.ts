@@ -23,14 +23,14 @@ import {
   selectBridgeSupportedChainIds,
 } from '../selectors/bridge.ts';
 import { selectChainById } from '../selectors/chains.ts';
+import { selectShouldLoadBridgeConfig } from '../selectors/data-loader/bridge.ts';
 import { selectCurrentChainId, selectWalletAddress } from '../selectors/wallet.ts';
 import type { BeefyState } from '../store/types.ts';
 import { createAppAsyncThunk } from '../utils/store-utils.ts';
 import { fetchAllowanceAction } from './allowance.ts';
 import { fetchBalanceAction } from './balance.ts';
-import { stepperStartWithSteps } from './wallet/stepper.ts';
 import { approve } from './wallet/approval.ts';
-import { selectShouldLoadBridgeConfig } from '../selectors/data-loader/bridge.ts';
+import { stepperStartWithSteps } from './wallet/stepper.ts';
 
 function getLimits(quotes: IBridgeQuote<BeefyAnyBridgeConfig>[]) {
   const current = BigNumber.max(

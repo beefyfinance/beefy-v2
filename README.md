@@ -10,13 +10,9 @@ Official frontend repo of Beefy, The Multichain Yield Optimizer - [app.beefy.com
 
 `npm run tsc:watch` - checks types as you develop - you may not need this if your IDE does it for you
 
-`npm run lint` - eslint checks
+`npm run lint` - biome checks
 
-`npm run lint:fix` - eslint checks with fixes enabled
-
-`npm run prettier` - prettier checks
-
-`npm run prettier:fix` - prettier checks with fixes enabled
+`npm run lint:fix` - biome checks with safe fixes applied
 
 ### Prod
 
@@ -34,4 +30,4 @@ Beefy.com exists thanks to its contributors. There are many ways you can partici
 
 ## License
 
-[MIT](LICENSE) 
+[MIT](LICENSE)

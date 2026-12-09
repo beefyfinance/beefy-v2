@@ -1,10 +1,9 @@
-import { css } from '@repo/styles/css';
 import { memo, useCallback, useState } from 'react';
-import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
+import { css } from '#styles/css';
 import { VaultIdentity } from '../../../../../../components/VaultIdentity/VaultIdentity.tsx';
 import { VaultDashboardStats } from '../../../../../../components/VaultStats/VaultDashboardStats.tsx';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
 import {
   isCowcentratedGovVault,
   isCowcentratedLikeVault,
@@ -16,6 +15,7 @@ import {
   type VaultEntity,
 } from '../../../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { DesktopCollapseContent } from '../CollapseContent/DesktopCollapseContent/DesktopCollapseContent.tsx';
 import { MobileCollapseContent } from '../CollapseContent/MobileCollapseContent/MobileCollapseContent.tsx';
 import { styles } from './styles.ts';
@@ -38,7 +38,7 @@ export const Vault = memo(function Vault({ vaultId, address }: VaultProps) {
   const isGov = !isCowcentratedLikeVault(vault) && isGovVault(vault); // gov but not cowcentrated pool
   const handleOpen = useCallback(() => {
     setOpen(o => !o);
-  }, [setOpen]);
+  }, []);
   const mobileView = useBreakpoint({ to: 'sm' });
   const CollapseComponent = mobileView ? MobileCollapseContent : DesktopCollapseContent;
 
@@ -61,9 +61,7 @@ export const Vault = memo(function Vault({ vaultId, address }: VaultProps) {
           <VaultDashboardStats vaultId={vaultId} address={address} />
         </div>
       </div>
-      {open ?
-        <CollapseComponent address={address} vaultId={vaultId} />
-      : null}
+      {open ? <CollapseComponent address={address} vaultId={vaultId} /> : null}
     </div>
   );
 });

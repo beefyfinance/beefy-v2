@@ -5,23 +5,23 @@ import type { ZapAggregatorTokenSupportResponse } from '../apis/beefy/beefy-api-
 import type {
   AmmConfig,
   SwapAggregatorConfig,
-  ZapPriorityTokensConfig,
   ZapConfig,
   ZapFeeRule,
+  ZapPriorityTokensConfig,
 } from '../apis/config-types.ts';
-import { clampZapFeeBps } from '../apis/transact/helpers/fee-rules.ts';
 import { getBeefyApi, getConfigApi, getTransactApi } from '../apis/instances.ts';
+import { clampZapFeeBps } from '../apis/transact/helpers/fee-rules.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import type { VaultEntity } from '../entities/vault.ts';
 import { selectAllChainIds } from '../selectors/chains.ts';
 import { selectAllVisibleVaultIds, selectVaultById } from '../selectors/vaults.ts';
+import { cooperativeAllSettled } from '../utils/async-utils.ts';
 import {
   featureFlag_ensoSupport,
   featureFlag_kyberSwapSupport,
   featureFlag_liquidSwapSupport,
   featureFlag_oneInchSupport,
 } from '../utils/feature-flags.ts';
-import { cooperativeAllSettled } from '../utils/async-utils.ts';
 import { createAppAsyncThunk } from '../utils/store-utils.ts';
 
 interface FetchAllZapsFulfilledPayload {

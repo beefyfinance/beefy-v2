@@ -1,4 +1,7 @@
+import { getJson, postJson } from '../../../../helpers/http/http.ts';
+import type { FetchParams } from '../../../../helpers/http/types.ts';
 import type { TenderlyCredentials } from '../../actions/tenderly.ts';
+import { errorToTenderlyError, TenderlyInvalidResponseFormatError } from './errors.ts';
 import type {
   TenderlySimulateBundleResponse,
   TenderlySimulateRequest,
@@ -7,9 +10,6 @@ import type {
   TenderlySimulationsRequest,
   TenderlySimulationsResult,
 } from './types.ts';
-import { getJson, postJson } from '../../../../helpers/http/http.ts';
-import type { FetchParams } from '../../../../helpers/http/types.ts';
-import { errorToTenderlyError, TenderlyInvalidResponseFormatError } from './errors.ts';
 
 export class TenderlyApi {
   private readonly baseUrl: string;
@@ -52,7 +52,7 @@ export class TenderlyApi {
   async fetchSimulations(request: TenderlySimulationsRequest): Promise<TenderlySimulation[]> {
     const result = await this.get<TenderlySimulationsResult>('/simulations', request);
 
-    if (!result || !result.simulations || !Array.isArray(result.simulations)) {
+    if (!result?.simulations || !Array.isArray(result.simulations)) {
       throw new TenderlyInvalidResponseFormatError();
     }
 
@@ -68,7 +68,7 @@ export class TenderlyApi {
       simulations: request,
     });
 
-    if (!result || !result.simulation_results || !Array.isArray(result.simulation_results)) {
+    if (!result?.simulation_results || !Array.isArray(result.simulation_results)) {
       throw new TenderlyInvalidResponseFormatError();
     }
 

@@ -1,8 +1,8 @@
-import {
-  type Placement,
-  type ReferenceType,
-  type UseFloatingReturn,
-  type UseInteractionsReturn,
+import type {
+  Placement,
+  ReferenceType,
+  UseFloatingReturn,
+  UseInteractionsReturn,
 } from '@floating-ui/react';
 import type { MutableRefObject } from 'react';
 

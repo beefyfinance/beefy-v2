@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { Container, type ContainerProps } from '../Container/Container.tsx';
-import { styled } from '@repo/styles/jsx';
 
 interface SectionHeaderProps {
   title?: string;

@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
-import { memo, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { type CSSProperties, memo, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { useResizeDetector } from 'react-resize-detector';
+import { styled } from '#styles/jsx';
 
 const DEFAULT_SPEED_PX_PER_S = 40;
 const DEFAULT_GAP_PX = 48;
@@ -30,6 +30,7 @@ function useMarqueeOverflow() {
   const { width: innerWidth, ref: innerRef } = useResizeDetector<HTMLDivElement>();
   const [overflowPx, setOverflowPx] = useState(0);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the widths are re-measure triggers
   useLayoutEffect(() => {
     const inner = innerRef.current;
     const viewport = viewportRef.current;
@@ -38,7 +39,7 @@ function useMarqueeOverflow() {
       return;
     }
     const diff = inner.scrollWidth - viewport.clientWidth;
-    setOverflowPx(diff > 0 ? diff : 0);
+    setOverflowPx(Math.max(diff, 0));
   }, [viewportWidth, innerWidth, viewportRef, innerRef]);
 
   return { viewportRef, innerRef, innerWidth, isOverflowing: overflowPx > 0 };
@@ -54,6 +55,7 @@ export const Marquee = memo(function Marquee({
   const { viewportRef, innerRef, innerWidth, isOverflowing } = useMarqueeOverflow();
   const [duration, setDuration] = useState(0);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: innerWidth and gap are re-measure triggers
   useLayoutEffect(() => {
     const track = trackRef.current;
     if (!track || !isOverflowing) {
@@ -78,11 +80,11 @@ export const Marquee = memo(function Marquee({
         <Content ref={innerRef} overflowing={isOverflowing} className={className}>
           {children}
         </Content>
-        {isOverflowing ?
+        {isOverflowing ? (
           <Content aria-hidden="true" overflowing className={className}>
             {children}
           </Content>
-        : null}
+        ) : null}
       </Track>
     </Viewport>
   );

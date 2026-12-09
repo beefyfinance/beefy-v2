@@ -4,17 +4,17 @@ import { createCachedSelector } from 're-reselect';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
 import type { BoostRewardContractData } from '../apis/contract-data/contract-data-types.ts';
 import { BOOST_ZAP_MIN_VERSION } from '../apis/transact/helpers/boost.ts';
-import { selectBoostUserBalanceInToken } from './balance.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import type { BoostPromoEntity, PromoEntity } from '../entities/promo.ts';
 import type { VaultEntity } from '../entities/vault.ts';
 import type { BeefyState } from '../store/types.ts';
 import {
   arrayOrStaticEmpty,
+  createBoundedSelector,
   EMPTY_ARRAY,
   valueOrThrow,
-  createBoundedSelector,
 } from '../utils/selector-utils.ts';
+import { selectBoostUserBalanceInToken } from './balance.ts';
 
 function requireBoost(
   promosById: { [id: string]: PromoEntity | undefined },
@@ -110,9 +110,9 @@ export const selectVaultCurrentBoostIdWithStatus = (
   state: BeefyState,
   vaultId: VaultEntity['id']
 ) =>
-  selectVaultHasBoosts(state, vaultId) ?
-    selectVaultCurrentBoostIdWithStatusCached(state, vaultId)
-  : undefined;
+  selectVaultHasBoosts(state, vaultId)
+    ? selectVaultCurrentBoostIdWithStatusCached(state, vaultId)
+    : undefined;
 
 export const selectIsVaultPrestakedBoost = (state: BeefyState, vaultId: VaultEntity['id']) =>
   selectPreStakeVaultBoostIds(state, vaultId).length > 0;
@@ -125,9 +125,9 @@ const selectActiveVaultBoostIdsCached = createCachedSelector(
 )((_: BeefyState, vaultId: VaultEntity['id']) => vaultId);
 
 export const selectActiveVaultBoostIds = (state: BeefyState, vaultId: VaultEntity['id']) =>
-  selectVaultHasBoosts(state, vaultId) ?
-    selectActiveVaultBoostIdsCached(state, vaultId)
-  : NO_BOOST_IDS;
+  selectVaultHasBoosts(state, vaultId)
+    ? selectActiveVaultBoostIdsCached(state, vaultId)
+    : NO_BOOST_IDS;
 
 const selectPreStakeVaultBoostIdsCached = createCachedSelector(
   (state: BeefyState, vaultId: VaultEntity['id']) =>
@@ -137,9 +137,9 @@ const selectPreStakeVaultBoostIdsCached = createCachedSelector(
 )((_: BeefyState, vaultId: VaultEntity['id']) => vaultId);
 
 export const selectPreStakeVaultBoostIds = (state: BeefyState, vaultId: VaultEntity['id']) =>
-  selectVaultHasBoosts(state, vaultId) ?
-    selectPreStakeVaultBoostIdsCached(state, vaultId)
-  : NO_BOOST_IDS;
+  selectVaultHasBoosts(state, vaultId)
+    ? selectPreStakeVaultBoostIdsCached(state, vaultId)
+    : NO_BOOST_IDS;
 
 const selectPreStakeOrActiveBoostIdsCached = createCachedSelector(
   (state: BeefyState, vaultId: VaultEntity['id']) =>
@@ -152,9 +152,9 @@ const selectPreStakeOrActiveBoostIdsCached = createCachedSelector(
 )((_: BeefyState, vaultId: VaultEntity['id']) => vaultId);
 
 export const selectPreStakeOrActiveBoostIds = (state: BeefyState, vaultId: VaultEntity['id']) =>
-  selectVaultHasBoosts(state, vaultId) ?
-    selectPreStakeOrActiveBoostIdsCached(state, vaultId)
-  : NO_BOOST_IDS;
+  selectVaultHasBoosts(state, vaultId)
+    ? selectPreStakeOrActiveBoostIdsCached(state, vaultId)
+    : NO_BOOST_IDS;
 
 const selectZapStakeableBoostOrUndefinedCached = createCachedSelector(
   (state: BeefyState, vaultId: VaultEntity['id']) => selectPreStakeOrActiveBoostIds(state, vaultId),
@@ -172,9 +172,9 @@ export const selectZapStakeableBoostOrUndefined = (
   state: BeefyState,
   vaultId: VaultEntity['id']
 ) =>
-  selectVaultHasBoosts(state, vaultId) ?
-    selectZapStakeableBoostOrUndefinedCached(state, vaultId)
-  : undefined;
+  selectVaultHasBoosts(state, vaultId)
+    ? selectZapStakeableBoostOrUndefinedCached(state, vaultId)
+    : undefined;
 
 /** the one v2 boost the user has shares staked in; undefined when none, or more than one has a stake */
 export const selectZapUnstakeableBoostOrUndefined = (
@@ -201,9 +201,9 @@ const selectPastVaultBoostIdsCached = createCachedSelector(
 )((_: BeefyState, vaultId: VaultEntity['id']) => vaultId);
 
 export const selectPastVaultBoostIds = (state: BeefyState, vaultId: VaultEntity['id']) =>
-  selectVaultHasBoosts(state, vaultId) ?
-    selectPastVaultBoostIdsCached(state, vaultId)
-  : NO_BOOST_IDS;
+  selectVaultHasBoosts(state, vaultId)
+    ? selectPastVaultBoostIdsCached(state, vaultId)
+    : NO_BOOST_IDS;
 
 export const selectVaultsActiveBoostPeriodFinish = (
   state: BeefyState,

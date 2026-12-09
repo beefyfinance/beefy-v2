@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
 import { miniSerializeError } from '@reduxjs/toolkit';
-import { useIsMounted } from './useIsMounted.ts';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { timeout } from '../helpers/promises.ts';
+import { useIsMounted } from './useIsMounted.ts';
 
 export type UseCopyToClipboardOptions = {
   /** set result back to idle after this many ms */

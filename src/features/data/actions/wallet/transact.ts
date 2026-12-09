@@ -13,11 +13,11 @@ import {
   isVaultToVaultSingleTokenOption,
   isWithdrawOption,
   isWithdrawQuote,
+  isZapQuote,
+  isZapQuoteStepUnstake,
   type QuoteOutputTokenAmountChange,
   type TransactOption,
   type TransactQuote,
-  isZapQuote,
-  isZapQuoteStepUnstake,
 } from '../../apis/transact/transact-types.ts';
 import { type ContractRewardToken, isTokenEqual, isTokenErc20 } from '../../entities/token.ts';
 import type { VaultGov } from '../../entities/vault.ts';
@@ -60,9 +60,8 @@ type PendingClaim = {
 
 /** Rewards a zap leaves behind: they accrue to the user's address, so the router can't claim them */
 function pendingClaimOf(quote: TransactQuote, state: BeefyState): PendingClaim | undefined {
-  const unstake =
-    isZapQuote(quote) ?
-      quote.steps.filter(isZapQuoteStepUnstake).find(step => step.boostId || step.govVaultId)
+  const unstake = isZapQuote(quote)
+    ? quote.steps.filter(isZapQuoteStepUnstake).find(step => step.boostId || step.govVaultId)
     : undefined;
 
   if (unstake?.boostId) {
@@ -253,7 +252,7 @@ export function withZapDetails(step: Step, quote: TransactQuote, state: BeefySta
  * which is wrapped to provide quote recheck/confirm functionality
  */
 export function transactSteps(quote: TransactQuote, t: TFunction<Namespace>): BeefyThunk {
-  return async function (dispatch, getState) {
+  return async (dispatch, getState) => {
     dispatch(transactSetExecuting(true));
     try {
       const steps = await getTransactSteps(quote, t, getState);
@@ -269,7 +268,7 @@ export function transactSteps(quote: TransactQuote, t: TFunction<Namespace>): Be
  * Special steps builder for gov (earnings) vault claim button
  */
 export function transactStepsClaimGov(vault: VaultGov, t: TFunction<Namespace>): BeefyThunk {
-  return async function (dispatch, _getState) {
+  return async (dispatch, _getState) => {
     dispatch(transactSetExecuting(true));
     try {
       dispatch(
@@ -300,7 +299,7 @@ function wrapStepConfirmQuote(
   originalQuote: TransactQuote,
   prefetchedRequote: PrefetchedRequote
 ): Step {
-  const action: BeefyThunk = async function (dispatch, getState) {
+  const action: BeefyThunk = async (dispatch, getState) => {
     const requestId = nanoid();
     dispatch(transactConfirmPending({ requestId }));
 

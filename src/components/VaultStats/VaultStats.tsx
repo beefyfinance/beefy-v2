@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import { VaultApyStat } from './VaultApyStat.tsx';
 import { VaultDepositStat } from './VaultDepositStat.tsx';

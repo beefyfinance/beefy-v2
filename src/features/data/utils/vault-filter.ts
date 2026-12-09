@@ -47,9 +47,9 @@ export function selectVaultFilterEnv(
   searchScores?: Map<VaultEntity['id'], number>
 ): VaultFilterEnv {
   const allChainIds =
-    filters.userCategory === 'deposited' || filters.onlyRetired ?
-      selectAllChainIds(state)
-    : selectActiveChainIds(state);
+    filters.userCategory === 'deposited' || filters.onlyRetired
+      ? selectAllChainIds(state)
+      : selectActiveChainIds(state);
   const visibleChains = new Set(filters.chainIds.length === 0 ? allChainIds : filters.chainIds);
   // only the deposited category consults this; skip the lookup/allocation otherwise
   const depositedVaultIds = new Set(
@@ -72,14 +72,13 @@ export function selectVaultFilterEnv(
         vault,
         tokenSymbols: selectVaultTokenSymbols(state, vault.id),
         tokenNameWords: selectVaultTokenNameWords(state, vault.id),
-        platformIds:
-          searchContext.anyPlatformWords ?
-            selectFilterPlatformIdsForVault(state, vault)
+        platformIds: searchContext.anyPlatformWords
+          ? selectFilterPlatformIdsForVault(state, vault)
           : EMPTY_ARRAY,
         strategyAddress:
-          searchContext.addressNeedle !== undefined ?
-            selectVaultStrategyAddressOrUndefined(state, vault.id)
-          : undefined,
+          searchContext.addressNeedle !== undefined
+            ? selectVaultStrategyAddressOrUndefined(state, vault.id)
+            : undefined,
       });
       if (score > 0) {
         searchScores?.set(vault.id, score);

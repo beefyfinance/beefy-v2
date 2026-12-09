@@ -1,7 +1,7 @@
-import { memo, type MutableRefObject, type RefObject } from 'react';
+import { type MutableRefObject, memo, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DropdownProvider } from '../../../../../components/Dropdown/DropdownProvider.tsx';
 import { DropdownContent } from '../../../../../components/Dropdown/DropdownContent.tsx';
+import { DropdownProvider } from '../../../../../components/Dropdown/DropdownProvider.tsx';
 
 interface FloatingErrorProps {
   userInput: string;

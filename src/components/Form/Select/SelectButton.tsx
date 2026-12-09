@@ -1,4 +1,4 @@
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { Button } from '../../Button/Button.tsx';
 
 export const SelectButton = styled(

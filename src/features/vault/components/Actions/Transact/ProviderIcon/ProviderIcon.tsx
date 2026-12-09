@@ -1,7 +1,7 @@
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { getTransactProviderIcon } from '../../../../../../helpers/transactProviderSrc.ts';
 import zapIconSrc from '../../../../../../images/icons/zap.svg';
-import { css, type CssStyles } from '@repo/styles/css';
 
 export type ProviderIconProps = {
   provider: string;

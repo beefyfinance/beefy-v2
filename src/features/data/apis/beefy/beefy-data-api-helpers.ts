@@ -1,13 +1,13 @@
+import { fromUnixTime, getUnixTime, isAfter, isBefore, sub } from 'date-fns';
+import { convertDurationSingle, isDurationEqual, isLonger } from '../../../../helpers/date.ts';
+import type { DurationSingle } from '../../../../helpers/date-types.ts';
+import { firstKey, keys } from '../../../../helpers/object.ts';
 import type {
   ApiTimeBucket,
   ApiTimeBucketData,
   ApiTimeBucketInterval,
   ApiTimeBucketRange,
 } from './beefy-data-api-types.ts';
-import { firstKey, keys } from '../../../../helpers/object.ts';
-import { fromUnixTime, getUnixTime, isAfter, isBefore, sub } from 'date-fns';
-import { convertDurationSingle, isDurationEqual, isLonger } from '../../../../helpers/date.ts';
-import type { DurationSingle } from '../../../../helpers/date-types.ts';
 
 const bucketIntervals = {
   '1h': { interval: { hours: 1 } },

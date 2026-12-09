@@ -1,6 +1,6 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { AlertWarning } from '../../../../../../components/Alerts/Alerts.tsx';
 import { InternalLink } from '../../../../../../components/Banners/Links/InternalLink.tsx';
 import { selectUserVaultBalanceInShareTokenInBoosts } from '../../../../../data/selectors/balance.ts';

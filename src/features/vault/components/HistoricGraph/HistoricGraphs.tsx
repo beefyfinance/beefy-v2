@@ -1,10 +1,10 @@
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { selectHistoricalAvailableCharts } from '../../../data/selectors/historical.ts';
 import { selectTokenByAddress } from '../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { Card } from '../Card/Card.tsx';
 import { CardContent } from '../Card/CardContent.tsx';
 import { CardHeader } from '../Card/CardHeader.tsx';

@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
-import { memo, useCallback, useMemo, type ChangeEventHandler, type CSSProperties } from 'react';
+import { type ChangeEventHandler, type CSSProperties, memo, useCallback, useMemo } from 'react';
+import { styled } from '#styles/jsx';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
 
 interface SliderInputProps {
@@ -42,7 +42,7 @@ export const SliderInput = memo(function SliderInput({
 
   const handleSliderChange = useCallback<ChangeEventHandler<HTMLInputElement>>(
     e => {
-      handlePercentChange(parseInt(e.target.value) || 0);
+      handlePercentChange(parseInt(e.target.value, 10) || 0);
     },
     [handlePercentChange]
   );

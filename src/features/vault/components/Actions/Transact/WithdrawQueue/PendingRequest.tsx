@@ -1,11 +1,11 @@
-import type { VaultErc4626 } from '../../../../../data/entities/vault.ts';
-import type { TokenErc20 } from '../../../../../data/entities/token.ts';
 import type BigNumber from 'bignumber.js';
-import type { Erc4626PendingBalanceRequest } from '../../../../../data/apis/balance/balance-types.ts';
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useMemo } from 'react';
-import { formatLargeUsdAtPrice } from '../../../../../../helpers/format.ts';
+import { styled } from '#styles/jsx';
 import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
+import { formatLargeUsdAtPrice } from '../../../../../../helpers/format.ts';
+import type { Erc4626PendingBalanceRequest } from '../../../../../data/apis/balance/balance-types.ts';
+import type { TokenErc20 } from '../../../../../data/entities/token.ts';
+import type { VaultErc4626 } from '../../../../../data/entities/vault.ts';
 import { Countdown } from './Countdown.tsx';
 import { WithdrawButton } from './WithdrawButton.tsx';
 

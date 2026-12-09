@@ -166,8 +166,9 @@ export function formatPercent(
 ): string {
   const percent = toBigNumber(input).shiftedBy(2);
 
-  return percent.isZero() ? '0%' : (
-      percent.toFormat(decimals, roundMode, {
+  return percent.isZero()
+    ? '0%'
+    : percent.toFormat(decimals, roundMode, {
         prefix: '',
         decimalSeparator: '.',
         groupSeparator: ',',
@@ -176,8 +177,7 @@ export function formatPercent(
         fractionGroupSeparator: '',
         fractionGroupSize: 0,
         suffix: '%',
-      })
-    );
+      });
 }
 
 export function formatPercentTrim(
@@ -220,8 +220,9 @@ function formatLargeNumber(
   input: BigNumberish,
   options?: Partial<FormatLargeNumberOptions>
 ): string {
-  const { minScale, decimalsUnder, decimals, decimalsMin, decimalsMinAppliesToZero } =
-    options ? { ...defaultFormatLargeNumberOptions, ...options } : defaultFormatLargeNumberOptions;
+  const { minScale, decimalsUnder, decimals, decimalsMin, decimalsMinAppliesToZero } = options
+    ? { ...defaultFormatLargeNumberOptions, ...options }
+    : defaultFormatLargeNumberOptions;
 
   const inputValue = toBigNumber(input);
 
@@ -274,14 +275,12 @@ export function formatLargeUsd(
   input: BigNumberish,
   options?: Partial<FormatLargeUsdOptions>
 ): string {
-  const { zeroPrefix, positivePrefix, negativePrefix, ...largeOptions } =
-    options ? { ...defaultFormatLargeUsdOptions, ...options } : defaultFormatLargeUsdOptions;
+  const { zeroPrefix, positivePrefix, negativePrefix, ...largeOptions } = options
+    ? { ...defaultFormatLargeUsdOptions, ...options }
+    : defaultFormatLargeUsdOptions;
   const value = toBigNumber(input);
 
-  const prefix =
-    value.isZero() ? zeroPrefix
-    : value.isNegative() ? negativePrefix
-    : positivePrefix;
+  const prefix = value.isZero() ? zeroPrefix : value.isNegative() ? negativePrefix : positivePrefix;
   return `${prefix}${formatLargeNumber(value.absoluteValue(), largeOptions)}`;
 }
 
@@ -313,9 +312,11 @@ export function formatTotalApy(
   return Object.fromEntries(
     strictEntries(totalApy).map(([key, value]) => {
       const formattedValue =
-        key === 'totalType' ? value
-        : key.toLowerCase().includes('daily') ? formatLargePercent(value, 4, placeholder)
-        : formatLargePercent(value, 2, placeholder);
+        key === 'totalType'
+          ? value
+          : key.toLowerCase().includes('daily')
+            ? formatLargePercent(value, 4, placeholder)
+            : formatLargePercent(value, 2, placeholder);
       return [key, formattedValue];
     })
   ) as AllValuesAs<TotalApy, string | ReactNode>; // required keys in input so should exist in output
@@ -364,12 +365,12 @@ export function formatAddressShort(
   prefixLen: number = 4,
   postfixLen: number = 4
 ): string {
-  return addr.substring(0, prefixLen) + '...' + addr.substring(addr.length - postfixLen);
+  return `${addr.substring(0, prefixLen)}...${addr.substring(addr.length - postfixLen)}`;
 }
 
 export function formatDomain(domain: string, length: number = 16): string {
   if (domain.length > length) {
-    return domain.substring(0, 6) + '...' + domain.substring(domain.length - 3);
+    return `${domain.substring(0, 6)}...${domain.substring(domain.length - 3)}`;
   }
   return domain;
 }
@@ -388,7 +389,6 @@ export function errorToString(error: unknown, fallbackMessage: string = 'Unknown
       ('message' in error && error.message) ||
       ('name' in error && error.name) ||
       ('code' in error && error.code) ||
-      // eslint-disable-next-line @typescript-eslint/no-base-to-string
       String(error);
 
     return maybeString && typeof maybeString === 'string' ? maybeString : fallbackMessage;
@@ -443,7 +443,7 @@ function condenseDecimalZeros(value: string, decimalDigits: number) {
   const [whole, decimal] = value.split('.');
 
   // No decimal part
-  if (!decimal || !decimal.length) {
+  if (!decimal?.length) {
     return whole;
   }
 

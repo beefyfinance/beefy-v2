@@ -1,8 +1,8 @@
 import { lazy, memo } from 'react';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { selectTokenByAddressOrUndefined } from '../../../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 import { TransactState } from './TransactState.tsx';
 
@@ -28,20 +28,14 @@ const TransactDebugger = memo(function TransactDebugger({ vaultId }: TransactDeb
 
   return (
     <div className={classes.container}>
-      {depositToken && depositToken.providerId === 'curve' ?
-        <CurveZap vaultId={vaultId} />
-      : null}
-      {(
-        depositToken &&
-        depositToken.providerId &&
-        ['balancer', 'beethovenx'].includes(depositToken.providerId)
-      ) ?
+      {depositToken && depositToken.providerId === 'curve' ? <CurveZap vaultId={vaultId} /> : null}
+      {depositToken?.providerId && ['balancer', 'beethovenx'].includes(depositToken.providerId) ? (
         <BalancerZap vaultId={vaultId} />
-      : null}
+      ) : null}
       <TransactState />
     </div>
   );
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default TransactDebugger;

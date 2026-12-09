@@ -3,9 +3,9 @@
 
 declare module '*.riv' {
   const src: string;
-  // eslint-disable-next-line no-restricted-syntax
+  // biome-ignore lint/style/noDefaultExport: asset module default export
   export default src;
 }
 
-// eslint-disable-next-line no-var -- required to augment `globalThis`
+// biome-ignore lint/suspicious/noVar: required to augment `globalThis`
 declare var scheduler: { yield?: () => Promise<void> } | undefined;

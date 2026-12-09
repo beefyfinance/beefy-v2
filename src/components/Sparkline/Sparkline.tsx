@@ -1,5 +1,5 @@
 import { memo, useId } from 'react';
-import { token } from '@repo/styles/tokens';
+import { token } from '#styles/tokens';
 
 type SparklineProps = {
   values: number[];
@@ -33,7 +33,7 @@ export const Sparkline = memo(function Sparkline({ values, variant }: SparklineP
       preserveAspectRatio="none"
       aria-hidden={true}
     >
-      {variant === 'line' ?
+      {variant === 'line' ? (
         <>
           <defs>
             <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
@@ -51,7 +51,8 @@ export const Sparkline = memo(function Sparkline({ values, variant }: SparklineP
             vectorEffect="non-scaling-stroke"
           />
         </>
-      : values.map((v, i) => {
+      ) : (
+        values.map((v, i) => {
           const top = Math.min(y(v), HEIGHT - 1);
           return (
             <rect
@@ -64,7 +65,7 @@ export const Sparkline = memo(function Sparkline({ values, variant }: SparklineP
             />
           );
         })
-      }
+      )}
     </svg>
   );
 });

@@ -1,8 +1,8 @@
 import { memo } from 'react';
-import type { NavItemInnerProps } from '../DropNavItem/types.ts';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import ExternalLinkRegularIcon from '../../../../images/icons/externalLinkRegular.svg?react';
+import type { NavItemInnerProps } from '../DropNavItem/types.ts';
 
 export const NavItemInner = memo<NavItemInnerProps>(function NavItemInner({
   title,
@@ -20,18 +20,12 @@ export const NavItemInner = memo<NavItemInnerProps>(function NavItemInner({
         </IconWrapper>
         <Title>
           {t(title)}
-          {externalLink ?
-            <ExternalLinkIcon />
-          : null}
-          {Badge ?
-            <Badge />
-          : null}
+          {externalLink ? <ExternalLinkIcon /> : null}
+          {Badge ? <Badge /> : null}
         </Title>
       </IconTitleContainer>
 
-      {Arrow ?
-        <Arrow />
-      : null}
+      {Arrow ? <Arrow /> : null}
     </>
   );
 });

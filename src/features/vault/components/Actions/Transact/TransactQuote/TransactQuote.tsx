@@ -1,5 +1,3 @@
-import { css, type CssStyles } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { debounce } from 'lodash-es';
 import {
@@ -13,13 +11,13 @@ import {
   useRef,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ReloadSpinnerState } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
+import { type CssStyles, css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { useCollapse } from '../../../../../../components/Collapsable/hooks.ts';
+import type { ReloadSpinnerState } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatLargeUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { bigNumberEqual } from '../../../../../data/utils/selector-equality.ts';
-import type { BeefyState } from '../../../../../data/store/types.ts';
 import {
   transactClearQuotes,
   transactFetchQuotes,
@@ -31,13 +29,13 @@ import {
   totalValueOfTokenAmounts,
 } from '../../../../../data/apis/transact/helpers/quotes.ts';
 import {
+  type CowcentratedDualZapDepositQuote,
   type CowcentratedVaultDepositQuote,
   type CowcentratedZapDepositQuote,
-  type CowcentratedDualZapDepositQuote,
   isCowcentratedDepositQuote,
   isZapQuote,
-  quoteNeedsSlippage,
   type TokenAmount as QuoteTokenAmount,
+  quoteNeedsSlippage,
   type TransactQuote as TransactQuoteType,
 } from '../../../../../data/apis/transact/transact-types.ts';
 import type { TokenEntity } from '../../../../../data/entities/token.ts';
@@ -64,12 +62,14 @@ import {
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import type { BeefyState } from '../../../../../data/store/types.ts';
+import { bigNumberEqual } from '../../../../../data/utils/selector-equality.ts';
+import { useQuoteAutoRefresh } from '../hooks/useQuoteAutoRefresh.ts';
 import { QuoteErrorAlert, QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
 import { QuoteTitleRefresh } from '../QuoteTitleRefresh/QuoteTitleRefresh.tsx';
 import { TokenAmountIcon, TokenAmountIconLoader } from '../TokenAmountIcon/TokenAmountIcon.tsx';
 import { ZapRoute } from '../ZapRoute/ZapRoute.tsx';
 import { ZapSlippage } from '../ZapSlippage/ZapSlippage.tsx';
-import { useQuoteAutoRefresh } from '../hooks/useQuoteAutoRefresh.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
@@ -123,6 +123,7 @@ export const TransactQuote = memo(function TransactQuote({
     []
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-quote triggers; the thunk reads them from state
   useEffect(() => {
     debouncedFetchQuotes(dispatch, inputAmounts, preflightOk);
   }, [
@@ -140,6 +141,7 @@ export const TransactQuote = memo(function TransactQuote({
 
   // slippage isn't part of the if-needed change check, so force a re-quote when it changes
   const skipInitialSlippageRequote = useRef(true);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally keyed on slippage only
   useEffect(() => {
     if (skipInitialSlippageRequote.current) {
       skipInitialSlippageRequote.current = false;
@@ -148,7 +150,6 @@ export const TransactQuote = memo(function TransactQuote({
     if (!inputIsZero && preflightOk) {
       dispatch(transactFetchQuotes());
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally keyed on slippage only
   }, [slippage]);
 
   // preview "You receive" for all CLM vaults AND pools so the placeholder title matches the (transforming) result
@@ -170,15 +171,17 @@ export const TransactQuote = memo(function TransactQuote({
       autoRefresh={showAutoRefresh}
       autoRefreshSeconds={autoRefreshSeconds}
     >
-      {status === TransactStatus.Fulfilled ?
+      {status === TransactStatus.Fulfilled ? (
         <QuoteFulfilledBody />
-      : status === TransactStatus.Idle ?
+      ) : status === TransactStatus.Idle ? (
         <QuoteIdleBody vault={vault} mode={mode} />
-      : stickyRetry ?
+      ) : stickyRetry ? (
         <QuoteRetryAlert retry={stickyRetry} />
-      : status === TransactStatus.Pending ?
+      ) : status === TransactStatus.Pending ? (
         <TokenAmountIconLoader />
-      : <QuoteError />}
+      ) : (
+        <QuoteError />
+      )}
     </QuotePanel>
   );
 });
@@ -281,20 +284,19 @@ const QuoteLoaded = memo(function QuoteLoaded({ quote, effectiveQuote }: QuoteLo
     () => quote.returned.filter(r => r.amount.gt(BIG_ZERO)),
     [quote.returned]
   );
-  const cowcentratedDepositQuote =
-    isCowcentratedDepositQuote(effectiveQuote) ? effectiveQuote : null;
+  const cowcentratedDepositQuote = isCowcentratedDepositQuote(effectiveQuote)
+    ? effectiveQuote
+    : null;
 
   return (
     <>
-      {cowcentratedDepositQuote ?
+      {cowcentratedDepositQuote ? (
         <CowcentratedYouReceiveSection quote={cowcentratedDepositQuote} returned={returned} />
-      : <YouReceiveSection outputs={quote.outputs} returned={returned} />}
-      {isZap ?
-        <ZapRoute quote={quote} css={styles.route} />
-      : null}
-      {needsSlippage ?
-        <ZapSlippage css={styles.slippage} />
-      : null}
+      ) : (
+        <YouReceiveSection outputs={quote.outputs} returned={returned} />
+      )}
+      {isZap ? <ZapRoute quote={quote} css={styles.route} /> : null}
+      {needsSlippage ? <ZapSlippage css={styles.slippage} /> : null}
     </>
   );
 });
@@ -383,7 +385,7 @@ const YouReceiveCard = memo(function YouReceiveCard({
   return (
     <div className={classes.youReceiveCard}>
       {children}
-      {showDust ?
+      {showDust ? (
         <>
           <CardDivider />
           <button
@@ -400,18 +402,18 @@ const YouReceiveCard = memo(function YouReceiveCard({
               <Icon />
             </span>
           </button>
-          {open ?
+          {open ? (
             <div id={dustRowsId} className={classes.dustRows}>
               <TokenAmountList items={returned} variant="bare" />
             </div>
-          : null}
+          ) : null}
           <CardDivider />
           <div className={classes.totalRow}>
             <span className={classes.totalText}>{t('Transact-Total')}</span>
             <span className={classes.totalText}>{totalUsdFormatted}</span>
           </div>
         </>
-      : null}
+      ) : null}
     </div>
   );
 });
@@ -459,9 +461,7 @@ const CowcentratedYouReceiveSection = memo(function CowcentratedYouReceiveSectio
       <div className={classes.clmPositionGrid}>
         {quote.position.map((pos, i) => (
           <Fragment key={tokenKey(pos.token)}>
-            {i > 0 ?
-              <div className={classes.clmPositionCellDivider} />
-            : null}
+            {i > 0 ? <div className={classes.clmPositionCellDivider} /> : null}
             <TokenAmountIcon
               amount={pos.amount}
               chainId={pos.token.chainId}

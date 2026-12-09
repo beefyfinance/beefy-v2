@@ -2,7 +2,6 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getApyLabelsTypeForVault } from '../../../../../helpers/apy.ts';
 import { explorerAddressUrl } from '../../../../../helpers/url.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import {
   isCowcentratedGovVault,
   isCowcentratedStandardVault,
@@ -16,6 +15,7 @@ import {
   selectVaultShouldShowInterest,
   selectVaultStrategyAddressOrUndefined,
 } from '../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { getCowcentratedAddressFromCowcentratedLikeVault } from '../../../../data/utils/vault-utils.ts';
 import { CardTitle } from '../../Card/CardTitle.tsx';
 import { ApyDetails } from '../ApyDetails/ApyDetails.tsx';
@@ -93,13 +93,13 @@ const CowcentratedExplainer = memo(function CowcentratedExplainer({
       links={links}
       description={<CowcentratedLikeDescription vaultId={vaultId} />}
       details={
-        showApy ?
+        showApy ? (
           <ApyDetails type={getApyLabelsTypeForVault(vault, apys.totalType)} values={apys} />
-        : null
+        ) : null
       }
     />
   );
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default CowcentratedExplainer;

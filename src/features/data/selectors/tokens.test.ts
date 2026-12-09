@@ -97,14 +97,18 @@ describe('vault image asset reference stability', () => {
   it('holds each reference while other vaults interleave', () => {
     const first = selectAll(state);
     for (let i = 0; i < 3; i++) {
-      selectAll({ ...state }).forEach((assets, index) => expect(assets).toBe(first[index]));
+      selectAll({ ...state }).forEach((assets, index) => {
+        expect(assets).toBe(first[index]);
+      });
     }
   });
 
   it('holds each reference when tokens they do not use load', () => {
     const first = selectAll(state);
     const moreTokens = makeState({ ...tokensByAddress, '0xweth': { id: 'WETH', symbol: 'WETH' } });
-    selectAll(moreTokens).forEach((assets, index) => expect(assets).toBe(first[index]));
+    selectAll(moreTokens).forEach((assets, index) => {
+      expect(assets).toBe(first[index]);
+    });
   });
 });
 

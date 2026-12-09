@@ -1,16 +1,16 @@
 import { memo } from 'react';
-import { NotificationDot } from './NotificationDot.tsx';
-import { useHaveUnreadArticle, useHaveUnreadProposal } from './hooks.ts';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { Count } from '../../../Count/Count.tsx';
+import { useHaveUnreadArticle, useHaveUnreadProposal } from './hooks.ts';
+import { NotificationDot } from './NotificationDot.tsx';
 
 export const UnreadDots = memo(function UnreadDots({ mobileMenu }: { mobileMenu?: boolean }) {
   const haveUnreadArticle = useHaveUnreadArticle();
   const haveUnreadProposal = useHaveUnreadProposal();
 
-  return haveUnreadArticle || haveUnreadProposal ?
-      <CustomNotificationDot mobileMenu={mobileMenu} />
-    : null;
+  return haveUnreadArticle || haveUnreadProposal ? (
+    <CustomNotificationDot mobileMenu={mobileMenu} />
+  ) : null;
 });
 
 export const UnreadArticleDot = memo(function UnreadArticleDot() {

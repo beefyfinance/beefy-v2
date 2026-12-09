@@ -1,8 +1,8 @@
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { styles } from './styles.ts';
-import { useTranslation } from 'react-i18next';
-import { css, type CssStyles } from '@repo/styles/css';
 
 const useStyles = legacyMakeStyles(styles);
 

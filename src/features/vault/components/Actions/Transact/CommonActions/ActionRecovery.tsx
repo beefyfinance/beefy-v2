@@ -2,16 +2,15 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatedButton } from '../../../../../../components/Button/AnimatedButton.tsx';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import {
+  transactClearInput,
+  transactSetSuccessClosed,
+} from '../../../../../data/actions/transact.ts';
 import {
   crossChainFetchRecoveryQuote,
   crossChainRecoverySteps,
 } from '../../../../../data/actions/wallet/cross-chain.ts';
 import { stepperReset } from '../../../../../data/actions/wallet/stepper.ts';
-import {
-  transactClearInput,
-  transactSetSuccessClosed,
-} from '../../../../../data/actions/transact.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import { TransactStatus } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
@@ -33,9 +32,10 @@ import {
   selectCurrentChainId,
   selectIsWalletConnected,
 } from '../../../../../data/selectors/wallet.ts';
-import { ActionConnect, ActionSwitch } from './CommonActions.tsx';
-import { VaultFees } from '../VaultFees/VaultFees.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from '../DepositActions/styles.ts';
+import { VaultFees } from '../VaultFees/VaultFees.tsx';
+import { ActionConnect, ActionSwitch } from './CommonActions.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 

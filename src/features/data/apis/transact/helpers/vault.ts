@@ -7,10 +7,10 @@ import {
   type VaultStandard,
   type VaultWithPricePerFullShare,
 } from '../../../entities/vault.ts';
+import { selectUserBalanceOfToken } from '../../../selectors/balance.ts';
 import { selectFeesByVaultId } from '../../../selectors/fees.ts';
 import { selectErc20TokenByAddress, selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultPricePerFullShare } from '../../../selectors/vaults.ts';
-import { selectUserBalanceOfToken } from '../../../selectors/balance.ts';
 import type { BeefyState } from '../../../store/types.ts';
 import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 import type { InputTokenAmount } from '../transact-types.ts';
@@ -72,9 +72,8 @@ export function getGovVaultWithdrawnFromState(
   }
   const withdrawnToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
   const shareToken = selectErc20TokenByAddress(state, vault.chainId, vault.receiptTokenAddress);
-  const amountWei =
-    userInput.max ?
-      toWei(selectUserBalanceOfToken(state, vault.chainId, shareToken.address), shareToken.decimals)
+  const amountWei = userInput.max
+    ? toWei(selectUserBalanceOfToken(state, vault.chainId, shareToken.address), shareToken.decimals)
     : toWei(userInput.amount, shareToken.decimals);
 
   return {

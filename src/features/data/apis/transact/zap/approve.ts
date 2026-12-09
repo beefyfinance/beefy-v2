@@ -1,8 +1,8 @@
 import type BigNumber from 'bignumber.js';
-import type { ZapStep } from './types.ts';
-import { getInsertIndex } from '../helpers/zap.ts';
-import { encodeFunctionData, type Abi, type Address } from 'viem';
+import { type Abi, type Address, encodeFunctionData } from 'viem';
 import { bigNumberToBigInt } from '../../../../../helpers/big-number.ts';
+import { getInsertIndex } from '../helpers/zap.ts';
+import type { ZapStep } from './types.ts';
 
 export function buildTokenApproveTx(
   token: string,
@@ -33,9 +33,8 @@ export function buildTokenApproveTx(
       ] as const satisfies Abi,
       args: [spender as Address, bigNumberToBigInt(amountWei)],
     }),
-    tokens:
-      insertBalance ?
-        [
+    tokens: insertBalance
+      ? [
           {
             token,
             index: getInsertIndex(1), // this has side effect of approving the token to spend itself

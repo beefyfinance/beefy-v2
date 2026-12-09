@@ -3,15 +3,15 @@ import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import type { TokenErc20 } from '../../../../entities/token.ts';
 import type { VaultEntity } from '../../../../entities/vault.ts';
 import { getTransactApi } from '../../../instances.ts';
-import { isZapQuote, type DepositOption, type ZapDepositQuote } from '../../transact-types.ts';
-import { isSerializableError } from '../../strategies/error.ts';
 import { withBoost } from '../../strategies/boost/BoostStrategy.ts';
+import { isSerializableError } from '../../strategies/error.ts';
 import {
   type IComposableStrategy,
-  isComposableStrategy,
   type IStrategy,
+  isComposableStrategy,
   type ZapTransactHelpers,
 } from '../../strategies/IStrategy.ts';
+import { type DepositOption, isZapQuote, type ZapDepositQuote } from '../../transact-types.ts';
 import { collectIntermediateTokens } from '../dust.ts';
 import type {
   DestHandlerContext,
@@ -37,9 +37,9 @@ export class VaultDestHandler implements IDestHandler<VaultDestState> {
     ctx: DestHandlerContext
   ): Promise<DestHandlerQuote<VaultDestState>> {
     const destHelpers = await ctx.resolveHelpersForVault(this.destVaultId);
-    const destStrategies = await (
-      await getTransactApi()
-    ).getInnerZapStrategiesForVault(destHelpers);
+    const destStrategies = await (await getTransactApi()).getInnerZapStrategiesForVault(
+      destHelpers
+    );
 
     const candidates = await VaultDestHandler.findDepositCandidates(destStrategies, ctx.inputToken);
     if (!candidates.length) {
@@ -75,9 +75,9 @@ export class VaultDestHandler implements IDestHandler<VaultDestState> {
     ctx: DestHandlerContext
   ): Promise<DestHandlerSteps> {
     const destHelpers = await ctx.resolveHelpersForVault(this.destVaultId);
-    const destStrategies = await (
-      await getTransactApi()
-    ).getInnerZapStrategiesForVault(destHelpers);
+    const destStrategies = await (await getTransactApi()).getInnerZapStrategiesForVault(
+      destHelpers
+    );
 
     const { destQuote } = quote.state;
     const found = destStrategies.find(s => s.id === destQuote.strategyId);

@@ -1,6 +1,6 @@
 import type { BeefyOffChainRewardsMerklCampaign } from '../apis/beefy/beefy-api-types.ts';
-import type { VaultEntity } from '../entities/vault.ts';
 import type { GovVaultMultiContractData } from '../apis/contract-data/contract-data-types.ts';
+import type { VaultEntity } from '../entities/vault.ts';
 
 export type MerklRewardsCampaign = Omit<BeefyOffChainRewardsMerklCampaign, 'vaults'>;
 export type OffChainRewardsCampaign = MerklRewardsCampaign;

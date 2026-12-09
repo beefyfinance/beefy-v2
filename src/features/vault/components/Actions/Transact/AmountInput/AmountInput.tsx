@@ -1,3 +1,4 @@
+import BigNumber from 'bignumber.js';
 import {
   type ChangeEventHandler,
   type FocusEventHandler,
@@ -8,17 +9,16 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
-import BigNumber from 'bignumber.js';
+import { type CssStyles, css } from '#styles/css';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatLargeUsd, formatTokenInput } from '../../../../../../helpers/format.ts';
+import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
 function isValidNumberInputString(value: string): boolean {
-  const regex = new RegExp(`^[0-9]*\\.?[0-9]*$`);
+  const regex = /^[0-9]*\.?[0-9]*$/;
   return !!value.match(regex);
 }
 
@@ -93,7 +93,7 @@ export const AmountInput = memo(function AmountInput({
   const handleMax = useCallback(() => {
     setInput(numberToString(maxValue, tokenDecimals));
     setValue(maxValue, true);
-  }, [maxValue, setValue, tokenDecimals, setInput]);
+  }, [maxValue, setValue, tokenDecimals]);
 
   const handleChange = useCallback<ChangeEventHandler<HTMLInputElement>>(
     e => {
@@ -154,7 +154,7 @@ export const AmountInput = memo(function AmountInput({
         setInput(numberToString(parsedNumber, tokenDecimals));
       }
     },
-    [setInput, tokenDecimals]
+    [tokenDecimals]
   );
 
   useEffect(() => {

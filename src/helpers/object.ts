@@ -1,7 +1,7 @@
 import BigNumber from 'bignumber.js';
-import { isBigNumber } from './big-number.ts';
-import { cloneDeepWith, defaults as defaultsShallow, defaultsDeep } from 'lodash-es';
+import { cloneDeepWith, defaultsDeep, defaults as defaultsShallow } from 'lodash-es';
 import type { KeysOfUnion } from '../features/data/utils/types-utils.ts';
+import { isBigNumber } from './big-number.ts';
 
 export function cloneDeep<T>(input: T): T {
   return cloneDeepWith(input, value => {
@@ -68,7 +68,7 @@ export function fromKeysMapper<T extends string, V, K extends string, KF extends
 ): Mapped<T, V, K, KF> {
   return arr.reduce(
     (acc, key) => {
-      // @ts-ignore
+      // @ts-expect-error
       acc[keyFn(key)] = valueFn(key);
       return acc;
     },
@@ -97,9 +97,8 @@ export function typedDefaults<T extends object>(
 }
 
 // @dev does not handle arrays, Maps, Sets etc
-type DeepPartial<T> =
-  T extends object ?
-    {
+type DeepPartial<T> = T extends object
+  ? {
       [P in keyof T]?: DeepPartial<T[P]>;
     }
   : T;
@@ -147,7 +146,7 @@ export function recordEqualBy<T>(valueEqual: (a: T, b: T) => boolean) {
       return false;
     }
     for (const key of keys) {
-      if (!Object.prototype.hasOwnProperty.call(b, key) || !valueEqual(a[key], b[key])) {
+      if (!Object.hasOwn(b, key) || !valueEqual(a[key], b[key])) {
         return false;
       }
     }

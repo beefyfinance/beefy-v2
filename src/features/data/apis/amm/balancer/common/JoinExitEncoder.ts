@@ -1,11 +1,11 @@
+import type BigNumber from 'bignumber.js';
+import { encodeAbiParameters, type Hex } from 'viem';
 import {
   type ExitPoolUserData,
   type JoinPoolUserData,
   PoolExitKind,
   PoolJoinKind,
 } from './types.ts';
-import { encodeAbiParameters, type Hex } from 'viem';
-import type BigNumber from 'bignumber.js';
 
 function bigNumberToBigInt(bn: BigNumber): bigint {
   return BigInt(bn.toString(10));

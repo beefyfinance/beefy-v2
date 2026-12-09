@@ -2,8 +2,8 @@ import type BigNumber from 'bignumber.js';
 import type { Namespace, TFunction } from 'react-i18next';
 import type { ChainEntity } from '../../entities/chain.ts';
 import type { PlatformEntity } from '../../entities/platform.ts';
-import type { TokenEntity, TokenErc20 } from '../../entities/token.ts';
 import type { BoostPromoEntity } from '../../entities/promo.ts';
+import type { TokenEntity, TokenErc20 } from '../../entities/token.ts';
 import type { VaultEntity } from '../../entities/vault.ts';
 import type {
   AmmEntitySolidly,
@@ -11,15 +11,15 @@ import type {
   AmmEntityUniswapV2,
 } from '../../entities/zap.ts';
 import type { Step } from '../../reducers/wallet/stepper-types.ts';
-import { TransactMode } from '../../reducers/wallet/transact-types.ts';
 import type { CrossChainRecoveryParams } from '../../reducers/wallet/transact-types.ts';
+import { TransactMode } from '../../reducers/wallet/transact-types.ts';
 import type { BeefyStateFn } from '../../store/types.ts';
-import type { CurveTokenOption } from './strategies/curve/types.ts';
-import type { ZapStrategyId } from './strategies/strategy-configs.ts';
-import type { ChainTransactHelpers, IStrategy, TransactHelpers } from './strategies/IStrategy.ts';
-import type { QuoteResponse } from './swap/ISwapProvider.ts';
 import type { CCTPBridgeQuote } from './cctp/types.ts';
 import type { DestHandlerQuote, SourceHandlerQuote } from './handlers/types.ts';
+import type { CurveTokenOption } from './strategies/curve/types.ts';
+import type { ChainTransactHelpers, IStrategy, TransactHelpers } from './strategies/IStrategy.ts';
+import type { ZapStrategyId } from './strategies/strategy-configs.ts';
+import type { QuoteResponse } from './swap/ISwapProvider.ts';
 
 export type TokenAmount<T extends TokenEntity = TokenEntity> = {
   amount: BigNumber;

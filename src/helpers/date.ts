@@ -7,9 +7,9 @@ import {
   isBefore,
   sub,
 } from 'date-fns';
-import { zeroPad } from './format.ts';
-import type { DurationSingle } from './date-types.ts';
 import type { OptionalRecord } from '../features/data/utils/types-utils.ts';
+import type { DurationSingle } from './date-types.ts';
+import { zeroPad } from './format.ts';
 import { firstKey } from './object.ts';
 
 export function datesAreEqual(a: Date | undefined, b: Date | undefined): boolean {

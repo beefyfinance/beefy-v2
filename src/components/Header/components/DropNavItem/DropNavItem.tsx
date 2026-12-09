@@ -8,17 +8,17 @@ import {
   useState,
 } from 'react';
 import { useLocation } from 'react-router';
-import ExpandMore from '../../../../images/icons/mui/ExpandMore.svg?react';
+import { styled } from '#styles/jsx';
+import type { RecipeVariantRecord } from '#styles/types';
 import ExpandLess from '../../../../images/icons/mui/ExpandLess.svg?react';
-import { NavLinkItem } from '../NavItem/NavLinkItem.tsx';
-import type { BadgeComponent } from '../Badges/types.ts';
-import type { NavItemConfig } from './types.ts';
-import { styled } from '@repo/styles/jsx';
-import type { RecipeVariantRecord } from '@repo/styles/types';
-import { NavItemInner } from '../NavItem/NavItemInner.tsx';
-import { DropdownProvider } from '../../../Dropdown/DropdownProvider.tsx';
+import ExpandMore from '../../../../images/icons/mui/ExpandMore.svg?react';
 import { DropdownContent } from '../../../Dropdown/DropdownContent.tsx';
+import { DropdownProvider } from '../../../Dropdown/DropdownProvider.tsx';
+import type { BadgeComponent } from '../Badges/types.ts';
+import { NavItemInner } from '../NavItem/NavItemInner.tsx';
 import { DropdownNavButton } from '../NavItem/NavLink.tsx';
+import { NavLinkItem } from '../NavItem/NavLinkItem.tsx';
+import type { NavItemConfig } from './types.ts';
 
 interface DropNavItemProps {
   title: string;
@@ -43,7 +43,7 @@ export const DropNavItem = memo<DropNavItemProps>(function DropNavItem({
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
-  }, [setIsOpen]);
+  }, []);
 
   return (
     <DropdownContainer>

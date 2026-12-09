@@ -1,9 +1,9 @@
-import type { MintFeeParams, PairData as BasePairData } from './UniswapV2Pool.ts';
-import { UniswapV2Pool } from './UniswapV2Pool.ts';
 import BigNumber from 'bignumber.js';
+import type { Abi } from 'viem';
 import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
 import { fetchContract } from '../../rpc-contract/viem-contract.ts';
-import type { Abi } from 'viem';
+import type { PairData as BasePairData, MintFeeParams } from './UniswapV2Pool.ts';
+import { UniswapV2Pool } from './UniswapV2Pool.ts';
 
 type PairData = BasePairData & {
   devFee: BigNumber;

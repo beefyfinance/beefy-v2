@@ -2,14 +2,18 @@ import type BigNumber from 'bignumber.js';
 import type { Namespace, TFunction } from 'react-i18next';
 import type { Address } from 'viem';
 import { toWeiBigInt, toWeiString } from '../../../../../../helpers/big-number.ts';
-import type { TokenEntity, TokenErc20 } from '../../../../entities/token.ts';
+import type { CrossChainExecuteMetadata } from '../../../../actions/wallet/cross-chain.ts';
+import {
+  crossChainRecoveryExecuteOrder,
+  crossChainZapExecuteOrder,
+} from '../../../../actions/wallet/cross-chain.ts';
 import type { ChainEntity } from '../../../../entities/chain.ts';
 import type { BoostPromoEntity } from '../../../../entities/promo.ts';
+import type { TokenEntity, TokenErc20 } from '../../../../entities/token.ts';
 import { isVaultWithReceipt, type VaultEntity } from '../../../../entities/vault.ts';
 import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
-import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
 import type { CrossChainRecoveryParams } from '../../../../reducers/wallet/transact-types.ts';
-import type { CrossChainExecuteMetadata } from '../../../../actions/wallet/cross-chain.ts';
+import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
 import {
   selectSharedBalanceWrappedToken,
   selectTokenByAddress,
@@ -18,17 +22,29 @@ import { selectTransactSlippage } from '../../../../selectors/transact.ts';
 import { selectVaultById } from '../../../../selectors/vaults.ts';
 import { selectWalletAddress } from '../../../../selectors/wallet.ts';
 import { selectZapByChainId } from '../../../../selectors/zap.ts';
+import { getTransactApi } from '../../../instances.ts';
 import {
   buildBurnZapStep,
+  buildHookData,
   computeMaxFee,
   fetchBridgeQuote,
   getChainConfig,
   getSupportedChainIds,
   getUSDCForChain,
   isChainSupported,
-  buildHookData,
 } from '../../cctp/CCTPProvider.ts';
-import type { ZapPayload } from '../../cctp/types.ts';
+import type { CCTPBridgeQuote, ZapPayload } from '../../cctp/types.ts';
+import { buildDustOutputs, mergeOutputs } from '../../handlers/dust.ts';
+import type {
+  DestHandlerContext,
+  DestHandlerQuote,
+  IDestHandler,
+  ISourceHandler,
+  SourceHandlerContext,
+  SourceHandlerQuote,
+} from '../../handlers/types.ts';
+import { VaultDestHandler } from '../../handlers/vault/VaultDestHandler.ts';
+import { VaultSourceHandler } from '../../handlers/vault/VaultSourceHandler.ts';
 import { bridgeSlippageReturned, mergeTokenAmounts, slipBy } from '../../helpers/amounts.ts';
 import { boostIdForLeg, unstakesFromBoost, zapTxnNoun } from '../../helpers/boost.ts';
 import { buildFeeZapSteps, optionFeeEndpoints, resolveZapFee } from '../../helpers/fee.ts';
@@ -46,6 +62,7 @@ import {
 } from '../../helpers/quotes.ts';
 import { isSameOrSharedBalance } from '../../helpers/tokens.ts';
 import { NO_RELAY } from '../../helpers/zap.ts';
+import type { SwapOptions } from '../../swap/ISwapProvider.ts';
 import {
   type AllowanceTokenAmount,
   type CrossChainDepositOption,
@@ -62,38 +79,20 @@ import {
   type ZapQuoteStepBridge,
   type ZapQuoteStepUnused,
 } from '../../transact-types.ts';
-import type { CCTPBridgeQuote } from '../../cctp/types.ts';
 import type { UserlessZapRequest, ZapStep } from '../../zap/types.ts';
 import {
   type ChainTransactHelpers,
   type IZapStrategy,
   type IZapStrategyStatic,
-  type ZapTransactHelpers,
   isZapTransactHelpers,
+  type ZapTransactHelpers,
 } from '../IStrategy.ts';
 import type { CrossChainStrategyConfig } from '../strategy-configs.ts';
-import { getTransactApi } from '../../../instances.ts';
-import {
-  crossChainRecoveryExecuteOrder,
-  crossChainZapExecuteOrder,
-} from '../../../../actions/wallet/cross-chain.ts';
 import { enumerateDstVaultCandidates, enumerateSrcVaultCandidates } from './enumeration.ts';
-import { buildDustOutputs, mergeOutputs } from '../../handlers/dust.ts';
-import { buildBalanceCheckZapStep, findBridgeTokenMin } from './handlers/utils.ts';
-import type { SwapOptions } from '../../swap/ISwapProvider.ts';
 import { PassthroughDestHandler } from './handlers/PassthroughDestHandler.ts';
 import { SwapDestHandler } from './handlers/SwapDestHandler.ts';
 import { SwapSourceHandler } from './handlers/SwapSourceHandler.ts';
-import { VaultDestHandler } from '../../handlers/vault/VaultDestHandler.ts';
-import { VaultSourceHandler } from '../../handlers/vault/VaultSourceHandler.ts';
-import type {
-  DestHandlerContext,
-  DestHandlerQuote,
-  IDestHandler,
-  ISourceHandler,
-  SourceHandlerContext,
-  SourceHandlerQuote,
-} from '../../handlers/types.ts';
+import { buildBalanceCheckZapStep, findBridgeTokenMin } from './handlers/utils.ts';
 
 const strategyId = 'cross-chain';
 type StrategyId = typeof strategyId;
@@ -215,9 +214,10 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
   }
 
   private async resolveHelpersForVault(vaultId: VaultEntity['id']): Promise<ZapTransactHelpers> {
-    const helpers = await (
-      await getTransactApi()
-    ).getHelpersForVault(vaultId, this.helpers.getState);
+    const helpers = await (await getTransactApi()).getHelpersForVault(
+      vaultId,
+      this.helpers.getState
+    );
     if (!isZapTransactHelpers(helpers)) {
       throw new Error(`Vault ${vaultId} has no zap helpers configured`);
     }
@@ -247,12 +247,12 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
 
     const sourceConfig = getChainConfig(sourceChainId);
     const maxFee =
-      sourceConfig.fastFeeBps !== undefined ?
-        toWeiBigInt(
-          computeMaxFee(minBridgeToken, sourceConfig.fastFeeBps, bridgeToken.decimals),
-          bridgeToken.decimals
-        )
-      : 0n;
+      sourceConfig.fastFeeBps !== undefined
+        ? toWeiBigInt(
+            computeMaxFee(minBridgeToken, sourceConfig.fastFeeBps, bridgeToken.decimals),
+            bridgeToken.decimals
+          )
+        : 0n;
 
     const destSteps = await destHandler.fetchZapSteps(destHandlerQuote, destCtx);
     const dustOutputs = buildDustOutputs(destHandlerQuote.dustTokens);
@@ -445,16 +445,14 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
     // Fee charged once on the source bridge token, after the source handler and before bridging. Matching
     // endpoints come from the option; the skim stays the runtime bridge token / amount.
     const feeCtx = optionFeeEndpoints(option);
-    const fee =
-      feeCtx ?
-        resolveZapFee(state, feeCtx, srcCtx.outputToken, srcHandlerQuote.outputAmount)
+    const fee = feeCtx
+      ? resolveZapFee(state, feeCtx, srcCtx.outputToken, srcHandlerQuote.outputAmount)
       : undefined;
     const netBridgeToken = fee?.step?.netAmount ?? srcHandlerQuote.outputAmount;
 
     // CCTP bridge — slip only when src produced the bridge token via swap/withdraw.
-    const bridgeUsdcAmount =
-      srcHandlerQuote.slippageAppliesToOutput ?
-        slipBy(netBridgeToken, srcCtx.slippage, srcCtx.outputToken.decimals)
+    const bridgeUsdcAmount = srcHandlerQuote.slippageAppliesToOutput
+      ? slipBy(netBridgeToken, srcCtx.slippage, srcCtx.outputToken.decimals)
       : netBridgeToken;
     const bridgeQuote = fetchBridgeQuote(
       srcCtx.sourceChainId,
@@ -489,9 +487,8 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
       bridgeQuote,
       destCtx.inputToken
     );
-    const destSteps: ZapQuoteStep[] =
-      destSlippageReturn ?
-        [
+    const destSteps: ZapQuoteStep[] = destSlippageReturn
+      ? [
           ...destHandlerQuote.destSteps,
           { type: 'unused', outputs: [destSlippageReturn] } satisfies ZapQuoteStepUnused,
         ]
@@ -504,9 +501,9 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
     );
 
     const inputForPricing =
-      option.srcHandlerKind === 'vault' ?
-        convertVaultShareToDepositTokenAmount(state, option.srcVaultId, input.amount)
-      : input;
+      option.srcHandlerKind === 'vault'
+        ? convertVaultShareToDepositTokenAmount(state, option.srcVaultId, input.amount)
+        : input;
 
     return {
       bridgeQuote,
@@ -587,9 +584,8 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
 
     // Fee re-derived on the slippage-floored bridge amount; the quote shows the pre-slippage amount.
     const feeStep = quote.sourceSteps.find(isZapQuoteStepFee);
-    const feeZaps =
-      feeStep ?
-        buildFeeZapSteps({
+    const feeZaps = feeStep
+      ? buildFeeZapSteps({
           state,
           token: bridgeToken,
           grossAmount: minBridgeToken,
@@ -755,7 +751,7 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
       })
     );
 
-    // eslint-disable-next-line no-constant-condition
+    // biome-ignore lint/correctness/noConstantCondition: vault-to-vault withdraw options are disabled
     if (VAULT_TO_VAULT_ENABLED && false) {
       const v2vOptions = await this.enumerateVaultDstWithdrawOptions();
       options.push(...v2vOptions);

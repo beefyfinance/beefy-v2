@@ -199,7 +199,9 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
     );
     swapZaps.forEach(swap => {
       // add step to order
-      swap.zaps.forEach(step => steps.push(step));
+      swap.zaps.forEach(step => {
+        steps.push(step);
+      });
       // track the minimum balances for use in further steps
       minBalances.subtractMany(swap.inputs);
       minBalances.addMany(swap.minOutputs);
@@ -214,7 +216,9 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
       })),
       zapHelpers
     );
-    depositZap.zaps.forEach(step => steps.push(step));
+    depositZap.zaps.forEach(step => {
+      steps.push(step);
+    });
     minBalances.subtractMany(depositZap.inputs);
     minBalances.addMany(depositZap.minOutputs);
 
@@ -473,7 +477,11 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
           this.fetchZapSwap(quoteStep, zapHelpers, insertBalance || lastSwapIndex === i)
         )
       );
-      swapZaps.forEach(swap => swap.zaps.forEach(step => steps.push(step)));
+      swapZaps.forEach(swap => {
+        swap.zaps.forEach(step => {
+          steps.push(step);
+        });
+      });
     }
 
     // Build order
@@ -592,9 +600,8 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
     const ratios = await clmPool.getDepositRatioData(input, inputPrice, token1Price);
 
     // Token allowances
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,
@@ -612,14 +619,14 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
     // Swap quotes
     const quoteRequestsPerLpToken: (QuoteRequest | undefined)[] = this.vaultType.depositTokens.map(
       (lpTokenN, i) =>
-        isTokenEqual(lpTokenN, input.token) || swapInAmounts[i].lte(BIG_ZERO) ?
-          undefined
-        : {
-            vaultId: this.vault.id,
-            fromToken: input.token,
-            fromAmount: swapInAmounts[i],
-            toToken: lpTokenN,
-          }
+        isTokenEqual(lpTokenN, input.token) || swapInAmounts[i].lte(BIG_ZERO)
+          ? undefined
+          : {
+              vaultId: this.vault.id,
+              fromToken: input.token,
+              fromAmount: swapInAmounts[i],
+              toToken: lpTokenN,
+            }
     );
 
     const quotesPerLpToken = await Promise.all(
@@ -770,7 +777,7 @@ class CowcentratedStrategyImpl implements IComposableStrategy<StrategyId> {
             this.options.swap
           );
 
-          if (!quotes || !quotes.length) {
+          if (!quotes?.length) {
             throw new Error(`No quotes found for ${input.token.symbol} -> ${wantedOutput.symbol}`);
           }
 

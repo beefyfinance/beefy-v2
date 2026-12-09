@@ -44,10 +44,10 @@ import { sleep } from '../../utils/async-utils.ts';
 import { FriendlyError } from '../../utils/error-utils.ts';
 import { migratorUpdate } from '../migrator.ts';
 import { reloadReserves } from '../minters.ts';
-import { transactClearInput } from '../transact.ts';
-import { stepperSetStepContent, stepperUpdate } from './stepper.ts';
 import { reloadBalanceAndAllowanceAndGovRewardsAndBoostData } from '../tokens.ts';
+import { transactClearInput } from '../transact.ts';
 import { fetchUserMerklRewardsAction } from '../user-rewards/merkl-user-rewards.ts';
+import { stepperSetStepContent, stepperUpdate } from './stepper.ts';
 import {
   createWalletActionErrorAction,
   createWalletActionPendingAction,
@@ -393,10 +393,14 @@ export function selectVaultTokensToRefresh(state: BeefyState, vault: VaultEntity
     vault.assetIds
       .map(assetId => selectTokenByIdOrUndefined(state, vault.chainId, assetId))
       .filter(isDefined)
-      .forEach(token => tokens.push(token));
+      .forEach(token => {
+        tokens.push(token);
+      });
   } else if (isGovVault(vault)) {
     // any earned token user may have claimed
-    selectGovVaultEarnedTokens(state, vault.chainId, vault.id).forEach(token => tokens.push(token));
+    selectGovVaultEarnedTokens(state, vault.chainId, vault.id).forEach(token => {
+      tokens.push(token);
+    });
   }
 
   // and native token because we spent gas

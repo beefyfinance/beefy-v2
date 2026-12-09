@@ -12,7 +12,7 @@ export const ListJoin = memo(function ListJoin({ items, mode = 'and' }: ListJoin
   const and = t(mode === 'or' ? 'List-Join-Or' : 'List-Join-And');
 
   if (items.length === 0) {
-    return <></>;
+    return null;
   }
 
   if (items.length === 1) {

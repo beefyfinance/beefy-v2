@@ -1,9 +1,9 @@
 import { memo, type ReactNode, useState } from 'react';
-import { Container } from '../../../components/Container/Container.tsx';
-import { ShortAddress } from './ShortAddress/ShortAddress.tsx';
-import { AddressInput } from './AddressInput/AddressInput.tsx';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
+import { Container } from '../../../components/Container/Container.tsx';
+import { AddressInput } from './AddressInput/AddressInput.tsx';
+import { ShortAddress } from './ShortAddress/ShortAddress.tsx';
 
 type AddressProps = {
   address: string;
@@ -27,7 +27,7 @@ export const Header = memo(function Header({ children, ...addressProps }: Header
   );
 });
 
-const TitleSearchRow = memo(function ({ address, addressLabel }: AddressProps) {
+const TitleSearchRow = memo(function TitleSearchRow({ address, addressLabel }: AddressProps) {
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 
@@ -38,9 +38,7 @@ const TitleSearchRow = memo(function ({ address, addressLabel }: AddressProps) {
           {t('Dashboard-Title')}
           {address && <Slash> /</Slash>}
         </TitlePrefix>
-        {address ?
-          <ShortAddress address={address} addressLabel={addressLabel} />
-        : null}
+        {address ? <ShortAddress address={address} addressLabel={addressLabel} /> : null}
       </Title>
       <AddressInput variant="transparent" active={expanded} setActive={setExpanded} />
     </TitleSearch>

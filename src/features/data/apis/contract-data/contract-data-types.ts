@@ -1,13 +1,13 @@
-import type { Address } from 'viem';
 import type BigNumber from 'bignumber.js';
+import type { Address } from 'viem';
 import type { BoostPromoEntity } from '../../entities/promo.ts';
 import type { ContractRewardToken } from '../../entities/token.ts';
-import {
-  type VaultCowcentrated,
-  type VaultErc4626,
-  type VaultGov,
-  type VaultGovMulti,
-  type VaultStandard,
+import type {
+  VaultCowcentrated,
+  VaultErc4626,
+  VaultGov,
+  VaultGovMulti,
+  VaultStandard,
 } from '../../entities/vault.ts';
 import type { BeefyState } from '../../store/types.ts';
 

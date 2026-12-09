@@ -1,14 +1,13 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
+import { styled } from '#styles/jsx';
 import { AlertError } from '../../../../../../components/Alerts/Alerts.tsx';
 import { LoadingIndicator } from '../../../../../../components/LoadingIndicator/LoadingIndicator.tsx';
 import { TextLoader } from '../../../../../../components/TextLoader/TextLoader.tsx';
 import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { errorToString } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { transactSetInputAmount } from '../../../../../data/actions/transact.ts';
 import { TransactStatus } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
@@ -19,15 +18,16 @@ import {
   selectTransactWithdrawAvailableAsInput,
   selectTransactWithdrawAvailableWithToken,
 } from '../../../../../data/selectors/transact.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { Actions } from '../Actions/Actions.tsx';
 import { CrossChainBelowFeeNotice } from '../CrossChainBelowFeeNotice/CrossChainBelowFeeNotice.tsx';
 import { FormFooter } from '../FormFooter/FormFooter.tsx';
+import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
 import { TransactQuote } from '../TransactQuote/TransactQuote.tsx';
 import { WithdrawActions } from '../WithdrawActions/WithdrawActions.tsx';
 import { WithdrawnInWalletNotice } from '../WithdrawnInWalletNotice/WithdrawnInWalletNotice.tsx';
 import { WithdrawQueueLoader } from '../WithdrawQueue/WithdrawQueueLoader.tsx';
 import { WithdrawTokenAmountInput } from '../WithdrawTokenAmountInput/WithdrawTokenAmountInput.tsx';
-import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
@@ -76,11 +76,13 @@ const WithdrawFormLoader = memo(function WithdrawFormLoader() {
 
   return (
     <Container noPadding={isLoading}>
-      {isLoading ?
+      {isLoading ? (
         <LoadingIndicator text={t('Transact-Loading')} height={468} />
-      : isError ?
+      ) : isError ? (
         <AlertError>{t('Transact-Options-Error', { error: errorToString(error) })}</AlertError>
-      : <WithdrawForm />}
+      ) : (
+        <WithdrawForm />
+      )}
     </Container>
   );
 });
@@ -136,5 +138,5 @@ const Container = styled('div', {
   },
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default WithdrawFormLoader;

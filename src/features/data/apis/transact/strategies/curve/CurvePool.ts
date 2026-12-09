@@ -1,13 +1,13 @@
-import { type CurveTokenOption, getMethodSignaturesForType } from './types.ts';
-import { getInsertIndex, getTokenAddress } from '../../helpers/zap.ts';
 import type BigNumber from 'bignumber.js';
-import type { TokenAmount } from '../../transact-types.ts';
+import { type Abi, type Address, encodeFunctionData } from 'viem';
 import { fromWei, toWeiString } from '../../../../../../helpers/big-number.ts';
 import type { ChainEntity } from '../../../../entities/chain.ts';
 import { isTokenNative, type TokenEntity } from '../../../../entities/token.ts';
-import type { ZapStep } from '../../zap/types.ts';
 import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
-import { encodeFunctionData, type Abi, type Address } from 'viem';
+import { getInsertIndex, getTokenAddress } from '../../helpers/zap.ts';
+import type { TokenAmount } from '../../transact-types.ts';
+import type { ZapStep } from '../../zap/types.ts';
+import { type CurveTokenOption, getMethodSignaturesForType } from './types.ts';
 
 export class CurvePool {
   public constructor(
@@ -106,9 +106,8 @@ export class CurvePool {
         abi: methodAbi,
         args: methodParams,
       }),
-      tokens:
-        insertBalance ?
-          [
+      tokens: insertBalance
+        ? [
             {
               token: getTokenAddress(this.option.token),
               index: tokenIndexes[this.option.index],
@@ -263,9 +262,8 @@ export class CurvePool {
         abi: methodAbi,
         args: methodParams,
       }),
-      tokens:
-        insertBalance ?
-          [
+      tokens: insertBalance
+        ? [
             {
               token: this.depositToken.address,
               index: this.typeToRemoveLiquidityTokenIndex(this.option.type),

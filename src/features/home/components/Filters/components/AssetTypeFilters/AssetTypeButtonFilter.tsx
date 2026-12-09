@@ -6,10 +6,10 @@ import {
   MultiToggleButtons,
 } from '../../../../../../components/ToggleButtons/MultiToggleButtons.tsx';
 import { entries } from '../../../../../../helpers/object.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import type { VaultAssetType } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
+import type { VaultAssetType } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { selectFilterAssetType } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { Highlight } from './Highlight.tsx';
 import { TYPE_OPTIONS } from './type-options.ts';
 
@@ -50,7 +50,7 @@ const CategoryToggleButton = memo<MultiToggleButtonProps<VaultAssetType>>(
     const { value, label: originalLabel } = props;
     const label = useMemo((): ReactNode => {
       const option = TYPE_OPTIONS[value];
-      if (option && option.highlight) {
+      if (option?.highlight) {
         return (
           <>
             {originalLabel} <Highlight>{option.highlight}</Highlight>

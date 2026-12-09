@@ -7,8 +7,8 @@ import {
   selectTenderlyCredentialsOrUndefined,
   selectTenderlyStatus,
 } from '../../../features/data/selectors/tenderly.ts';
-import { legacyMakeStyles } from '../../../helpers/mui.ts';
 import { useAppDispatch, useAppSelector } from '../../../features/data/store/hooks.ts';
+import { legacyMakeStyles } from '../../../helpers/mui.ts';
 import InfoOutlined from '../../../images/icons/mui/InfoOutlined.svg?react';
 import { AlertInfo } from '../../Alerts/Alerts.tsx';
 import { Button } from '../../Button/Button.tsx';
@@ -67,13 +67,11 @@ const CredentialInput = memo(function CredentialInput({
           onChange={handleChange}
           placeholder={placeholder}
         />
-        {hasHelp ?
+        {hasHelp ? (
           <HorizontalLayout css={styles.help} gap={8}>
             <InfoOutlined className={classes.helpIcon} />
-            {help ?
-              <div className={classes.helpText}>{help}</div>
-            : null}
-            {helpLink ?
+            {help ? <div className={classes.helpText}>{help}</div> : null}
+            {helpLink ? (
               <div>
                 <ExternalLink
                   css={styles.helpLinkAnchor}
@@ -92,9 +90,9 @@ const CredentialInput = memo(function CredentialInput({
                   {typeof helpLink === 'string' ? 'Help' : helpLink.text}
                 </ExternalLink>
               </div>
-            : null}
+            ) : null}
           </HorizontalLayout>
-        : null}
+        ) : null}
       </div>
     </VerticalLayout>
   );
@@ -134,9 +132,7 @@ export const LoginForm = memo(function LoginForm() {
       <AlertInfo>
         {`Enter your Tenderly Credentials to continue. These are saved in your browser local storage for ${window.location.host}.`}
       </AlertInfo>
-      {status === 'rejected' ?
-        <ErrorMessage />
-      : null}
+      {status === 'rejected' ? <ErrorMessage /> : null}
       <CredentialInput
         setCredentials={setCredentials}
         credentials={credentials}

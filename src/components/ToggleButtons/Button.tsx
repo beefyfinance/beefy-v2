@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
-import type { StyledVariantProps } from '@repo/styles/types';
+import { styled } from '#styles/jsx';
+import type { StyledVariantProps } from '#styles/types';
 
 export type ButtonVariantProps = StyledVariantProps<typeof Button>;
 

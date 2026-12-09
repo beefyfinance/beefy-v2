@@ -1,14 +1,14 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { createBoundedSelector } from '../utils/selector-utils.ts';
-import { createCachedSelector } from 're-reselect';
 import { getUnixTime, isAfter } from 'date-fns';
 import { uniqBy } from 'lodash-es';
+import { createCachedSelector } from 're-reselect';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
 import type { TokenEntity } from '../entities/token.ts';
 import type { VaultEntity } from '../entities/vault.ts';
 import type { MerklRewardsCampaign } from '../reducers/rewards-types.ts';
 import type { BeefyState } from '../store/types.ts';
 import { isNonEmptyArray } from '../utils/array-utils.ts';
+import { createBoundedSelector } from '../utils/selector-utils.ts';
 import { selectCurrentBoostByVaultIdOrUndefined } from './boosts.ts';
 import { selectTokenPriceLookup } from './tokens.ts';
 import { selectVaultRawTvl } from './tvl.ts';

@@ -3,13 +3,13 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { GovVaultRewards } from '../../../components/GovVaultRewards/GovVaultRewards.tsx';
 import { VaultTvl } from '../../../components/VaultTvl/VaultTvl.tsx';
 import { ChainExposureLoader } from '../../dashboard/components/ChainExposure/ChainExposure.tsx';
+import { DepositSummary } from '../../dashboard/components/DepositSummary.tsx';
 import { PlatformExposureLoader } from '../../dashboard/components/PlatformExposure/PlatformExposure.tsx';
 import { StablesExposure } from '../../dashboard/components/StablesExposure/StablesExposure.tsx';
 import { TokenExposureLoader } from '../../dashboard/components/TokenExposure/TokenExposure.tsx';
-import { DepositSummary } from '../../dashboard/components/DepositSummary.tsx';
 import { useSortedDashboardVaults } from '../../dashboard/components/UserVaults/hook.ts';
-import { PortfolioStats } from '../../home/components/HomeHeader/Stats/PortfolioStats.tsx';
 import { PlatformStats } from '../../home/components/HomeHeader/Stats/PlatformStats.tsx';
+import { PortfolioStats } from '../../home/components/HomeHeader/Stats/PortfolioStats.tsx';
 import { PastBoosts } from '../../vault/components/Actions/Boosts/PastBoosts.tsx';
 import { MerklRewards } from '../../vault/components/Actions/Transact/ClaimForm/Merkl/MerklRewards.tsx';
 import { FormStepFooter } from '../../vault/components/Actions/Transact/FormStepFooter/FormStepFooter.tsx';
@@ -17,10 +17,8 @@ import { useCalculatedBreakdown } from '../../vault/components/LiquidityPoolBrea
 import { ShareButton } from '../../vault/components/ShareButton/ShareButton.tsx';
 import type { TokenLpBreakdown } from '../entities/token.ts';
 import type { VaultEntity } from '../entities/vault.ts';
-import { selectPastBoostIdsWithUserBalance } from './balance.ts';
-import { selectLpBreakdownForVaultId } from './tokens.ts';
-import { selectVaultById } from './vaults.ts';
 import { TransactMode, TransactStatus, TransactStep } from '../reducers/wallet/transact-types.ts';
+import { selectPastBoostIdsWithUserBalance } from './balance.ts';
 import {
   buildFixture,
   describeUnstable,
@@ -30,6 +28,8 @@ import {
   OTHER_WALLET,
   renderTree,
 } from './subscription-stability.test-helper.tsx';
+import { selectLpBreakdownForVaultId } from './tokens.ts';
+import { selectVaultById } from './vaults.ts';
 
 const SortedDashboardVaultsProbe = memo(function SortedDashboardVaultsProbe({
   address,
@@ -140,9 +140,7 @@ describe('the trees the sibling file does not reach', () => {
         {fixture.vaultIds.map(id => (
           <VaultTvl key={id} vaultId={id} />
         ))}
-        {govVaultId ?
-          <GovVaultRewards vaultId={govVaultId} />
-        : null}
+        {govVaultId ? <GovVaultRewards vaultId={govVaultId} /> : null}
       </>,
       fixture.state
     );
@@ -154,11 +152,7 @@ describe('the trees the sibling file does not reach', () => {
 
   it('the share button', () => {
     const result = renderTree(
-      <>
-        {fixture.vaultIds.map(id => (
-          <ShareButton key={id} vaultId={id} />
-        ))}
-      </>,
+      fixture.vaultIds.map(id => <ShareButton key={id} vaultId={id} />),
       fixture.state
     );
     expect(result.subscriptions).toBeGreaterThan(fixture.vaultIds.length);
@@ -173,17 +167,15 @@ describe('the trees the sibling file does not reach', () => {
 
   it('the claim form reward lists', () => {
     const result = renderTree(
-      <>
-        {fixture.vaultIds.map(id => (
-          <MerklRewards
-            key={`merkl-${id}`}
-            vaultId={id}
-            chainId={FIXTURE_CHAIN}
-            walletAddress={FIXTURE_WALLET}
-            deposited={true}
-          />
-        ))}
-      </>,
+      fixture.vaultIds.map(id => (
+        <MerklRewards
+          key={`merkl-${id}`}
+          vaultId={id}
+          chainId={FIXTURE_CHAIN}
+          walletAddress={FIXTURE_WALLET}
+          deposited={true}
+        />
+      )),
       fixture.state
     );
     expect(result.subscriptions).toBeGreaterThan(fixture.vaultIds.length);
@@ -208,7 +200,7 @@ describe('the trees the sibling file does not reach', () => {
       ];
     });
     expect(probes.length).toBeGreaterThan(0);
-    const result = renderTree(<>{probes}</>, state);
+    const result = renderTree(probes, state);
     expect(result.html).toMatch(/assets:[1-9]/);
     expect(describeUnstable(result)).toEqual([]);
   });
@@ -218,8 +210,9 @@ describe('the trees the sibling file does not reach', () => {
     // imported here rather than at the top of the file: this component's module graph reaches
     // `store.ts`, which calls `addListeners()` at module scope and reads `window.location` there.
     // A static import would run that before `beforeAll` can stub `window`.
-    const { CurveZap } =
-      await import('../../vault/components/Actions/Transact/TransactDebugger/CurveZap.tsx');
+    const { CurveZap } = await import(
+      '../../vault/components/Actions/Transact/TransactDebugger/CurveZap.tsx'
+    );
     const vaultId = Object.keys(fixture.state.entities.vaults.byId).find(id => {
       const vault = fixture.state.entities.vaults.byId[id];
       return !!vault && 'zaps' in vault && vault.zaps.some(zap => zap.strategyId === 'curve');

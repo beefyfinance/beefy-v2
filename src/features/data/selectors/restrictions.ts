@@ -1,16 +1,16 @@
 import { createSelector } from '@reduxjs/toolkit';
-import restrictionsConfig from '../../../config/restrictions.json';
 import type { RestrictionProfileConfig, RestrictionsConfig } from '../apis/config-types.ts';
 import { isCowcentratedLikeVault, type VaultEntity } from '../entities/vault.ts';
 import type { LoaderState } from '../reducers/data-loader-types.ts';
 import type { BeefyState } from '../store/types.ts';
+import { EMPTY_ARRAY } from '../utils/selector-utils.ts';
 import {
   hasLoaderFulfilledOnce,
   hasLoaderSettledOnce,
   isLoaderRejected,
 } from './data-loader-helpers.ts';
 import { selectVaultByIdOrUndefined } from './vaults.ts';
-import { EMPTY_ARRAY } from '../utils/selector-utils.ts';
+import restrictionsConfig from '../../../config/restrictions.json';
 
 const restrictions: RestrictionsConfig = restrictionsConfig;
 
@@ -118,9 +118,9 @@ export const selectVaultGeoStatus = (
   vaultId: VaultEntity['id']
 ): UserGeoStatus => {
   const restriction = selectVaultGeoRestriction(state, vaultId);
-  return restriction === undefined ? 'allowed' : (
-      selectUserGeoStatusForProfile(state, restriction.profileId)
-    );
+  return restriction === undefined
+    ? 'allowed'
+    : selectUserGeoStatusForProfile(state, restriction.profileId);
 };
 
 /** fail-closed boolean for consumers without a loading state (loading counts as blocked) */

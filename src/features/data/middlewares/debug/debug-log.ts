@@ -6,7 +6,7 @@ export function addDebugLogListeners() {
   startAppListening({
     matcher: (_action: unknown): _action is UnknownAction => true,
     effect: (action, { getState, getOriginalState }) => {
-      let prefix = '[' + new Date().toISOString().slice(11, 11 + 8 + 4) + '] ';
+      let prefix = `[${new Date().toISOString().slice(11, 11 + 8 + 4)}] `;
       let suffix = '';
 
       if (action.type) {

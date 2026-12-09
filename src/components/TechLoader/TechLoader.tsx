@@ -1,9 +1,9 @@
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { styles } from './styles.ts';
 import loadingImage from '../../images/tech-loader.svg?inline';
-import { css, type CssStyles } from '@repo/styles/css';
 import { PageLayout } from '../PageLayout/PageLayout.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -17,9 +17,7 @@ export const TechLoader = memo(function TechLoader({ text, css: cssProp }: TechL
   return (
     <div className={css(styles.loader, cssProp)}>
       <img alt="Loading..." src={loadingImage} width={718 / 2} height={718 / 2} />
-      {text ?
-        <div className={classes.text}>{text}</div>
-      : null}
+      {text ? <div className={classes.text}>{text}</div> : null}
     </div>
   );
 });

@@ -1,19 +1,19 @@
-import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
+import BigNumber from 'bignumber.js';
 import { memo, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
+import { SliderInput } from '../../../../../../components/Form/Input/SliderInput.tsx';
+import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
+import { formatLargeUsd } from '../../../../../../helpers/format.ts';
+import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
+import { useDebouncedState } from '../../../../../../hooks/useDebouncedState.ts';
+import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import {
   selectFilterBigNumber,
   selectMaximumUnderlyingVaultTvl,
 } from '../../../../../data/selectors/filtered-vaults.ts';
-import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
-import BigNumber from 'bignumber.js';
-import { formatLargeUsd } from '../../../../../../helpers/format.ts';
-import { SliderInput } from '../../../../../../components/Form/Input/SliderInput.tsx';
-import { styled } from '@repo/styles/jsx';
-import { useTranslation } from 'react-i18next';
-import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
-import { useDebouncedState } from '../../../../../../hooks/useDebouncedState.ts';
-import { bigNumberEqual } from '../../../../../data/utils/selector-equality.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { bigNumberEqual } from '../../../../../data/utils/selector-equality.ts';
 
 //5 MILLION
 const MAX_INPUT = new BigNumber(50000000);

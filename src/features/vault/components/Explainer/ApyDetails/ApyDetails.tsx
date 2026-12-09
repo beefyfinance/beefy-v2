@@ -1,6 +1,6 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import { Fragment, memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { StatLoader } from '../../../../../components/StatLoader/StatLoader.tsx';
 import {
   type ApyLabelsType,
@@ -52,12 +52,12 @@ export const ApyDetails = memo(function ApyDetails({
         </div>
         {yearly.map(key => (
           <Fragment key={key}>
-            {values[key] ?
+            {values[key] ? (
               <div>
                 <div className={classes.apyLabel}>{t(labels[key])}</div>
                 <div className={classes.apyValue}>{formatted[key]}</div>
               </div>
-            : null}
+            ) : null}
           </Fragment>
         ))}
       </div>

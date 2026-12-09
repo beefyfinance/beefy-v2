@@ -12,7 +12,7 @@ export function createGlobLoader<T = string>(
   const keyToPath = Object.fromEntries(Object.keys(pathToUrl).map(path => [pathToKey(path), path]));
   const cache: Record<string, T> = {};
 
-  return function (keys: string | string[]): T | undefined {
+  return (keys: string | string[]): T | undefined => {
     if (typeof keys === 'string') {
       keys = [keys];
     }

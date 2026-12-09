@@ -4,9 +4,9 @@ import { shallowEqual } from 'react-redux';
 import { SummaryStats } from '../../../components/SummaryStats/SummaryStats.tsx';
 import { TextLoader } from '../../../components/TextLoader/TextLoader.tsx';
 import { formatLargeUsd } from '../../../helpers/format.ts';
-import { useAppSelector } from '../../data/store/hooks.ts';
 import { selectUserGlobalStats } from '../../data/selectors/apy.ts';
 import { selectUserTotalYieldUsd } from '../../data/selectors/dashboard.ts';
+import { useAppSelector } from '../../data/store/hooks.ts';
 
 interface DepositSummaryProps {
   address: string;

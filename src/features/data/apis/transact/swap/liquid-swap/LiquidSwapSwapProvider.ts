@@ -1,3 +1,5 @@
+import BigNumber from 'bignumber.js';
+import { toWeiString } from '../../../../../../helpers/big-number.ts';
 import type { ChainEntity } from '../../../../entities/chain.ts';
 import type { TokenEntity } from '../../../../entities/token.ts';
 import { isTokenNative } from '../../../../entities/token.ts';
@@ -7,6 +9,7 @@ import {
   selectChainWrappedNativeToken,
   selectSupportedSwapTokensForChainAggregatorHavingPrice,
 } from '../../../../selectors/tokens.ts';
+import { selectTransactSlippage } from '../../../../selectors/transact.ts';
 import { selectSwapAggregatorForChainType } from '../../../../selectors/zap.ts';
 import type { BeefyState } from '../../../../store/types.ts';
 import type { LiquidSwapSwapConfig } from '../../../config-types.ts';
@@ -23,9 +26,6 @@ import type {
   SwapRequest,
   SwapResponse,
 } from '../ISwapProvider.ts';
-import { selectTransactSlippage } from '../../../../selectors/transact.ts';
-import { toWeiString } from '../../../../../../helpers/big-number.ts';
-import BigNumber from 'bignumber.js';
 
 export class LiquidSwapSwapProvider implements ISwapProvider {
   getId(): string {
@@ -105,9 +105,8 @@ export class LiquidSwapSwapProvider implements ISwapProvider {
         fromAddress: fromAddress,
         toAddress: swap.execution.to,
         data: swap.execution.calldata,
-        value:
-          isTokenNative(quote.fromToken) ?
-            toWeiString(quote.fromAmount, quote.fromToken.decimals)
+        value: isTokenNative(quote.fromToken)
+          ? toWeiString(quote.fromAmount, quote.fromToken.decimals)
           : '0',
         inputPosition: -1, // not supported
       },
@@ -134,8 +133,8 @@ export class LiquidSwapSwapProvider implements ISwapProvider {
       chainId,
       'liquid-swap'
     );
-    return config.blockedTokens.length ?
-        possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
+    return config.blockedTokens.length
+      ? possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
       : possibleTokens;
   }
 

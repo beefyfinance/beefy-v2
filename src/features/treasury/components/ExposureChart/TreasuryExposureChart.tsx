@@ -1,13 +1,13 @@
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { memo, useMemo } from 'react';
+import { Hidden } from '../../../../components/MediaQueries/Hidden.tsx';
 import { PieChart } from '../../../../components/PieChart/PieChart.tsx';
+import type { GenericExposurePieChartProps } from '../../../../components/PieChart/types.ts';
+import { BIG_ZERO } from '../../../../helpers/big-number.ts';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
+import { getTopNArray } from '../../../data/utils/array-utils.ts';
 import { ExposureBar } from '../ExposureBar/ExposureBar.tsx';
 import { ExposureLegend } from '../ExposureLegend/ExposureLegend.tsx';
 import { styles } from './styles.ts';
-import type { GenericExposurePieChartProps } from '../../../../components/PieChart/types.ts';
-import { getTopNArray } from '../../../data/utils/array-utils.ts';
-import { BIG_ZERO } from '../../../../helpers/big-number.ts';
-import { Hidden } from '../../../../components/MediaQueries/Hidden.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 

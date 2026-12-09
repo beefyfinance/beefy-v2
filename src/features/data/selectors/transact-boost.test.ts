@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { baseWeth, bn, erc20Token } from '../apis/transact/helpers/same-balance.test-helper.ts';
 import { TransactMode } from '../reducers/wallet/transact-types.ts';
 import type { BeefyState } from '../store/types.ts';
-import type * as walletSelectors from './wallet.ts';
 import {
   selectTransactBoostAvailable,
   selectTransactOptionsForSelectionId,
@@ -10,6 +9,7 @@ import {
   selectTransactVisibleSelectionIds,
   selectTransactWithdrawAvailableInShareToken,
 } from './transact.ts';
+import type * as walletSelectors from './wallet.ts';
 
 const USER = '0x0000000000000000000000000000000000000001';
 

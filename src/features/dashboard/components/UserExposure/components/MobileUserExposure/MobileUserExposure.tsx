@@ -1,13 +1,13 @@
 import type { FC } from 'react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styles } from './styles.ts';
-import { css } from '@repo/styles/css';
+import { css } from '#styles/css';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { TokenExposureLoader } from '../../../TokenExposure/TokenExposure.tsx';
 import { ChainExposureLoader } from '../../../ChainExposure/ChainExposure.tsx';
-import { PlatformExposureLoader } from '../../../PlatformExposure/PlatformExposure.tsx';
 import type { ExposureDashboardChartLoaderProps } from '../../../ExposureChart/types.ts';
+import { PlatformExposureLoader } from '../../../PlatformExposure/PlatformExposure.tsx';
+import { TokenExposureLoader } from '../../../TokenExposure/TokenExposure.tsx';
+import { styles } from './styles.ts';
 
 enum ChartEnum {
   Chain = 1,

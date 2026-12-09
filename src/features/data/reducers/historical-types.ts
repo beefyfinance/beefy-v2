@@ -1,12 +1,12 @@
+import type { SerializedError } from '@reduxjs/toolkit';
 import type {
   ApiChartData,
   ApiCowcentratedChartData,
   ApiRanges,
   ApiTimeBucket,
 } from '../apis/beefy/beefy-data-api-types.ts';
-import type { VaultEntity } from '../entities/vault.ts';
 import type { TokenEntity } from '../entities/token.ts';
-import type { SerializedError } from '@reduxjs/toolkit';
+import type { VaultEntity } from '../entities/vault.ts';
 
 type LoadingStatus = 'idle' | 'pending' | 'rejected' | 'fulfilled';
 

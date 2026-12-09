@@ -1,8 +1,8 @@
 import { memo } from 'react';
-import { ToggleButtons } from '../../../../components/ToggleButtons/ToggleButtons.tsx';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { SelectSingle } from '../../../../components/Form/Select/Single/SelectSingle.tsx';
 import type { SelectItem } from '../../../../components/Form/Select/types.ts';
+import { ToggleButtons } from '../../../../components/ToggleButtons/ToggleButtons.tsx';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 
 export type StatSwitcherProps<T extends string = string> = {
   options: Array<SelectItem<T>>;
@@ -17,13 +17,15 @@ export const StatSwitcher = memo(function StatSwitcher<T extends string = string
 }: StatSwitcherProps<T>) {
   const mobileView = useBreakpoint({ to: 'xs' });
 
-  return mobileView ?
-      <SelectSingle
-        fullWidth={true}
-        options={options}
-        selected={stat}
-        onChange={onChange}
-        variant="middle"
-      />
-    : <ToggleButtons value={stat} options={options} onChange={onChange} variant="filter" />;
+  return mobileView ? (
+    <SelectSingle
+      fullWidth={true}
+      options={options}
+      selected={stat}
+      onChange={onChange}
+      variant="middle"
+    />
+  ) : (
+    <ToggleButtons value={stat} options={options} onChange={onChange} variant="filter" />
+  );
 });

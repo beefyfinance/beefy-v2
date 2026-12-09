@@ -3,12 +3,6 @@ import { BIG_ZERO, toWeiString } from '../../../../../../../helpers/big-number.t
 import { isTokenErc20, type TokenEntity } from '../../../../../entities/token.ts';
 import { selectTransactSlippage } from '../../../../../selectors/transact.ts';
 import { selectZapByChainId } from '../../../../../selectors/zap.ts';
-import { slipBy } from '../../../helpers/amounts.ts';
-import { getTokenAddress } from '../../../helpers/zap.ts';
-import { type ZapQuoteStepSwapAggregator } from '../../../transact-types.ts';
-import { fetchZapAggregatorSwap } from '../../../zap/swap.ts';
-import type { OrderOutput } from '../../../zap/types.ts';
-import type { StrategySwapConfig } from '../../strategy-configs.ts';
 import { collectIntermediateTokens } from '../../../handlers/dust.ts';
 import type {
   DestHandlerContext,
@@ -17,6 +11,12 @@ import type {
   IDestHandler,
   SwapDestState,
 } from '../../../handlers/types.ts';
+import { slipBy } from '../../../helpers/amounts.ts';
+import { getTokenAddress } from '../../../helpers/zap.ts';
+import type { ZapQuoteStepSwapAggregator } from '../../../transact-types.ts';
+import { fetchZapAggregatorSwap } from '../../../zap/swap.ts';
+import type { OrderOutput } from '../../../zap/types.ts';
+import type { StrategySwapConfig } from '../../strategy-configs.ts';
 
 /**
  * Swap dest handler: aggregator swap from the handler's input token to the desired output token
@@ -76,15 +76,15 @@ export class SwapDestHandler implements IDestHandler<SwapDestState> {
     }
 
     const allowances =
-      inputAmount.gt(BIG_ZERO) && isTokenErc20(inputToken) ?
-        [
-          {
-            token: inputToken,
-            amount: inputAmount,
-            spenderAddress: destZap.manager,
-          },
-        ]
-      : [];
+      inputAmount.gt(BIG_ZERO) && isTokenErc20(inputToken)
+        ? [
+            {
+              token: inputToken,
+              amount: inputAmount,
+              spenderAddress: destZap.manager,
+            },
+          ]
+        : [];
 
     return {
       destSteps: [swapStep],

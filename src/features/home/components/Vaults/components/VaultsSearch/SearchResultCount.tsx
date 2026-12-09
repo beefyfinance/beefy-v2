@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { selectFilteredVaultCount } from '../../../../../data/selectors/filtered-vaults.ts';
 import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
@@ -32,10 +32,7 @@ export const SearchResultCount = memo(function SearchResultCount({
   }, [settled, hasQuery, count]);
 
   // settled renders the live count directly: no stale frame while the effect catches up
-  const shown =
-    !hasQuery ? undefined
-    : settled ? count
-    : held;
+  const shown = !hasQuery ? undefined : settled ? count : held;
 
   return (
     <>

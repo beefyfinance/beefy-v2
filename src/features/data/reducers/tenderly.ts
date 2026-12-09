@@ -1,7 +1,7 @@
 import { type AsyncThunk, createSlice } from '@reduxjs/toolkit';
 import {
-  tenderlyLogin,
   type TenderlyOpenSimulationPayload,
+  tenderlyLogin,
   tenderlySimulate,
   tenderlySimulateMerklClaim,
   tenderlySimulateTransactQuote,
@@ -63,12 +63,7 @@ export const tenderlySlice = createSlice({
           };
 
           state.status = 'idle';
-          if (
-            state.credentials &&
-            state.credentials.account &&
-            state.credentials.project &&
-            state.credentials.secret
-          ) {
+          if (state.credentials?.account && state.credentials.project && state.credentials.secret) {
             state.mode = 'request';
           } else {
             state.mode = 'login';

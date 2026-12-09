@@ -1,6 +1,6 @@
-import { type CssStyles } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
-import { memo, useCallback, useEffect, useState, type CSSProperties } from 'react';
+import { type CSSProperties, memo, useCallback, useEffect, useState } from 'react';
+import type { CssStyles } from '#styles/css';
+import { styled } from '#styles/jsx';
 
 const DEFAULT_AUTO_REFRESH_SECONDS = 10;
 const REFRESH_SPIN_MS = 600;
@@ -44,6 +44,7 @@ export const ReloadSpinner = memo(function ReloadSpinner({
     return () => window.clearTimeout(timer);
   }, [spinning]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: cycleNonce restarts the countdown
   useEffect(() => {
     if (!autoRefresh) {
       setDisabledCount(0);

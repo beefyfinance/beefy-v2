@@ -1,4 +1,5 @@
 import { uniq } from 'lodash-es';
+import { storageGet, storageSet } from '../../../helpers/storage.ts';
 import type {
   BeefySnapshotActiveResponse,
   BeefySnapshotProposal,
@@ -6,7 +7,6 @@ import type {
 import { getBeefyApi } from '../apis/instances.ts';
 import type { ProposalEntity } from '../entities/proposal.ts';
 import { selectAllProposalIdsBySpace } from '../selectors/proposals.ts';
-import { storageGet, storageSet } from '../../../helpers/storage.ts';
 import { createAppAsyncThunk } from '../utils/store-utils.ts';
 
 const READ_STORAGE_KEY = 'readProposals';
@@ -14,8 +14,8 @@ const READ_STORAGE_KEY = 'readProposals';
 function getReadProposals(): ProposalEntity['id'][] {
   try {
     const readStorage = storageGet(READ_STORAGE_KEY);
-    if (readStorage && readStorage.startsWith('[') && readStorage.endsWith(']')) {
-      const read = JSON.parse(readStorage);
+    if (readStorage?.startsWith('[') && readStorage.endsWith(']')) {
+      const read: unknown = JSON.parse(readStorage);
       if (Array.isArray(read) && read.every((id: unknown) => typeof id === 'string')) {
         return read;
       }

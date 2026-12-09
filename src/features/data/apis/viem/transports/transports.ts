@@ -1,6 +1,6 @@
 import { http } from 'viem';
-import { customFallback, type CustomFallbackTransport } from './fallbackTransport.ts';
 import { createCachedFactory } from '../../../utils/factory-utils.ts';
+import { type CustomFallbackTransport, customFallback } from './fallbackTransport.ts';
 
 const domainToBatchSize: Record<string, number> = {
   '1rpc.io': 1,

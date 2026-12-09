@@ -1,7 +1,7 @@
-import type { Abi } from 'viem';
 import type BigNumber from 'bignumber.js';
 import { uniqBy } from 'lodash-es';
 import type { Namespace, TFunction } from 'react-i18next';
+import type { Abi } from 'viem';
 import { encodeFunctionData } from 'viem';
 import { bigNumberToBigInt, toWei, toWeiString } from '../../../../../../helpers/big-number.ts';
 import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
@@ -14,6 +14,7 @@ import { selectErc20TokenByAddress, selectTokenByAddress } from '../../../../sel
 import { selectTransactSlippage } from '../../../../selectors/transact.ts';
 import type { BeefyState, BeefyThunk } from '../../../../store/types.ts';
 import { slipBy } from '../../helpers/amounts.ts';
+import { Balances } from '../../helpers/Balances.ts';
 import { onlyOneInput } from '../../helpers/options.ts';
 import { calculatePriceImpact, ZERO_FEE } from '../../helpers/quotes.ts';
 import { pickTokens } from '../../helpers/tokens.ts';
@@ -56,18 +57,17 @@ import type {
   ZapStepRequest,
   ZapStepResponse,
 } from '../../zap/types.ts';
-import { Balances } from '../../helpers/Balances.ts';
-import {
-  type AnyComposableStrategy,
-  type IComposableStrategy,
-  type IComposerStrategy,
-  type IComposerStrategyStatic,
-  type UserlessZapDepositBreakdown,
-  type UserlessZapWithdrawBreakdown,
-  type ZapTransactHelpers,
+import { resolveCowcentratedUnderlyings } from '../cowcentrated/resolveCowcentratedUnderlyings.ts';
+import type {
+  AnyComposableStrategy,
+  IComposableStrategy,
+  IComposerStrategy,
+  IComposerStrategyStatic,
+  UserlessZapDepositBreakdown,
+  UserlessZapWithdrawBreakdown,
+  ZapTransactHelpers,
 } from '../IStrategy.ts';
 import type { GovComposerStrategyConfig } from '../strategy-configs.ts';
-import { resolveCowcentratedUnderlyings } from '../cowcentrated/resolveCowcentratedUnderlyings.ts';
 
 type ZapHelpers = {
   chain: ChainEntity;
@@ -150,12 +150,12 @@ class GovComposerStrategyImpl implements IComposerStrategy<StrategyId> {
 
     // Fall back to the vault's 2-token deposit when cowcentrated-dual produced no option.
     const baseOptions =
-      dualOptions.length > 0 ?
-        allOptions
-      : [
-          (await this.underlyingVaultType.fetchDepositOption()) as CowcentratedVaultDepositOption,
-          ...allOptions,
-        ];
+      dualOptions.length > 0
+        ? allOptions
+        : [
+            (await this.underlyingVaultType.fetchDepositOption()) as CowcentratedVaultDepositOption,
+            ...allOptions,
+          ];
     return baseOptions.map(option => ({
       ...option,
       strategyId,
@@ -364,7 +364,9 @@ class GovComposerStrategyImpl implements IComposerStrategy<StrategyId> {
         zapHelpers
       );
 
-      stakeZap.zaps.forEach(zap => zapRequest.steps.push(zap));
+      stakeZap.zaps.forEach(zap => {
+        zapRequest.steps.push(zap);
+      });
       minBalances.subtractMany(stakeZap.inputs);
       minBalances.addMany(stakeZap.minOutputs);
 
@@ -691,7 +693,9 @@ class GovComposerStrategyImpl implements IComposerStrategy<StrategyId> {
       const { zapRequest, expectedTokens } =
         await this.underlyingStrategy.fetchWithdrawUserlessZapBreakdown(underlyingQuote);
 
-      unstakeZap.zaps.forEach(zap => zapRequest.steps.unshift(zap));
+      unstakeZap.zaps.forEach(zap => {
+        zapRequest.steps.unshift(zap);
+      });
 
       zapRequest.order.inputs = unstakeZap.inputs.map(input => ({
         token: input.token.address,

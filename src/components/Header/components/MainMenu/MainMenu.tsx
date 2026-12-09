@@ -1,15 +1,15 @@
-import { NavLinkItem } from '../NavItem/NavLinkItem.tsx';
-import { DropNavItem } from '../DropNavItem/DropNavItem.tsx';
+import { memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
+import type { Nested, SystemProperties, SystemStyleObject } from '#styles/types';
+import MenuButtonIcon from '../../../../images/icons/navigation/3dots.svg?react';
+import DaoIcon from '../../../../images/icons/navigation/dao.svg?react';
+import DashboardIcon from '../../../../images/icons/navigation/dashboard.svg?react';
+import ResourcesIcon from '../../../../images/icons/navigation/resources.svg?react';
+import VaultsIcon from '../../../../images/icons/navigation/vault.svg?react';
 import { DaoNavItems, ResourcesNavItems } from '../../list.ts';
 import { UnreadArticleDot, UnreadProposalDot } from '../Badges/UnreadDots.tsx';
-import { memo, useCallback } from 'react';
-import VaultsIcon from '../../../../images/icons/navigation/vault.svg?react';
-import DashboardIcon from '../../../../images/icons/navigation/dashboard.svg?react';
-import DaoIcon from '../../../../images/icons/navigation/dao.svg?react';
-import ResourcesIcon from '../../../../images/icons/navigation/resources.svg?react';
-import { styled } from '@repo/styles/jsx';
-import MenuButtonIcon from '../../../../images/icons/navigation/3dots.svg?react';
-import type { Nested, SystemProperties, SystemStyleObject } from '@repo/styles/types';
+import { DropNavItem } from '../DropNavItem/DropNavItem.tsx';
+import { NavLinkItem } from '../NavItem/NavLinkItem.tsx';
 
 const visibleFrom = {
   vaults: 712,

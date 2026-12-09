@@ -1,5 +1,6 @@
 import { isAnyOf } from '@reduxjs/toolkit';
 import type { UnknownAction } from 'redux';
+import { fetchUserGeoCountry } from '../actions/restrictions.ts';
 import { reloadBalanceAndAllowanceAndGovRewardsAndBoostData } from '../actions/tokens.ts';
 import {
   transactFetchOptions,
@@ -33,12 +34,20 @@ import { selectBoostById, selectIsVaultPreStakedOrBoosted } from '../selectors/b
 import { selectAllChainIds } from '../selectors/chains.ts';
 import { selectHasBalanceSettledForChainUser } from '../selectors/data-loader/balance.ts';
 import { selectIsConfigAvailable } from '../selectors/data-loader/config.ts';
+import { selectAreFeesLoaded } from '../selectors/data-loader/fees.ts';
 import { selectIsPricesAvailable } from '../selectors/data-loader/prices.ts';
 import {
   selectIsGeoCountrySettled,
   selectShouldInitGeoCountry,
 } from '../selectors/data-loader/restrictions.ts';
-import { fetchUserGeoCountry } from '../actions/restrictions.ts';
+import { selectIsAddressBookLoaded } from '../selectors/data-loader/tokens.ts';
+import {
+  selectIsZapLoaded,
+  selectShouldInitZapAggregatorTokenSupport,
+  selectShouldInitZapAmms,
+  selectShouldInitZapConfigs,
+  selectShouldInitZapSwapAggregators,
+} from '../selectors/data-loader/zap.ts';
 import {
   selectTransactMode,
   selectTransactOptionsMode,
@@ -54,15 +63,6 @@ import { selectVaultById } from '../selectors/vaults.ts';
 import { selectWalletAddress } from '../selectors/wallet.ts';
 import type { BeefyState } from '../store/types.ts';
 import { startAppListening } from './listener-middleware.ts';
-import { selectAreFeesLoaded } from '../selectors/data-loader/fees.ts';
-import {
-  selectIsZapLoaded,
-  selectShouldInitZapAggregatorTokenSupport,
-  selectShouldInitZapAmms,
-  selectShouldInitZapConfigs,
-  selectShouldInitZapSwapAggregators,
-} from '../selectors/data-loader/zap.ts';
-import { selectIsAddressBookLoaded } from '../selectors/data-loader/tokens.ts';
 
 /**
  * Vault-source options enumerate deposited-vault-ids, which are recalculated on
@@ -210,9 +210,8 @@ export function addTransactListeners() {
         return;
       }
 
-      const initialMode =
-        selectTransactShouldShowMigrate(getState(), action.payload.vaultId) ?
-          TransactMode.Migrate
+      const initialMode = selectTransactShouldShowMigrate(getState(), action.payload.vaultId)
+        ? TransactMode.Migrate
         : TransactMode.Deposit;
       dispatch(transactInitReady({ vaultId: action.payload.vaultId, mode: initialMode }));
     },
@@ -283,9 +282,9 @@ export function addTransactListeners() {
           vaultId,
           // claim/boost options can not be fetched: prefetch deposit options instead
           mode:
-            mode === TransactMode.Claim || mode === TransactMode.Boost ?
-              TransactMode.Deposit
-            : mode,
+            mode === TransactMode.Claim || mode === TransactMode.Boost
+              ? TransactMode.Deposit
+              : mode,
           // the wallet listener already refreshed all balances on this address change
           refreshBalances: false,
         })

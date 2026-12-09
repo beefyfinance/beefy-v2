@@ -5,7 +5,7 @@ import { renderToString } from 'react-dom/server';
 import { I18nextProvider } from 'react-i18next';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
-import { getAddress, pad, toEventSelector, toHex, type Address } from 'viem';
+import { type Address, getAddress, pad, toEventSelector, toHex } from 'viem';
 import { BreakpointContext } from '../../../hooks/useBreakpoints.ts';
 import { i18n } from '../../../i18n.ts';
 import { recalculateTotalApyAction } from '../actions/apy.ts';
@@ -16,17 +16,17 @@ import { initPromos } from '../actions/promos.ts';
 import { fetchAddressBookAction } from '../actions/tokens.ts';
 import { fetchAllVaults } from '../actions/vaults.ts';
 import type { BeefyAPILpBreakdownResponse } from '../apis/beefy/beefy-api-types.ts';
+import type { TimelineEntityStandard, TimelineEntryStandard } from '../entities/analytics.ts';
+import type { TokenEntity } from '../entities/token.ts';
+import { isVaultWithPricePerFullShare, type VaultEntity } from '../entities/vault.ts';
 import type { TotalApy } from '../reducers/apy-types.ts';
 import type { LoaderStateFulfilled } from '../reducers/data-loader-types.ts';
 import { rootReducer } from '../reducers/reducers.ts';
 import { setTvlContractState } from '../reducers/tvl.ts';
 import type { BalanceState } from '../reducers/wallet/balance-types.ts';
-import type { TimelineEntityStandard, TimelineEntryStandard } from '../entities/analytics.ts';
 import type { TransactSelection, TransactSelections } from '../reducers/wallet/transact-types.ts';
 import type { MerklVaultReward, UserRewardsState } from '../reducers/wallet/user-rewards-types.ts';
 import type { BeefyState } from '../store/types.ts';
-import type { TokenEntity } from '../entities/token.ts';
-import { isVaultWithPricePerFullShare, type VaultEntity } from '../entities/vault.ts';
 import { selectIsVaultStable } from './filtered-vaults.ts';
 import { selectVaultGeoRestriction } from './restrictions.ts';
 
@@ -189,9 +189,11 @@ export async function buildFixture() {
   for (const vaultId of vaultIds) {
     const vault = configured.entities.vaults.byId[vaultId]!;
     const addresses =
-      'depositTokenAddresses' in vault ? vault.depositTokenAddresses
-      : 'depositTokenAddress' in vault ? [vault.depositTokenAddress]
-      : [];
+      'depositTokenAddresses' in vault
+        ? vault.depositTokenAddresses
+        : 'depositTokenAddress' in vault
+          ? [vault.depositTokenAddress]
+          : [];
     breakdowns[vault.breakdownId] = {
       price: 2.5,
       tokens: addresses,
@@ -208,7 +210,7 @@ export async function buildFixture() {
     throw new Error(`fixture chain ${FIXTURE_CHAIN} has no wrapped native token`);
   }
   const rewardToken = chainTokens.byAddress[chainTokens.byId[chainTokens.wnative]];
-  if (!rewardToken || rewardToken.type !== 'erc20') {
+  if (rewardToken?.type !== 'erc20') {
     throw new Error(`fixture chain ${FIXTURE_CHAIN} wrapped native is not an erc20`);
   }
   prices[rewardToken.oracleId] = 4;

@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Namespace, TFunction } from 'react-i18next';
-import type * as walletSelectors from '../../../../selectors/wallet.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BoostPromoEntity } from '../../../../entities/promo.ts';
 import type { VaultStandard } from '../../../../entities/vault.ts';
+import type * as walletSelectors from '../../../../selectors/wallet.ts';
 import type { BeefyState } from '../../../../store/types.ts';
 import { baseWeth, bn, erc20Token, makeState } from '../../helpers/same-balance.test-helper.ts';
 import { SwapAggregator } from '../../swap/SwapAggregator.ts';

@@ -1,5 +1,5 @@
-import { type CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
+import type { CssStyles } from '#styles/css';
 import { selectTenderlyErrorOrUndefined } from '../../../features/data/selectors/tenderly.ts';
 import { useAppSelector } from '../../../features/data/store/hooks.ts';
 import { AlertError } from '../../Alerts/Alerts.tsx';
@@ -8,7 +8,7 @@ export type ErrorProps = {
   css?: CssStyles;
 };
 
-export const ErrorMessage = memo(function Error({ css: cssProp }: ErrorProps) {
+export const ErrorMessage = memo(function ErrorMessage({ css: cssProp }: ErrorProps) {
   const error = useAppSelector(selectTenderlyErrorOrUndefined);
 
   return (

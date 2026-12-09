@@ -1,6 +1,6 @@
 import BigNumber from 'bignumber.js';
+import { type Abi, type Address, encodeFunctionData } from 'viem';
 import { SolidlyPairAbi } from '../../../../../config/abi/SolidlyPairAbi.ts';
-import type { ChainEntity } from '../../../entities/chain.ts';
 import {
   BIG_ONE,
   BIG_ZERO,
@@ -8,6 +8,15 @@ import {
   fromWei,
   toWei,
 } from '../../../../../helpers/big-number.ts';
+import type { ChainEntity } from '../../../entities/chain.ts';
+import { isTokenNative, type TokenEntity } from '../../../entities/token.ts';
+import type { AmmEntitySolidly } from '../../../entities/zap.ts';
+import { fetchContract } from '../../rpc-contract/viem-contract.ts';
+import { slipAllBy, slipBy } from '../../transact/helpers/amounts.ts';
+import { onlyOneTokenAmount } from '../../transact/helpers/options.ts';
+import { getInsertIndex } from '../../transact/helpers/zap.ts';
+import type { TokenAmount } from '../../transact/transact-types.ts';
+import type { ZapStep, ZapStepRequest, ZapStepResponse } from '../../transact/zap/types.ts';
 import type {
   AddLiquidityRatio,
   AddLiquidityResult,
@@ -16,15 +25,6 @@ import type {
   SwapFeeParams,
   SwapResult,
 } from '../types.ts';
-import type { ZapStep, ZapStepRequest, ZapStepResponse } from '../../transact/zap/types.ts';
-import type { TokenAmount } from '../../transact/transact-types.ts';
-import { slipAllBy, slipBy } from '../../transact/helpers/amounts.ts';
-import { isTokenNative, type TokenEntity } from '../../../entities/token.ts';
-import { getInsertIndex } from '../../transact/helpers/zap.ts';
-import type { AmmEntitySolidly } from '../../../entities/zap.ts';
-import { onlyOneTokenAmount } from '../../transact/helpers/options.ts';
-import { encodeFunctionData, type Abi, type Address } from 'viem';
-import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 
 export enum MetadataKeys {
   decimals0,

@@ -1,8 +1,8 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { BasicTooltipContent } from '../../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import { DivWithTooltip } from '../../../../../../../components/Tooltip/DivWithTooltip.tsx';
 import { IconWithTooltip } from '../../../../../../../components/Tooltip/IconWithTooltip.tsx';
@@ -15,11 +15,11 @@ import {
   formatTokenDisplayCondensed,
 } from '../../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { selectStandardGovPnl } from '../../../../../../data/selectors/analytics.ts';
-import { styles } from './styles.ts';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { PendingIndexNotice } from '../../../common/PendingIndexNotice.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

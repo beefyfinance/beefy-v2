@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
 import { memo, useDeferredValue } from 'react';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import { css } from '#styles/css';
 import { selectFilteredVaults } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { NoResults } from '../NoResults/NoResults.tsx';
 import { VirtualVaultsList } from '../VirtualVaultsList/VirtualVaultsList.tsx';
 
@@ -11,9 +11,11 @@ export const VaultsList = memo(function VaultsList() {
 
   return (
     <div className={listClass}>
-      {deferredVaultIds.length === 0 ?
+      {deferredVaultIds.length === 0 ? (
         <NoResults />
-      : <VirtualVaultsList vaultIds={deferredVaultIds} />}
+      ) : (
+        <VirtualVaultsList vaultIds={deferredVaultIds} />
+      )}
     </div>
   );
 });

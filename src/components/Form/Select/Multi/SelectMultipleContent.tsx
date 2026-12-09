@@ -1,17 +1,16 @@
 import { memo, useDeferredValue, useMemo, useState } from 'react';
-import type { CommonProps, SelectItem, SearchFunction } from '../types.ts';
-import { Option } from '../Option.tsx';
-import { OptionButton } from '../OptionButton.tsx';
-import { OptionLabel } from '../OptionLabel.tsx';
-import { OptionIcon } from '../OptionIcon.tsx';
-import { OptionBadge } from '../OptionBadge.tsx';
-import { defaultSearchFunction } from './helpers.ts';
 import { isDefined } from '../../../../features/data/utils/array-utils.ts';
 import { SearchInput } from '../../Input/SearchInput.tsx';
+import { Option } from '../Option.tsx';
+import { OptionBadge } from '../OptionBadge.tsx';
+import { OptionButton } from '../OptionButton.tsx';
+import { OptionIcon } from '../OptionIcon.tsx';
+import { OptionLabel } from '../OptionLabel.tsx';
+import type { CommonProps, SearchFunction, SelectItem } from '../types.ts';
+import { defaultSearchFunction } from './helpers.ts';
 
-interface SelectMultipleContentProps<
-  TItem extends SelectItem = SelectItem,
-> extends CommonProps<TItem> {
+interface SelectMultipleContentProps<TItem extends SelectItem = SelectItem>
+  extends CommonProps<TItem> {
   options: TItem[];
   selected: TItem['value'][];
   activeIndex: number | null;
@@ -74,12 +73,12 @@ export const SelectMultipleContent = memo(function SelectMultipleContent<
         />
       )}
       <div>
-        {noSearchMatches ?
+        {noSearchMatches ? (
           <>No matches.</>
-        : options.map((item, index) =>
-            disabledIndexes?.includes(index) ?
-              null
-            : <OptionComponent
+        ) : (
+          options.map((item, index) =>
+            disabledIndexes?.includes(index) ? null : (
+              <OptionComponent
                 key={item.value}
                 item={item}
                 index={index}
@@ -95,8 +94,9 @@ export const SelectMultipleContent = memo(function SelectMultipleContent<
                 StartAdornmentComponent={OptionStartAdornmentComponent}
                 EndAdornmentComponent={OptionEndAdornmentComponent}
               />
+            )
           )
-        }
+        )}
       </div>
     </>
   );

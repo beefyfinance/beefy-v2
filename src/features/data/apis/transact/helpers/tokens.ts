@@ -1,4 +1,5 @@
 import BigNumber from 'bignumber.js';
+import { sortBy } from 'lodash-es';
 import type {
   SharedBalanceWnative,
   TokenEntity,
@@ -12,7 +13,6 @@ import {
   sharedPrecisionDecimals,
   tokenEqualityKey,
 } from '../../../entities/token.ts';
-import { sortBy } from 'lodash-es';
 import type { TokenAmount } from '../transact-types.ts';
 
 /**

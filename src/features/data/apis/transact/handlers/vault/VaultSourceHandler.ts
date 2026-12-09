@@ -1,3 +1,4 @@
+import type BigNumber from 'bignumber.js';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { isTokenEqual, type TokenErc20 } from '../../../../entities/token.ts';
 import type { VaultEntity } from '../../../../entities/vault.ts';
@@ -8,20 +9,20 @@ import {
 import type { BeefyState } from '../../../../store/types.ts';
 import { mooAmountToOracleAmount } from '../../../../utils/ppfs.ts';
 import { getTransactApi } from '../../../instances.ts';
+import { withBoost, withBoostShares } from '../../strategies/boost/BoostStrategy.ts';
+import { isSerializableError } from '../../strategies/error.ts';
 import {
-  isZapQuote,
+  type IComposableStrategy,
+  type IStrategy,
+  isComposableStrategy,
+  type ZapTransactHelpers,
+} from '../../strategies/IStrategy.ts';
+import {
   type InputTokenAmount,
+  isZapQuote,
   type WithdrawOption,
   type ZapWithdrawQuote,
 } from '../../transact-types.ts';
-import { isSerializableError } from '../../strategies/error.ts';
-import { withBoost, withBoostShares } from '../../strategies/boost/BoostStrategy.ts';
-import {
-  type IComposableStrategy,
-  isComposableStrategy,
-  type IStrategy,
-  type ZapTransactHelpers,
-} from '../../strategies/IStrategy.ts';
 import { collectIntermediateTokens } from '../dust.ts';
 import type {
   ISourceHandler,
@@ -29,7 +30,6 @@ import type {
   SourceHandlerQuote,
   SourceHandlerSteps,
 } from '../types.ts';
-import type BigNumber from 'bignumber.js';
 
 type StrategyCandidates = { strategy: IComposableStrategy; options: WithdrawOption[] };
 type CandidateQuote = { quote: ZapWithdrawQuote; outputAmount: BigNumber };
@@ -166,7 +166,7 @@ export class VaultSourceHandler implements ISourceHandler<VaultSourceState> {
     }
 
     const best = quoted.reduce<CandidateQuote | undefined>(
-      (acc, c) => (acc && acc.outputAmount.gte(c.outputAmount) ? acc : c),
+      (acc, c) => (acc?.outputAmount.gte(c.outputAmount) ? acc : c),
       undefined
     );
     if (!best) {

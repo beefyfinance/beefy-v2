@@ -1,6 +1,5 @@
-import { type CssStyles } from '@repo/styles/css';
 import { memo, useCallback } from 'react';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import type { CssStyles } from '#styles/css';
 import { transactSetTokenInputAmount } from '../../../../../data/actions/transact.ts';
 import type { TokenEntity } from '../../../../../data/entities/token.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
@@ -13,10 +12,11 @@ import {
   selectTransactDepositInputVaultId,
   selectTransactInputIndexAmount,
 } from '../../../../../data/selectors/transact.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { AmountInputProps } from '../AmountInput/AmountInput.tsx';
 import { AmountInputWithSlider } from '../AmountInputWithSlider/AmountInputWithSlider.tsx';
-import { TokenSelectButton } from '../TokenSelectButton/TokenSelectButton.tsx';
 import { useVaultSharesAmountInput } from '../hooks/useVaultSharesAmountInput.ts';
+import { TokenSelectButton } from '../TokenSelectButton/TokenSelectButton.tsx';
 
 export type DepositTokenAmountInputProps = {
   index: number;

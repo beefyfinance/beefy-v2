@@ -1,5 +1,5 @@
-import type { VaultEntity } from '../entities/vault.ts';
 import { getConfigApi } from '../apis/instances.ts';
+import type { VaultEntity } from '../entities/vault.ts';
 import { createAppAsyncThunk } from '../utils/store-utils.ts';
 
 export type FetchFeaturedVaultsPayload = VaultEntity['id'][];

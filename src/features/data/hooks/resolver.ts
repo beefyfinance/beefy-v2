@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../store/hooks.ts';
 import { resolveAddressToDomain, resolveDomainToAddress } from '../actions/resolver.ts';
 import { isIdleStatus } from '../reducers/wallet/resolver-types.ts';
 import { selectAddressResolution, selectDomainResolution } from '../selectors/resolver.ts';
+import { useAppDispatch, useAppSelector } from '../store/hooks.ts';
 
 export function useResolveDomain(domain: string) {
   const dispatch = useAppDispatch();

@@ -1,6 +1,6 @@
 import type BigNumber from 'bignumber.js';
 import { describe, expect, it, vi } from 'vitest';
-import type { InputTokenAmount } from '../../../../../data/apis/transact/transact-types.ts';
+import { fetchBalanceAction } from '../../../../../data/actions/balance.ts';
 import {
   arcNative,
   arcUsdc,
@@ -9,9 +9,9 @@ import {
   bn,
   makeState,
 } from '../../../../../data/apis/transact/helpers/same-balance.test-helper.ts';
+import type { InputTokenAmount } from '../../../../../data/apis/transact/transact-types.ts';
 import type { TokenEntity } from '../../../../../data/entities/token.ts';
-import { initialBalanceState, balanceSlice } from '../../../../../data/reducers/wallet/balance.ts';
-import { fetchBalanceAction } from '../../../../../data/actions/balance.ts';
+import { balanceSlice, initialBalanceState } from '../../../../../data/reducers/wallet/balance.ts';
 import type { BeefyState } from '../../../../../data/store/types.ts';
 import { spendsAllGas } from './useActionGates.ts';
 

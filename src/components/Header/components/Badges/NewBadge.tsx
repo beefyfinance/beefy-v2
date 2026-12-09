@@ -1,4 +1,4 @@
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { NewBadge as BaseNewBadge } from '../../../Badges/NewBadge.tsx';
 
 export const NewBadge = styled(BaseNewBadge, {

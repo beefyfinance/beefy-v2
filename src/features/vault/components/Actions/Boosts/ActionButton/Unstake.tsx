@@ -1,12 +1,12 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import { stepperStartWithSteps } from '../../../../../data/actions/wallet/stepper.ts';
 import { exitBoost } from '../../../../../data/actions/wallet/boost.ts';
+import { stepperStartWithSteps } from '../../../../../data/actions/wallet/stepper.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import type { BoostPromoEntity } from '../../../../../data/entities/promo.ts';
 import type { Step } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import { selectTransactExecuting } from '../../../../../data/selectors/transact.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { ActionButton } from './ActionButton.tsx';
 
 type UnstakeProps = {

@@ -20,11 +20,13 @@ export const StepsStartContent = memo(function StepsStartContent() {
     <>
       <Title text={t('Transactn-Confirmed', { currentStep, totalTxs: stepperItems.length })} />
       <Message>
-        {currentStepData ?
+        {currentStepData ? (
           <>
             <CircularProgress size={16} /> {t(`Stepper-${currentStepData.step}-Building-Content`)}
           </>
-        : '...'}
+        ) : (
+          '...'
+        )}
       </Message>
     </>
   );

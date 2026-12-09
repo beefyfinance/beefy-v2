@@ -1,9 +1,9 @@
 import { forwardRef, memo, type Ref } from 'react';
-import type { SelectItem, SelectedSingleProps } from '../types.ts';
-import { SelectButton } from '../SelectButton.tsx';
-import { SelectLabelPrefix } from '../SelectLabelPrefix.tsx';
 import { SelectArrow } from '../SelectArrow.tsx';
+import { SelectButton } from '../SelectButton.tsx';
 import { SelectLabel } from '../SelectLabel.tsx';
+import { SelectLabelPrefix } from '../SelectLabelPrefix.tsx';
+import type { SelectedSingleProps, SelectItem } from '../types.ts';
 
 export const Selected = memo(
   forwardRef(function Selected<TItem extends SelectItem = SelectItem>(

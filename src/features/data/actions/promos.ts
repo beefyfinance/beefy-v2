@@ -3,18 +3,18 @@ import { seededShuffle } from '../../../helpers/random.ts';
 import type { VaultConfig } from '../apis/config-types.ts';
 import { getPromosApi } from '../apis/promos/promos.ts';
 import type { PinnedConfig, PinnedConfigCondition, PromoConfig } from '../apis/promos/types.ts';
+import { BOOST_ZAP_MIN_VERSION } from '../apis/transact/helpers/boost.ts';
 import type { PromoCampaignEntity, PromoEntity, PromoPartnerEntity } from '../entities/promo.ts';
 import { isTokenErc20, type TokenErc20 } from '../entities/token.ts';
-import { BOOST_ZAP_MIN_VERSION } from '../apis/transact/helpers/boost.ts';
-import { selectAllChainIds } from '../selectors/chains.ts';
-import { selectTokenByAddressOrUndefined } from '../selectors/tokens.ts';
 import {
   selectBoostById,
   selectBoostsByChainId,
   selectVaultCurrentBoostId,
 } from '../selectors/boosts.ts';
+import { selectAllChainIds } from '../selectors/chains.ts';
 import { selectVaultIsBoostedForFilter } from '../selectors/filtered-vaults.ts';
 import { selectVaultHasActiveOffchainCampaigns } from '../selectors/rewards.ts';
+import { selectTokenByAddressOrUndefined } from '../selectors/tokens.ts';
 import {
   selectAllVisibleVaultIds,
   selectVaultByIdOrUndefined,
@@ -92,9 +92,8 @@ export const initPromos = createAppAsyncThunk<FulfilledInitPromosPayload>(
           oracle: reward.oracle || 'tokens',
         }));
 
-        const promoPartners =
-          promo.partners ?
-            promo.partners.filter(partner => {
+        const promoPartners = promo.partners
+          ? promo.partners.filter(partner => {
               const exists = !!partnersById[partner];
               if (!exists) {
                 console.warn(`Partner ${partner} not found for promo ${promo.id}`);
@@ -110,7 +109,7 @@ export const initPromos = createAppAsyncThunk<FulfilledInitPromosPayload>(
           tag,
           rewards,
           campaign: campaign ? promo.campaign : undefined,
-          partners: promoPartners && promoPartners.length ? promoPartners : undefined,
+          partners: promoPartners?.length ? promoPartners : undefined,
           status: promo.status || 'inactive',
         };
 
@@ -233,18 +232,13 @@ export const promosRecalculatePinned = createAppAsyncThunk<FulfilledVaultsPinned
     const allVaultIds = selectAllVisibleVaultIds(state);
 
     for (const config of configs) {
-      const ids =
-        config.id ?
-          (Array.isArray(config.id) ? config.id : [config.id]).filter(id =>
+      const ids = config.id
+        ? (Array.isArray(config.id) ? config.id : [config.id]).filter(id =>
             allVaultIds.includes(id)
           )
         : allVaultIds;
       const excludedIds = new Set(
-        config.exclude ?
-          Array.isArray(config.exclude) ?
-            config.exclude
-          : [config.exclude]
-        : []
+        config.exclude ? (Array.isArray(config.exclude) ? config.exclude : [config.exclude]) : []
       );
       const eligibleIds = ids.filter(id => !excludedIds.has(id));
       if (!eligibleIds.length) {

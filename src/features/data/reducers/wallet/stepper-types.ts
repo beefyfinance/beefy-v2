@@ -41,7 +41,7 @@ export type Step = {
     | 'boost-claim-unstake'
     | 'redeem';
   message: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // biome-ignore lint/suspicious/noExplicitAny: a step can hold any thunk
   action: ThunkAction<any, any, any, any>;
   pending: boolean;
   extraInfo?: {

@@ -1,24 +1,24 @@
-import VaultsIcon from '../../images/icons/navigation/vault.svg?react';
-import DashboardIcon from '../../images/icons/navigation/dashboard.svg?react';
-import ResourcesIcon from '../../images/icons/navigation/resources.svg?react';
-import ProposalsIcon from '../../images/icons/navigation/proposals.svg?react';
-import DocsIcon from '../../images/icons/navigation/docs.svg?react';
-import NewsIcon from '../../images/icons/navigation/news.svg?react';
-import MediaKitIcon from '../../images/icons/navigation/media-kit.svg?react';
-import AuditIcon from '../../images/icons/navigation/audit.svg?react';
-import TreasuryIcon from '../../images/icons/navigation/treasury.svg?react';
-import DaoIcon from '../../images/icons/navigation/dao.svg?react';
-import PartnersIcon from '../../images/icons/navigation/partners.svg?react';
 import AnalyticsIcon from '../../images/icons/navigation/analytics.svg?react';
+import AuditIcon from '../../images/icons/navigation/audit.svg?react';
+import DaoIcon from '../../images/icons/navigation/dao.svg?react';
+import DashboardIcon from '../../images/icons/navigation/dashboard.svg?react';
+import DocsIcon from '../../images/icons/navigation/docs.svg?react';
+import MediaKitIcon from '../../images/icons/navigation/media-kit.svg?react';
+import NewsIcon from '../../images/icons/navigation/news.svg?react';
+import PartnersIcon from '../../images/icons/navigation/partners.svg?react';
 import ProfitDistributionIcon from '../../images/icons/navigation/profit-distribution.svg?react';
+import ProposalsIcon from '../../images/icons/navigation/proposals.svg?react';
+import ResourcesIcon from '../../images/icons/navigation/resources.svg?react';
 import SignMessageIcon from '../../images/icons/navigation/sign.svg?react';
+import TreasuryIcon from '../../images/icons/navigation/treasury.svg?react';
+import VaultsIcon from '../../images/icons/navigation/vault.svg?react';
+import type { NavConfig, NavItemConfig } from './components/DropNavItem/types.ts';
+import { ArticlesNavItem } from './components/NavItem/ArticlesNavItem.tsx';
 import {
   MainProposalsNavItem,
   ProfitProposalsNavItem,
 } from './components/NavItem/ProposalsNavItem.tsx';
-import { ArticlesNavItem } from './components/NavItem/ArticlesNavItem.tsx';
 import { SignMessageNavItem } from './components/SignMessage/SignMessageNavItem.tsx';
-import type { NavConfig, NavItemConfig } from './components/DropNavItem/types.ts';
 
 export const DaoNavItems: NavItemConfig[] = [
   {

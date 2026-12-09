@@ -1,10 +1,10 @@
 import { memo, type ReactNode } from 'react';
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { Notification } from '../../../../../../components/Notification.tsx';
-import ChevronRight from '../../../../../../images/icons/chevron-right.svg?react';
-import CheckBoxOutlineBlank from '../../../../../../images/icons/CheckBoxBlank.svg?react';
 import CheckBoxOutlined from '../../../../../../images/icons/CheckBox.svg?react';
+import CheckBoxOutlineBlank from '../../../../../../images/icons/CheckBoxBlank.svg?react';
+import ChevronRight from '../../../../../../images/icons/chevron-right.svg?react';
 
 type ActionTokensNoticeProps = {
   children: ReactNode;
@@ -39,16 +39,17 @@ export const ActionTokensNotice = memo(function ActionTokensNotice({
           aria-checked={isCheckbox ? checked : undefined}
           aria-disabled={disabled}
         >
-          {isCheckbox ?
+          {isCheckbox ? (
             <CheckboxRow>
               <CheckIcon className={checkIcon} />
               <CheckboxLabel>{children}</CheckboxLabel>
             </CheckboxRow>
-          : <>
+          ) : (
+            <>
               {children}
               <ChevronRight preserveAspectRatio="xMaxYMid" className={inlineIcon} />
             </>
-          }
+          )}
         </FooterNotificationButton>
       </FooterNotification>
     );

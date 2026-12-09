@@ -1,9 +1,7 @@
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
-import CloseIcon from '../../../../../images/icons/mui/Close.svg?react';
-import InfoIcon from '../../../../../images/icons/i.svg?react';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../../components/Button/Button.tsx';
 import { PercentChange } from '../../../../../components/PriceWithChange/PriceWithChange.tsx';
 import { Sparkline } from '../../../../../components/Sparkline/Sparkline.tsx';
@@ -11,17 +9,19 @@ import { StatLoader } from '../../../../../components/StatLoader/StatLoader.tsx'
 import { ToggleButtons } from '../../../../../components/ToggleButtons/ToggleButtons.tsx';
 import { IconWithTooltip } from '../../../../../components/Tooltip/IconWithTooltip.tsx';
 import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
+import InfoIcon from '../../../../../images/icons/i.svg?react';
+import CloseIcon from '../../../../../images/icons/mui/Close.svg?react';
+import type { BuybackUnit } from '../../../../data/utils/platform-stats.ts';
 import { Card } from '../../../../vault/components/Card/Card.tsx';
 import { CardHeader } from '../../../../vault/components/Card/CardHeader.tsx';
 import { CardIconButton } from '../../../../vault/components/Card/CardIconButton.tsx';
 import { CardTitle } from '../../../../vault/components/Card/CardTitle.tsx';
 import { TabButton } from '../../../../vault/components/Card/TabButton.tsx';
+import { styles as graphControlStyles } from '../../../../vault/components/HistoricGraph/GraphWithControls/styles.ts';
 import {
   LineToggles,
   type LineTogglesState,
 } from '../../../../vault/components/HistoricGraph/LineToggles/LineToggles.tsx';
-import { styles as graphControlStyles } from '../../../../vault/components/HistoricGraph/GraphWithControls/styles.ts';
-import type { BuybackUnit } from '../../../../data/utils/platform-stats.ts';
 import {
   formatMetricValue,
   METRIC_CONFIG,
@@ -76,30 +76,27 @@ export const PlatformStatsModal = memo(function PlatformStatsModal({
     <StyledCard>
       <StyledCardHeader>
         <Title>{t('Vault-platform')}</Title>
-        {metric === 'tvl' ?
+        {metric === 'tvl' ? (
           <ToggleButtons
             value={tvlView}
             options={viewOptions}
             onChange={handleViewChange}
             variant="filter"
           />
-        : metric === 'buyback' ?
+        ) : metric === 'buyback' ? (
           <ToggleButtons
             value={buybackUnit}
             options={UNIT_OPTIONS}
             onChange={onBuybackUnitChange}
             variant="filter"
           />
-        : null}
-        {
-          isMobile ? null
-            // the mobile sheet closes from its footer, like the filters and sort sheets
-          : (
-            <CardIconButton onClick={close}>
-              <CloseIcon />
-            </CardIconButton>
-          )
-        }
+        ) : null}
+        {isMobile ? null : (
+          // the mobile sheet closes from its footer, like the filters and sort sheets
+          <CardIconButton onClick={close}>
+            <CloseIcon />
+          </CardIconButton>
+        )}
       </StyledCardHeader>
       <Body>
         <Tabs>
@@ -115,11 +112,12 @@ export const PlatformStatsModal = memo(function PlatformStatsModal({
             />
           ))}
         </Tabs>
-        {showChains ?
+        {showChains ? (
           <ChainsPanel>
             <Chains />
           </ChainsPanel>
-        : <>
+        ) : (
+          <>
             <ChartPanel>
               <PlatformChart
                 metric={metric}
@@ -132,15 +130,15 @@ export const PlatformStatsModal = memo(function PlatformStatsModal({
               <LineToggles toggles={toggles} onChange={setToggles} />
             </Footer>
           </>
-        }
+        )}
       </Body>
-      {isMobile ?
+      {isMobile ? (
         <MobileClose>
           <Button onClick={close} fullWidth={true} borderless={true}>
             {t('Close')}
           </Button>
         </MobileClose>
-      : null}
+      ) : null}
     </StyledCard>
   );
 });
@@ -170,7 +168,7 @@ const StatTab = memo(function StatTab({
     <StatTabButton type="button" selected={selected} onClick={handleClick}>
       <TabLabel>
         {t(compact ? shortLabel : label)}
-        {tooltip ?
+        {tooltip ? (
           <IconWithTooltip
             Icon={InfoIcon}
             iconSize={10}
@@ -179,15 +177,13 @@ const StatTab = memo(function StatTab({
             placement="bottom-start"
             layer={1}
           />
-        : null}
+        ) : null}
       </TabLabel>
       <TabValue compact={compact}>
-        {data.loading ?
-          <StatLoader />
-        : formatMetricValue(metric, data.value, buybackUnit)}
-        {!data.loading && data.change !== undefined ?
+        {data.loading ? <StatLoader /> : formatMetricValue(metric, data.value, buybackUnit)}
+        {!data.loading && data.change !== undefined ? (
           <PercentChange value={data.change} css={changeCss} />
-        : null}
+        ) : null}
       </TabValue>
       <TabTrend>
         <Sparkline values={data.trend} variant={trend} />

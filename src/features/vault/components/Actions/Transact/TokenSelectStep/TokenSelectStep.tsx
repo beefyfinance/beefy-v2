@@ -1,7 +1,7 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { styled } from '#styles/jsx';
+import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
 import { transactSwitchStep } from '../../../../../data/actions/transact.ts';
 import { TransactMode, TransactStep } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
@@ -10,11 +10,11 @@ import {
   selectTransactVaultHasCrossChainZap,
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
+import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { StepHeader } from '../StepHeader/StepHeader.tsx';
 import { DepositTokenSelectList } from '../TokenSelectList/DepositTokenSelectList.tsx';
 import { WithdrawTokenSelectList } from '../TokenSelectList/WithdrawTokenSelectList.tsx';
-import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
-import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
 
 export const TokenSelectStep = memo(function TokenSelectStep() {
   const { t } = useTranslation();
@@ -36,15 +36,13 @@ export const TokenSelectStep = memo(function TokenSelectStep() {
     <div>
       <StepHeader onBack={handleBack}>
         <TitleWithIcon>
-          {mode === TransactMode.Deposit ?
-            t('Transact-SelectToken-Deposit')
-          : t('Transact-SelectToken-Withdraw')}
+          {mode === TransactMode.Deposit
+            ? t('Transact-SelectToken-Deposit')
+            : t('Transact-SelectToken-Withdraw')}
           <ChainIcon chainId={selectedChainId} />
         </TitleWithIcon>
       </StepHeader>
-      {mode === TransactMode.Deposit ?
-        <DepositTokenSelectList />
-      : <WithdrawTokenSelectList />}
+      {mode === TransactMode.Deposit ? <DepositTokenSelectList /> : <WithdrawTokenSelectList />}
     </div>
   );
 });

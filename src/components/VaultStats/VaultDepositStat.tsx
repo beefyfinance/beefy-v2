@@ -1,6 +1,7 @@
 import { createSelector } from '@reduxjs/toolkit';
 import type BigNumber from 'bignumber.js';
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { TokenEntity } from '../../features/data/entities/token.ts';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import {
@@ -8,7 +9,7 @@ import {
   selectUserVaultBalanceInDepositTokenIncludingDisplaced,
   selectUserVaultBalanceNotInActiveBoostInDepositToken,
 } from '../../features/data/selectors/balance.ts';
-
+import { selectIsBalanceAvailableForChainUser } from '../../features/data/selectors/data-loader/balance.ts';
 import { selectIsPricesAvailable } from '../../features/data/selectors/data-loader/prices.ts';
 import {
   selectTokenByAddressOrUndefined,
@@ -19,6 +20,7 @@ import {
   selectIsBalanceHidden,
   selectWalletAddress,
 } from '../../features/data/selectors/wallet.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import type { BeefyState } from '../../features/data/store/types.ts';
 import { BIG_ZERO } from '../../helpers/big-number.ts';
 import {
@@ -26,14 +28,11 @@ import {
   formatTokenDisplay,
   formatTokenDisplayCondensed,
 } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import ExclaimRoundedSquare from '../../images/icons/exclaim-rounded-square.svg?react';
 import { BasicTooltipContent } from '../Tooltip/BasicTooltipContent.tsx';
 import { VaultDepositedTooltip } from '../VaultDepositedTooltip/VaultDepositedTooltip.tsx';
 import type { VaultValueStatProps } from '../VaultValueStat/VaultValueStat.tsx';
 import { VaultValueStat } from '../VaultValueStat/VaultValueStat.tsx';
-import { useTranslation } from 'react-i18next';
-import { selectIsBalanceAvailableForChainUser } from '../../features/data/selectors/data-loader/balance.ts';
 export type VaultDepositStatProps = {
   vaultId: VaultEntity['id'];
   walletAddress?: string;
@@ -76,8 +75,8 @@ const selectVaultDepositStat = createSelector(
   (state: BeefyState) => selectIsPricesAvailable(state),
   (state: BeefyState, vaultId: VaultEntity['id'], w?: string) => {
     const address = w || selectWalletAddress(state);
-    return address ?
-        selectIsBalanceAvailableForChainUser(
+    return address
+      ? selectIsBalanceAvailableForChainUser(
           state,
           selectVaultById(state, vaultId).chainId,
           address
@@ -193,9 +192,11 @@ export const VaultDepositStat = memo(function VaultDepositStat({
       blur={data.hideBalance}
       loading={false}
       tooltip={
-        hasDisplacedDeposit ?
+        hasDisplacedDeposit ? (
           <VaultDepositedTooltip vaultId={vaultId} walletAddress={walletAddress} />
-        : <BasicTooltipContent title={depositFormattedFull} />
+        ) : (
+          <BasicTooltipContent title={depositFormattedFull} />
+        )
       }
       {...passthrough}
     />

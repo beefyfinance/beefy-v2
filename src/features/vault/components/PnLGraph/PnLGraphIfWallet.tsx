@@ -1,5 +1,4 @@
 import { memo } from 'react';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import {
   isCowcentratedLikeVault,
   isErc4626Vault,
@@ -8,6 +7,7 @@ import {
 } from '../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
 import { selectWalletAddress } from '../../../data/selectors/wallet.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { CowcentratedPnlGraphLoader } from './cowcentrated/CowcentratedPnlGraph.tsx';
 import { StandardPnLGraphLoader } from './standard/StandardPnLGraph.tsx';
 

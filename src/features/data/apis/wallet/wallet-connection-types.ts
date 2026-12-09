@@ -1,5 +1,5 @@
-import type { ChainEntity } from '../../entities/chain.ts';
 import type { WalletClient } from 'viem';
+import type { ChainEntity } from '../../entities/chain.ts';
 
 export interface WalletConnectionOptions {
   chains: ChainEntity[];

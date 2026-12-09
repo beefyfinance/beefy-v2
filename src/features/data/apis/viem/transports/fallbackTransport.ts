@@ -87,7 +87,7 @@ export function customFallback(
         key,
         name,
         async request({ method, params }) {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          // biome-ignore lint/suspicious/noExplicitAny: transport responses are untyped
           const fetch = async (i = 0): Promise<any> => {
             const transport = transports[i]({ chain, retryCount: 0, timeout });
             try {
@@ -125,7 +125,7 @@ export function customFallback(
               return fetch(i + 1);
             }
           };
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+          // biome-ignore lint/nursery/noUnsafeReturn: transport responses are untyped
           return fetch();
         },
         retryCount,

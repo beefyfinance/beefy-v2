@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 
 /** `panda codegen` writes `.cache/styles`, but only `npm start` and `npm run build` run it */
-export default function setup() {
+export function setup() {
   const outDir = resolve(import.meta.dirname, '.cache/styles');
   if (existsSync(outDir)) {
     return;

@@ -53,9 +53,9 @@ export class KyberSwapProvider implements ISwapProvider {
       gasInclude: true,
       saveGas: false,
       // onlySinglePath: true,
-      ...(config.excludedSources?.length ?
-        { excludedSources: config.excludedSources.join(',') }
-      : {}),
+      ...(config.excludedSources?.length
+        ? { excludedSources: config.excludedSources.join(',') }
+        : {}),
       ...(request.options?.excludeRfq ? { excludeRFQSources: true } : {}),
     };
 
@@ -96,9 +96,9 @@ export class KyberSwapProvider implements ISwapProvider {
       sender: fromAddress,
       routeSummary: quote.extra,
       slippageTolerance, // in bps (1/10_000)
-      ...(options?.deadlineSeconds ?
-        { deadline: Math.floor(Date.now() / 1000) + options.deadlineSeconds }
-      : {}),
+      ...(options?.deadlineSeconds
+        ? { deadline: Math.floor(Date.now() / 1000) + options.deadlineSeconds }
+        : {}),
     });
 
     return {
@@ -142,8 +142,8 @@ export class KyberSwapProvider implements ISwapProvider {
       chainId,
       'kyber'
     );
-    return config.blockedTokens.length ?
-        possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
+    return config.blockedTokens.length
+      ? possibleTokens.filter(token => !config.blockedTokens.includes(token.id))
       : possibleTokens;
   }
 

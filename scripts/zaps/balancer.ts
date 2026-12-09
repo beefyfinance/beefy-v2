@@ -1,33 +1,33 @@
+import { join as pathJoin } from 'node:path';
+import { addressBook, type Token } from '@beefyfinance/blockchain-addressbook';
+import { sortBy } from 'lodash-es';
+import PQueue from 'p-queue';
+import { type Address, createPublicClient, getAddress, type Hex, http, parseAbi } from 'viem';
+import type {
+  AmmConfigBalancer,
+  ChainConfig,
+  VaultConfig,
+} from '../../src/features/data/apis/config-types.ts';
+import type {
+  BalancerStrategyConfig,
+  OptionalStrategySwapConfig,
+} from '../../src/features/data/apis/transact/strategies/strategy-configs.ts';
+import { createCachedFactory, createFactory } from '../../src/features/data/utils/factory-utils.ts';
+import type { OptionalRecord } from '../../src/features/data/utils/types-utils.ts';
+import type { RunArgs } from '../addBalancerZap.ts';
 import {
-  addressBookToAppId,
   type AppChainId,
+  addressBookToAppId,
   appToAddressBookId,
   getAmmsForChain,
   getChain,
   getChainRpc,
   getVaultsForChain,
 } from '../common/config.ts';
-import type {
-  AmmConfigBalancer,
-  ChainConfig,
-  VaultConfig,
-} from '../../src/features/data/apis/config-types.ts';
-import { isNonEmptyArray, type NonEmptyArray } from '../common/utils.ts';
-import type { OptionalRecord } from '../../src/features/data/utils/types-utils.ts';
-import { type Address, createPublicClient, getAddress, type Hex, http, parseAbi } from 'viem';
-import PQueue from 'p-queue';
-import { join as pathJoin } from 'node:path';
 import { loadJson, saveJson, withFileCache } from '../common/files.ts';
-import { createCachedFactory, createFactory } from '../../src/features/data/utils/factory-utils.ts';
-import { addressBook, type Token } from '@beefyfinance/blockchain-addressbook';
-import { sortBy } from 'lodash-es';
-import platforms from '../../src/config/platforms.json';
-import type {
-  BalancerStrategyConfig,
-  OptionalStrategySwapConfig,
-} from '../../src/features/data/apis/transact/strategies/strategy-configs.ts';
+import { isNonEmptyArray, type NonEmptyArray } from '../common/utils.ts';
 import { sortVaultKeys } from '../common/vault-fields.ts';
-import { type RunArgs } from '../addBalancerZap.ts';
+import platforms from '../../src/config/platforms.json';
 
 const cacheBasePath = pathJoin(__dirname, '..', '.cache', 'scripts', 'balancer');
 const cacheApiPath = pathJoin(cacheBasePath, 'api');
@@ -771,9 +771,8 @@ export async function discoverBalancerZap(args: RunArgs) {
     console.log('Vault:', amm.vaultAddress);
   }
 
-  const swapConfig: OptionalStrategySwapConfig =
-    tokens.some(isAaveToken) ?
-      {
+  const swapConfig: OptionalStrategySwapConfig = tokens.some(isAaveToken)
+    ? {
         swap: {
           blockProviders: ['kyber'],
         },
@@ -813,8 +812,8 @@ export async function discoverBalancerZap(args: RunArgs) {
   }
 }
 
-type TransformPoolType<T extends string> =
-  T extends `${infer Head}_${infer Tail}` ? `${Lowercase<Head>}-${TransformPoolType<Tail>}`
+type TransformPoolType<T extends string> = T extends `${infer Head}_${infer Tail}`
+  ? `${Lowercase<Head>}-${TransformPoolType<Tail>}`
   : Lowercase<T>;
 
 function transformPoolType<T extends string>(input: T): TransformPoolType<T> {
@@ -843,5 +842,5 @@ export async function saveBalancerZap(
     throw new Error(`Vault ${vaultId} not found`);
   }
 
-  await saveJson(path, modified, 'prettier');
+  await saveJson(path, modified, 'biome');
 }

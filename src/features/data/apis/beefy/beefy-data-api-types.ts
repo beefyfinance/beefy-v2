@@ -1,7 +1,7 @@
-import type { VaultEntity } from '../../entities/vault.ts';
-import type { TokenEntity } from '../../entities/token.ts';
-import type { ChainEntity } from '../../entities/chain.ts';
 import type { Duration } from 'date-fns';
+import type { ChainEntity } from '../../entities/chain.ts';
+import type { TokenEntity } from '../../entities/token.ts';
+import type { VaultEntity } from '../../entities/vault.ts';
 
 export type ApiTimeBucketInterval = '1h' | '1d';
 export type ApiTimeBucketRange = '1d' | '1w' | '1M' | '1Y' | 'all';

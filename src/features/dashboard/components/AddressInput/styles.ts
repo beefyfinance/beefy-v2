@@ -1,4 +1,4 @@
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 
 export const IconButton = styled('button', {
   base: {

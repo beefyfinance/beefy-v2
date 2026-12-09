@@ -1,7 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { createCachedSelector } from 're-reselect';
-import { createBoundedSelector } from '../utils/selector-utils.ts';
 import { uniqBy } from 'lodash-es';
+import { createCachedSelector } from 're-reselect';
 import type { TFunction } from 'react-i18next';
 import {
   featurableVaultSide,
@@ -18,6 +17,7 @@ import type { TokenEntity } from '../entities/token.ts';
 import type { VaultEntity } from '../entities/vault.ts';
 import type { AmmEntity, SwapAggregatorEntity } from '../entities/zap.ts';
 import type { BeefyState } from '../store/types.ts';
+import { createBoundedSelector } from '../utils/selector-utils.ts';
 import { selectVaultByIdOrUndefined } from './vaults.ts';
 
 export const selectZapByChainId = (state: BeefyState, chainId: ChainEntity['id']) =>

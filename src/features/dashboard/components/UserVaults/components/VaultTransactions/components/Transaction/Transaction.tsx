@@ -1,7 +1,8 @@
-import { css } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { ExternalLink } from '../../../../../../../../components/Links/ExternalLink.tsx';
 import { TokenAmount } from '../../../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { TokenImage } from '../../../../../../../../components/TokenImage/TokenImage.tsx';
 import { VaultNetwork } from '../../../../../../../../components/VaultIdentity/VaultIdentity.tsx';
@@ -18,7 +19,6 @@ import {
 import { legacyMakeStyles } from '../../../../../../../../helpers/mui.ts';
 import { getNetworkSrc } from '../../../../../../../../helpers/networkSrc.ts';
 import { explorerTxUrl } from '../../../../../../../../helpers/url.ts';
-import { useAppSelector } from '../../../../../../../data/store/hooks.ts';
 import {
   isTimelineEntryStandard,
   type TimelineEntryCowcentratedPool,
@@ -31,11 +31,11 @@ import {
   selectCowcentratedLikeVaultDepositTokens,
   selectDepositTokenByVaultId,
 } from '../../../../../../../data/selectors/tokens.ts';
+import { useAppSelector } from '../../../../../../../data/store/hooks.ts';
 import { MobileStat } from '../../../MobileStat/MobileStat.tsx';
 import { Row, RowMobile } from '../../../Row/Row.tsx';
 import { InfoGrid } from '../InfoGrid/InfoGrid.tsx';
 import { styles } from './styles.ts';
-import { ExternalLink } from '../../../../../../../../components/Links/ExternalLink.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -81,14 +81,16 @@ const CowcentratedAmountStat = memo(function CowcentratedAmountStat({
   const [token0, token1] = useAppSelector(state =>
     selectCowcentratedLikeVaultDepositTokens(state, tx.vaultId)
   );
-  const variant0 =
-    underlying0Diff.isZero() ? 'neutral'
-    : underlying0Diff.gt(BIG_ZERO) ? 'positive'
-    : 'negative';
-  const variant1 =
-    underlying1Diff.isZero() ? 'neutral'
-    : underlying1Diff.gt(BIG_ZERO) ? 'positive'
-    : 'negative';
+  const variant0 = underlying0Diff.isZero()
+    ? 'neutral'
+    : underlying0Diff.gt(BIG_ZERO)
+      ? 'positive'
+      : 'negative';
+  const variant1 = underlying1Diff.isZero()
+    ? 'neutral'
+    : underlying1Diff.gt(BIG_ZERO)
+      ? 'positive'
+      : 'negative';
 
   return (
     <div className={classes.cowcentratedTokenAmounts}>
@@ -183,24 +185,22 @@ export const Transaction = memo(function Transaction({ tx }: TransactionProps) {
           height={24}
           className={classes.network}
         />
-        {transactionHash ?
+        {transactionHash ? (
           <ExternalLink href={explorerTxUrl(chain, transactionHash)} className={classes.link}>
             {formatDateTimeWithSeconds(datetime)}
           </ExternalLink>
-        : formatDateTimeWithSeconds(datetime)}
+        ) : (
+          formatDateTimeWithSeconds(datetime)
+        )}
       </div>
       <InfoGrid>
         {/*Amount */}
         <div className={classes.column}>
-          {isStandard ?
-            <StandardAmountStat tx={tx} />
-          : <CowcentratedAmountStat tx={tx} />}
+          {isStandard ? <StandardAmountStat tx={tx} /> : <CowcentratedAmountStat tx={tx} />}
         </div>
         {/*Balance */}
         <div className={classes.column}>
-          {isStandard ?
-            <StandardBalanceStat tx={tx} />
-          : <CowcentratedBalanceStat tx={tx} />}
+          {isStandard ? <StandardBalanceStat tx={tx} /> : <CowcentratedBalanceStat tx={tx} />}
         </div>
         {/*MooTokenBal */}
         <div className={classes.column}>
@@ -231,16 +231,20 @@ export const TransactionMobile = memo(function TransactionMobile({ tx }: Transac
     <RowMobile css={css.raw(styles.gridMobile, tx.timeline === 'past' && styles.txPast)}>
       <VaultNetwork css={styles.vaultNetwork} chainId={chainId} />
       <InfoGrid>
-        {isStandard ?
+        {isStandard ? (
           <StandardAmountStat tx={tx} mobile />
-        : <CowcentratedAmountStat tx={tx} mobile />}
+        ) : (
+          <CowcentratedAmountStat tx={tx} mobile />
+        )}
         {/* Date */}
         <div className={classes.statMobile}>
-          {transactionHash ?
+          {transactionHash ? (
             <ExternalLink href={explorerTxUrl(chain, transactionHash)} className={classes.link}>
               {formatDate(datetime)}
             </ExternalLink>
-          : formatDate(datetime)}
+          ) : (
+            formatDate(datetime)
+          )}
         </div>
         <div className={css(styles.statMobile, styles.textDark)}>
           {formatTimeWithSeconds(datetime)}
@@ -251,9 +255,11 @@ export const TransactionMobile = memo(function TransactionMobile({ tx }: Transac
           valueCss={styles.textOverflow}
           label={t('Dashboard-Filter-Balance')}
           value={
-            isStandard ?
+            isStandard ? (
               <StandardBalanceStat tx={tx} mobile />
-            : <CowcentratedBalanceStat tx={tx} mobile />
+            ) : (
+              <CowcentratedBalanceStat tx={tx} mobile />
+            )
           }
         />
         <MobileStat

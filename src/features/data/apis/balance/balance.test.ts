@@ -4,15 +4,6 @@ import type { ChainEntity } from '../../entities/chain.ts';
 import { balanceSlice, initialBalanceState } from '../../reducers/wallet/balance.ts';
 import { selectBalanceKeyForToken, selectUserBalanceOfToken } from '../../selectors/balance.ts';
 import {
-  ARC_USDC_ADDRESS,
-  arcNative,
-  arcUsdc,
-  baseNative,
-  baseWeth,
-  bn,
-  makeState,
-} from '../transact/helpers/same-balance.test-helper.ts';
-import {
   boostV1,
   boostV2,
   govMulti,
@@ -21,6 +12,15 @@ import {
   rewardBifi,
   rewardUsdc,
 } from '../reward-tokens.test-helper.ts';
+import {
+  ARC_USDC_ADDRESS,
+  arcNative,
+  arcUsdc,
+  baseNative,
+  baseWeth,
+  bn,
+  makeState,
+} from '../transact/helpers/same-balance.test-helper.ts';
 import { BalanceAPI } from './balance.ts';
 
 const { NATIVE_WEI } = vi.hoisted(() => ({ NATIVE_WEI: 10_000000500000000000n })); // 10.0000005

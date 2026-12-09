@@ -1,11 +1,11 @@
 import { memo } from 'react';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { selectUserUnstakedClms } from '../../../features/data/selectors/balance.ts';
+import { selectWalletAddressIfKnown } from '../../../features/data/selectors/wallet.ts';
 import { useAppSelector } from '../../../features/data/store/hooks.ts';
 import { Container } from '../../Container/Container.tsx';
 import type { UnstakedClmBannerDashboardProps } from './types.ts';
 import { UnstakedClmBanner } from './UnstakedClmBanner.tsx';
-import { selectWalletAddressIfKnown } from '../../../features/data/selectors/wallet.ts';
 
 export const UnstakedClmBannerDashboard = memo<UnstakedClmBannerDashboardProps>(
   function UnstakedClmBannerDashboard({ address }) {
@@ -26,6 +26,7 @@ export const UnstakedClmBannerDashboard = memo<UnstakedClmBannerDashboardProps>(
   }
 );
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const BannerWrapper = styled('div', {
   base: {
     backgroundColor: 'background.header',
@@ -33,6 +34,7 @@ export const BannerWrapper = styled('div', {
   },
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const BannerContainer = styled(Container, {
   base: {
     lg: {

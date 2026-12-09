@@ -1,6 +1,6 @@
+import type { BoostConfig, VaultConfig } from '../apis/config-types.ts';
 import type { ChainId } from '../entities/chain.ts';
 import type { TokenErc20 } from '../entities/token.ts';
-import type { BoostConfig, VaultConfig } from '../apis/config-types.ts';
 
 export function getBoostTokenIdFromLegacyConfig(apiBoost: BoostConfig) {
   let tokenId = apiBoost.earnedToken;
@@ -41,9 +41,9 @@ export function getDepositTokenFromLegacyVaultConfig(
       chainId,
       oracleId: vaultConfig.oracleId,
       address:
-        vaultConfig.type === 'cowcentrated' ?
-          vaultConfig.tokenAddress + '-' + vaultConfig.id
-        : vaultConfig.tokenAddress,
+        vaultConfig.type === 'cowcentrated'
+          ? `${vaultConfig.tokenAddress}-${vaultConfig.id}`
+          : vaultConfig.tokenAddress,
       decimals: vaultConfig.tokenDecimals,
       symbol: vaultConfig.token,
       providerId: vaultConfig.tokenProviderId,

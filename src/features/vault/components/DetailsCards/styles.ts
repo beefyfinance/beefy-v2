@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 
 export const Container = styled('div', {
   base: {

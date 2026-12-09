@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '#styles/css';
 
 const loaderStyle = css.raw({
   borderRadius: '50%',

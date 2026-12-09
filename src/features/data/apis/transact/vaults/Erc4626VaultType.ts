@@ -31,7 +31,6 @@ import {
   onlyOneInput,
 } from '../helpers/options.ts';
 import { getVaultWithdrawnFromState } from '../helpers/vault.ts';
-import { type ShareSource, WalletShareSource } from './ShareSource.ts';
 import { getInsertIndex, getTokenAddress } from '../helpers/zap.ts';
 import {
   type AllowanceTokenAmount,
@@ -52,6 +51,7 @@ import type {
   VaultWithdrawRequest,
   VaultWithdrawResponse,
 } from './IVaultType.ts';
+import { type ShareSource, WalletShareSource } from './ShareSource.ts';
 
 export class Erc4626VaultType implements IErc4626VaultType {
   public readonly id = 'erc4626';
@@ -82,8 +82,8 @@ export class Erc4626VaultType implements IErc4626VaultType {
   protected calculateDepositFee(input: TokenAmount, state: BeefyState): BigNumber {
     const fees = selectFeesByVaultId(state, this.vault.id);
     const depositFeePercent = fees?.deposit || 0;
-    return depositFeePercent > 0 ?
-        input.amount
+    return depositFeePercent > 0
+      ? input.amount
           .multipliedBy(depositFeePercent)
           .decimalPlaces(input.token.decimals, BigNumber.ROUND_FLOOR)
       : BIG_ZERO;

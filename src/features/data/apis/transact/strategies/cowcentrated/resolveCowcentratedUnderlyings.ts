@@ -1,5 +1,5 @@
-import type { AnyComposableStrategy, IComposableStrategy } from '../IStrategy.ts';
 import { type ICowcentratedVaultType, isCowcentratedVaultType } from '../../vaults/IVaultType.ts';
+import type { AnyComposableStrategy, IComposableStrategy } from '../IStrategy.ts';
 
 /**
  * Split a composer's underlyings into the `cowcentrated` primary and optional

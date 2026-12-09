@@ -1,7 +1,7 @@
-import icon from '../../../../../images/single-assets/CNC.png?url';
 import type { Address } from 'viem';
 import { ConicLpTokenStakerAbi } from '../../../../../config/abi/ConicLpTokenStakerAbi.ts';
 import { bigNumberToBigInt, toWei } from '../../../../../helpers/big-number.ts';
+import icon from '../../../../../images/single-assets/CNC.png?url';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import type { BeefyState } from '../../../store/types.ts';

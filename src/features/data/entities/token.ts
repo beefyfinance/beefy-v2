@@ -1,8 +1,8 @@
+import type BigNumber from 'bignumber.js';
 import { pick } from 'lodash-es';
+import type { LpData } from '../apis/beefy/beefy-api-types.ts';
 import type { ChainEntity } from './chain.ts';
 import type { PlatformEntity } from './platform.ts';
-import type BigNumber from 'bignumber.js';
-import type { LpData } from '../apis/beefy/beefy-api-types.ts';
 
 /**
  * A token can be anything erc20-like
@@ -120,8 +120,8 @@ export function sharedPrecisionDecimals(
   token: TokenEntity,
   sharedWnative: SharedBalanceWnative | undefined
 ): number {
-  return isSharedBalanceToken(token, sharedWnative) ?
-      Math.min(token.decimals, sharedWnative.decimals)
+  return isSharedBalanceToken(token, sharedWnative)
+    ? Math.min(token.decimals, sharedWnative.decimals)
     : token.decimals;
 }
 

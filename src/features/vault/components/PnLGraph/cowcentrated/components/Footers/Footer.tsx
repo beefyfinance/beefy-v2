@@ -1,13 +1,13 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { ToggleButtons } from '../../../../../../../components/ToggleButtons/ToggleButtons.tsx';
+import { LINE_COLORS } from '../../../../../../../helpers/charts.ts';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { selectCowcentratedLikeVaultDepositTokens } from '../../../../../../data/selectors/tokens.ts';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
-import { LINE_COLORS } from '../../../../../../../helpers/charts.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -45,12 +45,12 @@ export const OverviewFooter = memo(function OverviewFooter({
   return (
     <div className={css(styles.footer, cssProp)}>
       <div className={classes.legendContainer}>
-        {position ?
+        {position ? (
           <div className={classes.legendItem}>
             <div className={classes.positionReferenceLine} />
             {t('Position')}
           </div>
-        : null}
+        ) : null}
         <div className={classes.legendItem}>
           <div className={classes.usdReferenceLine} />
           {t('Position Value')}

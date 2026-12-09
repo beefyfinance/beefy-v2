@@ -1,5 +1,5 @@
-import type { ChainEntity } from '../../features/data/entities/chain.ts';
 import type { Address } from 'viem';
+import type { ChainEntity } from '../../features/data/entities/chain.ts';
 
 /**
  * CCTP V2 Finality Thresholds:

@@ -1,13 +1,27 @@
 import type { Namespace, TFunction } from 'react-i18next';
+import { getRoutingTokensForChain } from '../../../../../../config/vault-to-vault/routing-tokens.ts';
+import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
+import type { BoostPromoEntity } from '../../../../entities/promo.ts';
+import type { TokenEntity } from '../../../../entities/token.ts';
+import { isVaultWithReceipt, type VaultEntity } from '../../../../entities/vault.ts';
 import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
 import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
-import { isVaultWithReceipt, type VaultEntity } from '../../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../../selectors/tokens.ts';
 import { selectTransactSlippage } from '../../../../selectors/transact.ts';
 import { selectVaultById } from '../../../../selectors/vaults.ts';
 import { selectWalletAddress } from '../../../../selectors/wallet.ts';
-import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
-import { getRoutingTokensForChain } from '../../../../../../config/vault-to-vault/routing-tokens.ts';
+import { getTransactApi } from '../../../instances.ts';
+import { buildDustOutputs, mergeOutputs } from '../../handlers/dust.ts';
+import type {
+  DestHandlerContext,
+  DestHandlerQuote,
+  IDestHandler,
+  ISourceHandler,
+  SourceHandlerContext,
+  SourceHandlerQuote,
+} from '../../handlers/types.ts';
+import { VaultDestHandler } from '../../handlers/vault/VaultDestHandler.ts';
+import { VaultSourceHandler } from '../../handlers/vault/VaultSourceHandler.ts';
 import { mergeTokenAmounts, slipBy } from '../../helpers/amounts.ts';
 import { boostIdForLeg, unstakesFromBoost, zapTxnNoun } from '../../helpers/boost.ts';
 import { buildFeeZapSteps, optionFeeEndpoints, resolveZapFee } from '../../helpers/fee.ts';
@@ -23,23 +37,11 @@ import {
   ZERO_FEE,
 } from '../../helpers/quotes.ts';
 import { NO_RELAY } from '../../helpers/zap.ts';
-import { buildDustOutputs, mergeOutputs } from '../../handlers/dust.ts';
-import { VaultSourceHandler } from '../../handlers/vault/VaultSourceHandler.ts';
-import { VaultDestHandler } from '../../handlers/vault/VaultDestHandler.ts';
-import { findBridgeTokenMin } from '../cross-chain/handlers/utils.ts';
-import type {
-  DestHandlerContext,
-  DestHandlerQuote,
-  IDestHandler,
-  ISourceHandler,
-  SourceHandlerContext,
-  SourceHandlerQuote,
-} from '../../handlers/types.ts';
 import {
-  SelectionOrder,
   type AllowanceTokenAmount,
   type InputTokenAmount,
   isZapQuoteStepFee,
+  SelectionOrder,
   type TokenAmount,
   type VaultToVaultSingleTokenDepositOption,
   type VaultToVaultSingleTokenDepositQuote,
@@ -49,16 +51,14 @@ import {
   type ZapQuoteStep,
 } from '../../transact-types.ts';
 import type { UserlessZapRequest } from '../../zap/types.ts';
+import { findBridgeTokenMin } from '../cross-chain/handlers/utils.ts';
 import {
   type IZapStrategy,
   type IZapStrategyStatic,
-  type ZapTransactHelpers,
   isZapTransactHelpers,
+  type ZapTransactHelpers,
 } from '../IStrategy.ts';
 import type { VaultToVaultSingleTokenStrategyConfig } from '../strategy-configs.ts';
-import { getTransactApi } from '../../../instances.ts';
-import type { BoostPromoEntity } from '../../../../entities/promo.ts';
-import type { TokenEntity } from '../../../../entities/token.ts';
 import { enumerateSameChainDstCandidates, enumerateSameChainSrcCandidates } from './enumeration.ts';
 
 const strategyId = 'vault-to-vault-single-token';
@@ -119,9 +119,10 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
   }
 
   private async resolveHelpersForVault(vaultId: VaultEntity['id']): Promise<ZapTransactHelpers> {
-    const helpers = await (
-      await getTransactApi()
-    ).getHelpersForVault(vaultId, this.helpers.getState);
+    const helpers = await (await getTransactApi()).getHelpersForVault(
+      vaultId,
+      this.helpers.getState
+    );
     if (!isZapTransactHelpers(helpers)) {
       throw new Error(`Vault ${vaultId} has no zap helpers configured`);
     }
@@ -244,13 +245,13 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
     // Fee charged once on the routing token, between source and dest handlers. Matching endpoints come from
     // the option; the skim stays the runtime routing token / amount.
     const feeCtx = optionFeeEndpoints(option);
-    const fee =
-      feeCtx ? resolveZapFee(state, feeCtx, routingToken, srcHandlerQuote.outputAmount) : undefined;
+    const fee = feeCtx
+      ? resolveZapFee(state, feeCtx, routingToken, srcHandlerQuote.outputAmount)
+      : undefined;
     const netRoutingAmount = fee?.step?.netAmount ?? srcHandlerQuote.outputAmount;
 
-    const inputAmount =
-      srcHandlerQuote.slippageAppliesToOutput ?
-        slipBy(netRoutingAmount, slippage, routingToken.decimals)
+    const inputAmount = srcHandlerQuote.slippageAppliesToOutput
+      ? slipBy(netRoutingAmount, slippage, routingToken.decimals)
       : netRoutingAmount;
 
     const destHandlerQuote = await destHandler.fetchQuote(inputAmount, destCtx);
@@ -312,9 +313,8 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
 
     // Fee re-derived on the slippage-floored routing amount
     const feeStep = quote.sourceSteps.find(isZapQuoteStepFee);
-    const feeZaps =
-      feeStep ?
-        buildFeeZapSteps({
+    const feeZaps = feeStep
+      ? buildFeeZapSteps({
           state,
           token: routingToken,
           grossAmount: findBridgeTokenMin(srcSteps.orderOutputs, routingToken),

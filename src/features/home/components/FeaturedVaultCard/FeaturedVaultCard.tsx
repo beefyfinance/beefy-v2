@@ -1,7 +1,7 @@
-import { css, type CssStyles } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
 import { Link } from 'react-router';
+import { type CssStyles, css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { ChainIcon } from '../../../../components/ChainIcon/ChainIcon.tsx';
 import { Marquee } from '../../../../components/Marquee/Marquee.tsx';
 import { VaultIdImage } from '../../../../components/TokenImage/TokenImage.tsx';
@@ -9,11 +9,11 @@ import { VaultTags } from '../../../../components/VaultIdentity/components/Vault
 import { VaultApyStat } from '../../../../components/VaultStats/VaultApyStat.tsx';
 import { VaultTvlStat } from '../../../../components/VaultStats/VaultTvlStat.tsx';
 import { punctuationWrap } from '../../../../helpers/string.ts';
-import { FeaturedVaultApyLabel } from './FeaturedVaultApyLabel.tsx';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { selectChainById } from '../../../data/selectors/chains.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
 import { useAppSelector } from '../../../data/store/hooks.ts';
+import { FeaturedVaultApyLabel } from './FeaturedVaultApyLabel.tsx';
 
 export type FeaturedVaultCardProps = {
   vaultId: VaultEntity['id'];

@@ -1,6 +1,6 @@
-import type { Address } from 'viem';
 import BigNumber from 'bignumber.js';
 import { chunk } from 'lodash-es';
+import type { Address } from 'viem';
 import { BeefyV2AppMulticallAbi } from '../../../../config/abi/BeefyV2AppMulticallAbi.ts';
 import { BIG_ZERO } from '../../../../helpers/big-number.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
@@ -97,11 +97,11 @@ export class AllowanceAPI<T extends ChainEntity> implements IAllowanceApi {
             tokenAddress: spendersCalls.tokenAddress,
             spenderAddress,
             allowance:
-              allowance === 0n ? BIG_ZERO : (
-                new BigNumber(allowance.toString(10)).shiftedBy(
-                  -tokensByAddress[spendersCalls.tokenAddress.toLowerCase()].decimals
-                )
-              ),
+              allowance === 0n
+                ? BIG_ZERO
+                : new BigNumber(allowance.toString(10)).shiftedBy(
+                    -tokensByAddress[spendersCalls.tokenAddress.toLowerCase()].decimals
+                  ),
           });
 
           resIdx++;
@@ -180,11 +180,11 @@ export class AllowanceAPI<T extends ChainEntity> implements IAllowanceApi {
             tokenAddress: spendersCalls.tokenAddress,
             spenderAddress,
             allowance:
-              allowance === 0n ? BIG_ZERO : (
-                new BigNumber(allowance.toString(10)).shiftedBy(
-                  -tokensByAddress[spendersCalls.tokenAddress.toLowerCase()].decimals
-                )
-              ),
+              allowance === 0n
+                ? BIG_ZERO
+                : new BigNumber(allowance.toString(10)).shiftedBy(
+                    -tokensByAddress[spendersCalls.tokenAddress.toLowerCase()].decimals
+                  ),
           });
 
           resIdx++;

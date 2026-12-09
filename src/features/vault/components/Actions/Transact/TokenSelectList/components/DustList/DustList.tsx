@@ -1,9 +1,9 @@
-import { styled } from '@repo/styles/jsx';
-import { memo, useCallback, useState, type ReactNode } from 'react';
-import { formatLargeUsd } from '../../../../../../../../helpers/format.ts';
-import { useCollapse } from '../../../../../../../../components/Collapsable/hooks.ts';
+import { memo, type ReactNode, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
+import { useCollapse } from '../../../../../../../../components/Collapsable/hooks.ts';
 import { BIG_ZERO } from '../../../../../../../../helpers/big-number.ts';
+import { formatLargeUsd } from '../../../../../../../../helpers/format.ts';
 
 export type DustListProps = {
   children: ReactNode;
@@ -24,18 +24,20 @@ export const DustList = memo(function DustList({
 
   const lowValueLabel = t(labelKey);
   const rawTitle =
-    dustExpanded && isDustHovered ? `Hide ${lowValueLabel}`
-    : !dustExpanded && isDustHovered ? `Show ${lowValueLabel}`
-    : lowValueLabel;
+    dustExpanded && isDustHovered
+      ? `Hide ${lowValueLabel}`
+      : !dustExpanded && isDustHovered
+        ? `Show ${lowValueLabel}`
+        : lowValueLabel;
   const dustTitle = rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1).toLowerCase();
 
   const handleMouseEnter = useCallback(() => {
     setIsDustHovered(true);
-  }, [setIsDustHovered]);
+  }, []);
 
   const handleMouseLeave = useCallback(() => {
     setIsDustHovered(false);
-  }, [setIsDustHovered]);
+  }, []);
 
   return (
     <DustSection>

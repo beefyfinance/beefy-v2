@@ -24,7 +24,9 @@ export async function allFulfilled<T>(promises: Promise<T>[]): Promise<T[]> {
       console.debug(
         `[allFulfilled] ${failed.length} promises rejected, ${fulfilled.length} fulfilled`
       );
-      failed.forEach(failure => console.debug(failure.reason));
+      failed.forEach(failure => {
+        console.debug(failure.reason);
+      });
     }
   }
   return fulfilled.map(result => result.value);

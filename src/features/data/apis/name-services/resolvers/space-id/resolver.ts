@@ -1,15 +1,15 @@
-import type { ChainId } from '../../../../entities/chain.ts';
+import type { Abi, Address, Hash } from 'viem';
 import { ZERO_ADDRESS } from '../../../../../../helpers/addresses.ts';
+import type { ChainId } from '../../../../entities/chain.ts';
+import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
+import type { AllChainsFromTldToChain } from '../../types.ts';
 import {
   hashDomain,
   normalizeAddress,
   normalizeAndHashDomain,
   normalizeDomain,
 } from '../../utils.ts';
-import type { Abi, Address, Hash } from 'viem';
-import type { AllChainsFromTldToChain } from '../../types.ts';
 import type { tldToChain } from './tlds.ts';
-import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
 
 const registryAddresses: Partial<Record<ChainId, Address>> = {
   // ethereum: '0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e',

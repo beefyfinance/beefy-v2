@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { TransactMode } from '../../../../features/data/reducers/wallet/transact-types.ts';
 import { selectTransactMode } from '../../../../features/data/selectors/transact.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';

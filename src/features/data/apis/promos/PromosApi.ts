@@ -1,11 +1,11 @@
+import type { ChainEntity } from '../../entities/chain.ts';
 import type {
-  PromoCampaignConfig,
-  PromoPartnerConfig,
   PinnedConfig,
+  PromoCampaignConfig,
   PromoConfig,
+  PromoPartnerConfig,
 } from './types.ts';
 import { extractChainId } from './utils.ts';
-import type { ChainEntity } from '../../entities/chain.ts';
 
 const chainPathToImportFn = import.meta.glob<PromoConfig[]>(
   '../../../../config/promos/chain/*.json',

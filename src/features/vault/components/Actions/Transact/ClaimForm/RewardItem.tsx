@@ -1,16 +1,16 @@
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { TokenAmount } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { TokenImageFromEntity } from '../../../../../../components/TokenImage/TokenImage.tsx';
 import { DivWithTooltip } from '../../../../../../components/Tooltip/DivWithTooltip.tsx';
 import { formatLargePercent, formatUsd } from '../../../../../../helpers/format.ts';
 import { getNetworkSrc } from '../../../../../../helpers/networkSrc.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import { selectChainById } from '../../../../../data/selectors/chains.ts';
 import type { UnifiedRewardToken } from '../../../../../data/selectors/rewards.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export type RewardItemProps = {
   chainId: ChainEntity['id'];
@@ -39,11 +39,11 @@ export const RewardItem = memo(function RewardItem({ chainId, reward }: RewardIt
       <TokenImageFromEntity token={token} size={24} />
       {showChain && <ClaimableChain symbol={token.symbol} chainId={token.chainId} />}
       <PullRight>
-        {showValue ?
-          formatUsd(price.multipliedBy(amount))
-        : showApr ?
-          t('Boost-APR', { apr: formatLargePercent(apr) })
-        : '-'}
+        {showValue
+          ? formatUsd(price.multipliedBy(amount))
+          : showApr
+            ? t('Boost-APR', { apr: formatLargePercent(apr) })
+            : '-'}
       </PullRight>
     </Row>
   );

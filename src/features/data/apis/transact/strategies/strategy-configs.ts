@@ -1,3 +1,4 @@
+import type { ChainEntity } from '../../../entities/chain.ts';
 import type {
   AmmEntity,
   AmmEntityBalancer,
@@ -5,7 +6,6 @@ import type {
   AmmEntitySolidly,
   AmmEntityUniswapV2,
 } from '../../../entities/zap.ts';
-import type { ChainEntity } from '../../../entities/chain.ts';
 import type { CurveMethod } from './curve/types.ts';
 
 export type SwapAggregatorId = 'kyber' | 'one-inch' | 'liquid-swap' | 'enso';

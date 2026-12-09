@@ -1,12 +1,12 @@
-import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import { memo, type ReactElement, type SVGProps, useCallback, useState } from 'react';
-import type { CalculatedAsset } from '../../types.ts';
 import type { PieProps } from 'recharts';
 import { Cell, Pie, PieChart, Sector } from 'recharts';
-import { styles } from './styles.ts';
-import { formatLargePercent } from '../../../../../../helpers/format.ts';
 import type { PieSectorDataItem } from 'recharts/types/polar/Pie';
+import { formatLargePercent } from '../../../../../../helpers/format.ts';
+import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import type { Override } from '../../../../../data/utils/types-utils.ts';
+import type { CalculatedAsset } from '../../types.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -30,7 +30,7 @@ type ActiveShapeProps = Override<
   }
 >;
 
-const ActiveShapeComponent = function ({
+const ActiveShapeComponent = ({
   cx,
   cy,
   innerRadius,
@@ -42,33 +42,31 @@ const ActiveShapeComponent = function ({
   strokeWidth,
   payload,
   dataKey,
-}: ActiveShapeProps) {
-  return (
-    <g>
-      {payload && (
-        <>
-          <text x={cx} y={cy} dy={-8} textAnchor="middle" alignmentBaseline="middle" fill="#dadce8">
-            {payload.symbol}
-          </text>
-          <text x={cx} y={cy} dy={8} textAnchor="middle" alignmentBaseline="middle" fill="#dadce8">
-            {formatLargePercent(payload[dataKey])}
-          </text>
-        </>
-      )}
-      <Sector
-        cx={cx}
-        cy={cy}
-        innerRadius={(innerRadius || 50) - 2}
-        outerRadius={(outerRadius || 80) + 2}
-        startAngle={startAngle}
-        endAngle={endAngle}
-        fill={fill}
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-      />
-    </g>
-  );
-};
+}: ActiveShapeProps) => (
+  <g>
+    {payload && (
+      <>
+        <text x={cx} y={cy} dy={-8} textAnchor="middle" alignmentBaseline="middle" fill="#dadce8">
+          {payload.symbol}
+        </text>
+        <text x={cx} y={cy} dy={8} textAnchor="middle" alignmentBaseline="middle" fill="#dadce8">
+          {formatLargePercent(payload[dataKey])}
+        </text>
+      </>
+    )}
+    <Sector
+      cx={cx}
+      cy={cy}
+      innerRadius={(innerRadius || 50) - 2}
+      outerRadius={(outerRadius || 80) + 2}
+      startAngle={startAngle}
+      endAngle={endAngle}
+      fill={fill}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+    />
+  </g>
+);
 
 export type ChartProps = {
   assets: CalculatedAsset[];
@@ -77,20 +75,16 @@ export type ChartProps = {
 export const Chart = memo(function Chart({ assets, isUnderlying }: ChartProps) {
   const classes = useStyles();
   const [activeIndex, setActiveIndex] = useState<undefined | number>(undefined);
-  const onPieEnter = useCallback<Exclude<PieProps['onMouseEnter'], undefined>>(
-    (_, index) => {
-      setActiveIndex(index);
-    },
-    [setActiveIndex]
-  );
+  const onPieEnter = useCallback<Exclude<PieProps['onMouseEnter'], undefined>>((_, index) => {
+    setActiveIndex(index);
+  }, []);
   const onPieLeave = useCallback<Exclude<PieProps['onMouseLeave'], undefined>>(() => {
     setActiveIndex(undefined);
-  }, [setActiveIndex]);
+  }, []);
 
   const dataKey = isUnderlying ? 'underlyingPercent' : 'percent';
 
   const ActiveShapeConstructor = useCallback(
-    // eslint-disable-next-line react-x/no-nested-component-definitions
     (props: PieSectorDataItem): ReactElement<SVGProps<SVGElement>> => {
       return <ActiveShapeComponent {...props} dataKey={dataKey} />;
     },

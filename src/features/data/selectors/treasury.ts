@@ -1,5 +1,5 @@
-import type BigNumber from 'bignumber.js';
 import { createSelector } from '@reduxjs/toolkit';
+import type BigNumber from 'bignumber.js';
 import { createCachedSelector } from 're-reselect';
 import { BIG_ZERO, compareBigNumber, isFiniteBigNumber } from '../../../helpers/big-number.ts';
 import { entries, keys } from '../../../helpers/object.ts';
@@ -32,7 +32,7 @@ const selectTreasury = (state: BeefyState) => {
   return state.ui.treasury.byChainId;
 };
 
-const selectTreasurySortedUncached = function (state: BeefyState) {
+const selectTreasurySortedUncached = (state: BeefyState) => {
   const treasuryPerChain = keys(selectTreasury(state)).map(chainId => {
     const assets = selectTreasuryAssetsByChainId(state, chainId);
     const reducedAssets = assets
@@ -194,9 +194,8 @@ export const selectTreasuryStats = (state: BeefyState) => {
             }
 
             if (isTokenHoldingEntity(token) && token.usdValue.gt(10)) {
-              const symbol =
-                token.symbol ?
-                  selectWrappedToNativeSymbolOrTokenSymbol(state, token.symbol)
+              const symbol = token.symbol
+                ? selectWrappedToNativeSymbolOrTokenSymbol(state, token.symbol)
                 : token.name;
               holdingAssets.add(symbol);
             }
@@ -279,9 +278,9 @@ export const selectTreasuryTokensExposure = (state: BeefyState) => {
                 totals['BIFI'] = (totals['BIFI'] || BIG_ZERO).plus(tokenBalanceUsd);
               } else {
                 const assetId =
-                  isTokenHoldingEntity(token) && token.symbol ?
-                    selectWrappedToNativeSymbolOrTokenSymbol(state, token.symbol)
-                  : token.name;
+                  isTokenHoldingEntity(token) && token.symbol
+                    ? selectWrappedToNativeSymbolOrTokenSymbol(state, token.symbol)
+                    : token.name;
                 totals[assetId] = (totals[assetId] || BIG_ZERO).plus(tokenBalanceUsd);
               }
             }

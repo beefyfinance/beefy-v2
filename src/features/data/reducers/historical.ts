@@ -1,6 +1,8 @@
-import type { ApiChartData, ApiRange, ApiTimeBucket } from '../apis/beefy/beefy-data-api-types.ts';
 import type { SerializedError } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
+import { fromUnixTime, getUnixTime, isAfter, isBefore, sub } from 'date-fns';
+import type { Draft } from 'immer';
+import { fromKeys, fromKeysBy } from '../../../helpers/object.ts';
 import {
   fetchHistoricalApys,
   fetchHistoricalCowcentratedRanges,
@@ -8,21 +10,19 @@ import {
   fetchHistoricalRanges,
   fetchHistoricalTvls,
 } from '../actions/historical.ts';
-import { fromUnixTime, getUnixTime, isAfter, isBefore, sub } from 'date-fns';
-import type {
-  AnyChartData,
-  HistoricalState,
-  HistoricalTimeBucketStateKeys,
-  TimeBucketsState,
-  TimeBucketState,
-} from './historical-types.ts';
-import type { Draft } from 'immer';
 import {
   allDataApiBuckets,
   getDataApiBucket,
   getDataApiBucketsShorterThan,
 } from '../apis/beefy/beefy-data-api-helpers.ts';
-import { fromKeys, fromKeysBy } from '../../../helpers/object.ts';
+import type { ApiChartData, ApiRange, ApiTimeBucket } from '../apis/beefy/beefy-data-api-types.ts';
+import type {
+  AnyChartData,
+  HistoricalState,
+  HistoricalTimeBucketStateKeys,
+  TimeBucketState,
+  TimeBucketsState,
+} from './historical-types.ts';
 
 const initialState: HistoricalState = {
   ranges: {

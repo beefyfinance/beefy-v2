@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { SerializedError } from '../../../../../data/apis/transact/strategies/error-types.ts';
 import {
   QuoteCowcentratedNotActionableError,
   QuoteCowcentratedNotCalmError,
 } from '../../../../../data/apis/transact/strategies/error.ts';
+import type { SerializedError } from '../../../../../data/apis/transact/strategies/error-types.ts';
 import { TransactStatus } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
   selectTransactConfirmError,
@@ -93,6 +93,7 @@ export function useQuoteAutoRefresh(): QuoteAutoRefresh {
 
   // Reset whenever the user changes what they're transacting.
   const skipInitialReset = useRef(true);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset triggers
   useEffect(() => {
     if (skipInitialReset.current) {
       skipInitialReset.current = false;

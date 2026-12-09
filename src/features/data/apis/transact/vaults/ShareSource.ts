@@ -1,5 +1,5 @@
-import type { Address } from 'viem';
 import BigNumber from 'bignumber.js';
+import type { Address } from 'viem';
 import { BoostAbi } from '../../../../../config/abi/BoostAbi.ts';
 import { ERC20Abi } from '../../../../../config/abi/ERC20Abi.ts';
 import { toWei } from '../../../../../helpers/big-number.ts';

@@ -1,9 +1,9 @@
 import type { Draft } from '@reduxjs/toolkit';
 import BigNumber from 'bignumber.js';
-import { bigNumberEqual } from './selector-equality.ts';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
 import type { FilteredVaultsPreset, FilterValues } from '../reducers/filtered-vaults-types.ts';
 import { areArraysEqual, isOneOf } from './array-utils.ts';
+import { bigNumberEqual } from './selector-equality.ts';
 
 /** Default filter values; also the exhaustive source of FilterValues keys */
 export const FILTER_DEFAULTS: FilterValues = {

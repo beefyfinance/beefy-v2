@@ -1,6 +1,6 @@
-import { css } from '@repo/styles/css';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { NewBadge } from '../../../../../../components/Header/components/Badges/NewBadge.tsx';
 import type { MultiToggleButtonProps } from '../../../../../../components/ToggleButtons/MultiToggleButtons.tsx';
 import {
@@ -8,10 +8,10 @@ import {
   MultiToggleButtons,
 } from '../../../../../../components/ToggleButtons/MultiToggleButtons.tsx';
 import { entries } from '../../../../../../helpers/object.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import type { VaultCategoryType } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
+import type { VaultCategoryType } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { selectFilterVaultCategory } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { CATEGORY_OPTIONS, type VaultCategory } from './category-options.ts';
 
 export const VaultCategoryButtonFilter = memo(function VaultCategoryButtonFilter() {

@@ -1,10 +1,10 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
 import { AlertError, AlertWarning } from '../../../../../../components/Alerts/Alerts.tsx';
 import { LabelledCheckbox } from '../../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';
 import { formatLargePercent } from '../../../../../../helpers/format.ts';
 import type { PriceImpactState } from '../hooks/usePriceImpactState.ts';
-import { type CssStyles } from '@repo/styles/css';
 
 export type PriceImpactNoticeProps = {
   state: PriceImpactState;
@@ -33,13 +33,13 @@ export const PriceImpactNotice = memo(function PriceImpactNotice({
           priceImpact: formatLargePercent(-priceImpact, 2, '0.00%'),
         })}
       </p>
-      {shouldConfirm && !hideCheckbox ?
+      {shouldConfirm && !hideCheckbox ? (
         <LabelledCheckbox
           onChange={setConfirmed}
           checked={confirmed}
           label={t('Transact-Notice-PriceImpact-Confirm')}
         />
-      : null}
+      ) : null}
     </AlertComponent>
   );
 });

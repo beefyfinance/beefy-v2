@@ -1,5 +1,5 @@
-import { isTokenEqual, type TokenEntity } from '../features/data/entities/token.ts';
 import { uniqBy } from 'lodash-es';
+import { isTokenEqual, type TokenEntity } from '../features/data/entities/token.ts';
 import type { VaultEntity } from '../features/data/entities/vault.ts';
 
 export function uniqueTokens<T extends TokenEntity>(tokens: T[]): T[] {

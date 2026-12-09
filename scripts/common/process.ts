@@ -60,13 +60,7 @@ async function run({ cmd, args, env }: RunArgs) {
       });
       child.on('exit', (code, signal) => {
         unforward();
-        resolve(
-          code === null ?
-            signal === 'SIGINT' ?
-              0
-            : 1
-          : code
-        );
+        resolve(code === null ? (signal === 'SIGINT' ? 0 : 1) : code);
       });
     } catch (error) {
       console.error(error);

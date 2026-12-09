@@ -1,8 +1,7 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { BoostPromoEntity } from '../../../../../data/entities/promo.ts';
 import {
   selectBoostUserBalanceInToken,
@@ -10,6 +9,7 @@ import {
 } from '../../../../../data/selectors/balance.ts';
 import { selectBoostById } from '../../../../../data/selectors/boosts.ts';
 import { selectVaultByIdWithReceipt } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { Claim } from '../ActionButton/Claim.tsx';
 import { Unstake } from '../ActionButton/Unstake.tsx';
 import { ActionConnectSwitch } from '../ActionConnectSwitch.tsx';
@@ -56,12 +56,12 @@ export const BoostPastActionCard = memo(function BoostPastActionCard({
         <BoostStaked boostId={boostId} />
         {canClaim && <Rewards isInBoost={true} rewards={rewards} />}
       </CardBoostContainer>
-      {canClaim || canUnstake ?
+      {canClaim || canUnstake ? (
         <ActionConnectSwitch chainId={vault.chainId}>
           {canClaimOnly && <Claim boostId={boostId} chainId={boost.chainId} />}
           {canUnstake && <Unstake boostId={boostId} chainId={boost.chainId} canClaim={canClaim} />}
         </ActionConnectSwitch>
-      : null}
+      ) : null}
     </BoostPastActionCardContainer>
   );
 });

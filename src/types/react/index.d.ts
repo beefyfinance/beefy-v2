@@ -1,11 +1,11 @@
-import type { ComponentProps, ComponentType, Ref, ReactElement, RefAttributes } from 'react';
+import type { ComponentProps, ComponentType, ReactElement, Ref, RefAttributes } from 'react';
 
 declare module 'react' {
   function forwardRef<T, P = object>(
     render: (props: P, ref: Ref<T>) => ReactElement | null
   ): (props: P & RefAttributes<T>) => ReactElement | null;
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // biome-ignore lint/suspicious/noExplicitAny: same constraint as React's memo
   function memo<T extends ComponentType<any>>(
     Component: T,
     propsAreEqual?: (

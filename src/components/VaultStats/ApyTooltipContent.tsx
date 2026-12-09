@@ -1,15 +1,15 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';
 import { selectVaultById } from '../../features/data/selectors/vaults.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import {
   getApyComponents,
   getApyLabelsForVault,
   getApyLabelsTypeForVault,
 } from '../../helpers/apy.ts';
-import { type FormattedAvgApy, type FormattedTotalApy } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
+import type { FormattedAvgApy, FormattedTotalApy } from '../../helpers/format.ts';
 import { InterestTooltipContent } from '../InterestTooltipContent/InterestTooltipContent.tsx';
 
 type TotalApyTooltipContentProps = {
@@ -84,7 +84,7 @@ export const AverageApyTooltipContent = memo(function AverageApyTooltipContent({
 
     for (const days of averages.partial) {
       const period = averages.periods[days];
-      if (!period || !period.formatted) {
+      if (!period?.formatted) {
         break;
       }
       if (period.partial && !period.full) {

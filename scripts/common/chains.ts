@@ -1,4 +1,4 @@
-import { config, enabledChainIds, type EnabledChainId } from '../../src/config/config.ts';
+import { config, type EnabledChainId, enabledChainIds } from '../../src/config/config.ts';
 import type { ChainEntity } from '../../src/features/data/entities/chain.ts';
 
 export type AppChainId = EnabledChainId;

@@ -33,7 +33,6 @@ const sansSerifFontStack = [
 
 // We only want to use (some of) the utilities and conditions from the base preset
 const {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- removing backdropFilter
   utilities: { backdropFilter, ...baseUtilities },
   conditions: baseConditions,
 } = basePreset;
@@ -54,8 +53,8 @@ const config = buildConfig(
     validation: 'error',
     // The output directory for your css system
     outdir: '.cache/styles',
-    // Tell panda we are importing generated code from @styles/* rather than {outdir}/*
-    importMap: '@repo/styles', // TODO when eslint-plugin-import with 'pathGroupOverrides' is released, change this to #/styles instead
+    // Tell panda we are importing generated code from #styles/* rather than {outdir}/*
+    importMap: '#styles',
     // Remove presets
     presets: [],
     eject: true,
@@ -70,9 +69,8 @@ const config = buildConfig(
     // Use lightningcss instead of postcss
     lightningcss: true,
     // Browserslist for lightningcss
-    browserslist:
-      isProduction ?
-        [
+    browserslist: isProduction
+      ? [
           '>0.1% and fully supports es6-module and fully supports es6-module-dynamic-import',
           'not dead',
           'not op_mini all',
@@ -210,22 +208,8 @@ const config = buildConfig(
         userSelect: 'none',
       },
       '.scrollbar': {
-        '&::-webkit-scrollbar': {
-          width: '0.5rem',
-          height: '0.5rem',
-        },
-        '&::-webkit-scrollbar-thumb': {
-          backgroundColor: '{colors.scrollbar.thumb}',
-          borderRadius: '0.5rem',
-        },
-        '&::-webkit-scrollbar-track': {
-          backgroundColor: '{colors.scrollbar.track}',
-          borderRadius: '0',
-        },
-        '@supports not selector(::-webkit-scrollbar)': {
-          scrollbarWidth: 'thin',
-          scrollbarColor: '{colors.scrollbar.thumb} {colors.scrollbar.track}',
-        },
+        scrollbarWidth: 'thin',
+        scrollbarColor: '{colors.scrollbar.thumb} {colors.scrollbar.track}',
       },
     },
     // Shorthands
@@ -1138,7 +1122,6 @@ const config = buildConfig(
       },
     },
     zIndex: {
-      thumb: 10,
       highlight: 100,
       slider: 200,
       badge: 500,
@@ -1194,5 +1177,5 @@ const config = buildConfig(
   }
 );
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for Panda
+// biome-ignore lint/style/noDefaultExport: default export required for Panda
 export default defineConfig(config);

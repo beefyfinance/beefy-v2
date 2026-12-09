@@ -13,7 +13,7 @@ export function useHaveUnreadArticle() {
   const lastReadArticleId = useAppSelector(selectLastReadArticleId);
 
   return useMemo(() => {
-    const now = new Date().getTime() / 1000;
+    const now = Date.now() / 1000;
 
     if (
       lastArticle &&

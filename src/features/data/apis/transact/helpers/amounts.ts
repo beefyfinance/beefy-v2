@@ -1,8 +1,8 @@
-import type { TokenAmount } from '../transact-types.ts';
-import type { TokenEntity } from '../../../entities/token.ts';
 import BigNumber from 'bignumber.js';
-import { BIG_ZERO, toWei } from '../../../../../helpers/big-number.ts';
 import { groupBy } from 'lodash-es';
+import { BIG_ZERO, toWei } from '../../../../../helpers/big-number.ts';
+import type { TokenEntity } from '../../../entities/token.ts';
+import type { TokenAmount } from '../transact-types.ts';
 
 export function tokenAmountToWei(tokenAmount: TokenAmount): BigNumber {
   return toWei(tokenAmount.amount, tokenAmount.token.decimals);

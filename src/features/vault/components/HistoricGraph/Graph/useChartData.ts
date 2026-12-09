@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { minMaxAverage } from '../../../../../helpers/collection.ts';
 import { MovingAverage } from '../../../../../helpers/number.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
+import { getBucketParams } from '../../../../data/apis/beefy/beefy-data-api-helpers.ts';
 import type {
   ApiCowcentratedPoint,
   ApiPoint,
@@ -10,8 +10,8 @@ import type {
 import type { TokenEntity } from '../../../../data/entities/token.ts';
 import type { VaultEntity } from '../../../../data/entities/vault.ts';
 import { selectHistoricalBucketData } from '../../../../data/selectors/historical.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import type { AnyApiPoint, ChartData, ChartStat } from '../types.ts';
-import { getBucketParams } from '../../../../data/apis/beefy/beefy-data-api-helpers.ts';
 
 function isClmData(
   data: AnyApiPoint[] | undefined,
@@ -33,7 +33,7 @@ export function useChartData<TStat extends ChartStat>(
   );
 
   return useMemo(() => {
-    if (data && data.length) {
+    if (data?.length) {
       const ma = new MovingAverage(maPeriods);
 
       if (stat === 'clm' && isClmData(data, stat)) {
@@ -45,9 +45,8 @@ export function useChartData<TStat extends ChartStat>(
             min: inverted ? 1 / point.max : point.min,
             max: inverted ? 1 / point.min : point.max,
             ma: inverted ? 1 / ma.next(point.v) : ma.next(point.v),
-            ranges:
-              inverted ?
-                ([1 / point.max, 1 / point.min] as [number, number])
+            ranges: inverted
+              ? ([1 / point.max, 1 / point.min] as [number, number])
               : ([point.min, point.max] as [number, number]),
           }))
           .filter(d => d.t >= startEpoch);

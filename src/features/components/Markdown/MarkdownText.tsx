@@ -1,12 +1,12 @@
-import Markdown, { type Components } from 'react-markdown';
 import { memo, useMemo } from 'react';
+import Markdown, { type Components } from 'react-markdown';
 import { MarkdownLink } from './MarkdownLink.tsx';
 
 const markdownComponents: Components = {
   a: MarkdownLink,
 };
 
-export const MarkdownText = memo(function ({
+export const MarkdownText = memo(function MarkdownText({
   text,
   className,
   components = markdownComponents,

@@ -1,25 +1,25 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import {
   askForWalletConnection,
   doDisconnectWallet,
 } from '../../../../features/data/actions/wallet.ts';
+import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
 import { useResolveAddress } from '../../../../features/data/hooks/resolver.ts';
 import { isFulfilledStatus } from '../../../../features/data/reducers/wallet/resolver-types.ts';
+import { selectHasWalletInitialized } from '../../../../features/data/selectors/data-loader/wallet.ts';
+import { selectLoaderStatus } from '../../../../features/data/selectors/data-loader-helpers.ts';
 import {
   selectCurrentChainId,
   selectIsBalanceHidden,
   selectIsWalletConnected,
   selectWalletAddress,
 } from '../../../../features/data/selectors/wallet.ts';
-import { formatAddressShort, formatDomain } from '../../../../helpers/format.ts';
 import { useAppDispatch, useAppSelector } from '../../../../features/data/store/hooks.ts';
-import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
+import { formatAddressShort, formatDomain } from '../../../../helpers/format.ts';
 import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
 import iconUnsupportedChain from '../../../../images/icons/navigation/unsuported-chain.svg';
-import { selectLoaderStatus } from '../../../../features/data/selectors/data-loader-helpers.ts';
-import { selectHasWalletInitialized } from '../../../../features/data/selectors/data-loader/wallet.ts';
 import { WalletButton } from './WalletButton.tsx';
 
 const WalletContainer = memo(function WalletContainer() {
@@ -106,5 +106,5 @@ const Address = styled('div', {
   },
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default WalletContainer;

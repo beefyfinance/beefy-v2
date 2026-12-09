@@ -1,14 +1,14 @@
 import { Fragment, memo, useCallback, useState } from 'react';
 import {
-  tenderlySimulate,
   type TenderlySimulateConfig,
+  tenderlySimulate,
 } from '../../../features/data/actions/tenderly.ts';
 import {
   selectTenderlyRequestOrUndefined,
   selectTenderlyStatus,
 } from '../../../features/data/selectors/tenderly.ts';
-import { legacyMakeStyles } from '../../../helpers/mui.ts';
 import { useAppDispatch, useAppSelector } from '../../../features/data/store/hooks.ts';
+import { legacyMakeStyles } from '../../../helpers/mui.ts';
 import { AlertError } from '../../Alerts/Alerts.tsx';
 import { Button } from '../../Button/Button.tsx';
 import type { ToggleButtonItem } from '../../ToggleButtons/ToggleButtons.tsx';
@@ -59,9 +59,7 @@ export const RequestForm = memo(function RequestForm() {
 
   return (
     <VerticalLayout>
-      {status === 'rejected' ?
-        <ErrorMessage />
-      : null}
+      {status === 'rejected' ? <ErrorMessage /> : null}
       <div>
         <div className={classes.label}>Calls</div>
         <div className={classes.calls}>

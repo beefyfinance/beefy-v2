@@ -2,7 +2,6 @@ import { createSelector } from '@reduxjs/toolkit';
 import type BigNumber from 'bignumber.js';
 import { lazy, memo } from 'react';
 import { shallowEqual } from 'react-redux';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import {
   TransactMode,
@@ -26,8 +25,9 @@ import {
   selectTransactOptionsStatus,
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
-import { bigNumberEqual } from '../../../../../data/utils/selector-equality.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { BeefyState } from '../../../../../data/store/types.ts';
+import { bigNumberEqual } from '../../../../../data/utils/selector-equality.ts';
 
 const BoostDepositNotice = lazy(() => import('./DepositBoostNotice.tsx'));
 const DepositClaimNotice = lazy(() => import('./DepositClaimNotice.tsx'));
@@ -66,7 +66,7 @@ const selectBoostDepositNotice = createSelector(
     notInActiveBoost,
     available
   ): FooterNotice | undefined => {
-    if (!!rewardTokens && (available || inVaultAnywhere.isZero() || !notInActiveBoost.isZero())) {
+    if (rewardTokens && (available || inVaultAnywhere.isZero() || !notInActiveBoost.isZero())) {
       return { kind: 'boost-deposit', vaultId, rewardTokens };
     }
 

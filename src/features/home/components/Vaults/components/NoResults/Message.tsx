@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, type PropsWithChildren, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 
 export type MessageProps = PropsWithChildren<{
   title: string;
@@ -22,17 +22,14 @@ export const Message = memo(function Message({
   return (
     <MessageContainer>
       <Title>{t(title)}</Title>
-      {text ?
-        <Text>{t(text, textParams)}</Text>
-      : null}
+      {text ? <Text>{t(text, textParams)}</Text> : null}
       {body}
-      {children ?
-        <Extra>{children}</Extra>
-      : null}
+      {children ? <Extra>{children}</Extra> : null}
     </MessageContainer>
   );
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const MessageContainer = styled('div', {
   base: {
     padding: '24px',

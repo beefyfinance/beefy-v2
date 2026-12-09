@@ -1,3 +1,5 @@
+import type { ChainEntity } from '../../entities/chain.ts';
+import type { BeefyState } from '../../store/types.ts';
 import {
   createChainDataSelector,
   createGlobalDataSelector,
@@ -5,8 +7,6 @@ import {
   hasLoaderFulfilledOnce,
   shouldLoaderLoadOnce,
 } from '../data-loader-helpers.ts';
-import type { BeefyState } from '../../store/types.ts';
-import type { ChainEntity } from '../../entities/chain.ts';
 
 const selectShouldInitAddressBookGlobal = createGlobalDataSelector(
   'addressBook',

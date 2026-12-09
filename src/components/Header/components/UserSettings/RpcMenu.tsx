@@ -1,11 +1,11 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
 import { selectAllChainIds } from '../../../../features/data/selectors/chains.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
-import { ChainRpcItem } from './RpcListItem.tsx';
 import { Scrollable } from '../../../Scrollable/Scrollable.tsx';
-import { useTranslation } from 'react-i18next';
+import { ChainRpcItem } from './RpcListItem.tsx';
 
 export interface RpcMenuProps {
   onSelect: (chainId: ChainEntity['id']) => void;
@@ -30,7 +30,7 @@ export const RpcMenu = memo(function RpcMenu({ onSelect, chainsWithErrors }: Rpc
   const connectedChainIds = chainIds.length - chainsWithErrors.length;
 
   return (
-    <Scrollable scrollContainer={false} hideShadows>
+    <Scrollable background="content.dark" hideShadows>
       <RpcList>
         {chainsWithErrors.length > 0 &&
           chainsWithErrors.map(chainId => (

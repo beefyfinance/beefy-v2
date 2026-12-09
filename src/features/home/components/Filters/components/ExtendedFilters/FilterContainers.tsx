@@ -1,4 +1,4 @@
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
 import ArrowBackIcon from '../../../../../../images/icons/chevron-right.svg?react';
 
@@ -53,6 +53,7 @@ export const ContentHeader = styled('div', {
     gridTemplateColumns: '20px 1fr 20px',
     alignItems: 'center',
     width: '100%',
+    paddingInline: '16px',
   },
 });
 
