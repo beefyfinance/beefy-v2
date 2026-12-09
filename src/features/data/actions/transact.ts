@@ -40,7 +40,7 @@ import {
   selectTransactSelectedChainId,
   selectTransactSelectedQuoteOrUndefined,
   selectTransactSelectedSelectionId,
-  selectTransactBoostInEffect,
+  selectTransactRouteUsesBoost,
   selectTransactSelectionById,
   selectTransactVaultId,
 } from '../selectors/transact.ts';
@@ -379,9 +379,14 @@ export const transactFetchQuotesIfNeeded = createAppAsyncThunk(
       const chainId = selectTransactSelectedChainId(state);
       const selectionId = selectTransactSelectedSelectionId(state);
       const inputAmounts = selectTransactInputAmounts(state);
+      const inputMaxes = selectTransactInputMaxes(state);
       const matchingInputs =
         inputAmounts.length === quote.inputs.length &&
-        inputAmounts.every((amount, index) => amount.eq(quote.inputs[index].amount));
+        inputAmounts.every(
+          (amount, index) =>
+            amount.eq(quote.inputs[index].amount) &&
+            !!inputMaxes[index] === !!quote.inputs[index].max
+        );
 
       shouldFetch =
         option.chainId !== chainId ||
@@ -389,7 +394,7 @@ export const transactFetchQuotesIfNeeded = createAppAsyncThunk(
         // vaultId never matches selectionId/inputs already capture any real change
         (!isVaultSourceDepositOption(option) && option.vaultId !== vaultId) ||
         option.selectionId !== selectionId ||
-        !!option.boostId !== selectTransactBoostInEffect(state) ||
+        !!option.boostId !== selectTransactRouteUsesBoost(state) ||
         !matchingInputs;
     }
 

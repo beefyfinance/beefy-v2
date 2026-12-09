@@ -12,6 +12,7 @@ import {
 import { toDepositTokenIfVaultShare } from '../apis/transact/helpers/quotes.ts';
 import type { TokenAmount } from '../apis/transact/transact-types.ts';
 import type { ChainEntity } from '../entities/chain.ts';
+import type { BoostPromoEntity } from '../entities/promo.ts';
 import { isTokenErc20, isTokenNative } from '../entities/token.ts';
 import type { DstTokenReturned } from '../reducers/wallet/stepper-types.ts';
 import { type Step, StepContent } from '../reducers/wallet/stepper-types.ts';
@@ -403,6 +404,49 @@ export function selectZapReceived(
   }
 
   return received.map(item => toDepositTokenIfVaultShare(state, sharesVaultId, item));
+}
+
+/** The boost receipt a zap pulled to unstake, as the shares it is 1:1 with; shares of `sharesVaultId` are shown as its deposit token */
+export function selectZapUnstaked(
+  state: BeefyState,
+  boostId: BoostPromoEntity['id'] | undefined,
+  sharesVaultId: VaultEntity['id'] | undefined
+): TokenAmount[] {
+  if (!boostId || !isWalletActionSuccess(state.user.walletActions)) {
+    return NO_TOKEN_AMOUNTS;
+  }
+  if (!isZapAdditionalData(state.user.walletActions.additional)) {
+    return NO_TOKEN_AMOUNTS;
+  }
+
+  const { receipt } = state.user.walletActions.data;
+  const boost = selectBoostById(state, boostId);
+  const vault = selectVaultById(state, boost.vaultId);
+  const shareToken = selectTokenByAddressOrUndefined(state, vault.chainId, vault.contractAddress);
+  const zap = selectZapByChainId(state, boost.chainId);
+  if (!receipt || !shareToken || !zap) {
+    return NO_TOKEN_AMOUNTS;
+  }
+
+  const receiptToken = boost.contractAddress.toLowerCase();
+  const router = zap.router.toLowerCase();
+  const pulledWei = parseTransferEvents(receipt.logs)
+    .filter(
+      e =>
+        e.address.toLowerCase() === receiptToken &&
+        e.args.to.toLowerCase() === router &&
+        e.args.from.toLowerCase() !== ZERO_ADDRESS
+    )
+    .reduce((sum, e) => sum + e.args.value, 0n);
+  if (pulledWei === 0n) {
+    return NO_TOKEN_AMOUNTS;
+  }
+
+  const unstaked = {
+    token: shareToken,
+    amount: fromWei(pulledWei.toString(10), shareToken.decimals),
+  };
+  return [sharesVaultId ? toDepositTokenIfVaultShare(state, sharesVaultId, unstaked) : unstaked];
 }
 
 function selectDstTokensReturned(

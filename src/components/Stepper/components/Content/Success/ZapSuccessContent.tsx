@@ -19,6 +19,7 @@ import {
   selectStepperHasPoolClaim,
   selectZapReceived,
   selectZapReturned,
+  selectZapUnstaked,
 } from '../../../../../features/data/selectors/stepper.ts';
 import { selectVaultById } from '../../../../../features/data/selectors/vaults.ts';
 import { useAppSelector } from '../../../../../features/data/store/hooks.ts';
@@ -53,15 +54,22 @@ const SameChainZapSuccessContent = memo(function SameChainZapSuccessContent({
   const { inputs, outputTokens, vaultToVault, boostId } = details;
   const isDeposit = step.step === 'zap-in';
   const claimed = useAppSelector(selectStepperHasBoostClaim);
-  const boost = boostId ? boostCopy(t, isDeposit, claimed, false) : undefined;
   const poolClaimed = useAppSelector(selectStepperHasPoolClaim);
-  const note = boost?.line ?? (poolClaimed ? t('Stepper-Zap-Pool-Claimed') : undefined);
   // the vault the zap ends in, whose shares the user receives
   const sharesVaultId =
     vaultToVault ? vaultToVault.destVaultId
     : isDeposit ? vaultId
     : undefined;
   const vault = useAppSelector(state => selectVaultById(state, vaultId));
+  const unstaked = useAppSelector(
+    state => selectZapUnstaked(state, isDeposit ? undefined : boostId, vaultId),
+    tokenAmountsEqual
+  );
+  const boost =
+    boostId && (isDeposit || unstaked.length > 0) ?
+      boostCopy(t, isDeposit, claimed, false, withLpSymbol(unstaked, vault))
+    : undefined;
+  const note = boost?.line ?? (poolClaimed ? t('Stepper-Zap-Pool-Claimed') : undefined);
   const chain = useAppSelector(state => selectChainById(state, vault.chainId));
   const srcVault = useAppSelector(state =>
     vaultToVault ? selectVaultById(state, vaultToVault.srcVaultId) : undefined
@@ -181,7 +189,8 @@ function boostCopy(
   t: TFunction<Namespace>,
   isDeposit: boolean,
   claimed: boolean,
-  crossChain: boolean
+  crossChain: boolean,
+  unstaked: TokenAmount[]
 ) {
   return isDeposit ?
       {
@@ -198,7 +207,13 @@ function boostCopy(
             'Stepper-CrossChain-Boost-Withdraw-Success-Title'
           : 'Stepper-Zap-Boost-Withdraw-Success-Title'
         ),
-        line: t(claimed ? 'Stepper-Zap-Boost-Unstaked-Claimed' : 'Stepper-Zap-Boost-Unstaked'),
+        line: (
+          <Trans
+            t={t}
+            i18nKey={claimed ? 'Stepper-Zap-Boost-Unstaked-Claimed' : 'Stepper-Zap-Boost-Unstaked'}
+            components={{ unstaked: formatTokenAmountsList(unstaked) }}
+          />
+        ),
       };
 }
 
@@ -212,8 +227,11 @@ type ZapSuccessMessageProps = {
 function ZapSuccessMessage({ main, note, received, dust }: ZapSuccessMessageProps) {
   return (
     <>
-      <div>{main}</div>
-      {note && <div>{note}</div>}
+      <div>
+        {main}
+        {note ? ' ' : null}
+        {note}
+      </div>
       {received || dust ?
         <Details>
           {received}
@@ -266,9 +284,19 @@ const CrossChainZapSuccessContent = memo(function CrossChainZapSuccessContent({
 
   const isCrossChain = !!pendingOp && !!vault && !!srcChain && !!destChain;
   const isDeposit = isCrossChain ? pendingOp.direction === 'deposit' : step.step === 'zap-in';
+  // in shares, as the withdrawn amount above it
+  const unstaked = useAppSelector(
+    state =>
+      selectZapUnstaked(
+        state,
+        pendingOp?.direction === 'withdraw' ? pendingOpBoostId(pendingOp) : undefined,
+        undefined
+      ),
+    tokenAmountsEqual
+  );
   const boost =
-    isCrossChain && pendingOpBoostId(pendingOp) ?
-      boostCopy(t, isDeposit, claimed, true)
+    isCrossChain && pendingOpBoostId(pendingOp) && (isDeposit || unstaked.length > 0) ?
+      boostCopy(t, isDeposit, claimed, true, unstaked)
     : undefined;
   const poolClaimed = useAppSelector(selectStepperHasPoolClaim);
   const note = boost?.line ?? (poolClaimed ? t('Stepper-Zap-Pool-Claimed') : undefined);

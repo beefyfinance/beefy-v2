@@ -100,7 +100,8 @@ export class VaultSourceHandler implements ISourceHandler<VaultSourceState> {
   ): Promise<SourceHandlerSteps> {
     const srcHelpers = withBoostShares(
       await ctx.resolveHelpersForVault(this.srcVaultId),
-      ctx.boostId
+      ctx.boostId,
+      quote.state.underlyingQuote.allowances
     );
     const strategies = await (await getTransactApi()).getInnerZapStrategiesForVault(srcHelpers);
 

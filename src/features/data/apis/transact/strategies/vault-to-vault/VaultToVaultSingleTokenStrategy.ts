@@ -9,7 +9,7 @@ import { selectWalletAddress } from '../../../../selectors/wallet.ts';
 import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
 import { getRoutingTokensForChain } from '../../../../../../config/vault-to-vault/routing-tokens.ts';
 import { mergeTokenAmounts, slipBy } from '../../helpers/amounts.ts';
-import { boostIdForLeg, zapTxnNoun } from '../../helpers/boost.ts';
+import { boostIdForLeg, unstakesFromBoost, zapTxnNoun } from '../../helpers/boost.ts';
 import { buildFeeZapSteps, optionFeeEndpoints, resolveZapFee } from '../../helpers/fee.ts';
 import {
   createOptionId,
@@ -339,7 +339,13 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
     const isDeposit = quote.option.mode === TransactMode.Deposit;
     return {
       step: isDeposit ? 'zap-in' : 'zap-out',
-      message: t('Vault-TxnConfirm', { type: zapTxnNoun(t, isDeposit, quote.option.boostId) }),
+      message: t('Vault-TxnConfirm', {
+        type: zapTxnNoun(
+          t,
+          isDeposit,
+          isDeposit || unstakesFromBoost(quote.steps) ? quote.option.boostId : undefined
+        ),
+      }),
       action: zapExecuteOrder(
         this.helpers.vault.id,
         zapRequest,
