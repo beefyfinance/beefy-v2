@@ -41,6 +41,7 @@ type ExpectedWallet = {
   formattedAppLink: string;
   formattedWebLink?: string;
   group?: 'more';
+  anyWallet?: true;
 };
 
 type PlatformCase = {
@@ -104,6 +105,7 @@ const WALLETS: ExpectedWallet[] = [
     icon: walletConnectIcon,
     install: {},
     formattedAppLink: URI,
+    anyWallet: true,
   },
   {
     id: 'wc:metamask',
@@ -346,6 +348,8 @@ describe.each(WALLETS)('$id', wallet => {
         install: expectedInstall(wallet, stores),
         providedByEnvironment: false,
         ...(wallet.group && { group: wallet.group }),
+        ...(wallet.anyWallet && { anyWallet: true }),
+        ...(wallet.webLink && !platform.mobile && { webApp: true }),
       });
     }
   );

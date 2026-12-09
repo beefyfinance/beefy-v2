@@ -1,5 +1,6 @@
 import type { Address, EIP1193Provider, WalletClient } from 'viem';
 import type { ChainEntity } from '../../entities/chain.ts';
+import type { PlatformKind } from './platform.ts';
 import type { WalletOption } from './registry-types.ts';
 
 export type AutoConnect =
@@ -39,7 +40,11 @@ export type WalletConnectionOptions = {
   getActiveWalletId: () => string | undefined;
   getAutoConnect: () => AutoConnect;
   onConnectionsChanged: (connections: WalletConnectionSummary[]) => void;
-  onOptionsChanged: (status: 'ready' | 'failed', options: WalletOption[]) => void;
+  onOptionsChanged: (
+    status: 'ready' | 'failed',
+    options: WalletOption[],
+    platform: PlatformKind
+  ) => void;
   onConnectProgress: (requestId: string, stage: ConnectStage) => void;
   onReconnectStatus: (status: ReconnectStatus) => void;
   onReconnectFallback: (from: AutoConnect) => void;

@@ -1,297 +1,384 @@
-import { memo, useCallback, useId } from 'react';
+import { memo, type RefObject, useCallback, useEffect, useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { styled } from '#styles/jsx';
-import { doDisconnectWallet, walletConnectTo } from '../../features/data/actions/wallet.ts';
-import type { WalletGroupId } from '../../features/data/apis/wallet/definitions/groups.ts';
+import { doDisconnectWallet } from '../../features/data/actions/wallet.ts';
+import { WALLET_GROUPS } from '../../features/data/apis/wallet/definitions/groups.ts';
+import type { PlatformKind } from '../../features/data/apis/wallet/platform.ts';
 import type { WalletOption } from '../../features/data/apis/wallet/registry-types.ts';
+import type { WalletRef } from '../../features/data/reducers/wallet/wallet-types.ts';
 import {
   selectIsWalletConnected,
-  selectSavedWalletId,
   selectWalletAddress,
   selectWalletListSections,
   selectWalletOptionsStatus,
+  selectWalletPlatform,
 } from '../../features/data/selectors/wallet.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
-import ExpandLess from '../../images/icons/mui/ExpandLess.svg?react';
+import { formatAddressShort } from '../../helpers/format.ts';
 import ExpandMore from '../../images/icons/mui/ExpandMore.svg?react';
-import { Button } from '../Button/Button.tsx';
-import { CircularProgress } from '../CircularProgress/CircularProgress.tsx';
+import Refresh from '../../images/icons/mui/Refresh.svg?react';
+import { IconLoader } from '../IconLoader/IconLoader.tsx';
 import { Scrollable } from '../Scrollable/Scrollable.tsx';
-import { WalletInstallLinks } from './WalletInstallLinks.tsx';
+import { TextLoader } from '../TextLoader/TextLoader.tsx';
+import { WalletRow, type WalletRowKind } from './WalletRow.tsx';
+import { TextButton } from './WalletStepLayout.tsx';
+import { ActionButton, Actions, TapTarget } from './wallet-step-styles.ts';
 
-type WalletListProps = {
-  openGroups: ReadonlySet<WalletGroupId>;
-  onToggleGroup: (id: WalletGroupId) => void;
+const PLACEHOLDER_ROWS = 3;
+const [MORE_GROUP] = WALLET_GROUPS;
+
+export type WalletListProps = {
+  rejected: WalletRef | undefined;
+  moreOpen: boolean;
+  onOpenMore: () => void;
 };
 
-export const WalletList = memo(function WalletList({ openGroups, onToggleGroup }: WalletListProps) {
-  const { t } = useTranslation();
-  const dispatch = useAppDispatch();
+export const WalletList = memo(function WalletList({
+  rejected,
+  moreOpen,
+  onOpenMore,
+}: WalletListProps) {
   const status = useAppSelector(selectWalletOptionsStatus);
-  const sections = useAppSelector(selectWalletListSections);
-  const savedWalletId = useAppSelector(selectSavedWalletId);
-  const canForget = useAppSelector(
-    state => !!selectWalletAddress(state) && !selectIsWalletConnected(state)
-  );
 
-  const handleForget = useCallback(() => {
-    dispatch(doDisconnectWallet());
-  }, [dispatch]);
+  return (
+    <>
+      {status === 'loading' ? (
+        <LoadingList />
+      ) : status === 'failed' ? (
+        <FailedList />
+      ) : (
+        <ReadyList rejected={rejected} moreOpen={moreOpen} onOpenMore={onOpenMore} />
+      )}
+      <ForgetFooter />
+    </>
+  );
+});
+
+const LoadingList = memo(function LoadingList() {
+  const { t } = useTranslation();
+
+  return (
+    <ListBody aria-busy="true">
+      <ListStatus role="status">{t('WalletModal-LoadingWallets')}</ListStatus>
+      <Placeholders aria-hidden="true">
+        {Array.from({ length: PLACEHOLDER_ROWS }, (_, index) => (
+          <PlaceholderRow key={index}>
+            <IconLoader size={36} />
+            <TextLoader placeholder="Wallet name here" />
+          </PlaceholderRow>
+        ))}
+      </Placeholders>
+    </ListBody>
+  );
+});
+
+const FailedList = memo(function FailedList() {
+  const { t } = useTranslation();
 
   const handleReload = useCallback(() => {
     window.location.reload();
   }, []);
 
   return (
-    <>
-      {status === 'loading' ? (
-        <Centered role="progressbar" aria-label={t('Loading')}>
-          <CircularProgress size={32} />
-        </Centered>
-      ) : status === 'failed' ? (
-        <Centered>
-          <Message>{t('WalletModal-LoadFailed')}</Message>
-          <Button type="button" onClick={handleReload}>
-            {t('WalletModal-Reload')}
-          </Button>
-        </Centered>
-      ) : (
-        <Scrollable sizing="content">
-          <Content>
-            <Options>
-              {sections.options.map(option => (
-                <WalletListItem
-                  key={option.id}
-                  option={option}
-                  lastUsed={option.id === savedWalletId}
-                />
-              ))}
-            </Options>
-            {sections.groups.map(group => (
-              <WalletListGroup
-                key={group.id}
-                id={group.id}
-                label={t(group.label)}
-                options={group.options}
-                open={openGroups.has(group.id)}
-                onToggle={onToggleGroup}
-              />
-            ))}
-          </Content>
-        </Scrollable>
-      )}
-      {canForget && (
-        <Footer>
-          <ForgetButton type="button" onClick={handleForget}>
-            {t('WalletModal-Forget')}
-          </ForgetButton>
-        </Footer>
-      )}
-    </>
+    <Failed>
+      <FailedTitle>{t('WalletModal-LoadFailed-Title')}</FailedTitle>
+      <FailedText>{t('WalletModal-LoadFailed')}</FailedText>
+      <Actions>
+        <ActionButton type="button" variant="cta" fullWidth={true} onClick={handleReload}>
+          <Refresh aria-hidden={true} />
+          {t('WalletModal-Reload')}
+        </ActionButton>
+      </Actions>
+    </Failed>
   );
 });
 
-type WalletListGroupProps = {
-  id: WalletGroupId;
+type Section = {
+  kind: WalletRowKind;
   label: string;
   options: WalletOption[];
-  open: boolean;
-  onToggle: (id: WalletGroupId) => void;
 };
 
-const WalletListGroup = memo(function WalletListGroup({
-  id,
-  label,
-  options,
-  open,
-  onToggle,
-}: WalletListGroupProps) {
-  const listId = useId();
-  const Icon = open ? ExpandLess : ExpandMore;
+const ReadyList = memo(function ReadyList({ rejected, moreOpen, onOpenMore }: WalletListProps) {
+  const { t } = useTranslation();
+  const platform = useAppSelector(selectWalletPlatform);
+  const { lastUsed, detected, other, more } = useAppSelector(selectWalletListSections);
+  const firstMoreRef = useRef<HTMLButtonElement>(null);
+  const focusFirstMore = useRef(false);
 
-  const handleClick = useCallback(() => {
-    onToggle(id);
-  }, [onToggle, id]);
+  const sections = (
+    [
+      { kind: 'last-used', label: t('WalletModal-LastUsed'), options: lastUsed ? [lastUsed] : [] },
+      { kind: 'detected', label: t('WalletModal-Section-Detected'), options: detected },
+      {
+        kind: 'other',
+        label: t('WalletModal-Section-Other'),
+        options: moreOpen ? [...other, ...more] : other,
+      },
+    ] satisfies Section[]
+  ).filter(({ options }) => options.length > 0);
+  const labelled = sections.length > 1;
+  const firstMoreId = moreOpen ? more[0]?.id : undefined;
+
+  const handleOpenMore = useCallback(() => {
+    focusFirstMore.current = true;
+    onOpenMore();
+  }, [onOpenMore]);
+
+  useEffect(() => {
+    if (moreOpen && focusFirstMore.current) {
+      focusFirstMore.current = false;
+      firstMoreRef.current?.focus();
+    }
+  }, [moreOpen]);
 
   return (
-    <Group>
-      <GroupButton type="button" aria-expanded={open} aria-controls={listId} onClick={handleClick}>
-        {label}
-        <Icon aria-hidden={true} />
-      </GroupButton>
-      {open && (
-        <Options id={listId}>
-          {options.map(option => (
-            <WalletListItem key={option.id} option={option} lastUsed={false} />
-          ))}
-        </Options>
-      )}
-    </Group>
+    <Scrollable sizing="content" background="content.dark">
+      <ListBody>
+        {rejected && (
+          <Banner role="status">
+            <BannerTitle>{t('WalletModal-Rejected', { wallet: rejected.name })}</BannerTitle>
+            <BannerText>{t('WalletModal-Rejected-Body')}</BannerText>
+          </Banner>
+        )}
+        {sections.map(section => (
+          <ListSection
+            key={section.kind}
+            section={section}
+            labelled={labelled}
+            platform={platform}
+            declinedId={rejected?.id}
+            firstMoreId={firstMoreId}
+            firstMoreRef={firstMoreRef}
+          />
+        ))}
+        {more.length > 0 && !moreOpen && (
+          <TextButton aria-expanded={false} onClick={handleOpenMore}>
+            {t(MORE_GROUP.label)}
+            <ExpandMore aria-hidden={true} />
+          </TextButton>
+        )}
+      </ListBody>
+    </Scrollable>
   );
 });
 
-type WalletListItemProps = {
-  option: WalletOption;
-  lastUsed: boolean;
+type ListSectionProps = {
+  section: Section;
+  labelled: boolean;
+  platform: PlatformKind;
+  declinedId: string | undefined;
+  firstMoreId: string | undefined;
+  firstMoreRef: RefObject<HTMLButtonElement>;
 };
 
-const WalletListItem = memo(function WalletListItem({ option, lastUsed }: WalletListItemProps) {
+const ListSection = memo(function ListSection({
+  section: { kind, label, options },
+  labelled,
+  platform,
+  declinedId,
+  firstMoreId,
+  firstMoreRef,
+}: ListSectionProps) {
+  const labelId = useId();
+
+  return (
+    <SectionGroup>
+      {labelled && <SectionLabel id={labelId}>{label}</SectionLabel>}
+      <Rows aria-labelledby={labelled ? labelId : undefined}>
+        {options.map(option => (
+          <WalletRow
+            key={option.id}
+            option={option}
+            kind={kind}
+            declined={option.id === declinedId}
+            platform={platform}
+            buttonRef={option.id === firstMoreId ? firstMoreRef : undefined}
+          />
+        ))}
+      </Rows>
+    </SectionGroup>
+  );
+});
+
+const ForgetFooter = memo(function ForgetFooter() {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
+  const address = useAppSelector(state =>
+    selectIsWalletConnected(state) ? undefined : selectWalletAddress(state)
+  );
 
-  const handleClick = useCallback(() => {
-    dispatch(walletConnectTo({ walletId: option.id }));
-  }, [dispatch, option.id]);
+  const handleForget = useCallback(() => {
+    dispatch(doDisconnectWallet());
+  }, [dispatch]);
+
+  if (!address) {
+    return null;
+  }
 
   return (
-    <li>
-      <OptionButton type="button" onClick={handleClick}>
-        <img src={option.icon} alt="" width={32} height={32} />
-        <OptionName>{option.name}</OptionName>
-        {lastUsed && <Badge>{t('WalletModal-LastUsed')}</Badge>}
-        {option.installed && <Badge>{t('WalletModal-Installed')}</Badge>}
-      </OptionButton>
-      <WalletInstallLinks option={option} />
-    </li>
+    <Footer>
+      <span>{t('WalletModal-PreviouslyConnected', { address: formatAddressShort(address) })}</span>
+      <ForgetButton type="button" onClick={handleForget}>
+        <TapTarget aria-hidden="true" />
+        {t('WalletModal-Forget')}
+      </ForgetButton>
+    </Footer>
   );
 });
 
-const Centered = styled('div', {
+const ListBody = styled('div', {
   base: {
     display: 'flex',
     flexDirection: 'column',
-    alignItems: 'center',
-    gap: '16px',
-    padding: '32px 24px',
-    textAlign: 'center',
+    gap: '12px',
+    padding: '4px 16px 12px',
+  },
+});
+
+const ListStatus = styled('p', {
+  base: {
+    paddingInline: '8px',
+    textStyle: 'body.sm',
     color: 'text.dark',
   },
 });
 
-const Message = styled('p', {
-  base: {
-    textStyle: 'body',
-    color: 'text.middle',
-  },
-});
-
-const Content = styled('div', {
+const Placeholders = styled('div', {
   base: {
     display: 'flex',
     flexDirection: 'column',
+    gap: '6px',
+  },
+});
+
+const PlaceholderRow = styled('div', {
+  base: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+    minHeight: '60px',
+    padding: '10px 12px',
+    borderRadius: '8px',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'background.content.light',
+    color: 'text.dark',
+  },
+});
+
+const Failed = styled('div', {
+  base: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
     gap: '8px',
-    padding: '16px',
+    padding: '24px 24px 24px',
+    textAlign: 'center',
     sm: {
-      paddingInline: '24px',
+      paddingInline: '28px',
     },
   },
 });
 
-const Options = styled('ul', {
+const FailedTitle = styled('h3', {
+  base: {
+    textStyle: 'h3',
+    color: 'text.light',
+  },
+});
+
+const FailedText = styled('p', {
+  base: {
+    textStyle: 'body',
+    color: 'text.dark',
+    maxWidth: '34ch',
+  },
+});
+
+const Banner = styled('div', {
   base: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '8px',
+    gap: '2px',
+    padding: '12px 14px',
+    borderRadius: '8px',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'indicators.warning',
+    backgroundColor: 'alert.warning.background',
+  },
+});
+
+const BannerTitle = styled('p', {
+  base: {
+    textStyle: 'body.md.medium',
+    color: 'text.warning',
+  },
+});
+
+const BannerText = styled('p', {
+  base: {
+    textStyle: 'body.md',
+    color: 'text.middle',
+  },
+});
+
+const SectionGroup = styled('div', {
+  base: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+  },
+});
+
+const SectionLabel = styled('p', {
+  base: {
+    paddingInline: '8px',
+    textStyle: 'body.sm',
+    color: 'text.dark',
+  },
+});
+
+const Rows = styled('ul', {
+  base: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
     margin: 0,
     padding: 0,
     listStyle: 'none',
   },
 });
 
-const Group = styled('div', {
-  base: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-  },
-});
-
-const GroupButton = styled('button', {
-  base: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '12px',
-    width: '100%',
-    padding: '12px',
-    borderRadius: '8px',
-    textStyle: 'body.medium',
-    color: 'text.middle',
-    cursor: 'pointer',
-    _hover: {
-      color: 'text.light',
-      backgroundColor: 'background.content.dark',
-    },
-    '& svg': {
-      flexShrink: 0,
-      width: '20px',
-      height: '20px',
-    },
-  },
-});
-
-const OptionButton = styled('button', {
-  base: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '12px',
-    width: '100%',
-    padding: '12px',
-    borderRadius: '8px',
-    textStyle: 'body.medium',
-    textAlign: 'left',
-    color: 'text.light',
-    backgroundColor: 'background.content.dark',
-    cursor: 'pointer',
-    _hover: {
-      backgroundColor: 'background.content.light',
-    },
-    '& img': {
-      flexShrink: 0,
-      width: '32px',
-      height: '32px',
-      borderRadius: '8px',
-    },
-  },
-});
-
-const OptionName = styled('span', {
-  base: {
-    flex: '1 1 auto',
-    minWidth: 0,
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-  },
-});
-
-const Badge = styled('span', {
-  base: {
-    flexShrink: 0,
-    padding: '2px 8px',
-    borderRadius: '4px',
-    textStyle: 'body.sm',
-    color: 'text.middle',
-    backgroundColor: 'background.content',
-  },
-});
-
 const Footer = styled('div', {
   base: {
     display: 'flex',
-    justifyContent: 'center',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '4px 12px',
     flexShrink: 0,
-    padding: '12px 16px 16px',
-    borderTop: 'solid 1px',
-    borderColor: 'background.content.dark',
+    padding: '16px 24px',
+    borderTopWidth: '1px',
+    borderTopStyle: 'solid',
+    borderTopColor: 'background.content.light',
+    textStyle: 'body.md',
+    color: 'text.dark',
+    backgroundColor: 'background.content.darkest',
   },
 });
 
 const ForgetButton = styled('button', {
   base: {
-    textStyle: 'body.sm',
-    color: 'text.dark',
-    textDecoration: 'underline',
+    _focusVisible: {
+      outline: 'solid 2px',
+      outlineColor: 'green.40',
+      outlineOffset: '2px',
+    },
+    position: 'relative',
+    textStyle: 'body.md.medium',
+    color: 'text.middle',
     cursor: 'pointer',
     _hover: {
       color: 'text.light',

@@ -18,7 +18,8 @@ const renderQr = vi.mocked(qrToString) as unknown as Mock<
 
 const URI =
   'wc:7f6e504bfad60b485450578e05678ed3e8e8c4751d3c6160be17160d63ec90f9@2?relay-protocol=irn';
-const LABEL = 'Scan with Rainbow';
+const LABEL = 'QR code for connecting Rainbow';
+const ICON = '/wallets/rainbow.svg';
 
 let root: Root | undefined;
 let container: HTMLDivElement | undefined;
@@ -46,7 +47,7 @@ async function render(uri: string) {
   }
   const mounted = root;
   await act(async () => {
-    mounted.render(<WalletQrCode uri={uri} label={LABEL} />);
+    mounted.render(<WalletQrCode uri={uri} label={LABEL} icon={ICON} />);
   });
   await flush();
   return container;
@@ -58,9 +59,15 @@ describe('WalletQrCode', () => {
 
     expect(renderQr).toHaveBeenCalledTimes(1);
     expect(renderQr).toHaveBeenCalledWith(URI, expect.objectContaining({ type: 'svg' }));
-    const image = host.querySelector('img');
-    expect(image?.getAttribute('alt')).toBe(LABEL);
+    const image = host.querySelector(`img[alt="${LABEL}"]`);
     expect(svgOf(image)).toBe(await renderQr.mock.results[0].value);
+  });
+
+  it('shows the wallet icon in the middle of the drawn QR', async () => {
+    const host = await render(URI);
+
+    const icon = host.querySelector(`img[src="${ICON}"]`);
+    expect(icon?.getAttribute('alt')).toBe('');
   });
 
   it('draws dark modules on a light background with a quiet zone', async () => {
@@ -72,6 +79,15 @@ describe('WalletQrCode', () => {
         margin: 4,
         color: { dark: '#000000ff', light: '#ffffffff' },
       })
+    );
+  });
+
+  it('corrects enough errors to read past the icon', async () => {
+    await render(URI);
+
+    expect(renderQr).toHaveBeenCalledWith(
+      URI,
+      expect.objectContaining({ errorCorrectionLevel: 'Q' })
     );
   });
 
@@ -118,7 +134,7 @@ describe('WalletQrCode', () => {
     await flush();
 
     expect(renderQr.mock.calls.map(([text]) => text)).toEqual([URI, next]);
-    const images = host.querySelectorAll('img');
+    const images = host.querySelectorAll(`img[alt="${LABEL}"]`);
     expect(images).toHaveLength(1);
     expect(svgOf(images[0])).toBe(await renderQr.mock.results[1].value);
   });

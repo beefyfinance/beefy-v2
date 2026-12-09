@@ -83,6 +83,7 @@ const STATIC_OPTIONS: WalletOption[] = [
     installed: false,
     install: [],
     providedByEnvironment: false,
+    webApp: true,
   },
   {
     id: 'wc:generic',
@@ -387,13 +388,23 @@ describe('construction', () => {
   it("reports the registry's options as ready, and again when they change", () => {
     const t = setup();
 
-    expect(t.options.onOptionsChanged.mock.calls).toEqual([['ready', STATIC_OPTIONS]]);
+    expect(t.options.onOptionsChanged.mock.calls).toEqual([['ready', STATIC_OPTIONS, 'desktop']]);
 
     announce('com.found', 'Found Wallet');
 
     expect(t.options.onOptionsChanged.mock.calls).toEqual([
-      ['ready', STATIC_OPTIONS],
-      ['ready', [FOUND_OPTION, ...STATIC_OPTIONS]],
+      ['ready', STATIC_OPTIONS, 'desktop'],
+      ['ready', [FOUND_OPTION, ...STATIC_OPTIONS], 'desktop'],
+    ]);
+  });
+
+  it('reports the options for a mobile platform', () => {
+    onMobile();
+
+    const t = setup();
+
+    expect(t.options.onOptionsChanged.mock.calls.map(([, , platform]) => platform)).toEqual([
+      'mobile',
     ]);
   });
 
@@ -405,7 +416,7 @@ describe('construction', () => {
 
     const t = setup();
 
-    expect(t.options.onOptionsChanged.mock.calls).toEqual([['failed', []]]);
+    expect(t.options.onOptionsChanged.mock.calls).toEqual([['failed', [], 'desktop']]);
     expect(warn.mock.calls).toEqual([['[wallet] registry-failed', { error }]]);
   });
 

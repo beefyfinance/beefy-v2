@@ -8,6 +8,7 @@ import type {
   ReconnectStatus,
   WalletConnectionSummary,
 } from '../../apis/wallet/connection-types.ts';
+import type { PlatformKind } from '../../apis/wallet/platform.ts';
 import type { ActiveConnection, AutoConnectEvent } from '../../apis/wallet/policy.ts';
 import { nextAutoConnect, selectActive } from '../../apis/wallet/policy.ts';
 import type { WalletOption } from '../../apis/wallet/registry-types.ts';
@@ -20,7 +21,7 @@ const initialWalletState: WalletState = {
   connections: [],
   active: null,
   reconnect: { status: 'idle' },
-  options: { status: 'loading', list: [] },
+  options: { status: 'loading', list: [], platform: 'desktop' },
   modal: { step: 'closed' },
 };
 
@@ -39,12 +40,17 @@ export const walletSlice = createSlice({
     },
     walletOptionsChanged(
       sliceState,
-      action: PayloadAction<{ status: 'ready' | 'failed'; list: WalletOption[] }>
+      action: PayloadAction<{
+        status: 'ready' | 'failed';
+        list: WalletOption[];
+        platform: PlatformKind;
+      }>
     ) {
-      const { status, list } = action.payload;
+      const { status, list, platform } = action.payload;
       sliceState.options = {
         status,
         list: list.map(option => ({ ...option, install: [...option.install] })),
+        platform,
       };
       settle(sliceState);
     },
@@ -120,7 +126,7 @@ export const walletSlice = createSlice({
   extraReducers: builder => {
     builder
       .addCase(initWallet.rejected, sliceState => {
-        sliceState.options = { status: 'failed', list: [] };
+        sliceState.options = { status: 'failed', list: [], platform: sliceState.options.platform };
         settle(sliceState);
       })
       .addCase(walletConnectTo.pending, (sliceState, action) => {
@@ -143,7 +149,12 @@ export const walletSlice = createSlice({
         const wallet =
           sliceState.active && walletRef(sliceState.options.list, sliceState.active.walletId);
         if (action.payload && wallet) {
-          sliceState.modal = { step: 'switch-chain-error', wallet, ...action.payload };
+          sliceState.modal = {
+            step: 'switch-chain-error',
+            wallet,
+            chainId: action.meta.arg.chainId,
+            ...action.payload,
+          };
         }
       });
   },
@@ -165,6 +176,12 @@ function settle(sliceState: Draft<WalletState>, event?: AutoConnectEvent) {
   }
   if (!isEqual(active, sliceState.active)) {
     sliceState.active = active;
+  }
+  if (
+    sliceState.modal.step === 'switch-chain-error' &&
+    (!active || active.chainId === sliceState.modal.chainId)
+  ) {
+    sliceState.modal = { step: 'closed' };
   }
   if (active) {
     sliceState.address = active.address;

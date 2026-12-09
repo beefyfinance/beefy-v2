@@ -17,8 +17,9 @@ import {
   selectWalletAddressOrThrow,
   selectWalletListSections,
   selectWalletModal,
-  selectWalletOptions,
+  selectWalletOptionById,
   selectWalletOptionsStatus,
+  selectWalletPlatform,
 } from './wallet.ts';
 
 const ALICE = '0x2AC513Bc6432063B391E5b12F04eAba71Aaf30dC';
@@ -44,7 +45,7 @@ function stateWith(wallet: Partial<WalletState>): BeefyState {
     user: {
       wallet: {
         ...walletSlice.reducer(undefined, { type: '@@test/init' }),
-        options: { status: 'ready', list: OPTIONS },
+        options: { status: 'ready', list: OPTIONS, platform: 'desktop' },
         ...wallet,
       },
     },
@@ -119,71 +120,49 @@ describe('selectWalletAddress', () => {
   });
 });
 
-describe('selectWalletOptions', () => {
-  it('keeps the list order without a saved wallet', () => {
-    expect(selectWalletOptions(stateWith({})).map(({ id }) => id)).toStrictEqual([
-      METAMASK,
-      RABBY,
-      WALLETCONNECT,
-      BROWSER_WALLET,
-    ]);
+describe('selectWalletListSections', () => {
+  const NOT_INSTALLED = { installed: false, providedByEnvironment: false } as const;
+  const GENERIC: WalletOption = { ...OPTIONS[2], ...NOT_INSTALLED, connect: 'qr' };
+  const TRUST: WalletOption = { ...GENERIC, id: 'wc:trust', name: 'Trust', group: 'more' };
+  const SAFE: WalletOption = { ...GENERIC, id: 'wc:safe', name: 'Safe', group: 'more' };
+  const POPUP: WalletOption = { ...GENERIC, id: 'popup', name: 'Popup', connect: 'popup' };
+  const LIST = [OPTIONS[0], TRUST, GENERIC, OPTIONS[1], SAFE, POPUP];
+
+  function sections(wallet: Partial<WalletState>) {
+    const { lastUsed, detected, other, more } = selectWalletListSections(
+      stateWith({ options: { status: 'ready', list: LIST, platform: 'desktop' }, ...wallet })
+    );
+    const ids = (options: WalletOption[]) => options.map(({ id }) => id);
+    return { lastUsed: lastUsed?.id, detected: ids(detected), other: ids(other), more: ids(more) };
+  }
+
+  it('splits the options into detected, other and grouped, in list order', () => {
+    expect(sections({})).toStrictEqual({
+      lastUsed: undefined,
+      detected: [METAMASK, RABBY],
+      other: [WALLETCONNECT, 'popup'],
+      more: ['wc:trust', 'wc:safe'],
+    });
   });
 
   it.each([
-    { saved: WALLETCONNECT, order: [WALLETCONNECT, METAMASK, RABBY, BROWSER_WALLET] },
-    { saved: BROWSER_WALLET, order: [BROWSER_WALLET, METAMASK, RABBY, WALLETCONNECT] },
-    { saved: METAMASK, order: [METAMASK, RABBY, WALLETCONNECT, BROWSER_WALLET] },
-  ])('puts the saved $saved first', ({ saved, order }) => {
-    const state = stateWith({ autoConnect: { mode: 'wallet', walletId: saved } });
-    expect(selectWalletOptions(state).map(({ id }) => id)).toStrictEqual(order);
+    { saved: RABBY, section: 'detected' },
+    { saved: 'popup', section: 'other' },
+    { saved: 'wc:safe', section: 'more' },
+  ] as const)('takes the saved $saved out of $section as the last used', ({ saved, section }) => {
+    const result = sections({ autoConnect: { mode: 'wallet', walletId: saved } });
+    expect(result.lastUsed).toBe(saved);
+    expect(result[section]).not.toContain(saved);
   });
 
-  it('keeps the list order when the saved wallet is not listed', () => {
-    const state = stateWith({ autoConnect: { mode: 'wallet', walletId: 'eip6963:com.gone' } });
-    expect(selectWalletOptions(state)).toStrictEqual(OPTIONS);
-  });
-
-  it('returns the same array for the same list and saved wallet', () => {
-    const state = stateWith({ autoConnect: { mode: 'wallet', walletId: RABBY } });
-    expect(selectWalletOptions(state)).toBe(selectWalletOptions({ ...state }));
-  });
-});
-
-describe('selectWalletListSections', () => {
-  const TRUST: WalletOption = { ...OPTIONS[2], id: 'wc:trust', name: 'Trust', group: 'more' };
-  const SAFE: WalletOption = { ...OPTIONS[2], id: 'wc:safe', name: 'Safe', group: 'more' };
-  const LIST = [OPTIONS[0], TRUST, OPTIONS[2], SAFE];
-
-  function sections(wallet: Partial<WalletState>) {
-    const { options, groups } = selectWalletListSections(
-      stateWith({ options: { status: 'ready', list: LIST }, ...wallet })
-    );
-    return {
-      options: options.map(({ id }) => id),
-      groups: groups.map(group => ({ ...group, options: group.options.map(({ id }) => id) })),
-    };
-  }
-
-  it('lists the ungrouped options, then each group with its options, in list order', () => {
-    expect(sections({})).toStrictEqual({
-      options: [METAMASK, WALLETCONNECT],
-      groups: [{ id: 'more', label: 'WalletModal-Group-More', options: ['wc:trust', 'wc:safe'] }],
-    });
-  });
-
-  it('lists the saved wallet first, outside its group', () => {
-    expect(sections({ autoConnect: { mode: 'wallet', walletId: 'wc:safe' } })).toStrictEqual({
-      options: ['wc:safe', METAMASK, WALLETCONNECT],
-      groups: [{ id: 'more', label: 'WalletModal-Group-More', options: ['wc:trust'] }],
-    });
-  });
-
-  it('leaves out a group with no options', () => {
-    expect(sections({ options: { status: 'ready', list: OPTIONS } }).groups).toStrictEqual([]);
+  it('has no last used when the saved wallet is not listed', () => {
+    expect(
+      sections({ autoConnect: { mode: 'wallet', walletId: 'eip6963:com.gone' } }).lastUsed
+    ).toBeUndefined();
   });
 
   it('returns the same sections for the same list and saved wallet', () => {
-    const state = stateWith({ options: { status: 'ready', list: LIST } });
+    const state = stateWith({ options: { status: 'ready', list: LIST, platform: 'desktop' } });
     expect(selectWalletListSections(state)).toBe(selectWalletListSections({ ...state }));
   });
 });
@@ -191,9 +170,19 @@ describe('selectWalletListSections', () => {
 describe('new selectors', () => {
   it('select the modal and the options status', () => {
     const modal: WalletState['modal'] = { step: 'list' };
-    const state = stateWith({ modal, options: { status: 'failed', list: [] } });
+    const state = stateWith({
+      modal,
+      options: { status: 'failed', list: [], platform: 'desktop' },
+    });
     expect(selectWalletModal(state)).toBe(modal);
     expect(selectWalletOptionsStatus(state)).toBe('failed');
+  });
+
+  it('select the platform and an option by id', () => {
+    const state = stateWith({ options: { status: 'ready', list: OPTIONS, platform: 'mobile' } });
+    expect(selectWalletPlatform(state)).toBe('mobile');
+    expect(selectWalletOptionById(state, RABBY)).toBe(OPTIONS[1]);
+    expect(selectWalletOptionById(state, 'eip6963:com.gone')).toBeUndefined();
   });
 
   it('report a pending reconnect', () => {

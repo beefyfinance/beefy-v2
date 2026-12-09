@@ -95,7 +95,7 @@ beforeEach(() => {
     listeners: [addWalletListeners],
     prepare: withChainsAndAllowances,
   });
-  app.store.dispatch(walletOptionsChanged({ status: 'ready', list: OPTIONS }));
+  app.store.dispatch(walletOptionsChanged({ status: 'ready', list: OPTIONS, platform: 'desktop' }));
   app.actions.length = 0;
 });
 
@@ -210,7 +210,7 @@ describe('autoConnect storage', () => {
   });
 
   it('is not written when autoConnect is unchanged', () => {
-    app.store.dispatch(walletOptionsChanged({ status: 'ready', list: [] }));
+    app.store.dispatch(walletOptionsChanged({ status: 'ready', list: [], platform: 'desktop' }));
     app.store.dispatch(walletAutoConnectLoaded({ mode: 'environment' }));
     expect(localStorage.getItem(AUTO_CONNECT_STORAGE_KEY)).toBeNull();
   });

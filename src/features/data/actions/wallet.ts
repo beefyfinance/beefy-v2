@@ -41,7 +41,8 @@ export const initWallet = createAppAsyncThunk(
       getActiveWalletId: () => activeWalletId(getState()),
       getAutoConnect: () => getState().user.wallet.autoConnect,
       onConnectionsChanged: connections => dispatch(walletConnectionsChanged(connections)),
-      onOptionsChanged: (status, list) => dispatch(walletOptionsChanged({ status, list })),
+      onOptionsChanged: (status, list, platform) =>
+        dispatch(walletOptionsChanged({ status, list, platform })),
       onConnectProgress: (requestId, stage) =>
         dispatch(walletConnectProgress({ requestId, stage })),
       onReconnectStatus: status => dispatch(walletReconnectStatus(status)),

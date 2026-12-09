@@ -5,7 +5,7 @@ import type { EIP1193Provider } from 'viem';
 import type { Discovery } from './discovery/discovery.ts';
 import type { DiscoveredWallet } from './discovery/discovery-types.ts';
 import { INJECTED_WALLET_ORDER } from './discovery/injected.ts';
-import type { Platform } from './platform.ts';
+import { type Platform, platformKind } from './platform.ts';
 import type {
   InstallLink,
   PlatformBehaviour,
@@ -145,7 +145,7 @@ export function createRegistry({
       return evictWalletConnector(config, walletId, { clearStorage: isWalletConnect(walletId) });
     },
     behaviour(walletId) {
-      return getWallet(walletId)?.platforms[platform.mobile ? 'mobile' : 'desktop'];
+      return getWallet(walletId)?.platforms[platformKind(platform)];
     },
     async dropConnection(walletId) {
       const connector = config.connectors.find(({ uid }) => walletIdForUid(uid) === walletId);
@@ -230,10 +230,10 @@ function foundWalletOption({ id, name, icon }: DiscoveredWallet): WalletOption {
 }
 
 function definitionOption(
-  { id, name, icon, platforms, group }: WalletDefinition,
+  { id, name, icon, platforms, group, anyWallet }: WalletDefinition,
   platform: Platform
 ): WalletOption {
-  const behaviour = platforms[platform.mobile ? 'mobile' : 'desktop'];
+  const behaviour = platforms[platformKind(platform)];
   const stores = platform.mobile ? MOBILE_STORES[platform.os] : DESKTOP_STORES;
   return {
     id,
@@ -244,5 +244,7 @@ function definitionOption(
     install: (behaviour.install ?? []).filter(({ store }) => stores.includes(store)),
     providedByEnvironment: false,
     ...(group && { group }),
+    ...(anyWallet && { anyWallet }),
+    ...(behaviour.webLink && { webApp: true }),
   };
 }

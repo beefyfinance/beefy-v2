@@ -77,6 +77,7 @@ beforeEach(async () => {
   app.store.dispatch(
     walletOptionsChanged({
       status: 'ready',
+      platform: 'desktop',
       list: [
         {
           id: METAMASK,

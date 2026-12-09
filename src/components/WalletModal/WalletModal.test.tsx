@@ -22,6 +22,7 @@ import {
   createWalletTestStore,
   flush,
   mount,
+  PHONE_WIDTH,
   pressEscape,
   RAINBOW,
   text,
@@ -55,14 +56,14 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-async function open(wallet: Partial<WalletState>) {
+async function open(wallet: Partial<WalletState>, breakpoints?: typeof PHONE_WIDTH) {
   const test = createWalletTestStore(wallet);
-  mounted = await mount(<WalletModal />, test.store);
+  mounted = await mount(<WalletModal />, test.store, breakpoints);
   return test;
 }
 
 function dialog() {
-  const element = document.querySelector('[role="dialog"]');
+  const element = document.querySelector('[role="dialog"], [role="alertdialog"]');
   if (!(element instanceof HTMLElement)) {
     throw new Error('no dialog');
   }
@@ -108,24 +109,55 @@ describe('WalletModal', () => {
       expect(modal(test)).toEqual({ step: 'closed' });
     });
 
-    it('Back dispatches walletModalBack, which cancels the pending request', async () => {
-      const test = await open({
-        modal: { step: 'connecting', requestId: 'r1', wallet: RAINBOW_REF },
-      });
+    it.each(['Back to wallet list', 'Use a different wallet'])(
+      '%s dispatches walletModalBack, which cancels the pending request',
+      async name => {
+        const test = await open({
+          modal: { step: 'loading', requestId: 'r1', wallet: RAINBOW_REF },
+        });
 
-      await click(buttonNamed(dialog(), 'Back'));
+        await click(buttonNamed(dialog(), name));
 
-      expect(test.dispatched(walletModalBack.pending)).toHaveLength(1);
-      expect(api.cancel).toHaveBeenCalledWith('r1');
-      expect(modal(test)).toEqual({ step: 'list' });
-    });
+        expect(test.dispatched(walletModalBack.pending)).toHaveLength(1);
+        expect(api.cancel).toHaveBeenCalledWith('r1');
+        expect(modal(test)).toEqual({ step: 'list' });
+      }
+    );
 
-    it('Retry dispatches walletConnectTo for the failed wallet', async () => {
+    it('Use a different wallet goes back to the list from an error', async () => {
       const test = await open({
         modal: { step: 'error', requestId: 'r1', wallet: RAINBOW_REF, error: 'unknown' },
       });
 
-      await click(buttonNamed(dialog(), 'Retry'));
+      await click(buttonNamed(dialog(), 'Use a different wallet'));
+
+      expect(test.dispatched(walletModalBack.pending)).toHaveLength(1);
+      expect(modal(test)).toEqual({ step: 'list' });
+    });
+
+    it('Done closes a network error', async () => {
+      const test = await open({
+        active: { walletId: RAINBOW.id, address: ALICE, networkChainId: 1, chainId: 'ethereum' },
+        modal: {
+          step: 'switch-chain-error',
+          wallet: RAINBOW_REF,
+          chainId: 'bsc',
+          error: 'unknown',
+        },
+      });
+
+      await click(buttonNamed(dialog(), 'Done'));
+
+      expect(test.dispatched(walletModalClose.pending)).toHaveLength(1);
+      expect(modal(test)).toEqual({ step: 'closed' });
+    });
+
+    it('Try again dispatches walletConnectTo for the failed wallet', async () => {
+      const test = await open({
+        modal: { step: 'error', requestId: 'r1', wallet: RAINBOW_REF, error: 'unknown' },
+      });
+
+      await click(buttonNamed(dialog(), 'Try again'));
 
       expect(test.dispatched(walletConnectTo.pending).map(action => action.meta.arg)).toEqual([
         { walletId: RAINBOW.id },
@@ -138,15 +170,15 @@ describe('WalletModal', () => {
         modal: { step: 'error', requestId: 'r1', wallet: RAINBOW_REF, error: 'load-failed' },
       });
 
-      await click(buttonNamed(dialog(), 'Reload'));
+      await click(buttonNamed(dialog(), 'Reload page'));
 
       expect(reload).toHaveBeenCalledTimes(1);
     });
 
-    it('Forget this address dispatches doDisconnectWallet', async () => {
+    it('Forget address dispatches doDisconnectWallet', async () => {
       const test = await open({ modal: { step: 'list' }, address: ALICE, active: null });
 
-      await click(buttonNamed(dialog(), 'Forget this address'));
+      await click(buttonNamed(dialog(), 'Forget address'));
 
       expect(test.dispatched(doDisconnectWallet.pending)).toHaveLength(1);
       expect(test.store.getState().user.wallet.address).toBeUndefined();
@@ -165,13 +197,14 @@ describe('WalletModal', () => {
     });
   });
 
-  describe('groups', () => {
+  describe('more wallets', () => {
     const GROUPED_OPTIONS: WalletState['options'] = {
       status: 'ready',
       list: [{ ...RAINBOW, group: 'more' }],
+      platform: 'desktop',
     };
 
-    it('keeps a group open after picking a wallet in it and coming back to the list', async () => {
+    it('stays open after picking a wallet from it and coming back to the list', async () => {
       const test = await open({ modal: { step: 'list' }, options: GROUPED_OPTIONS });
       await click(buttonNamed(dialog(), 'More wallets'));
       await click(optionButton('Rainbow'));
@@ -184,11 +217,11 @@ describe('WalletModal', () => {
       await flush();
 
       expect(modal(test).step).toBe('list');
-      expect(buttonNamed(dialog(), 'More wallets')?.getAttribute('aria-expanded')).toBe('true');
+      expect(buttonNamed(dialog(), 'More wallets')).toBeUndefined();
       expect(optionButton('Rainbow')).toBeDefined();
     });
 
-    it('closes the group when the modal closes', async () => {
+    it('collapses again when the modal closes', async () => {
       const test = await open({ modal: { step: 'list' }, options: GROUPED_OPTIONS });
       await click(buttonNamed(dialog(), 'More wallets'));
 
@@ -199,6 +232,21 @@ describe('WalletModal', () => {
       await flush();
 
       expect(buttonNamed(dialog(), 'More wallets')?.getAttribute('aria-expanded')).toBe('false');
+    });
+  });
+
+  describe('bottom sheet', () => {
+    it('can be swiped closed on a narrow screen, from the handle or the header', async () => {
+      await open({ modal: { step: 'list' } }, PHONE_WIDTH);
+
+      expect(document.querySelector('[data-drawer-handle]')).not.toBeNull();
+      expect(dialog().querySelector('header')?.hasAttribute('data-drag-handle')).toBe(true);
+    });
+
+    it('has no handle in the centred modal', async () => {
+      await open({ modal: { step: 'list' } });
+
+      expect(document.querySelector('[data-drawer-handle]')).toBeNull();
     });
   });
 
@@ -248,7 +296,7 @@ describe('WalletModal', () => {
       });
       await flush();
       expect(document.activeElement?.tagName).toMatch(/^H\d$/);
-      expect(text(document.activeElement)).toBe('Preparing QR code…');
+      expect(text(document.activeElement)).toBe('Scan with Rainbow');
 
       await act(async () => {
         test.store.dispatch(
@@ -270,7 +318,7 @@ describe('WalletModal', () => {
       { stage: { stage: 'qr', uri: 'wc:abc@2' }, heading: 'Scan with Rainbow' },
       {
         stage: { stage: 'app-link', uri: 'wc:abc@2', link: 'rainbow://wc?uri=wc%3Aabc%402' },
-        heading: 'Approve the connection in Rainbow',
+        heading: 'Approve in Rainbow',
       },
     ] as const)(
       'moves focus to the step heading on entering $stage.stage',
@@ -289,7 +337,6 @@ describe('WalletModal', () => {
         expect(dialog().contains(document.activeElement)).toBe(true);
         expect(document.activeElement?.tagName).toMatch(/^H\d$/);
         expect(text(document.activeElement)).toBe(heading);
-        expect(text(dialog().querySelector('[aria-live="polite"]'))).toBe(heading);
       }
     );
 

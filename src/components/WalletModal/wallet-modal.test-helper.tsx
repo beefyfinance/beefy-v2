@@ -36,10 +36,7 @@ export const RAINBOW: WalletOption = {
   icon: '/wallets/rainbow.svg',
   connect: 'qr',
   installed: false,
-  install: [
-    { store: 'chrome', url: 'https://chromewebstore.google.com/detail/rainbow' },
-    { store: 'web', url: 'https://rainbow.me/download' },
-  ],
+  install: [{ store: 'chrome', url: 'https://chromewebstore.google.com/detail/rainbow' }],
   providedByEnvironment: false,
 };
 
@@ -51,6 +48,7 @@ export const WALLETCONNECT: WalletOption = {
   installed: false,
   install: [],
   providedByEnvironment: false,
+  anyWallet: true,
 };
 
 export const BROWSER_WALLET: WalletOption = {
@@ -80,7 +78,13 @@ export function walletRef({ id, name, icon }: WalletOption): WalletRef {
 export const OPTIONS_READY: WalletState['options'] = {
   status: 'ready',
   list: [METAMASK, RAINBOW, WALLETCONNECT],
+  platform: 'desktop',
 };
+
+export type TestChain = Pick<ChainEntity, 'id' | 'name' | 'networkChainId'>;
+
+export const ETHEREUM: TestChain = { id: 'ethereum', name: 'Ethereum', networkChainId: 1 };
+export const BSC: TestChain = { id: 'bsc', name: 'BNB Chain', networkChainId: 56 };
 
 const FULFILLED: LoaderStateFulfilled = {
   status: 'fulfilled',
@@ -109,7 +113,10 @@ export function createFakeWalletApi() {
   } satisfies Record<keyof IWalletConnectionApi, unknown>;
 }
 
-export function createWalletTestStore(wallet: Partial<WalletState>) {
+export function createWalletTestStore(
+  wallet: Partial<WalletState>,
+  { chains = [] }: { chains?: TestChain[] } = {}
+) {
   const actions: UnknownAction[] = [];
   const recorder: Middleware = () => next => action => {
     actions.push(action as UnknownAction);
@@ -119,6 +126,17 @@ export function createWalletTestStore(wallet: Partial<WalletState>) {
   const address = wallet.address?.toLowerCase();
   const state: BeefyState = {
     ...initial,
+    entities: {
+      ...initial.entities,
+      chains: {
+        ...initial.entities.chains,
+        byId: Object.fromEntries(chains.map(chain => [chain.id, chain])),
+        allIds: chains.map(({ id }) => id),
+        chainIdByNetworkChainId: Object.fromEntries(
+          chains.map(({ id, networkChainId }) => [networkChainId, id])
+        ),
+      },
+    } as BeefyState['entities'],
     user: {
       ...initial.user,
       wallet: { ...initial.user.wallet, options: OPTIONS_READY, ...wallet },
@@ -151,13 +169,16 @@ export function createWalletTestStore(wallet: Partial<WalletState>) {
 
 export type WalletTestStore = ReturnType<typeof createWalletTestStore>['store'];
 
-const DESKTOP = { xs: true, sm: true, md: true, lg: true, xl: false };
+export const DESKTOP_WIDTH = { xs: true, sm: true, md: true, lg: true, xl: false };
+export const PHONE_WIDTH = { xs: true, sm: false, md: false, lg: false, xl: false };
 
-function withProviders(tree: ReactNode, store: WalletTestStore) {
+type Breakpoints = typeof DESKTOP_WIDTH;
+
+function withProviders(tree: ReactNode, store: WalletTestStore, breakpoints: Breakpoints) {
   return (
     <Provider store={store}>
       <I18nextProvider i18n={i18n}>
-        <BreakpointContext.Provider value={DESKTOP}>{tree}</BreakpointContext.Provider>
+        <BreakpointContext.Provider value={breakpoints}>{tree}</BreakpointContext.Provider>
       </I18nextProvider>
     </Provider>
   );
@@ -165,7 +186,7 @@ function withProviders(tree: ReactNode, store: WalletTestStore) {
 
 export function renderStatic(tree: ReactNode, store: WalletTestStore): HTMLElement {
   const host = document.createElement('div');
-  host.innerHTML = renderToString(withProviders(tree, store));
+  host.innerHTML = renderToString(withProviders(tree, store, DESKTOP_WIDTH));
   return host;
 }
 
@@ -177,12 +198,16 @@ export async function flush() {
   });
 }
 
-export async function mount(tree: ReactNode, store: WalletTestStore) {
+export async function mount(
+  tree: ReactNode,
+  store: WalletTestStore,
+  breakpoints: Breakpoints = DESKTOP_WIDTH
+) {
   const container = document.createElement('div');
   document.body.appendChild(container);
   const root = createRoot(container);
   await act(async () => {
-    root.render(withProviders(tree, store));
+    root.render(withProviders(tree, store, breakpoints));
   });
   await flush();
   return {

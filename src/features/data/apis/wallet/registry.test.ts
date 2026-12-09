@@ -325,6 +325,35 @@ describe('options', () => {
     ]);
   });
 
+  it('marks only the option of an any-wallet definition as any-wallet', () => {
+    const { registry } = setup({
+      definitions: [{ ...GENERIC, anyWallet: true }, POPUP],
+      found: [injectedWallet('injected:browser', 'Browser Wallet')],
+    });
+
+    expect(registry.options().map(({ id, anyWallet }) => ({ id, anyWallet }))).toEqual([
+      { id: 'injected:browser', anyWallet: undefined },
+      { id: 'wc:generic', anyWallet: true },
+      { id: 'popup', anyWallet: undefined },
+    ]);
+  });
+
+  it('marks an option whose platform behaviour has a web link as having a web app', () => {
+    const withWebApp: WalletDefinition = {
+      ...METAMASK,
+      platforms: {
+        desktop: { connect: 'qr', webLink: 'https://app.example/' },
+        mobile: { connect: 'app-link' },
+      },
+    };
+    const desktop = setup({ definitions: [withWebApp, POPUP] }).registry;
+    const mobile = setup({ platform: IOS, definitions: [withWebApp] }).registry;
+
+    expect(findOption(desktop, 'wc:metamask')?.webApp).toBe(true);
+    expect(findOption(desktop, 'popup')?.webApp).toBeUndefined();
+    expect(findOption(mobile, 'wc:metamask')?.webApp).toBeUndefined();
+  });
+
   it('lists a found wallet outside the group of the static definition it hides', () => {
     const { registry } = setup({
       definitions: [GENERIC, { ...METAMASK, group: 'more' }],

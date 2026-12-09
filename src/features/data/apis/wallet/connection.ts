@@ -28,7 +28,7 @@ import {
   removePendingConnect,
   writePendingConnect,
 } from './pending-connect.ts';
-import { detectPlatform } from './platform.ts';
+import { detectPlatform, type Platform, platformKind } from './platform.ts';
 import { isEligible } from './policy.ts';
 import type { Registry } from './registry.ts';
 import { createRegistry } from './registry.ts';
@@ -101,9 +101,13 @@ export class WalletConnectionApi implements IWalletConnectionApi {
     this.config = createWagmiConfig(options.chains);
     this.chainIds = new Map(options.chains.map(({ id, networkChainId }) => [networkChainId, id]));
     const discovery = createDiscovery();
-    this.registry = this.createRegistry(discovery);
+    const platform = detectPlatform({
+      userAgent: navigator.userAgent,
+      maxTouchPoints: navigator.maxTouchPoints,
+    });
+    this.registry = this.createRegistry(discovery, platform);
     this.registry?.subscribe(list => {
-      options.onOptionsChanged('ready', list);
+      options.onOptionsChanged('ready', list, platformKind(platform));
       for (const check of this.listingWaiters) {
         check();
       }
@@ -201,20 +205,17 @@ export class WalletConnectionApi implements IWalletConnectionApi {
     }
   }
 
-  private createRegistry(discovery: Discovery): Registry | undefined {
+  private createRegistry(discovery: Discovery, platform: Platform): Registry | undefined {
     try {
       return createRegistry({
         definitions: WALLET_DEFINITIONS,
         discovery,
-        platform: detectPlatform({
-          userAgent: navigator.userAgent,
-          maxTouchPoints: navigator.maxTouchPoints,
-        }),
+        platform,
         config: this.config,
       });
     } catch (error) {
       console.warn('[wallet] registry-failed', { error });
-      this.options.onOptionsChanged('failed', []);
+      this.options.onOptionsChanged('failed', [], platformKind(platform));
       return undefined;
     }
   }

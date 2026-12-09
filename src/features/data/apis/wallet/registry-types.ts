@@ -1,5 +1,6 @@
 import type { CreateConnectorFn } from '@wagmi/core';
 import type { WalletGroupId } from './definitions/groups.ts';
+import type { PlatformKind } from './platform.ts';
 
 export type InstallLink = { store: 'chrome' | 'app-store' | 'play-store' | 'web'; url: string };
 
@@ -19,8 +20,9 @@ export type WalletDefinition = {
   rdns?: string;
   loadConnector: () => Promise<CreateConnectorFn>;
   hasStoredSession?: () => Promise<boolean>;
-  platforms: Record<'desktop' | 'mobile', PlatformBehaviour>;
+  platforms: Record<PlatformKind, PlatformBehaviour>;
   group?: WalletGroupId;
+  anyWallet?: true;
 };
 
 export type WalletEntry = WalletDefinition & { providedByEnvironment: boolean; installed: boolean };
@@ -34,4 +36,6 @@ export type WalletOption = {
   install: readonly InstallLink[];
   providedByEnvironment: boolean;
   group?: WalletGroupId;
+  anyWallet?: true;
+  webApp?: true;
 };

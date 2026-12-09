@@ -103,7 +103,7 @@ function rehydrate() {
 }
 
 async function connectedTo(walletId: string, account: Address) {
-  app.store.dispatch(walletOptionsChanged({ status: 'ready', list: OPTIONS }));
+  app.store.dispatch(walletOptionsChanged({ status: 'ready', list: OPTIONS, platform: 'desktop' }));
   app.store.dispatch(walletAutoConnectLoaded({ mode: 'wallet', walletId }));
   app.store.dispatch(walletConnectionsChanged([connection(walletId, account)]));
   await flush();
@@ -171,7 +171,7 @@ describe('initWallet', () => {
     const callbacks = options!;
     app.actions.length = 0;
 
-    callbacks.onOptionsChanged('ready', OPTIONS);
+    callbacks.onOptionsChanged('ready', OPTIONS, 'mobile');
     callbacks.onConnectionsChanged([connection(METAMASK, ALICE)]);
     callbacks.onConnectProgress('request-1', { stage: 'connecting' });
     callbacks.onReconnectStatus({ status: 'pending', walletId: METAMASK });
@@ -179,7 +179,7 @@ describe('initWallet', () => {
     callbacks.onPendingConnectRestored(WALLETCONNECT);
 
     expect(app.dispatched(walletOptionsChanged).map(({ payload }) => payload)).toStrictEqual([
-      { status: 'ready', list: OPTIONS },
+      { status: 'ready', list: OPTIONS, platform: 'mobile' },
     ]);
     expect(app.dispatched(walletConnectionsChanged).map(({ payload }) => payload)).toStrictEqual([
       [connection(METAMASK, ALICE)],
@@ -218,7 +218,7 @@ describe('initWallet', () => {
 
     expect(result.meta.requestStatus).toBe('rejected');
     expect(getWalletConnectionApi).toHaveBeenCalledTimes(1);
-    expect(wallet().options).toStrictEqual({ status: 'failed', list: [] });
+    expect(wallet().options).toStrictEqual({ status: 'failed', list: [], platform: 'desktop' });
   });
 
   it('loads autoConnect from storage events for its key', async () => {
@@ -309,7 +309,9 @@ describe('askForWalletConnection', () => {
 describe('walletConnectTo', () => {
   beforeEach(async () => {
     await app.store.dispatch(initWallet());
-    app.store.dispatch(walletOptionsChanged({ status: 'ready', list: OPTIONS }));
+    app.store.dispatch(
+      walletOptionsChanged({ status: 'ready', list: OPTIONS, platform: 'desktop' })
+    );
     app.store.dispatch(walletModalOpened());
   });
 
@@ -393,7 +395,9 @@ describe('walletConnectTo', () => {
 describe('walletModalClose and walletModalBack', () => {
   beforeEach(async () => {
     await app.store.dispatch(initWallet());
-    app.store.dispatch(walletOptionsChanged({ status: 'ready', list: OPTIONS }));
+    app.store.dispatch(
+      walletOptionsChanged({ status: 'ready', list: OPTIONS, platform: 'desktop' })
+    );
     app.store.dispatch(walletModalOpened());
   });
 
@@ -465,6 +469,7 @@ describe('askForNetworkChange', () => {
     expect(wallet().modal).toStrictEqual({
       step: 'switch-chain-error',
       wallet: { id: METAMASK, name: `${METAMASK} name`, icon: `${METAMASK}.svg` },
+      chainId: 'bsc',
       error: 'unsupported',
       detail: expect.any(String),
     });

@@ -4,6 +4,7 @@ import type {
   WalletConnectionSummary,
   WalletErrorKind,
 } from '../../apis/wallet/connection-types.ts';
+import type { PlatformKind } from '../../apis/wallet/platform.ts';
 import type { WalletOption } from '../../apis/wallet/registry-types.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
 
@@ -21,7 +22,11 @@ export type WalletState = {
     chainId: ChainEntity['id'] | null;
   } | null;
   reconnect: ReconnectStatus;
-  options: { status: 'loading' | 'ready' | 'failed'; list: WalletOption[] };
+  options: {
+    status: 'loading' | 'ready' | 'failed';
+    list: WalletOption[];
+    platform: PlatformKind;
+  };
   modal:
     | { step: 'closed' }
     | { step: 'list'; rejected?: WalletRef }
@@ -36,5 +41,11 @@ export type WalletState = {
         error: WalletErrorKind;
         detail?: string;
       }
-    | { step: 'switch-chain-error'; wallet: WalletRef; error: WalletErrorKind; detail?: string };
+    | {
+        step: 'switch-chain-error';
+        wallet: WalletRef;
+        chainId: ChainEntity['id'];
+        error: WalletErrorKind;
+        detail?: string;
+      };
 };

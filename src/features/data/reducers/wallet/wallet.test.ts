@@ -1,7 +1,7 @@
 import type { UnknownAction } from '@reduxjs/toolkit';
 import type { Address } from 'viem';
 import { describe, expect, it } from 'vitest';
-import { initWallet, walletConnectTo } from '../../actions/wallet.ts';
+import { askForNetworkChange, initWallet, walletConnectTo } from '../../actions/wallet.ts';
 import type {
   AutoConnect,
   ConnectStage,
@@ -84,7 +84,7 @@ function reduce(actions: UnknownAction[], from?: WalletState): WalletState {
   );
 }
 
-const ready = walletOptionsChanged({ status: 'ready', list: OPTIONS });
+const ready = walletOptionsChanged({ status: 'ready', list: OPTIONS, platform: 'desktop' });
 const reconnecting = walletReconnectStatus({ status: 'pending' });
 const reconnected = walletReconnectStatus({ status: 'idle' });
 
@@ -105,7 +105,7 @@ describe('initial state', () => {
       connections: [],
       active: null,
       reconnect: { status: 'idle' },
-      options: { status: 'loading', list: [] },
+      options: { status: 'loading', list: [], platform: 'desktop' },
       modal: { step: 'closed' },
     });
   });
@@ -127,7 +127,11 @@ describe('active connection', () => {
       connection(METAMASK, ALICE),
       connection(RABBY, ALICE),
     ]);
-    const rabbyFirst = walletOptionsChanged({ status: 'ready', list: [OPTIONS[1], OPTIONS[0]] });
+    const rabbyFirst = walletOptionsChanged({
+      status: 'ready',
+      list: [OPTIONS[1], OPTIONS[0]],
+      platform: 'desktop',
+    });
     const first = reduce([reconnecting, rabbyFirst, connections]);
     expect(first.active?.walletId).toBe(RABBY);
     expect(reduce([ready], first).active?.walletId).toBe(METAMASK);
@@ -366,23 +370,31 @@ describe('address', () => {
 
 describe('options', () => {
   it('starts loading', () => {
-    expect(reduce([]).options).toStrictEqual({ status: 'loading', list: [] });
+    expect(reduce([]).options).toStrictEqual({ status: 'loading', list: [], platform: 'desktop' });
   });
 
-  it('becomes ready with the list', () => {
-    expect(reduce([ready]).options).toStrictEqual({ status: 'ready', list: OPTIONS });
-  });
-
-  it('records a failure', () => {
-    expect(reduce([walletOptionsChanged({ status: 'failed', list: [] })]).options).toStrictEqual({
-      status: 'failed',
-      list: [],
+  it('becomes ready with the list and the platform', () => {
+    const mobile = walletOptionsChanged({ status: 'ready', list: OPTIONS, platform: 'mobile' });
+    expect(reduce([mobile]).options).toStrictEqual({
+      status: 'ready',
+      list: OPTIONS,
+      platform: 'mobile',
     });
   });
 
-  it('fails when the wallet could not be initialised', () => {
+  it('records a failure', () => {
+    expect(
+      reduce([walletOptionsChanged({ status: 'failed', list: [], platform: 'mobile' })]).options
+    ).toStrictEqual({ status: 'failed', list: [], platform: 'mobile' });
+  });
+
+  it('fails when the wallet could not be initialised, keeping the platform', () => {
     const rejected = initWallet.rejected(new Error('chunk failed'), 'request', undefined);
-    expect(reduce([rejected]).options).toStrictEqual({ status: 'failed', list: [] });
+    expect(reduce([rejected]).options).toStrictEqual({
+      status: 'failed',
+      list: [],
+      platform: 'desktop',
+    });
   });
 
   it('does not depend on the connections', () => {
@@ -430,6 +442,7 @@ describe('modal', () => {
         modal: {
           step: 'switch-chain-error' as const,
           wallet: ref(METAMASK),
+          chainId: 'bsc' as const,
           error: 'unsupported' as const,
         },
       }),
@@ -568,5 +581,49 @@ describe('modal', () => {
     const rejected = reduce([progress({ stage: 'rejected' })], loading());
     expect(reduce([walletModalBackToList()], rejected).modal).toStrictEqual({ step: 'list' });
     expect(reduce([walletModalBackToList()], loading()).modal).toStrictEqual({ step: 'list' });
+  });
+});
+
+describe('switch-chain error', () => {
+  const ON_ETHEREUM = walletConnectionsChanged([connection(METAMASK)]);
+  const failed = askForNetworkChange.rejected(
+    null,
+    REQUEST,
+    { chainId: 'bsc' },
+    {
+      error: 'unknown',
+      detail: 'Unrecognized chain ID',
+    }
+  );
+  const errored = () => reduce([ready, ON_ETHEREUM, failed]);
+
+  it('opens for the active wallet with the target chain', () => {
+    expect(errored().modal).toStrictEqual({
+      step: 'switch-chain-error',
+      wallet: ref(METAMASK),
+      chainId: 'bsc',
+      error: 'unknown',
+      detail: 'Unrecognized chain ID',
+    });
+  });
+
+  it('closes once the active wallet is on the target chain', () => {
+    const onBsc = walletConnectionsChanged([
+      connection(METAMASK, ALICE, { networkChainId: 56, chainId: 'bsc' }),
+    ]);
+    expect(reduce([onBsc], errored()).modal).toStrictEqual({ step: 'closed' });
+  });
+
+  it('stays open while the active wallet is on another chain', () => {
+    const onPolygon = walletConnectionsChanged([
+      connection(METAMASK, ALICE, { networkChainId: 137, chainId: 'polygon' }),
+    ]);
+    expect(reduce([onPolygon], errored()).modal.step).toBe('switch-chain-error');
+  });
+
+  it('closes when no wallet is active', () => {
+    expect(reduce([walletConnectionsChanged([])], errored()).modal).toStrictEqual({
+      step: 'closed',
+    });
   });
 });

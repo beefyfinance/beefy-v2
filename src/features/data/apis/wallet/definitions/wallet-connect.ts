@@ -23,6 +23,7 @@ type WalletConnectWallet = {
   webLink?: string;
   install?: readonly InstallLink[];
   group?: WalletGroupId;
+  anyWallet?: true;
 };
 
 function walletConnectWallet({
@@ -34,6 +35,7 @@ function walletConnectWallet({
   webLink,
   install = [],
   group,
+  anyWallet,
 }: WalletConnectWallet): WalletDefinition {
   return {
     id,
@@ -55,6 +57,7 @@ function walletConnectWallet({
       },
     },
     group,
+    anyWallet,
   };
 }
 
@@ -62,6 +65,7 @@ export const WC_GENERIC = walletConnectWallet({
   id: 'wc:generic',
   name: 'WalletConnect',
   icon: walletConnectIcon,
+  anyWallet: true,
 });
 
 export const WC_METAMASK = walletConnectWallet({

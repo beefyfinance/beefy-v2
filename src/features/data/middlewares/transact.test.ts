@@ -52,6 +52,7 @@ function open(vaultId: string | undefined) {
   app.store.dispatch(
     walletOptionsChanged({
       status: 'ready',
+      platform: 'desktop',
       list: [
         {
           id: METAMASK,
