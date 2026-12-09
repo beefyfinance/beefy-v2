@@ -1,13 +1,13 @@
-import { styled } from '@repo/styles/jsx';
 import {
   type ChangeEvent,
-  memo,
   type MouseEventHandler,
+  memo,
   useCallback,
   useMemo,
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import {
   restoreDefaultRpcsOnSingleChain,
   updateActiveRpc,
@@ -19,10 +19,10 @@ import {
   selectChainHasModifiedRpc,
 } from '../../../../features/data/selectors/chains.ts';
 import { useAppDispatch, useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { Button } from '../../../Button/Button.tsx';
 import { ChainIcon } from '../../../ChainIcon/ChainIcon.tsx';
 import { BaseInput } from '../../../Form/Input/BaseInput.tsx';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 
 const URL_REGX = /^https:\/\//;
 
@@ -47,12 +47,9 @@ export const RpcEdit = memo(function RpcEdit({ chainId, onBack }: RpcEditProps) 
     return updatedRPC.length <= 7 || isError;
   }, [isError, updatedRPC.length]);
 
-  const handleSearchText = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      setUpdatedRPC(e.target.value);
-    },
-    [setUpdatedRPC]
-  );
+  const handleSearchText = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setUpdatedRPC(e.target.value);
+  }, []);
 
   const pasteFromClipboard = useCallback(() => {
     navigator.clipboard

@@ -1,7 +1,7 @@
-import type { TokenAmount } from '../transact-types.ts';
 import type BigNumber from 'bignumber.js';
 import { BIG_ZERO } from '../../../../../helpers/big-number.ts';
 import type { TokenEntity } from '../../../entities/token.ts';
+import type { TokenAmount } from '../transact-types.ts';
 
 export class Balances {
   protected byAddress: Record<string, BigNumber> = {};
@@ -23,7 +23,9 @@ export class Balances {
   }
 
   public addMany(amounts: TokenAmount[]): this {
-    amounts.forEach(amount => this.add(amount));
+    amounts.forEach(amount => {
+      this.add(amount);
+    });
     return this;
   }
 
@@ -40,7 +42,9 @@ export class Balances {
   }
 
   public subtractMany(amounts: TokenAmount[]): this {
-    amounts.forEach(amount => this.subtract(amount));
+    amounts.forEach(amount => {
+      this.subtract(amount);
+    });
     return this;
   }
 

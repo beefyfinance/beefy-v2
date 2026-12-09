@@ -1,4 +1,4 @@
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 
 export const SelectListContainer = styled('div', {
   base: {

@@ -2,14 +2,16 @@ import BigNumber from 'bignumber.js';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CCTP_CONFIG } from '../../../../config/cctp/cctp-config.ts';
-import { askForNetworkChange } from '../../../../features/data/actions/wallet.ts';
 import {
   crossChainFetchRecoveryQuote,
   crossChainRecoverySteps,
 } from '../../../../features/data/actions/wallet/cross-chain.ts';
 import { isWalletActionError } from '../../../../features/data/actions/wallet/wallet-action.ts';
-import { TransactMode } from '../../../../features/data/reducers/wallet/transact-types.ts';
-import { TransactStatus } from '../../../../features/data/reducers/wallet/transact-types.ts';
+import { askForNetworkChange } from '../../../../features/data/actions/wallet.ts';
+import {
+  TransactMode,
+  TransactStatus,
+} from '../../../../features/data/reducers/wallet/transact-types.ts';
 import {
   selectSpendsWholeSharedBalance,
   selectUserBalanceOfToken,
@@ -73,23 +75,23 @@ export const RecoveryContent = memo(function RecoveryContent() {
     destChainId ? selectChainNativeToken(state, destChainId) : undefined
   );
   const destNativeBalance = useAppSelector(state =>
-    destNativeToken ?
-      selectUserBalanceOfToken(state, destNativeToken.chainId, destNativeToken.address)
-    : undefined
+    destNativeToken
+      ? selectUserBalanceOfToken(state, destNativeToken.chainId, destNativeToken.address)
+      : undefined
   );
   const walletAddress = useAppSelector(selectWalletAddressIfKnown);
   const destBalanceKnown = useAppSelector(state =>
-    destChainId && walletAddress ?
-      selectIsBalanceAvailableForChainUser(state, destChainId, walletAddress)
-    : false
+    destChainId && walletAddress
+      ? selectIsBalanceAvailableForChainUser(state, destChainId, walletAddress)
+      : false
   );
 
   // Resolve USDC token on dest chain for formatting
   const destCctpConfig = destChainId ? CCTP_CONFIG.chains[destChainId] : undefined;
   const destUsdcToken = useAppSelector(state =>
-    destChainId && destCctpConfig ?
-      selectTokenByAddress(state, destChainId, destCctpConfig.usdcAddress)
-    : undefined
+    destChainId && destCctpConfig
+      ? selectTokenByAddress(state, destChainId, destCctpConfig.usdcAddress)
+      : undefined
   );
 
   // dstRefundedAmount is the raw wei amount from the CCTP API; format with USDC decimals
@@ -103,15 +105,15 @@ export const RecoveryContent = memo(function RecoveryContent() {
     [hasRefundAmount, rawRefund, destUsdcToken]
   );
   const formattedAmount =
-    refundAmount && destUsdcToken ?
-      formatTokenDisplayCondensed(refundAmount, destUsdcToken.decimals)
-    : '';
+    refundAmount && destUsdcToken
+      ? formatTokenDisplayCondensed(refundAmount, destUsdcToken.decimals)
+      : '';
 
   // arc: the refund is also the gas, so finalising the whole of it would leave nothing to pay with
   const refundLeavesNoGas = useAppSelector(state =>
-    destChainId && refundAmount ?
-      selectSpendsWholeSharedBalance(state, destChainId, refundAmount, walletAddress)
-    : false
+    destChainId && refundAmount
+      ? selectSpendsWholeSharedBalance(state, destChainId, refundAmount, walletAddress)
+      : false
   );
   const hasNoGas =
     destBalanceKnown &&
@@ -153,9 +155,8 @@ export const RecoveryContent = memo(function RecoveryContent() {
   const showRefreshButton = needsNewQuote && isWalletConnected && isOnCorrectChain && !isUnknown;
   const refreshKey = showRefreshButton ? '-Refresh' : '';
   const unknownKey = isUnknown ? '-Unknown' : '';
-  const messageKey =
-    isUnknown ?
-      (`Transactn-Recovery-${directionKey}-Unknown` as const)
+  const messageKey = isUnknown
+    ? (`Transactn-Recovery-${directionKey}-Unknown` as const)
     : (`Transactn-Recovery-${directionKey}${gasKey}${refreshKey}` as const);
 
   const messageParams = {
@@ -225,14 +226,12 @@ export const RecoveryContent = memo(function RecoveryContent() {
           )}
         </Message>
       </Content>
-      {actionButton ?
+      {actionButton ? (
         <Buttons layout={showCloseButton ? 'retryClose' : undefined}>
           {actionButton}
-          {showCloseButton ?
-            <CloseButton />
-          : null}
+          {showCloseButton ? <CloseButton /> : null}
         </Buttons>
-      : null}
+      ) : null}
     </>
   );
 });

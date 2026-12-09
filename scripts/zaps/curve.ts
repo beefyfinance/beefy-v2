@@ -1,22 +1,22 @@
+import { mkdir } from 'node:fs/promises';
+import * as path from 'node:path';
+import { type Abi, type Address, getAddress, getContract } from 'viem';
+import type { VaultConfig } from '../../src/features/data/apis/config-types.ts';
+import type { CurveMethodTypes } from '../../src/features/data/apis/transact/strategies/curve/types.ts';
+import type { CurveStrategyConfig } from '../../src/features/data/apis/transact/strategies/strategy-configs.ts';
+import { sleep } from '../../src/features/data/utils/async-utils.ts';
+import { isFulfilledResult } from '../../src/helpers/promises.ts';
+import type { RunArgs } from '../addCurveZap.ts';
 import {
   addressBookToAppId,
   appToAddressBookId,
   getChain,
   getVaultsForChain,
 } from '../common/config.ts';
-import { sortVaultKeys } from '../common/vault-fields.ts';
 import { fileReadable, loadJson, saveJson } from '../common/files.ts';
-import type { VaultConfig } from '../../src/features/data/apis/config-types.ts';
-import { mkdir } from 'node:fs/promises';
-import * as path from 'node:path';
 import { isNonEmptyArray, type NonEmptyArray } from '../common/utils.ts';
-import type { CurveStrategyConfig } from '../../src/features/data/apis/transact/strategies/strategy-configs.ts';
-import type { CurveMethodTypes } from '../../src/features/data/apis/transact/strategies/curve/types.ts';
-import { type Abi, type Address, getAddress, getContract } from 'viem';
+import { sortVaultKeys } from '../common/vault-fields.ts';
 import { getViemClient } from '../common/viem.ts';
-import { sleep } from '../../src/features/data/utils/async-utils.ts';
-import { isFulfilledResult } from '../../src/helpers/promises.ts';
-import { type RunArgs } from '../addCurveZap.ts';
 
 const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
 const EEEE_ADDRESS = '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE';
@@ -228,9 +228,8 @@ async function fetchCurvePools(
   const abChainId = appToAddressBookId(chainId);
   const curveChainId = chainIdToCurveChainId(abChainId);
 
-  const url =
-    isCurveLite(curveChainId) ?
-      `https://api-core.curve.finance/v1/getPools/${curveChainId}/${endpoint}`
+  const url = isCurveLite(curveChainId)
+    ? `https://api-core.curve.finance/v1/getPools/${curveChainId}/${endpoint}`
     : `https://api.curve.finance/api/getPools/${curveChainId}/${endpoint}`;
   if (!quiet) {
     console.log(`Fetching ${url}...`);
@@ -284,9 +283,8 @@ export async function getCurvePools(
   const endpoints = isCurveLite(chainId) ? liteEndpoints : curveEndpoints;
   for (const endpoint of endpoints) {
     const cacheFile = path.join(cachePath, `${endpoint}.json`);
-    let pools =
-      updateCache ?
-        await fetchCurvePools(chainId, endpoint, quiet)
+    let pools = updateCache
+      ? await fetchCurvePools(chainId, endpoint, quiet)
       : await loadCurvePool(cacheFile);
     let writeCache: boolean = updateCache;
     // fetch if cache is empty and not already fetched
@@ -516,8 +514,8 @@ function makeFixedDeposit(
   coins: string[],
   indexType: 'int128' | 'uint256'
 ): CurveFixedDepositInt128 | CurveFixedDepositUint256 {
-  return indexType === 'uint256' ?
-      makeFixedDepositUint256(target, coins)
+  return indexType === 'uint256'
+    ? makeFixedDepositUint256(target, coins)
     : makeFixedDepositInt128(target, coins);
 }
 
@@ -624,16 +622,16 @@ async function factoryPoolToZap(pool: CurveApiPoolWithChain): Promise<CurveMetho
   );
 
   const methods: CurveMethods[] = [
-    depositQuoteNeedsIsDepositFlag ?
-      makeFixedDeposit(
-        pool.address,
-        pool.coins.map(coin => coin.address),
-        poolEndpointToIndexType(pool.metadata.endpoint)
-      )
-    : makeFixed(
-        pool.address,
-        pool.coins.map(coin => coin.address)
-      ),
+    depositQuoteNeedsIsDepositFlag
+      ? makeFixedDeposit(
+          pool.address,
+          pool.coins.map(coin => coin.address),
+          poolEndpointToIndexType(pool.metadata.endpoint)
+        )
+      : makeFixed(
+          pool.address,
+          pool.coins.map(coin => coin.address)
+        ),
   ];
   const hasUnderlying = !!pool.underlyingCoins?.length;
   const hasZap = !!pool.zapAddress;
@@ -668,9 +666,9 @@ async function factoryPoolToZap(pool: CurveApiPoolWithChain): Promise<CurveMetho
         );
       } else if (basePool.underlyingCoins) {
         underlyingCoins = pool.coins.flatMap(coin =>
-          coin.isBasePoolLpToken ?
-            basePool.underlyingCoins!.map(coin => coin.address)
-          : [coin.address]
+          coin.isBasePoolLpToken
+            ? basePool.underlyingCoins!.map(coin => coin.address)
+            : [coin.address]
         );
       } else {
         underlyingCoins = pool.coins.flatMap(coin =>
@@ -789,16 +787,16 @@ async function cryptoToZap(pool: CurveApiPoolWithChain): Promise<CurveMethods[]>
   );
 
   const methods: CurveMethods[] = [
-    depositQuoteNeedsIsDepositFlag ?
-      makeFixedDeposit(
-        pool.address,
-        pool.coins.map(coin => coin.address),
-        poolEndpointToIndexType(pool.metadata.endpoint)
-      )
-    : makeFixed(
-        pool.address,
-        pool.coins.map(coin => coin.address)
-      ),
+    depositQuoteNeedsIsDepositFlag
+      ? makeFixedDeposit(
+          pool.address,
+          pool.coins.map(coin => coin.address),
+          poolEndpointToIndexType(pool.metadata.endpoint)
+        )
+      : makeFixed(
+          pool.address,
+          pool.coins.map(coin => coin.address)
+        ),
   ];
   const hasUnderlying = !!pool.underlyingCoins?.length;
   const hasZap = !!pool.zapAddress;
@@ -827,9 +825,9 @@ async function cryptoToZap(pool: CurveApiPoolWithChain): Promise<CurveMethods[]>
         );
       } else if (basePool.underlyingCoins) {
         underlyingCoins = pool.coins.flatMap(coin =>
-          coin.isBasePoolLpToken ?
-            basePool.underlyingCoins!.map(coin => coin.address)
-          : [coin.address]
+          coin.isBasePoolLpToken
+            ? basePool.underlyingCoins!.map(coin => coin.address)
+            : [coin.address]
         );
       } else {
         underlyingCoins = pool.coins.flatMap(coin =>
@@ -1007,5 +1005,5 @@ export async function saveCurveZap(
     throw new Error(`Vault ${vaultId} not found`);
   }
 
-  await saveJson(path, modified, 'prettier');
+  await saveJson(path, modified, 'biome');
 }

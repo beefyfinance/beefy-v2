@@ -1,22 +1,22 @@
+import BigNumber from 'bignumber.js';
+import type { Address } from 'viem';
+import { BoostAbi } from '../../../../config/abi/BoostAbi.ts';
+import { BIG_ZERO, bigNumberToBigInt, toWei } from '../../../../helpers/big-number.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
 import type { VaultGov } from '../../entities/vault.ts';
+import {
+  selectGovVaultPendingRewards,
+  selectGovVaultUserStakedBalanceInDepositToken,
+} from '../../selectors/balance.ts';
+import { selectChainById } from '../../selectors/chains.ts';
+import { selectTokenByAddress } from '../../selectors/tokens.ts';
+import { selectWalletAddress } from '../../selectors/wallet.ts';
 import {
   captureWalletErrors,
   selectVaultTokensToRefresh,
   sendTransaction,
   txStart,
 } from './common.ts';
-import { selectWalletAddress } from '../../selectors/wallet.ts';
-import {
-  selectGovVaultPendingRewards,
-  selectGovVaultUserStakedBalanceInDepositToken,
-} from '../../selectors/balance.ts';
-import { BIG_ZERO, bigNumberToBigInt, toWei } from '../../../../helpers/big-number.ts';
-import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
-import { BoostAbi } from '../../../../config/abi/BoostAbi.ts';
-import { selectChainById } from '../../selectors/chains.ts';
-import type { Address } from 'viem';
-import { selectTokenByAddress } from '../../selectors/tokens.ts';
-import BigNumber from 'bignumber.js';
 
 export const stakeGovVault = (vault: VaultGov, amount: BigNumber) => {
   return captureWalletErrors(async (dispatch, getState) => {

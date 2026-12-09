@@ -1,39 +1,39 @@
-import type { ChainEntity } from '../../../../entities/chain.ts';
-import {
-  type BatchSwapArgs,
-  type ExitPoolArgs,
-  type ExitPoolZapRequest,
-  type FundManagement,
-  type JoinPoolArgs,
-  type JoinPoolZapRequest,
-  type PoolConfig,
-  type PoolTokensResponse,
-  type QueryBatchSwapArgs,
-  type QueryBatchSwapRequest,
-  type QueryBatchSwapResponse,
-  type QueryExitPoolRequest,
-  type QueryExitPoolResponse,
-  type QueryJoinPoolRequest,
-  type QueryJoinPoolResponse,
-  type SwapArgs,
-  type SwapZapRequest,
-  type VaultConfig,
-} from './types.ts';
-import { ZERO_ADDRESS } from '../../../../../../helpers/addresses.ts';
 import BigNumber from 'bignumber.js';
-import { BalancerVaultAbi } from '../../../../../../config/abi/BalancerVaultAbi.ts';
-import { createCachedFactory, createFactory } from '../../../../utils/factory-utils.ts';
+import { type Address, encodeFunctionData, getAddress } from 'viem';
 import { BalancerQueriesAbi } from '../../../../../../config/abi/BalancerQueriesAbi.ts';
+import { BalancerVaultAbi } from '../../../../../../config/abi/BalancerVaultAbi.ts';
+import { ZERO_ADDRESS } from '../../../../../../helpers/addresses.ts';
 import {
   bigNumberToBigInt,
   bigNumberToUint256String,
 } from '../../../../../../helpers/big-number.ts';
-import type { StepToken, ZapStep } from '../../../transact/zap/types.ts';
-import { getInsertIndex } from '../../../transact/helpers/zap.ts';
-import { getAddress, type Address, encodeFunctionData } from 'viem';
-import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
-import { JoinExitEncoder } from '../common/JoinExitEncoder.ts';
+import type { ChainEntity } from '../../../../entities/chain.ts';
+import { createCachedFactory, createFactory } from '../../../../utils/factory-utils.ts';
 import { fetchContract } from '../../../rpc-contract/viem-contract.ts';
+import { getInsertIndex } from '../../../transact/helpers/zap.ts';
+import type { StepToken, ZapStep } from '../../../transact/zap/types.ts';
+import { JoinExitEncoder } from '../common/JoinExitEncoder.ts';
+import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
+import type {
+  BatchSwapArgs,
+  ExitPoolArgs,
+  ExitPoolZapRequest,
+  FundManagement,
+  JoinPoolArgs,
+  JoinPoolZapRequest,
+  PoolConfig,
+  PoolTokensResponse,
+  QueryBatchSwapArgs,
+  QueryBatchSwapRequest,
+  QueryBatchSwapResponse,
+  QueryExitPoolRequest,
+  QueryExitPoolResponse,
+  QueryJoinPoolRequest,
+  QueryJoinPoolResponse,
+  SwapArgs,
+  SwapZapRequest,
+  VaultConfig,
+} from './types.ts';
 
 const queryFunds: FundManagement = {
   sender: ZERO_ADDRESS as Address,
@@ -52,13 +52,7 @@ export class Vault {
     const vault = await this.getVaultContract();
     const [tokens, balances] = await vault.read.getPoolTokens([poolId as Address]);
 
-    if (
-      !tokens ||
-      !tokens.length ||
-      !balances ||
-      !balances.length ||
-      tokens.length !== balances.length
-    ) {
+    if (!tokens?.length || !balances?.length || tokens.length !== balances.length) {
       throw new Error('Invalid result');
     }
 
@@ -105,7 +99,7 @@ export class Vault {
     ]);
     const [bptOut, amountsIn] = simulationResult.result;
 
-    if (!amountsIn || !amountsIn.length || amountsIn.length !== request.request.assets.length) {
+    if (!amountsIn?.length || amountsIn.length !== request.request.assets.length) {
       throw new Error('Invalid result');
     }
 
@@ -157,7 +151,7 @@ export class Vault {
       },
     ]);
 
-    if (!simulationResult?.result || simulationResult.result.length !== 2) {
+    if (simulationResult.result?.length !== 2) {
       throw new Error('Invalid result');
     }
 
@@ -367,9 +361,8 @@ export class Vault {
       target: this.config.vaultAddress,
       value: '0',
       data: this.encodeSwap(request.swap),
-      tokens:
-        request.insertBalance ?
-          [{ token: request.swap.singleSwap.assetIn, index: amountInIndex }]
+      tokens: request.insertBalance
+        ? [{ token: request.swap.singleSwap.assetIn, index: amountInIndex }]
         : [],
     };
   }

@@ -20,9 +20,9 @@ import {
   type VaultEntity,
   type VaultGov,
 } from '../entities/vault.ts';
-import { deepEqualBigNumberAware } from '../utils/selector-equality.ts';
 import type { BeefyState } from '../store/types.ts';
 import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
+import { deepEqualBigNumberAware } from '../utils/selector-equality.ts';
 import {
   arrayOrStaticEmpty,
   bigNumberOrStaticZero,
@@ -38,15 +38,15 @@ import {
   selectPastVaultBoostIds,
   selectVaultCurrentBoostId,
 } from './boosts.ts';
-import { selectIsConfigAvailable } from './data-loader/config.ts';
-import { hasLoaderFulfilledOnce } from './data-loader-helpers.ts';
-import { selectIsPricesAvailable } from './data-loader/prices.ts';
 import { selectIsChainNativeSharedWithWrapped } from './chains.ts';
+import { selectIsConfigAvailable } from './data-loader/config.ts';
+import { selectIsPricesAvailable } from './data-loader/prices.ts';
+import { hasLoaderFulfilledOnce } from './data-loader-helpers.ts';
 import {
   selectTokenByAddress,
   selectTokenPriceByAddress,
-  selectTokensByChainId,
   selectTokenPriceLookup,
+  selectTokensByChainId,
 } from './tokens.ts';
 import {
   selectAllCowcentratedVaults,
@@ -89,14 +89,6 @@ export const selectUserDepositedVaultIds = (state: BeefyState, walletAddress?: s
 export const selectUserHasDepositedInAnyVault = createSelector(
   selectUserDepositedVaultIds,
   ids => ids.length > 0
-);
-
-export const selectUserDepositedVaultIdsForAsset = createSelector(
-  (state: BeefyState, _asset: string) => selectUserDepositedVaultIds(state),
-  (state: BeefyState, _asset: string) => state.entities.vaults.byId,
-  (_state: BeefyState, asset: string) => asset,
-  (vaultIds, vaultsById, asset) =>
-    arrayOrStaticEmpty(vaultIds.filter(vaultId => vaultsById[vaultId]?.assetIds.includes(asset)))
 );
 
 export const selectUserHasDepositInAeroUpgradeSoonVault = createSelector(
@@ -288,12 +280,12 @@ export const selectAddressHasVaultPendingWithdrawal = createCachedSelector(
   // only recalculate after 30s if requests state hasn't changed
   (_state: BeefyState) => Math.trunc(Date.now() / 30_000) * 30,
   (pending, _roundedTimestamp): 'claimable' | 'pending' | false => {
-    if (!pending || !pending.requests.length) {
+    if (!pending?.requests.length) {
       return false;
     }
     const now = getUnixNow();
-    return pending.requests.some(request => now >= request.claimableTimestamp) ?
-        'claimable'
+    return pending.requests.some(request => now >= request.claimableTimestamp)
+      ? 'claimable'
       : 'pending';
   }
 )({
@@ -315,8 +307,8 @@ function sharesToDepositToken(
   shares: BigNumber,
   shareData: ReturnType<typeof selectVaultSharesToDepositTokenData>
 ): BigNumber {
-  return shareData.shareToken ?
-      mooAmountToOracleAmount(shareData.shareToken, shareData.depositToken, shareData.ppfs, shares)
+  return shareData.shareToken
+    ? mooAmountToOracleAmount(shareData.shareToken, shareData.depositToken, shareData.ppfs, shares)
     : shares;
 }
 
@@ -333,8 +325,8 @@ export const selectVaultSharesToDepositTokenData = createSelector(
   },
   (state: BeefyState, vaultId: VaultEntity['id']) => {
     const vault = selectVaultById(state, vaultId);
-    return isVaultWithReceipt(vault) ?
-        state.entities.tokens.byChainId[vault.chainId]?.byAddress[
+    return isVaultWithReceipt(vault)
+      ? state.entities.tokens.byChainId[vault.chainId]?.byAddress[
           vault.receiptTokenAddress.toLowerCase()
         ]
       : undefined;
@@ -460,14 +452,14 @@ export const selectUserVaultBalanceInDepositToken = createSelector(
     selectVaultSharesToDepositTokenData(state, vaultId),
   (shares, shareData) =>
     bigNumberOrStaticZero(
-      shareData.shareToken ?
-        mooAmountToOracleAmount(
-          shareData.shareToken,
-          shareData.depositToken,
-          shareData.ppfs,
-          shares
-        )
-      : shares
+      shareData.shareToken
+        ? mooAmountToOracleAmount(
+            shareData.shareToken,
+            shareData.depositToken,
+            shareData.ppfs,
+            shares
+          )
+        : shares
     )
 );
 
@@ -480,9 +472,14 @@ export const selectUserVaultBalanceNotInActiveBoostInDepositToken = createSelect
   (state: BeefyState, vaultId: VaultEntity['id']) =>
     selectVaultSharesToDepositTokenData(state, vaultId),
   (shares, shareData) =>
-    shareData.shareToken ?
-      mooAmountToOracleAmount(shareData.shareToken, shareData.depositToken, shareData.ppfs, shares)
-    : shares
+    shareData.shareToken
+      ? mooAmountToOracleAmount(
+          shareData.shareToken,
+          shareData.depositToken,
+          shareData.ppfs,
+          shares
+        )
+      : shares
 );
 
 /**
@@ -495,14 +492,14 @@ export const selectUserVaultBalanceInDepositTokenIncludingDisplaced = createSele
     selectVaultSharesToDepositTokenData(state, vaultId),
   (shares, shareData) =>
     bigNumberOrStaticZero(
-      shareData.shareToken ?
-        mooAmountToOracleAmount(
-          shareData.shareToken,
-          shareData.depositToken,
-          shareData.ppfs,
-          shares
-        )
-      : shares
+      shareData.shareToken
+        ? mooAmountToOracleAmount(
+            shareData.shareToken,
+            shareData.depositToken,
+            shareData.ppfs,
+            shares
+          )
+        : shares
     )
 );
 
@@ -518,14 +515,14 @@ export const selectUserVaultBalanceInDepositTokenWithToken = createSelector(
   (shares, shareData) => ({
     token: shareData.depositToken,
     amount: bigNumberOrStaticZero(
-      shareData.shareToken ?
-        mooAmountToOracleAmount(
-          shareData.shareToken,
-          shareData.depositToken,
-          shareData.ppfs,
-          shares
-        )
-      : shares
+      shareData.shareToken
+        ? mooAmountToOracleAmount(
+            shareData.shareToken,
+            shareData.depositToken,
+            shareData.ppfs,
+            shares
+          )
+        : shares
     ),
   })
 );
@@ -542,14 +539,14 @@ export const selectUserVaultBalanceInDepositTokenIncludingDisplacedWithToken = c
   (shares, shareData) => ({
     token: shareData.depositToken,
     amount: bigNumberOrStaticZero(
-      shareData.shareToken ?
-        mooAmountToOracleAmount(
-          shareData.shareToken,
-          shareData.depositToken,
-          shareData.ppfs,
-          shares
-        )
-      : shares
+      shareData.shareToken
+        ? mooAmountToOracleAmount(
+            shareData.shareToken,
+            shareData.depositToken,
+            shareData.ppfs,
+            shares
+          )
+        : shares
     ),
   })
 );
@@ -717,14 +714,6 @@ export const selectBoostUserBalanceInToken = (
   return walletBalance?.tokenAmount?.byBoostId[boostId]?.balance || BIG_ZERO;
 };
 
-export const selectBoostUserBalanceInDepositToken = createSelector(
-  (state: BeefyState, boostId: BoostPromoEntity['id'], maybeWalletAddress?: string) =>
-    selectBoostUserBalanceInToken(state, boostId, maybeWalletAddress),
-  (state: BeefyState, boostId: BoostPromoEntity['id']) =>
-    selectVaultSharesToDepositTokenData(state, selectBoostById(state, boostId).vaultId),
-  sharesToDepositToken
-);
-
 const NO_REWARDS: BoostReward[] = [];
 export const selectBoostUserRewardsInToken = (
   state: BeefyState,
@@ -768,10 +757,10 @@ export const selectUserVaultBalanceInUsdIncludingDisplaced = createSelector(
 /** @dev will NOT default to connected wallet address */
 export const selectGovVaultPendingRewards = createCachedSelector(
   (state: BeefyState, vaultId: VaultEntity['id'], walletAddress?: string) =>
-    walletAddress ?
-      state.user.balance.byAddress[walletAddress.toLowerCase()]?.tokenAmount.byGovVaultId[vaultId]
-        ?.rewards
-    : undefined,
+    walletAddress
+      ? state.user.balance.byAddress[walletAddress.toLowerCase()]?.tokenAmount.byGovVaultId[vaultId]
+          ?.rewards
+      : undefined,
   (state: BeefyState, _vaultId: VaultEntity['id'], _walletAddress?: string) =>
     state.entities.tokens.byChainId,
   (rewards, tokenByChainId) => {
@@ -877,9 +866,9 @@ export const selectUserLpBreakdownBalance = (
 ): UserLpBreakdownBalance => {
   const lpTotalSupplyDecimal = new BigNumber(breakdown.totalSupply);
   const underlyingTotalSupplyDecimal =
-    breakdown && 'underlyingLiquidity' in breakdown ?
-      new BigNumber(breakdown.underlyingLiquidity || 0)
-    : BIG_ZERO;
+    breakdown && 'underlyingLiquidity' in breakdown
+      ? new BigNumber(breakdown.underlyingLiquidity || 0)
+      : BIG_ZERO;
 
   const userBalanceDecimal = selectUserVaultBalanceInDepositTokenIncludingDisplaced(
     state,
@@ -887,25 +876,24 @@ export const selectUserLpBreakdownBalance = (
     walletAddress
   );
 
-  const userShareOfPool =
-    lpTotalSupplyDecimal.gt(BIG_ZERO) ?
-      userBalanceDecimal.dividedBy(lpTotalSupplyDecimal)
+  const userShareOfPool = lpTotalSupplyDecimal.gt(BIG_ZERO)
+    ? userBalanceDecimal.dividedBy(lpTotalSupplyDecimal)
     : BIG_ZERO;
 
-  const oneLpShareOfPool =
-    lpTotalSupplyDecimal.gt(BIG_ZERO) ? BIG_ONE.dividedBy(lpTotalSupplyDecimal) : BIG_ZERO;
+  const oneLpShareOfPool = lpTotalSupplyDecimal.gt(BIG_ZERO)
+    ? BIG_ONE.dividedBy(lpTotalSupplyDecimal)
+    : BIG_ZERO;
 
-  const underlyingShareOfPool =
-    underlyingTotalSupplyDecimal.gt(BIG_ZERO) ?
-      underlyingTotalSupplyDecimal.dividedBy(underlyingTotalSupplyDecimal)
+  const underlyingShareOfPool = underlyingTotalSupplyDecimal.gt(BIG_ZERO)
+    ? underlyingTotalSupplyDecimal.dividedBy(underlyingTotalSupplyDecimal)
     : BIG_ZERO;
 
   const assets = breakdown.tokens.map((tokenAddress, i) => {
     const reserves = new BigNumber(breakdown.balances[i]);
     const underlyingReserves =
-      breakdown && 'underlyingBalances' in breakdown ?
-        new BigNumber(breakdown.underlyingBalances[i] || 0)
-      : BIG_ZERO;
+      breakdown && 'underlyingBalances' in breakdown
+        ? new BigNumber(breakdown.underlyingBalances[i] || 0)
+        : BIG_ZERO;
     const assetToken = selectTokenByAddress(state, vault.chainId, tokenAddress);
     const valuePerDecimal = selectTokenPriceByAddress(state, vault.chainId, tokenAddress);
     const totalValue = reserves.multipliedBy(valuePerDecimal);

@@ -1,9 +1,9 @@
 import { memo } from 'react';
-import Refresh from '../../../../../../../images/icons/mui/Refresh.svg?react';
-import ErrorOutline from '../../../../../../../images/icons/mui/ErrorOutline.svg?react';
-import { refreshRecipe } from './styles.ts';
 import { BasicTooltipContent } from '../../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import { DivWithTooltip } from '../../../../../../../components/Tooltip/DivWithTooltip.tsx';
+import ErrorOutline from '../../../../../../../images/icons/mui/ErrorOutline.svg?react';
+import Refresh from '../../../../../../../images/icons/mui/Refresh.svg?react';
+import { refreshRecipe } from './styles.ts';
 
 type RefreshButtonProps = {
   title: string;
@@ -28,9 +28,11 @@ export const RefreshButton = memo(function RefreshButton({
     <div className={classes.container}>
       <DivWithTooltip tooltip={<BasicTooltipContent title={title} content={text} />}>
         <button type="button" disabled={isDisabled} onClick={onClick} className={classes.button}>
-          {status === 'error' && !canLoad ?
+          {status === 'error' && !canLoad ? (
             <ErrorOutline className={classes.icon} />
-          : <Refresh className={classes.icon} />}
+          ) : (
+            <Refresh className={classes.icon} />
+          )}
         </button>
       </DivWithTooltip>
     </div>

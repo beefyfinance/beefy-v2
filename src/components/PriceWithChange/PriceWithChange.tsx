@@ -1,13 +1,13 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { fetchHistoricalPrices } from '../../features/data/actions/historical.ts';
 import { selectPriceWithChange } from '../../features/data/selectors/tokens.ts';
+import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { BIG_ZERO, type BigNumberish, toBigNumber } from '../../helpers/big-number.ts';
 import { formatDateTime } from '../../helpers/date.ts';
 import { formatLargePercent, formatLargeUsd, formatUsd } from '../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { DivWithTooltip } from '../Tooltip/DivWithTooltip.tsx';
 import { styles } from './styles.ts';
 
@@ -80,17 +80,10 @@ const WithChange = memo(function WithChange({
   const diffAbs = diff.abs();
   const isPositive = diff.gt(BIG_ZERO);
   const isNegative = diff.lt(BIG_ZERO);
-  const tooltipContent = t(
-    `Price-Change-${
-      isPositive ? 'Up'
-      : isNegative ? 'Down'
-      : 'Flat'
-    }`,
-    {
-      change: formatUsd(diffAbs, diffAbs.gte(0.01) ? 2 : 4),
-      date: formatDateTime(previousDate),
-    }
-  );
+  const tooltipContent = t(`Price-Change-${isPositive ? 'Up' : isNegative ? 'Down' : 'Flat'}`, {
+    change: formatUsd(diffAbs, diffAbs.gte(0.01) ? 2 : 4),
+    date: formatDateTime(previousDate),
+  });
 
   return (
     <DivWithTooltip
@@ -126,11 +119,7 @@ export const PercentChange = memo(function PercentChange({
         cssProp
       )}
     >
-      {isPositive ?
-        '+'
-      : isNegative ?
-        '-'
-      : ''}
+      {isPositive ? '+' : isNegative ? '-' : ''}
       {formatLargePercent(change.abs(), 2)}
     </span>
   );

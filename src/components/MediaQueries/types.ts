@@ -1,5 +1,5 @@
-import type { BreakpointToken } from '@repo/styles/tokens';
 import type { ReactNode } from 'react';
+import type { BreakpointToken } from '#styles/tokens';
 
 export type Breakpoint = 'xs' | BreakpointToken;
 

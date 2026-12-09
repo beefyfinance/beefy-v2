@@ -1,12 +1,12 @@
-import { css, cx } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
+import { css, cx } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { NewBadge } from '../../../../../../components/Header/components/Badges/NewBadge.tsx';
 import { ButtonWithTooltip } from '../../../../../../components/Tooltip/ButtonWithTooltip.tsx';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { ChainEntity, ChainId } from '../../../../../data/entities/chain.ts';
 import { selectActiveChainIds, selectChainById } from '../../../../../data/selectors/chains.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { getNetworkIcon } from './hooks.ts';
 import { styles } from './styles.ts';
 
@@ -42,9 +42,7 @@ const ChainButton = memo(function ChainButton({
       className={css(styles.button, isAllSelected && styles.selected, selected && styles.active)}
       variant="dark"
     >
-      {chain.new ?
-        <NewBadge css={styles.badge} />
-      : null}
+      {chain.new ? <NewBadge css={styles.badge} /> : null}
       <Icon
         className={cx(classes.icon, !isAllSelected && classes.unselectedIcon)}
         width={24}

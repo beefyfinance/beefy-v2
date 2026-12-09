@@ -1,4 +1,3 @@
-import { css } from '@repo/styles/css';
 import { forwardRef, memo, type Ref, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavigationType, useNavigationType } from 'react-router';
@@ -9,11 +8,12 @@ import {
   type ListProps,
   Virtuoso,
 } from 'react-virtuoso';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
+import { css } from '#styles/css';
 import { Section } from '../../../../components/Section/Section.tsx';
-import { useAppSelector } from '../../../data/store/hooks.ts';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import { selectLastViewedDashboardVaultId } from '../../../data/selectors/vaults-list.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { Filter } from './components/Filter/Filter.tsx';
 import { NoVaults } from './components/NoVaults/NoVaults.tsx';
 import { Vault } from './components/Vault/Vault.tsx';
@@ -29,8 +29,9 @@ export const UserVaults = memo(function UserVaults({ address }: UserVaultsProps)
     useSortedDashboardVaults(address);
   const mdDown = useBreakpoint({ to: 'sm' });
   const isMobile = useBreakpoint({ to: 'xs' });
-  const subTitle =
-    mdDown ? 'Dashboard-Your-Vaults-Subtitle-Mobile' : 'Dashboard-Your-Vaults-Subtitle';
+  const subTitle = mdDown
+    ? 'Dashboard-Your-Vaults-Subtitle-Mobile'
+    : 'Dashboard-Your-Vaults-Subtitle';
 
   return (
     <Section
@@ -46,9 +47,11 @@ export const UserVaults = memo(function UserVaults({ address }: UserVaultsProps)
           handleSearchText={setSearchText}
           searchText={searchText}
         />
-        {sortedFilteredVaults.length === 0 ?
+        {sortedFilteredVaults.length === 0 ? (
           <NoVaults />
-        : <VirtualList address={address} vaultIds={sortedFilteredVaults} />}
+        ) : (
+          <VirtualList address={address} vaultIds={sortedFilteredVaults} />
+        )}
       </div>
     </Section>
   );
@@ -78,7 +81,7 @@ function itemKey(_index: number, vaultId: VaultEntity['id']) {
 }
 
 const StyledList = memo(
-  forwardRef(function (
+  forwardRef(function StyledList(
     { context: _, ...props }: ListProps & ContextProp<VirtualListContext>,
     ref: Ref<HTMLDivElement>
   ) {

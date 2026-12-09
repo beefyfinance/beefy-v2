@@ -1,8 +1,8 @@
-import type { EnsureKeys, Prettify } from '../../../data/utils/types-utils.ts';
 import type {
   ApiCowcentratedPoint,
   ApiPoint,
 } from '../../../data/apis/beefy/beefy-data-api-types.ts';
+import type { EnsureKeys, Prettify } from '../../../data/utils/types-utils.ts';
 
 export type ChartStat = 'apy' | 'tvl' | 'price' | 'clm';
 

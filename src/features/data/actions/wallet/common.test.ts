@@ -166,9 +166,11 @@ describe('sendTransaction', () => {
       payload?: { result?: string; stepContent?: StepContent };
     };
     const entry =
-      payload?.stepContent !== undefined ? `step:${StepContent[payload.stepContent]}`
-      : payload?.result ? `wallet:${payload.result}`
-      : type;
+      payload?.stepContent !== undefined
+        ? `step:${StepContent[payload.stepContent]}`
+        : payload?.result
+          ? `wallet:${payload.result}`
+          : type;
     log.push(entry);
     if (entry === throwOn) {
       throw new Error('reducer');

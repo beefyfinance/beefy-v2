@@ -1,13 +1,13 @@
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { RiskItem } from './RiskItem.tsx';
-import { styled } from '@repo/styles/jsx';
 
 type RiskListProps = {
   risks: string[];
   mode: 'passed' | 'failed';
 };
 
-export const RiskList = memo(function ({ risks, mode }: RiskListProps) {
+export const RiskList = memo(function RiskList({ risks, mode }: RiskListProps) {
   return (
     <List>
       {risks.map(risk => (

@@ -1,5 +1,4 @@
 import { lazy, memo } from 'react';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import {
   isCowcentratedLikeVault,
   isErc4626Vault,
@@ -8,6 +7,7 @@ import {
   type VaultEntity,
 } from '../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 
 const StandardExplainer = lazy(() => import('./Standard/StandardExplainer.tsx'));
 const GovExplainer = lazy(() => import('./Gov/GovExplainer.tsx'));

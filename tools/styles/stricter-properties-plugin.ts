@@ -1,10 +1,10 @@
+import type { PandaContext } from '@pandacss/node';
 import type {
   CodegenPrepareHookArgs,
   CssProperties,
   LoggerInterface,
   PandaPlugin,
 } from '@pandacss/types';
-import type { PandaContext } from '@pandacss/node';
 
 export type StricterPropertiesOptions = {
   [K in keyof CssProperties]?:

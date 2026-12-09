@@ -1,13 +1,13 @@
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import ExpandMore from '../../../../../images/icons/mui/ExpandMore.svg?react';
-import ExternalLinkIcon from '../../../../../images/icons/external-link.svg?react';
-import { css } from '@repo/styles/css';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
+import { DropdownContent } from '../../../../../components/Dropdown/DropdownContent.tsx';
 import { DropdownProvider } from '../../../../../components/Dropdown/DropdownProvider.tsx';
 import { DropdownButtonTrigger } from '../../../../../components/Dropdown/DropdownTrigger.tsx';
-import { DropdownContent } from '../../../../../components/Dropdown/DropdownContent.tsx';
-import { styled } from '@repo/styles/jsx';
 import { ExternalLink } from '../../../../../components/Links/ExternalLink.tsx';
+import ExternalLinkIcon from '../../../../../images/icons/external-link.svg?react';
+import ExpandMore from '../../../../../images/icons/mui/ExpandMore.svg?react';
 
 interface ContractsDropdownProps {
   links: {

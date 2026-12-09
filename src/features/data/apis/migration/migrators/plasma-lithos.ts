@@ -1,8 +1,8 @@
-import icon from '../../../../../images/single-assets/LITH.svg?url';
 import type { Abi, Address } from 'viem';
 import { ERC20Abi } from '../../../../../config/abi/ERC20Abi.ts';
 import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
 import { bigNumberToBigInt, toWei } from '../../../../../helpers/big-number.ts';
+import icon from '../../../../../images/single-assets/LITH.svg?url';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';

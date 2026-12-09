@@ -33,7 +33,7 @@ export function getVaultNames(
   // without the suffix
   const short = suffix ? configName.slice(0, -(suffix.length + 1)) : configName;
   // with the suffix / default suffix if none found in vault name
-  const long = short + ' ' + (suffix || typeToSuffix[type]);
+  const long = `${short} ${suffix || typeToSuffix[type]}`;
 
   return {
     short,
@@ -49,7 +49,6 @@ export function getCowcentratedAddressFromCowcentratedLikeVault(
   vault: VaultCowcentratedLike
 ): string {
   return (
-    isCowcentratedVault(vault) ?
-      vault.receiptTokenAddress
-    : vault.depositTokenAddress).toLowerCase();
+    isCowcentratedVault(vault) ? vault.receiptTokenAddress : vault.depositTokenAddress
+  ).toLowerCase();
 }

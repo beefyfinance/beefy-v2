@@ -1,19 +1,19 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styles } from './styles.ts';
-import { useNavigate } from 'react-router';
-import { legacyMakeStyles } from '../../helpers/mui.ts';
-import image from '../../images/404image.svg';
 import { Button } from '../../components/Button/Button.tsx';
 import { Container } from '../../components/Container/Container.tsx';
 import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
+import { useAppNavigate } from '../../components/Router/useAppNavigate.ts';
+import { legacyMakeStyles } from '../../helpers/mui.ts';
+import image from '../../images/404image.svg';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
 const NotFoundPage = memo(() => {
   const classes = useStyles();
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const handleOpen = useCallback(() => {
     navigate(`/`);
@@ -38,5 +38,5 @@ const NotFoundPage = memo(() => {
   );
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default NotFoundPage;

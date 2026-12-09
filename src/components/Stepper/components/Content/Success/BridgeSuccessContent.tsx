@@ -1,9 +1,9 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
+import type { BridgeAdditionalData } from '../../../../../features/data/reducers/wallet/wallet-action-types.ts';
 import { selectChainById } from '../../../../../features/data/selectors/chains.ts';
 import { selectBridgeSuccess } from '../../../../../features/data/selectors/stepper.ts';
-import type { BridgeAdditionalData } from '../../../../../features/data/reducers/wallet/wallet-action-types.ts';
 import { useAppSelector } from '../../../../../features/data/store/hooks.ts';
 import { explorerTxUrl } from '../../../../../helpers/url.ts';
 import { ExternalLink } from '../../../../Links/ExternalLink.tsx';
@@ -36,9 +36,9 @@ export const BridgeSuccessContent = memo<SuccessContentProps>(function BridgeSuc
           <Trans
             t={t}
             i18nKey={
-              bridgeExplorerUrl ?
-                'Stepper-bridge-Success-Track-Incoming'
-              : 'Stepper-bridge-Success-Track-Outgoing'
+              bridgeExplorerUrl
+                ? 'Stepper-bridge-Success-Track-Incoming'
+                : 'Stepper-bridge-Success-Track-Outgoing'
             }
             components={{
               Link: <TrackingLink href={explorerUrl} />,

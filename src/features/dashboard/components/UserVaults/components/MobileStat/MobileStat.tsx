@@ -1,7 +1,7 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import { memo, type ReactNode } from 'react';
-import { styles } from './styles.ts';
+import { type CssStyles, css } from '#styles/css';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

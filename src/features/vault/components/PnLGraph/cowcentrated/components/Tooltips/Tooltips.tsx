@@ -1,16 +1,16 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { formatDateTime } from '../../../../../../../helpers/date.ts';
 import { formatTokenDisplayCondensed, formatUsd } from '../../../../../../../helpers/format.ts';
-import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { featureFlag_detailedTooltips } from '../../../../../../data/utils/feature-flags.ts';
 import type {
   ClmInvestorFeesTimeSeriesPoint,
   ClmInvestorOverviewTimeSeriesPoint,
 } from '../../../../../../../helpers/graph/timeseries.ts';
-import type { TokenEntity } from '../../../../../../data/entities/token.ts';
 import type { RechartsTooltipProps } from '../../../../../../../helpers/graph/types.ts';
-import { css } from '@repo/styles/css';
+import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
+import type { TokenEntity } from '../../../../../../data/entities/token.ts';
+import { featureFlag_detailedTooltips } from '../../../../../../data/utils/feature-flags.ts';
 
 const useStyles = legacyMakeStyles({
   content: css.raw({
@@ -61,7 +61,7 @@ export const OverviewTooltip = memo(function OverviewTooltip({
   }
 
   const valueLine = payload[0];
-  if (!valueLine || !valueLine.payload || valueLine.value === undefined) {
+  if (!valueLine?.payload || valueLine.value === undefined) {
     return null;
   }
 
@@ -84,14 +84,14 @@ export const OverviewTooltip = memo(function OverviewTooltip({
         <div className={classes.label}>{t('Graph-cowcentrated-overview-tooltip-hold-value')}:</div>
         <div className={classes.value}>{formatUsd(heldUsd)}</div>
       </div>
-      {featureFlag_detailedTooltips() ?
-        Object.entries(debug).map(([key, value]) => (
-          <div className={classes.itemContainer} key={key}>
-            <div className={classes.label}>{key}:</div>
-            <div className={classes.value}>{value.toString(10)}</div>
-          </div>
-        ))
-      : null}
+      {featureFlag_detailedTooltips()
+        ? Object.entries(debug).map(([key, value]) => (
+            <div className={classes.itemContainer} key={key}>
+              <div className={classes.label}>{key}:</div>
+              <div className={classes.value}>{value.toString(10)}</div>
+            </div>
+          ))
+        : null}
     </div>
   );
 });
@@ -116,7 +116,7 @@ export const FeesTooltip = memo(function FeesTooltip({
   }
 
   const valueLine = payload[0];
-  if (!valueLine || !valueLine.payload || valueLine.value === undefined) {
+  if (!valueLine?.payload || valueLine.value === undefined) {
     return null;
   }
 

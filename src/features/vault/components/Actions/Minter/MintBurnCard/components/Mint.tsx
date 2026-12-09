@@ -1,17 +1,17 @@
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { AssetsImage } from '../../../../../../../components/AssetsImage/AssetsImage.tsx';
 import { Button } from '../../../../../../../components/Button/Button.tsx';
 import { formatTokenDisplayCondensed } from '../../../../../../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../../data/store/hooks.ts';
 import iconArrowDown from '../../../../../../../images/icons/arrowDown.svg';
-import { stepperStart, stepperAddStep } from '../../../../../../data/actions/wallet/stepper.ts';
+import { approve } from '../../../../../../data/actions/wallet/approval.ts';
+import { mintDeposit } from '../../../../../../data/actions/wallet/minters.ts';
+import { stepperAddStep, stepperStart } from '../../../../../../data/actions/wallet/stepper.ts';
 import {
   askForNetworkChange,
   askForWalletConnection,
 } from '../../../../../../data/actions/wallet.ts';
-import { approve } from '../../../../../../data/actions/wallet/approval.ts';
-import { mintDeposit } from '../../../../../../data/actions/wallet/minters.ts';
 import { useInputForm } from '../../../../../../data/hooks/input.ts';
 import { selectAllowanceByTokenAddress } from '../../../../../../data/selectors/allowances.ts';
 import { selectUserBalanceOfToken } from '../../../../../../data/selectors/balance.ts';
@@ -30,11 +30,11 @@ import {
   selectCurrentChainId,
   selectIsWalletConnected,
 } from '../../../../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { CardContent } from '../../../../Card/CardContent.tsx';
 import { AmountInput } from '../../../Transact/AmountInput/AmountInput.tsx';
 import type { MinterCardParams } from '../../MinterCard.tsx';
 import { styles } from '../styles.ts';
-import { css } from '@repo/styles/css';
 
 export const Mint = memo(function Mint({ vaultId, minterId }: MinterCardParams) {
   const { t } = useTranslation();
@@ -196,26 +196,26 @@ export const Mint = memo(function Mint({ vaultId, minterId }: MinterCardParams) 
           startAdornment={<AssetsImage assets={[mintedToken]} size={24} />}
         />
       </div>
-      <>
-        {isWalletConnected ?
-          !isWalletOnVaultChain ?
-            <Button onClick={handleNetworkChange} borderless={true} css={styles.btn}>
-              {t('Network-Change', { network: chain.name.toUpperCase() })}
-            </Button>
-          : <Button
-              disabled={formData.amount.isLessThanOrEqualTo(0) || isStepping}
-              onClick={handleDeposit}
-              borderless={true}
-              css={styles.btn}
-            >
-              {t('action', { action: t('mint'), token: minter.mintedToken.symbol })}
-            </Button>
-
-        : <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
-            {t('Network-ConnectWallet')}
+      {isWalletConnected ? (
+        !isWalletOnVaultChain ? (
+          <Button onClick={handleNetworkChange} borderless={true} css={styles.btn}>
+            {t('Network-Change', { network: chain.name.toUpperCase() })}
           </Button>
-        }
-      </>
+        ) : (
+          <Button
+            disabled={formData.amount.isLessThanOrEqualTo(0) || isStepping}
+            onClick={handleDeposit}
+            borderless={true}
+            css={styles.btn}
+          >
+            {t('action', { action: t('mint'), token: minter.mintedToken.symbol })}
+          </Button>
+        )
+      ) : (
+        <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
+          {t('Network-ConnectWallet')}
+        </Button>
+      )}
     </CardContent>
   );
 });

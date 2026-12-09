@@ -1,16 +1,16 @@
 import { omit } from 'lodash-es';
-import { addressBookToAppId, getVaultsForChain } from './common/config.ts';
 import { isEnabledChainId } from '../src/config/config.ts';
-import { saveJson } from './common/files.ts';
-import { allChainIds, type AppChainId } from './common/chains.ts';
-import { sortVaultKeys } from './common/vault-fields.ts';
 import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
-import { getTokenById } from './common/tokens.ts';
-import { type TokenEntity } from '../src/features/data/entities/token.ts';
-import { type CurveApiPoolWithMetadata, getCurvePools } from './zaps/curve.ts';
-import { mapValuesAsync } from './common/utils.ts';
-import { type ChainEntity } from '../src/features/data/entities/chain.ts';
+import type { ChainEntity } from '../src/features/data/entities/chain.ts';
+import type { TokenEntity } from '../src/features/data/entities/token.ts';
 import { entries } from '../src/helpers/object.ts';
+import { type AppChainId, allChainIds } from './common/chains.ts';
+import { addressBookToAppId, getVaultsForChain } from './common/config.ts';
+import { saveJson } from './common/files.ts';
+import { getTokenById } from './common/tokens.ts';
+import { mapValuesAsync } from './common/utils.ts';
+import { sortVaultKeys } from './common/vault-fields.ts';
+import { type CurveApiPoolWithMetadata, getCurvePools } from './zaps/curve.ts';
 
 const WARN_MISSING_ASSET_ON_ACTIVE_VAULTS_ONLY: boolean = true;
 
@@ -310,7 +310,7 @@ async function start() {
     if (URLS[chainId]?.['curve']) {
       await getCurvePools(chainId, false, false);
     }
-    await saveJson(`./src/config/vault/${chainId}.json`, modified[i], 'prettier');
+    await saveJson(`./src/config/vault/${chainId}.json`, modified[i], 'biome');
   }
 }
 

@@ -1,10 +1,11 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
-import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
 import { selectChainById } from '../../../../features/data/selectors/chains.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const Icon = styled('img', {
   base: {
     display: 'block',

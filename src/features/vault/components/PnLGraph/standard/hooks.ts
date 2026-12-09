@@ -3,9 +3,8 @@ import { maxBy, minBy } from 'lodash-es';
 import { useMemo } from 'react';
 import { getInvestorTimeseries } from '../../../../../helpers/graph/timeseries.ts';
 import type { GraphBucket } from '../../../../../helpers/graph/types.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { isTimelineEntityStandard } from '../../../../data/entities/analytics.ts';
-import { type VaultEntity } from '../../../../data/entities/vault.ts';
+import type { VaultEntity } from '../../../../data/entities/vault.ts';
 import { useVaultIdToShareToUnderlying } from '../../../../data/hooks/analytics.ts';
 import { useVaultIdToUnderlyingUsdPrices } from '../../../../data/hooks/historical.ts';
 import {
@@ -22,6 +21,7 @@ import {
   selectVaultPricePerFullShare,
 } from '../../../../data/selectors/vaults.ts';
 import { selectWalletAddress } from '../../../../data/selectors/wallet.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 
 // Same object reference for empty chart data
 export const NO_CHART_DATA = { data: [], minUnderlying: 0, maxUnderlying: 0, minUsd: 0, maxUsd: 0 };

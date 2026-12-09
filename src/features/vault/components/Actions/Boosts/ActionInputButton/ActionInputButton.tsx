@@ -3,23 +3,23 @@ import { memo, useCallback, useEffect, useMemo } from 'react';
 import { Collapse } from '../../../../../../components/Collapse/Collapse.tsx';
 import { TokenAmount } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import ExpandLess from '../../../../../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../../../../../images/icons/mui/ExpandMore.svg?react';
 import { initiateBoostForm } from '../../../../../data/actions/boosts.ts';
 import type { BoostPromoEntity } from '../../../../../data/entities/promo.ts';
 import { useInputForm } from '../../../../../data/hooks/input.ts';
 import { selectBoostById } from '../../../../../data/selectors/boosts.ts';
+import { selectIsAddressBookLoaded } from '../../../../../data/selectors/data-loader/tokens.ts';
 import { isLoaderFulfilled } from '../../../../../data/selectors/data-loader-helpers.ts';
-import { selectTransactExecuting } from '../../../../../data/selectors/transact.ts';
 import { selectIsStepperStepping } from '../../../../../data/selectors/stepper.ts';
 import { selectErc20TokenByAddress } from '../../../../../data/selectors/tokens.ts';
+import { selectTransactExecuting } from '../../../../../data/selectors/transact.ts';
 import { selectVaultByIdWithReceipt } from '../../../../../data/selectors/vaults.ts';
 import { selectIsWalletKnown, selectWalletAddress } from '../../../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { AmountInput } from '../../Transact/AmountInput/AmountInput.tsx';
 import { ActionButton } from '../ActionButton/ActionButton.tsx';
 import { styles } from './styles.ts';
-import { selectIsAddressBookLoaded } from '../../../../../data/selectors/data-loader/tokens.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -90,9 +90,7 @@ export const ActionInputButton = memo(function ActionInputButton({
     <div className={classes.container}>
       <div className={classes.title} onClick={onToggle}>
         <button type="button" className={classes.iconButton}>
-          {open ?
-            <ExpandLess />
-          : <ExpandMore />}
+          {open ? <ExpandLess /> : <ExpandMore />}
         </button>
         <div className={classes.text}>{title}</div>
         <div className={classes.balance}>

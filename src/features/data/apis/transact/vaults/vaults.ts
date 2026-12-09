@@ -7,8 +7,8 @@ function makeLazyLoader<T extends VaultEntity>(loader: () => Promise<VaultTypeCo
   const getConstructor = createFactory(loader);
 
   return async (vault: T, getState: BeefyStateFn) => {
-    const constructor = await getConstructor();
-    return new constructor(vault, getState);
+    const VaultType = await getConstructor();
+    return new VaultType(vault, getState);
   };
 }
 

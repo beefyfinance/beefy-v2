@@ -2,6 +2,7 @@ import type { Reducer } from '@reduxjs/toolkit';
 import { combineReducers } from 'redux';
 import { persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
+import type { BeefyState } from '../store/types.ts';
 import { addToWalletSlice } from './add-to-wallet.ts';
 import { analyticsSlice } from './analytics.ts';
 import { apySlice } from './apy.ts';
@@ -21,15 +22,17 @@ import { pointsReducer } from './points.ts';
 import { promosReducer } from './promos.ts';
 import { proposalsSlice } from './proposals.ts';
 import { restrictionsSlice } from './restrictions.ts';
+import { revenueSlice } from './revenue.ts';
 import { rewardsReducer } from './rewards.ts';
 import { savedVaultsSlice } from './saved-vaults.ts';
 import { tenderlyReducer } from './tenderly.ts';
 import { tokensSlice } from './tokens.ts';
 import { treasurySlice } from './treasury.ts';
 import { tvlSlice } from './tvl.ts';
+import { tvlHistorySlice } from './tvl-history.ts';
 import { versionReducer } from './ui-version.ts';
-import { vaultsListReducer } from './vaults-list.ts';
 import { vaultsSlice } from './vaults.ts';
+import { vaultsListReducer } from './vaults-list.ts';
 import { allowanceSlice } from './wallet/allowance.ts';
 import { balanceSlice } from './wallet/balance.ts';
 import { bridgeSlice } from './wallet/bridge.ts';
@@ -38,14 +41,11 @@ import { resolverReducer } from './wallet/resolver.ts';
 import { stepperSlice } from './wallet/stepper.ts';
 import { transactReducer } from './wallet/transact.ts';
 import { userRewardsReducer } from './wallet/user-rewards.ts';
-import type { WalletActionsState } from './wallet/wallet-action-types.ts';
-import { walletActionsReducer } from './wallet/wallet-action.ts';
 import { walletSlice } from './wallet/wallet.ts';
+import { walletActionsReducer } from './wallet/wallet-action.ts';
+import type { WalletActionsState } from './wallet/wallet-action-types.ts';
 import { windowReducer } from './window.ts';
 import { zapsSlice } from './zaps.ts';
-import type { BeefyState } from '../store/types.ts';
-import { revenueSlice } from './revenue.ts';
-import { tvlHistorySlice } from './tvl-history.ts';
 
 const entitiesReducer = combineReducers({
   articles: persistReducer(
@@ -96,9 +96,8 @@ const uiReducer = combineReducers({
   filteredVaults: filteredVaultsSlice.reducer,
   savedVaults: persistReducer({ key: 'savedVaults', storage }, savedVaultsSlice.reducer),
   stepperState: stepperSlice.reducer,
-  tenderly:
-    import.meta.env.DEV ?
-      persistReducer(
+  tenderly: import.meta.env.DEV
+    ? persistReducer(
         {
           key: 'tenderly',
           storage,

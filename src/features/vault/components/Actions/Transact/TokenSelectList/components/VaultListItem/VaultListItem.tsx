@@ -1,20 +1,20 @@
-import { css, type CssStyles, cx } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
-import { useAppSelector } from '../../../../../../../data/store/hooks.ts';
-import type { VaultEntity } from '../../../../../../../data/entities/vault.ts';
-import { selectChainById } from '../../../../../../../data/selectors/chains.ts';
-import { selectVaultById } from '../../../../../../../data/selectors/vaults.ts';
-import { selectVaultTotalApyOrUndefined } from '../../../../../../../data/selectors/apy.ts';
+import { type CssStyles, css, cx } from '#styles/css';
 import { VaultIcon } from '../../../../../../../../components/VaultIdentity/components/VaultIcon/VaultIcon.tsx';
 import { VaultNetwork } from '../../../../../../../../components/VaultIdentity/VaultIdentity.tsx';
-import ChevronRight from '../../../../../../../../images/icons/chevron-right.svg?react';
 import {
   formatLargePercent,
   formatLargeUsd,
   formatTokenDisplayCondensed,
 } from '../../../../../../../../helpers/format.ts';
 import { punctuationWrap } from '../../../../../../../../helpers/string.ts';
+import ChevronRight from '../../../../../../../../images/icons/chevron-right.svg?react';
+import type { VaultEntity } from '../../../../../../../data/entities/vault.ts';
+import { selectVaultTotalApyOrUndefined } from '../../../../../../../data/selectors/apy.ts';
+import { selectChainById } from '../../../../../../../data/selectors/chains.ts';
+import { selectVaultById } from '../../../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../../../data/store/hooks.ts';
 import {
   ListItemBalanceAmount,
   ListItemBalanceColumn,
@@ -81,20 +81,20 @@ export const VaultListItem = memo(function VaultListItem({
         </ListItemName>
       </ListItemSide>
       <ListItemRightSide>
-        {mode === 'vault-src' && balance ?
+        {mode === 'vault-src' && balance ? (
           <ListItemBalanceColumn>
             <ListItemBalanceAmount>
               {formatTokenDisplayCondensed(balance, decimals, 8)}
             </ListItemBalanceAmount>
-            {balanceValueFormatted != null ?
+            {balanceValueFormatted != null ? (
               <ListItemBalanceUsd>{balanceValueFormatted}</ListItemBalanceUsd>
-            : null}
+            ) : null}
           </ListItemBalanceColumn>
-        : mode === 'vault-dst' && apyFormatted ?
+        ) : mode === 'vault-dst' && apyFormatted ? (
           <ListItemBalanceColumn>
             <ListItemBalanceAmount>{apyFormatted} APY</ListItemBalanceAmount>
           </ListItemBalanceColumn>
-        : null}
+        ) : null}
         <ChevronRight className={cx('list-item-arrow', css(listItemArrow))} />
       </ListItemRightSide>
     </ListItemButton>

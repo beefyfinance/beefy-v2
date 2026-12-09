@@ -1,6 +1,6 @@
+import { omit } from 'lodash-es';
 import type { TextProps } from 'recharts';
 import { Text } from 'recharts';
-import { omit } from 'lodash-es';
 
 interface Props {
   payload: {
@@ -28,9 +28,11 @@ export function XAxisTick({
   const { value } = payload;
   const halfMaxTickTextWidth = 16;
   const textAnchor =
-    index === 0 ? 'start'
-    : index === visibleTicksCount - 1 && rest.x > rest.width - halfMaxTickTextWidth ? 'end'
-    : 'middle';
+    index === 0
+      ? 'start'
+      : index === visibleTicksCount - 1 && rest.x > rest.width - halfMaxTickTextWidth
+        ? 'end'
+        : 'middle';
   const textProps = omit(rest, ['ref']);
 
   return (

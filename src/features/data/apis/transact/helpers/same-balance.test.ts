@@ -2,18 +2,12 @@ import BigNumber from 'bignumber.js';
 import { decodeFunctionData, toFunctionSelector } from 'viem';
 import { describe, expect, it, vi } from 'vitest';
 import { ERC20Abi } from '../../../../../config/abi/ERC20Abi.ts';
+import { selectSharedBalanceWrappedToken } from '../../../selectors/tokens.ts';
 import type { ISwapAggregator } from '../swap/ISwapAggregator.ts';
 import { SwapAggregator } from '../swap/SwapAggregator.ts';
 import { WNativeSwapProvider } from '../swap/wnative/WNativeSwapProvider.ts';
 import { fetchZapAggregatorSwap } from '../zap/swap.ts';
 import { buildFeeZapSteps } from './fee.ts';
-import {
-  floorToSharedPrecision,
-  isSameBalancePair,
-  isSameOrSharedBalance,
-  withoutSharedNativeView,
-} from './tokens.ts';
-import { selectSharedBalanceWrappedToken } from '../../../selectors/tokens.ts';
 import {
   ARC_USDC_ADDRESS,
   arcEurc,
@@ -24,6 +18,12 @@ import {
   bn,
   makeState,
 } from './same-balance.test-helper.ts';
+import {
+  floorToSharedPrecision,
+  isSameBalancePair,
+  isSameOrSharedBalance,
+  withoutSharedNativeView,
+} from './tokens.ts';
 
 const RECIPIENT = '0xA55e75C4815Ff39eFD76C257857441d9FD99b45b';
 const ROUTER = '0xaEFB7C930b9181A31a0CDF0409375b78C059395C';

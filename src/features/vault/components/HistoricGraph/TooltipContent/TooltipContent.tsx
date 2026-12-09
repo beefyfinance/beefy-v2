@@ -1,11 +1,11 @@
-import { memo, useMemo } from 'react';
-import type { LineTogglesState } from '../LineToggles/LineToggles.tsx';
 import { fromUnixTime } from 'date-fns';
+import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { formatDateTime } from '../../../../../helpers/date.ts';
-import { styled } from '@repo/styles/jsx';
-import type { ChartDataPoint, ChartStat } from '../types.ts';
 import type { RechartsTooltipProps } from '../../../../../helpers/graph/types.ts';
+import type { LineTogglesState } from '../LineToggles/LineToggles.tsx';
+import type { ChartDataPoint, ChartStat } from '../types.ts';
 
 export type BaseTooltipProps<TStat extends ChartStat> = RechartsTooltipProps<
   'v',
@@ -33,7 +33,7 @@ function getPayload(props: TooltipContentProps<ChartStat>): ChartDataPoint<Chart
     return undefined;
   }
   const valueLine = payload[0];
-  if (!valueLine || !valueLine.payload || valueLine.value === undefined) {
+  if (!valueLine?.payload || valueLine.value === undefined) {
     return undefined;
   }
 
@@ -68,19 +68,17 @@ export const TooltipContent = memo(function TooltipContent<TStat extends ChartSt
       <Item>
         <Label>{label}:</Label>
         <Value>
-          {isClmTooltip ?
-            <RangeIndicator ranges={payload.ranges} value={value} />
-          : null}
+          {isClmTooltip ? <RangeIndicator ranges={payload.ranges} value={value} /> : null}
           {valueFormatter(value)}
         </Value>
       </Item>
-      {toggles.average ?
+      {toggles.average ? (
         <Item>
           <Label>{t('Average')}:</Label>
           <Value>{valueFormatter(avg)}</Value>
         </Item>
-      : null}
-      {toggles.movingAverage ?
+      ) : null}
+      {toggles.movingAverage ? (
         <Item>
           <Label>
             <div>{t('Moving-Average')}:</div>
@@ -88,10 +86,8 @@ export const TooltipContent = memo(function TooltipContent<TStat extends ChartSt
           </Label>
           <Value>{valueFormatter(movingAverage)}</Value>
         </Item>
-      : null}
-      {isClmTooltip ?
-        <Ranges valueFormatter={valueFormatter} ranges={payload.ranges} />
-      : null}
+      ) : null}
+      {isClmTooltip ? <Ranges valueFormatter={valueFormatter} ranges={payload.ranges} /> : null}
     </Content>
   );
 });

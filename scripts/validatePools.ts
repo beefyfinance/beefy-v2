@@ -1,38 +1,7 @@
 import { addressBook } from '@beefyfinance/blockchain-addressbook';
 import BigNumber from 'bignumber.js';
 import chalk from 'chalk';
-import { isValidChecksumAddress, maybeChecksumAddress } from './common/utils.ts';
-import { getVaultsIntegrity } from './common/exclude.ts';
-import {
-  type AddressBookChainId,
-  addressBookToAppId,
-  chainIds,
-  type ChainMap,
-  excludeChains,
-  excludedChainIds,
-  getChain,
-  getPromosForChain,
-  getVaultsForChain,
-} from './common/config.ts';
-import { getStrategyIds } from './common/strategies.ts';
-import { StratAbi } from '../src/config/abi/StrategyAbi.ts';
-import { StandardVaultAbi } from '../src/config/abi/StandardVaultAbi.ts';
-import platforms from '../src/config/platforms.json';
-import curators from '../src/config/curators.json';
-import partners from '../src/config/promos/partners.json';
-import campaigns from '../src/config/promos/campaigns.json';
-import pointProviders from '../src/config/points.json';
-import type { PlatformType, VaultConfig } from '../src/features/data/apis/config-types.ts';
 import { groupBy, partition } from 'lodash-es';
-import i18keys from '../src/locales/en/main.json';
-import { fileExists } from './common/files.ts';
-import { isEmpty } from '../src/helpers/utils.ts';
-import { isNativeAlternativeAddress } from '../src/helpers/addresses.ts';
-import { isChainNativeSharedWithWrapped } from '../src/features/data/entities/chain.ts';
-import { keys } from '../src/helpers/object.ts';
-import { sleep } from '../src/features/data/utils/async-utils.ts';
-import { getViemClient } from './common/viem.ts';
-import { ACTIONABLE_AT_FROM } from '../src/features/data/apis/beefy/beefy-clm-pool.ts';
 import {
   type Abi,
   type Address,
@@ -41,7 +10,38 @@ import {
   getContract,
   type PublicClient,
 } from 'viem';
+import { StandardVaultAbi } from '../src/config/abi/StandardVaultAbi.ts';
+import { StratAbi } from '../src/config/abi/StrategyAbi.ts';
+import { ACTIONABLE_AT_FROM } from '../src/features/data/apis/beefy/beefy-clm-pool.ts';
+import type { PlatformType, VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { isChainNativeSharedWithWrapped } from '../src/features/data/entities/chain.ts';
+import { sleep } from '../src/features/data/utils/async-utils.ts';
+import { isNativeAlternativeAddress } from '../src/helpers/addresses.ts';
+import { keys } from '../src/helpers/object.ts';
+import { isEmpty } from '../src/helpers/utils.ts';
+import {
+  type AddressBookChainId,
+  addressBookToAppId,
+  type ChainMap,
+  chainIds,
+  excludeChains,
+  excludedChainIds,
+  getChain,
+  getPromosForChain,
+  getVaultsForChain,
+} from './common/config.ts';
+import { getVaultsIntegrity } from './common/exclude.ts';
+import { fileExists } from './common/files.ts';
 import { getRisksConfigErrors, isValidRisksConfig } from './common/risks.ts';
+import { getStrategyIds } from './common/strategies.ts';
+import { isValidChecksumAddress, maybeChecksumAddress } from './common/utils.ts';
+import { getViemClient } from './common/viem.ts';
+import curators from '../src/config/curators.json';
+import platforms from '../src/config/platforms.json';
+import pointProviders from '../src/config/points.json';
+import campaigns from '../src/config/promos/campaigns.json';
+import partners from '../src/config/promos/partners.json';
+import i18keys from '../src/locales/en/main.json';
 
 const overrides: Record<
   string,
@@ -176,7 +176,7 @@ const oldFields: Record<string, string> = {
   isGovVault: 'Use type: gov',
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// biome-ignore lint/suspicious/noExplicitAny: untyped config values
 type Updates = Record<string, Record<string, any>>;
 
 const validatePools = async () => {
@@ -384,7 +384,7 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
         `Error: ${pool.id} : Pool createdAt timestamp missing - required for UI: vault sorting`
       );
       exitCode = 1;
-    } else if (isNaN(pool.createdAt)) {
+    } else if (typeof pool.createdAt !== 'number' || Number.isNaN(pool.createdAt)) {
       console.error(`Error: ${pool.id} : Pool createdAt timestamp wrong type, should be a number`);
       exitCode = 1;
     }
@@ -395,8 +395,8 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
         exitCode = 1;
       } else if (
         typeof pool.retiredAt !== 'number' ||
-        isNaN(pool.retiredAt) ||
-        !isFinite(pool.retiredAt)
+        Number.isNaN(pool.retiredAt) ||
+        !Number.isFinite(pool.retiredAt)
       ) {
         console.error(
           `Error: ${pool.id} : Pool retiredAt timestamp wrong type, should be a number`
@@ -411,8 +411,8 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
         exitCode = 1;
       } else if (
         typeof pool.pausedAt !== 'number' ||
-        isNaN(pool.pausedAt) ||
-        !isFinite(pool.pausedAt)
+        Number.isNaN(pool.pausedAt) ||
+        !Number.isFinite(pool.pausedAt)
       ) {
         console.error(`Error: ${pool.id} : Pool pausedAt timestamp wrong type, should be a number`);
         exitCode = 1;
@@ -450,7 +450,9 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
       console.error(
         `Error: ${pool.id} : These fields are no longer needed: ${fieldsToDelete.join(', ')}`
       );
-      fieldsToDelete.forEach(field => console.log(`\t${field}: '${oldFields[field]}',`));
+      fieldsToDelete.forEach(field => {
+        console.log(`\t${field}: '${oldFields[field]}',`);
+      });
       exitCode = 1;
     }
 
@@ -529,7 +531,7 @@ const validateSingleChain = async (chainId: AddressBookChainId, uniquePoolId: Se
       return;
     }
 
-    if (promo.partners && promo.partners.length) {
+    if (promo.partners?.length) {
       const invalidPartners = promo.partners.filter(partner => !(partner in partners));
       if (invalidPartners.length) {
         console.error(`Error: Promo ${promo.id}: Missing partners: ${invalidPartners.join(', ')}`);
@@ -886,7 +888,9 @@ const getNativeTokenFields = (pool: VaultConfig) => {
     }
   };
   const checkAddresses = (field: string, addresses: string[] | undefined) => {
-    addresses?.forEach((address, i) => checkAddress(`${field}[${i}]`, address));
+    addresses?.forEach((address, i) => {
+      checkAddress(`${field}[${i}]`, address);
+    });
   };
 
   if (!pool.tokenAddress) {
@@ -902,9 +906,9 @@ const getNativeTokenFields = (pool: VaultConfig) => {
         checkAddresses(`zaps[${i}].tokens`, zap.tokens);
         break;
       case 'curve':
-        zap.methods.forEach((method, j) =>
-          checkAddresses(`zaps[${i}].methods[${j}].coins`, method.coins)
-        );
+        zap.methods.forEach((method, j) => {
+          checkAddresses(`zaps[${i}].methods[${j}].coins`, method.coins);
+        });
         break;
       case 'pendle-v2':
         checkAddresses(`zaps[${i}].depositTokens`, zap.depositTokens);
@@ -1314,16 +1318,12 @@ const populateCowcentratedData = async (
         }))
         .map(result => ({
           oracleForToken0: !!(
-            (result.token0 && result.token0[0] && result.token0[0] !== ZERO_ADDRESS) ||
-            (result.token0For0xZero &&
-              result.token0For0xZero[0] &&
-              result.token0For0xZero[0] !== ZERO_ADDRESS)
+            (result.token0?.[0] && result.token0[0] !== ZERO_ADDRESS) ||
+            (result.token0For0xZero?.[0] && result.token0For0xZero[0] !== ZERO_ADDRESS)
           ),
           oracleForToken1: !!(
-            (result.token1 && result.token1[0] && result.token1[0] !== ZERO_ADDRESS) ||
-            (result.token1For0xZero &&
-              result.token1For0xZero[0] &&
-              result.token1For0xZero[0] !== ZERO_ADDRESS)
+            (result.token1?.[0] && result.token1[0] !== ZERO_ADDRESS) ||
+            (result.token1For0xZero?.[0] && result.token1For0xZero[0] !== ZERO_ADDRESS)
           ),
         }));
 
@@ -1369,9 +1369,9 @@ const populateVaultsData = async (
             address: pool.earnContractAddress as Address,
           });
           return await Promise.all([
-            pool.type === 'erc4626' ?
-              Promise.resolve(pool.earnContractAddress as Address)
-            : vaultContract.read.strategy(),
+            pool.type === 'erc4626'
+              ? Promise.resolve(pool.earnContractAddress as Address)
+              : vaultContract.read.strategy(),
             vaultContract.read.owner().catch(e => catchRevertErrorIntoUndefined(e)),
             vaultContract.read.totalSupply(),
           ]);

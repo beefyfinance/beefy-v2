@@ -1,5 +1,5 @@
-import type { TokenEntity } from '../../../data/entities/token.ts';
 import type BigNumber from 'bignumber.js';
+import type { TokenEntity } from '../../../data/entities/token.ts';
 import type { UserLpBreakdownBalanceAsset } from '../../../data/selectors/balance-types.ts';
 
 export type BreakdownMode = 'user' | 'one' | 'total' | 'underlying';

@@ -1,7 +1,7 @@
 import { memo } from 'react';
-import { LoadingIndicator } from '../../../../../../components/LoadingIndicator/LoadingIndicator.tsx';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
+import { LoadingIndicator } from '../../../../../../components/LoadingIndicator/LoadingIndicator.tsx';
 
 export const LoadingStep = memo(function LoadingStep() {
   const { t } = useTranslation();

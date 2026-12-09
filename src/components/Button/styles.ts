@@ -1,4 +1,4 @@
-import { cva, type RecipeVariantProps } from '@repo/styles/css';
+import { cva, type RecipeVariantProps } from '#styles/css';
 
 export type ButtonVariantProps = NonNullable<RecipeVariantProps<typeof buttonRecipe>>;
 

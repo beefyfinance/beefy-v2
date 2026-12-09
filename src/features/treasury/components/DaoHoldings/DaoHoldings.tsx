@@ -1,11 +1,11 @@
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMediaQuery } from '../../../../hooks/useMediaQuery.ts';
 import { Section } from '../../../../components/Section/Section.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
+import { useMediaQuery } from '../../../../hooks/useMediaQuery.ts';
 import type { ChainId } from '../../../data/entities/chain.ts';
 import { selectTreasurySorted } from '../../../data/selectors/treasury.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { ChainHolding } from './components/ChainHolding/ChainHolding.tsx';
 import { styles } from './styles.ts';
 
@@ -51,11 +51,7 @@ function useTreasuryColumns(numColumns: number) {
 function useNumColumns() {
   const isDesktop = useMediaQuery('(min-width: 1296px)', false);
   const isTablet = useMediaQuery('(min-width: 960px)', false);
-  return (
-    isDesktop ? 3
-    : isTablet ? 2
-    : 1
-  );
+  return isDesktop ? 3 : isTablet ? 2 : 1;
 }
 
 export const DaoHoldings = memo(function DaoHoldings() {

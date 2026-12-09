@@ -19,6 +19,12 @@ import type {
   ZapFeeCharge,
   ZapQuoteStepFee,
 } from '../transact-types.ts';
+import {
+  isCrossChainOption,
+  isDepositOption,
+  isVaultToVaultSingleTokenOption,
+  type TransactOption,
+} from '../transact-types.ts';
 import type { UserlessZapOrder, ZapStep } from '../zap/types.ts';
 import { slipBy } from './amounts.ts';
 import {
@@ -28,15 +34,9 @@ import {
   vaultMatchesMatcher,
   type ZapFeeMatch,
 } from './fee-rules.ts';
-import { floorToSharedPrecision } from './tokens.ts';
 import { isOptionFeeable } from './options.ts';
+import { floorToSharedPrecision } from './tokens.ts';
 import { getTokenAddress } from './zap.ts';
-import {
-  isCrossChainOption,
-  isDepositOption,
-  isVaultToVaultSingleTokenOption,
-  type TransactOption,
-} from '../transact-types.ts';
 
 const BPS_DENOMINATOR = 10000;
 
@@ -140,13 +140,13 @@ export function optionFeeEndpoints(option: TransactOption): ZapFeeContext | unde
   }
   if (isCrossChainOption(option)) {
     const input: ZapFeeEndpoint =
-      option.srcHandlerKind === 'vault' ?
-        { kind: 'vault', vaultId: option.srcVaultId }
-      : { kind: 'token', token: option.inputs[0] };
+      option.srcHandlerKind === 'vault'
+        ? { kind: 'vault', vaultId: option.srcVaultId }
+        : { kind: 'token', token: option.inputs[0] };
     const output: ZapFeeEndpoint =
-      option.destHandlerKind === 'vault' ?
-        { kind: 'vault', vaultId: option.destVaultId }
-      : { kind: 'token', token: option.wantedOutputs[0] };
+      option.destHandlerKind === 'vault'
+        ? { kind: 'vault', vaultId: option.destVaultId }
+        : { kind: 'token', token: option.wantedOutputs[0] };
     return { input, output };
   }
   // Plain shape: a single token on the wallet side, the page vault on the other.
@@ -187,15 +187,15 @@ function buildZapFeeDisplay(fee: ZapFeeMatch): ZapFee {
   const reduced = fee.effectiveBps < fee.baseBps;
   return {
     value: fee.effectiveBps / BPS_DENOMINATOR,
-    ...(reduced ?
-      {
-        campaign: {
-          original: fee.baseBps / BPS_DENOMINATOR,
-          ...(fee.winner?.description ? { description: fee.winner.description } : {}),
-          ...(fee.winner?.id ? { id: fee.winner.id } : {}),
-        },
-      }
-    : {}),
+    ...(reduced
+      ? {
+          campaign: {
+            original: fee.baseBps / BPS_DENOMINATOR,
+            ...(fee.winner?.description ? { description: fee.winner.description } : {}),
+            ...(fee.winner?.id ? { id: fee.winner.id } : {}),
+          },
+        }
+      : {}),
   };
 }
 
@@ -229,9 +229,9 @@ export function resolveZapFee(
     netAmount,
   };
   const step: ZapQuoteStepFee | undefined =
-    fee.effectiveBps > 0 ?
-      { type: 'fee', ...charge, ...(reduced ? { originalBps: fee.baseBps } : {}) }
-    : undefined;
+    fee.effectiveBps > 0
+      ? { type: 'fee', ...charge, ...(reduced ? { originalBps: fee.baseBps } : {}) }
+      : undefined;
   return { display: buildZapFeeDisplay(fee), step };
 }
 

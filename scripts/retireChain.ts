@@ -1,11 +1,10 @@
 // To run: npm run retireChain -- <chainId>
 // Example: npm run retireChain -- mantle
 import { readFile, writeFile } from 'node:fs/promises';
-import * as prettier from 'prettier';
 import { type ArgumentConfig, parse } from 'ts-command-line-args';
 import { config } from '../src/config/config.ts';
 import type { ChainConfig, VaultConfig } from '../src/features/data/apis/config-types.ts';
-import { loadJson, saveJson } from './common/files.ts';
+import { formatWithBiome, loadJson, saveJson } from './common/files.ts';
 import { sortVaultKeys } from './common/vault-fields.ts';
 
 type RunArgs = {
@@ -67,7 +66,7 @@ function parseConfigEntries(source: string): ConfigEntry[] {
   const entries: ConfigEntry[] = [];
   // Match each top-level key in the config object
   const keyRegex = /^\s{2}(\w+):\s*\{/gm;
-  let match;
+  let match: RegExpExecArray | null;
   while ((match = keyRegex.exec(source)) !== null) {
     const key = match[1];
     const chainConfig = config[key as keyof typeof config];
@@ -138,7 +137,7 @@ function buildSortedConfig(
     return block + (isLast ? '' : ',');
   });
 
-  return body.join('\n') + '\n';
+  return `${body.join('\n')}\n`;
 }
 
 async function main() {
@@ -185,7 +184,7 @@ async function main() {
         retiredAt: timestamp,
       } as VaultConfig);
     });
-    await saveJson(vaultsFile, modified, 'prettier');
+    await saveJson(vaultsFile, modified, 'biome');
     console.log(`[INFO] ${vaultsToRetire.length} vaults set to eol`);
   } else {
     console.log(`[INFO] No active/paused vaults on ${chainId}`);
@@ -199,9 +198,7 @@ async function main() {
 
   const newSource = header + buildSortedConfig(body, entries, chainId, timestamp) + footer;
 
-  // Format with prettier
-  const prettierConfig = await prettier.resolveConfig(configPath);
-  const formatted = await prettier.format(newSource, { ...prettierConfig, filepath: configPath });
+  const formatted = await formatWithBiome(configPath, newSource);
   await writeFile(configPath, formatted, 'utf-8');
 
   console.log(

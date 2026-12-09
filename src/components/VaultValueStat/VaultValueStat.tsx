@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
-import type { StyledVariantProps } from '@repo/styles/types';
 import { type FC, memo, type ReactNode, type SVGProps } from 'react';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
+import type { StyledVariantProps } from '#styles/types';
 import { TextLoader } from '../TextLoader/TextLoader.tsx';
 import { DivWithTooltip } from '../Tooltip/DivWithTooltip.tsx';
 
@@ -64,24 +64,28 @@ export const VaultValueStat = memo(function VaultValueStat({
       {showLabel !== false && <Label to={showLabel === true ? 'never' : showLabel}>{label}</Label>}
       <Values tooltip={tooltip} disabled={!tooltip}>
         <ValueHolder kind="primary" textWrap={textWrap} boosted={boosted}>
-          {loading ?
+          {loading ? (
             <TextLoader placeholder="Loading..." />
-          : value ?
+          ) : value ? (
             <>
               {Icon && <Icon className={iconClass} />}
               <ValueContent blur={blur}>{value}</ValueContent>
             </>
-          : '???'}
+          ) : (
+            '???'
+          )}
         </ValueHolder>
         {showSubValue && (
           <ValueHolder kind="secondary" textWrap={textWrap}>
-            {loading ?
+            {loading ? (
               <TextLoader placeholder="Loading..." />
-            : subValue ?
+            ) : subValue ? (
               <ValueContent strike={boosted} blur={blur}>
                 {subValue}
               </ValueContent>
-            : '???'}
+            ) : (
+              '???'
+            )}
           </ValueHolder>
         )}
       </Values>

@@ -1,13 +1,13 @@
-import { memo, useCallback, useMemo, type FC } from 'react';
-import { Filter, type FilterContentProps } from './FilterContent.tsx';
-import { styled } from '@repo/styles/jsx';
-import { Chains } from './ChainsContent.tsx';
-import { Platforms } from './PlatformsContent.tsx';
+import { type FC, memo, useCallback, useMemo } from 'react';
+import { styled } from '#styles/jsx';
 import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
-import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import { selectFilterContent } from '../../../../../data/selectors/filtered-vaults.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
+import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
+import { selectFilterContent } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { Chains } from './ChainsContent.tsx';
+import { Filter, type FilterContentProps } from './FilterContent.tsx';
+import { Platforms } from './PlatformsContent.tsx';
 
 const contentToComponent: Record<FilterContent, FC<FilterContentProps>> = {
   [FilterContent.Filter]: Filter,
@@ -54,7 +54,7 @@ const ExtendedFiltersContainer = styled('div', {
     customPadding: {
       true: {
         lg: {
-          padding: '16px 16px 0px 16px',
+          padding: '16px 0px 0px 0px',
         },
       },
     },

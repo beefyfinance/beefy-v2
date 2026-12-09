@@ -1,10 +1,10 @@
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Footer, Layout, Main, ScrollableDrawer } from '../ScrollableDrawer/ScrollableDrawer.tsx';
-import { styled } from '@repo/styles/jsx';
-import { ChainRpcReset } from '../Header/components/UserSettings/RpcEdit.tsx';
-import { Button } from '../Button/Button.tsx';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
+import { Button } from '../Button/Button.tsx';
+import { ChainRpcReset } from '../Header/components/UserSettings/RpcEdit.tsx';
+import { Footer, Layout, Main, ScrollableDrawer } from '../ScrollableDrawer/ScrollableDrawer.tsx';
 
 type DetailsMobileProps = {
   header: ReactNode;
@@ -45,7 +45,7 @@ export const DetailsMobile = memo(function DetailsMobile({
         <>
           <div>{footer}</div>
           <ActionButtons>
-            {editChainId ?
+            {editChainId ? (
               <>
                 <ChainRpcReset onBack={() => setEditChainId(null)} value={editChainId} />
                 <Button
@@ -57,10 +57,11 @@ export const DetailsMobile = memo(function DetailsMobile({
                   {t('RpcModal-Cancel')}
                 </Button>
               </>
-            : <Button variant="dark" fullWidth={true} borderless={true} onClick={handleClose}>
+            ) : (
+              <Button variant="dark" fullWidth={true} borderless={true} onClick={handleClose}>
                 {t('RpcModal-Close')}
               </Button>
-            }
+            )}
           </ActionButtons>
         </>
       }
@@ -97,6 +98,7 @@ const CustomMain = styled(Main, {
     gap: '10px',
     paddingInline: '12px',
     overflow: 'hidden',
+    height: '100%',
   },
 });
 

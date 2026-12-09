@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
-import { memo, useCallback, type MouseEvent } from 'react';
+import { type MouseEvent, memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { useSubSort } from '../../../../hooks/useSubSort.ts';
 
 export const FeaturedVaultApyLabel = memo(function FeaturedVaultApyLabel() {

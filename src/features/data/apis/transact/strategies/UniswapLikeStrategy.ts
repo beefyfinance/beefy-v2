@@ -77,7 +77,7 @@ import {
   type ZapQuoteStepSwapAggregator,
   type ZapQuoteStepSwapPool,
 } from '../transact-types.ts';
-import { isStandardVaultType, type IStandardVaultType } from '../vaults/IVaultType.ts';
+import { type IStandardVaultType, isStandardVaultType } from '../vaults/IVaultType.ts';
 import { fetchZapAggregatorSwap } from '../zap/swap.ts';
 import type {
   OrderInput,
@@ -218,9 +218,8 @@ export abstract class UniswapLikeStrategy<
   async fetchDepositOptions(): Promise<UniswapLikeDepositOption<TAmm>[]> {
     // what tokens can we can zap via pool with
     const tokensWithNativeWrapped = this.poolOptionTokens();
-    const poolTokens =
-      poolSupportsSwap(this.amm) ?
-        tokensWithNativeWrapped.map(token => ({
+    const poolTokens = poolSupportsSwap(this.amm)
+      ? tokensWithNativeWrapped.map(token => ({
           token,
           swap: 'pool' as const,
         }))
@@ -244,9 +243,8 @@ export abstract class UniswapLikeStrategy<
         vaultId: this.vault.id,
         chainId: this.vault.chainId,
         selectionId,
-        selectionOrder:
-          tokenInList(token, tokensWithNativeWrapped) ?
-            SelectionOrder.TokenOfPool
+        selectionOrder: tokenInList(token, tokensWithNativeWrapped)
+          ? SelectionOrder.TokenOfPool
           : SelectionOrder.Other,
         inputs,
         wantedOutputs: outputs,
@@ -290,9 +288,8 @@ export abstract class UniswapLikeStrategy<
     const pool = await getUniswapLikePool(option.depositToken.address, this.amm, chain); // TODO we can maybe make pools immutable and share 1 pool between all quotes
 
     // Token allowances
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,
@@ -442,9 +439,8 @@ export abstract class UniswapLikeStrategy<
     const pool = await getUniswapLikePool(depositToken.address, this.amm, chain);
 
     // Token allowances
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,
@@ -462,14 +458,14 @@ export abstract class UniswapLikeStrategy<
 
     // Swap quotes
     const quoteRequestsPerLpToken: (QuoteRequest | undefined)[] = lpTokens.map((lpTokenN, i) =>
-      isTokenEqual(lpTokenN, input.token) ? undefined : (
-        {
-          vaultId: this.vault.id,
-          fromToken: input.token,
-          fromAmount: swapInAmounts[i],
-          toToken: lpTokenN,
-        }
-      )
+      isTokenEqual(lpTokenN, input.token)
+        ? undefined
+        : {
+            vaultId: this.vault.id,
+            fromToken: input.token,
+            fromAmount: swapInAmounts[i],
+            toToken: lpTokenN,
+          }
     );
 
     const quotesPerLpToken = await Promise.all(
@@ -770,7 +766,9 @@ export abstract class UniswapLikeStrategy<
     );
     swapZaps.forEach(swap => {
       // add step to order
-      swap.zaps.forEach(step => steps.push(step));
+      swap.zaps.forEach(step => {
+        steps.push(step);
+      });
       // track the minimum balances for use in further steps
       minBalances.subtractMany(swap.inputs);
       minBalances.addMany(swap.minOutputs);
@@ -785,7 +783,9 @@ export abstract class UniswapLikeStrategy<
       })),
       zapHelpers
     );
-    buildZap.zaps.forEach(step => steps.push(step));
+    buildZap.zaps.forEach(step => {
+      steps.push(step);
+    });
     minBalances.subtractMany(buildZap.inputs);
     minBalances.addMany(buildZap.minOutputs);
 
@@ -883,9 +883,8 @@ export abstract class UniswapLikeStrategy<
   async fetchWithdrawOptions(): Promise<UniswapLikeWithdrawOption<TAmm>[]> {
     // what tokens can we directly zap with
     const tokensWithNativeWrapped = this.poolOptionTokens();
-    const poolTokens =
-      poolSupportsSwap(this.amm) ?
-        tokensWithNativeWrapped.map(token => ({
+    const poolTokens = poolSupportsSwap(this.amm)
+      ? tokensWithNativeWrapped.map(token => ({
           token,
           swap: 'pool' as const,
         }))
@@ -926,9 +925,8 @@ export abstract class UniswapLikeStrategy<
           vaultId: this.vault.id,
           chainId: this.vault.chainId,
           selectionId,
-          selectionOrder:
-            tokenInList(token, tokensWithNativeWrapped) ?
-              SelectionOrder.TokenOfPool
+          selectionOrder: tokenInList(token, tokensWithNativeWrapped)
+            ? SelectionOrder.TokenOfPool
             : SelectionOrder.Other,
           inputs,
           wantedOutputs: outputs,
@@ -1163,7 +1161,7 @@ export abstract class UniswapLikeStrategy<
             this.options.swap
           );
 
-          if (!quotes || !quotes.length) {
+          if (!quotes?.length) {
             throw new Error(`No quotes found for ${input.token.symbol} -> ${wantedOutput.symbol}`);
           }
 
@@ -1248,7 +1246,9 @@ export abstract class UniswapLikeStrategy<
 
     // Step 2. Split lp
     const splitZap = await this.fetchZapSplit(splitQuote, [withdrawOutput], zapHelpers);
-    splitZap.zaps.forEach(step => steps.push(step));
+    splitZap.zaps.forEach(step => {
+      steps.push(step);
+    });
 
     // Step 3. Swaps
     // 0 swaps is valid when we break only
@@ -1265,7 +1265,11 @@ export abstract class UniswapLikeStrategy<
           this.fetchZapSwap(quoteStep, zapHelpers, insertBalance || lastSwapIndex === i)
         )
       );
-      swapZaps.forEach(swap => swap.zaps.forEach(step => steps.push(step)));
+      swapZaps.forEach(swap => {
+        swap.zaps.forEach(step => {
+          steps.push(step);
+        });
+      });
     }
 
     // Build order

@@ -1,5 +1,5 @@
-import type { Address } from 'viem';
 import BigNumber from 'bignumber.js';
+import type { Address } from 'viem';
 import { BoostAbi } from '../../../../../config/abi/BoostAbi.ts';
 import { ERC20Abi } from '../../../../../config/abi/ERC20Abi.ts';
 import { toWei } from '../../../../../helpers/big-number.ts';
@@ -52,5 +52,22 @@ export class BoostShareSource implements ShareSource {
     const contract = fetchContract(this.boost.contractAddress, BoostAbi, this.boost.chainId);
     const balance = await contract.read.balanceOf([userAddress as Address]);
     return new BigNumber(balance.toString(10));
+  }
+}
+
+/** shares spread over several sources, e.g. part staked and part in the wallet */
+export class CombinedShareSource implements ShareSource {
+  constructor(private readonly sources: ShareSource[]) {}
+
+  sharesWeiFromState(state: BeefyState, userAddress?: string): BigNumber {
+    return BigNumber.sum(
+      ...this.sources.map(source => source.sharesWeiFromState(state, userAddress))
+    );
+  }
+
+  async fetchSharesWei(userAddress: string): Promise<BigNumber> {
+    return BigNumber.sum(
+      ...(await Promise.all(this.sources.map(source => source.fetchSharesWei(userAddress))))
+    );
   }
 }

@@ -15,13 +15,17 @@ import type { HistoricalState } from '../reducers/historical-types.ts';
 import type { MintersState } from '../reducers/minters-types.ts';
 import type { PartnersState } from '../reducers/partners-types.ts';
 import type { PlatformsState } from '../reducers/platforms.ts';
+import type { PointsState } from '../reducers/points-types.ts';
 import type { PromosState } from '../reducers/promos-types.ts';
 import type { ProposalsState } from '../reducers/proposals-types.ts';
+import type { RestrictionsState } from '../reducers/restrictions-types.ts';
+import type { RevenueState } from '../reducers/revenue.ts';
 import type { RewardsState } from '../reducers/rewards-types.ts';
 import type { SavedVaultsState } from '../reducers/saved-vaults-type.ts';
 import type { TenderlyState } from '../reducers/tenderly-types.ts';
 import type { TokensState } from '../reducers/tokens-types.ts';
 import type { TreasuryState } from '../reducers/treasury-types.ts';
+import type { TvlHistoryState } from '../reducers/tvl-history.ts';
 import type { TvlState } from '../reducers/tvl-types.ts';
 import type { VersionState } from '../reducers/ui-version-types.ts';
 import type { VaultsListState } from '../reducers/vaults-list-types.ts';
@@ -31,17 +35,13 @@ import type { BalanceState } from '../reducers/wallet/balance-types.ts';
 import type { BridgeState } from '../reducers/wallet/bridge-types.ts';
 import type { MigrationState } from '../reducers/wallet/migration-types.ts';
 import type { ResolverState } from '../reducers/wallet/resolver-types.ts';
-import type { RestrictionsState } from '../reducers/restrictions-types.ts';
 import type { StepperState } from '../reducers/wallet/stepper-types.ts';
 import type { TransactState } from '../reducers/wallet/transact-types.ts';
 import type { UserRewardsState } from '../reducers/wallet/user-rewards-types.ts';
 import type { WalletActionsState } from '../reducers/wallet/wallet-action-types.ts';
 import type { WalletState } from '../reducers/wallet/wallet-types.ts';
-import type { ZapsState } from '../reducers/zaps-types.ts';
-import type { RevenueState } from '../reducers/revenue.ts';
-import type { TvlHistoryState } from '../reducers/tvl-history.ts';
 import type { WindowState } from '../reducers/window.ts';
-import type { PointsState } from '../reducers/points-types.ts';
+import type { ZapsState } from '../reducers/zaps-types.ts';
 
 export interface BeefyState {
   entities: {

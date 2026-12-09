@@ -6,27 +6,27 @@ import {
   isSolidlyAmm,
   isUniswapV2Amm,
 } from '../../entities/zap.ts';
-import type { IUniswapLikePool } from './types.ts';
-import { UniswapV2Pool } from './uniswap-v2/UniswapV2Pool.ts';
-import { SolidlyPool } from './solidly/SolidlyPool.ts';
-import { MdexUniswapV2Pool } from './uniswap-v2/MdexUniswapV2Pool.ts';
-import { BiSwapUniswapV2Pool } from './uniswap-v2/BiSwapUniswapV2Pool.ts';
+import { AeroV2SolidlyPool } from './solidly/AeroV2SolidlyPool.ts';
+import { BlackholeSolidlyPool } from './solidly/BlackholeSolidlyPool.ts';
+import { BVMSolidlyPool } from './solidly/BVMSolidlyPool.ts';
 import { ConeSolidlyPool } from './solidly/ConeSolidlyPool.ts';
-import { SwapsicleUniswapV2Pool } from './uniswap-v2/SwapsicleUniswapV2Pool.ts';
-import { MMFUniswapV2Pool } from './uniswap-v2/MMFUniswapV2Pool.ts';
-import { TombSwapUniswapV2Pool } from './uniswap-v2/TombSwapUniswapV2Pool.ts';
+import { EthereumSolidlyPool } from './solidly/EthereumSolidlyPool.ts';
+import { SolidlyPool } from './solidly/SolidlyPool.ts';
 import { SpiritSwapV2SolidlyPool } from './solidly/SpiritSwapV2SolidlyPool.ts';
+import { TokanSolidlyPool } from './solidly/TokanSolidlyPool.ts';
+import { VelodromeSolidlyPool } from './solidly/VelodromeSolidlyPool.ts';
+import { VelodromeV2ModeSolidlyPool } from './solidly/VelodromeV2ModeSolidlyPool.ts';
+import { VelodromeV2SolidlyPool } from './solidly/VelodromeV2SolidlyPool.ts';
+import type { IUniswapLikePool } from './types.ts';
+import { BiSwapUniswapV2Pool } from './uniswap-v2/BiSwapUniswapV2Pool.ts';
+import { DefiveUniswapV2Pool } from './uniswap-v2/DefiveUniswapV2Pool.ts';
+import { MdexUniswapV2Pool } from './uniswap-v2/MdexUniswapV2Pool.ts';
+import { MMFUniswapV2Pool } from './uniswap-v2/MMFUniswapV2Pool.ts';
 import { NetswapUniswapV2Pool } from './uniswap-v2/NetswapUniswapV2Pool.ts';
 import { StellaUniswapV2Pool } from './uniswap-v2/StellaUniswapV2Pool.ts';
-import { VelodromeSolidlyPool } from './solidly/VelodromeSolidlyPool.ts';
-import { EthereumSolidlyPool } from './solidly/EthereumSolidlyPool.ts';
-import { VelodromeV2SolidlyPool } from './solidly/VelodromeV2SolidlyPool.ts';
-import { BVMSolidlyPool } from './solidly/BVMSolidlyPool.ts';
-import { VelodromeV2ModeSolidlyPool } from './solidly/VelodromeV2ModeSolidlyPool.ts';
-import { TokanSolidlyPool } from './solidly/TokanSolidlyPool.ts';
-import { DefiveUniswapV2Pool } from './uniswap-v2/DefiveUniswapV2Pool.ts';
-import { BlackholeSolidlyPool } from './solidly/BlackholeSolidlyPool.ts';
-import { AeroV2SolidlyPool } from './solidly/AeroV2SolidlyPool.ts';
+import { SwapsicleUniswapV2Pool } from './uniswap-v2/SwapsicleUniswapV2Pool.ts';
+import { TombSwapUniswapV2Pool } from './uniswap-v2/TombSwapUniswapV2Pool.ts';
+import { UniswapV2Pool } from './uniswap-v2/UniswapV2Pool.ts';
 
 const mapUniswapV2: Record<string, typeof UniswapV2Pool> = {
   'avax-swapsicle': SwapsicleUniswapV2Pool,

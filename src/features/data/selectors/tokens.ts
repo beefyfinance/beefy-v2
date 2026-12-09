@@ -11,9 +11,9 @@ import {
 } from '../apis/beefy/beefy-data-api-helpers.ts';
 import type { ApiTimeBucket } from '../apis/beefy/beefy-data-api-types.ts';
 import type { ChainEntity } from '../entities/chain.ts';
+import { chainHasFeature } from '../entities/chain.ts';
 import type { SharedBalanceWnative, TokenEntity } from '../entities/token.ts';
 import { isTokenErc20, isTokenNative, sharedPrecisionDecimals } from '../entities/token.ts';
-import { chainHasFeature } from '../entities/chain.ts';
 import type { VaultEntity } from '../entities/vault.ts';
 import type { BeefyState } from '../store/types.ts';
 import { isDefined } from '../utils/array-utils.ts';
@@ -24,8 +24,9 @@ import {
 } from '../utils/selector-utils.ts';
 import { toSearchWords } from '../utils/vault-search.ts';
 import { selectAllChainIds, selectIsChainNativeSharedWithWrapped } from './chains.ts';
-import { selectHistoricalPriceBucketDispatchedRecently } from './historical.ts';
 import { selectIsPricesAvailable } from './data-loader/prices.ts';
+import { selectIsAddressBookLoaded } from './data-loader/tokens.ts';
+import { selectHistoricalPriceBucketDispatchedRecently } from './historical.ts';
 import {
   selectCowcentratedLikeVaultById,
   selectGovVaultById,
@@ -33,7 +34,6 @@ import {
   selectVaultByIdWithReceiptOrUndefined,
   selectVaultPricePerFullShare,
 } from './vaults.ts';
-import { selectIsAddressBookLoaded } from './data-loader/tokens.ts';
 
 export const selectIsTokenLoaded = (
   state: BeefyState,
@@ -186,9 +186,9 @@ export const selectSharedBalanceWrappedToken = (
   state: BeefyState,
   chainId: ChainEntity['id']
 ): SharedBalanceWnative | undefined =>
-  selectIsChainNativeSharedWithWrapped(state, chainId) ?
-    (selectChainWrappedNativeToken(state, chainId) as SharedBalanceWnative)
-  : undefined;
+  selectIsChainNativeSharedWithWrapped(state, chainId)
+    ? (selectChainWrappedNativeToken(state, chainId) as SharedBalanceWnative)
+    : undefined;
 
 /** as selectSharedBalanceWrappedToken, but the balance api runs before the addressbook loads */
 export const selectSharedBalanceWrappedTokenIfLoaded = (
@@ -206,8 +206,8 @@ export const selectSharedBalanceWrappedTokenIfLoaded = (
 
 /** arc's native USDC is spent through its 6 decimal erc20 view, so finer input is only dust */
 export const selectTokenInputDecimals = (state: BeefyState, token: TokenEntity): number => {
-  return isTokenNative(token) ?
-      sharedPrecisionDecimals(token, selectSharedBalanceWrappedToken(state, token.chainId))
+  return isTokenNative(token)
+    ? sharedPrecisionDecimals(token, selectSharedBalanceWrappedToken(state, token.chainId))
     : token.decimals;
 };
 
@@ -315,9 +315,7 @@ export const selectHasBreakdownDataByOracleId = (
   if (
     !isPricesLoaded ||
     !isAddressBookLoaded ||
-    !breakdown ||
-    !breakdown.tokens ||
-    !breakdown.tokens.length ||
+    !breakdown?.tokens?.length ||
     !breakdown.balances ||
     breakdown.balances.length !== breakdown.tokens.length
   ) {
@@ -418,7 +416,7 @@ export const selectPriceWithChange = createCachedSelector(
     const possibleBuckets = [thisBucket].concat(getDataApiBucketsLongerThan(requestedBucket));
     const readyBucket = possibleBuckets.find(bucket => {
       const state = oracle.byTimeBucket[bucket.id];
-      return state && state.alreadyFulfilled && state.data && state.data.length > 0;
+      return state?.alreadyFulfilled && state.data && state.data.length > 0;
     });
 
     // if any of the buckets contains data, we can use it
@@ -429,7 +427,7 @@ export const selectPriceWithChange = createCachedSelector(
       const oneRangeAgo = Math.floor(sub(new Date(), range).getTime() / 1000);
       const oneDayAgoPricePoint = orderBy(data, 't', 'asc').find(point => point.t > oneRangeAgo);
 
-      if (oneDayAgoPricePoint && oneDayAgoPricePoint.v) {
+      if (oneDayAgoPricePoint?.v) {
         const previousPrice = new BigNumber(oneDayAgoPricePoint.v);
         const previousDate = fromUnixTime(oneDayAgoPricePoint.t);
         return { bucket: readyBucket.id, price, shouldLoad: false, previousPrice, previousDate };
@@ -481,7 +479,7 @@ export const selectSupportedSwapTokensForChainAggregator = createSelector(
   (state: BeefyState, chainId: ChainEntity['id']) =>
     state.entities.tokens.byChainId[chainId]?.byAddress,
   (addresses, byAddress) => {
-    if (!byAddress || !addresses || !addresses.length) {
+    if (!byAddress || !addresses?.length) {
       return [];
     }
     return addresses.map(address => byAddress[address.toLowerCase()]).filter(isDefined);
@@ -563,8 +561,8 @@ export const selectVaultTokenImageAssets = createCachedSelector(
   ({ chainId, assetIds }, tokensByChainId): SingleAsset[] =>
     assetIds.map(assetId => {
       const token = resolveAssetToken(tokensByChainId, chainId, assetId);
-      return token ?
-          { id: token.id, symbol: token.symbol, chainId }
+      return token
+        ? { id: token.id, symbol: token.symbol, chainId }
         : { id: assetId, symbol: assetId, chainId };
     }),
   {

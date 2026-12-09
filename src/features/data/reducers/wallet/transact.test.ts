@@ -5,8 +5,8 @@ import {
   transactSetInputAmount,
   transactSwitchMode,
 } from '../../actions/transact.ts';
-import { TransactMode } from './transact-types.ts';
 import { transactReducer } from './transact.ts';
+import { TransactMode } from './transact-types.ts';
 
 const entered = new BigNumber(1);
 const shares = new BigNumber('0.914662032379035946');

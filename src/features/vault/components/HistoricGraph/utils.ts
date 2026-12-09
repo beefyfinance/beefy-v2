@@ -1,5 +1,5 @@
-import type { ApiTimeBucket } from '../../../data/apis/beefy/beefy-data-api-types.ts';
 import { first } from 'lodash-es';
+import type { ApiTimeBucket } from '../../../data/apis/beefy/beefy-data-api-types.ts';
 import type { ChartStat } from './types.ts';
 
 export type TimeRange = '1Day' | '1Week' | '1Month' | '1Year';

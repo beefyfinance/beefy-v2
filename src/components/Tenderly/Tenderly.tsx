@@ -1,19 +1,19 @@
-import { styled } from '@repo/styles/jsx';
-import { token } from '@repo/styles/tokens';
 import { memo, useCallback } from 'react';
-import type { TenderlyState } from '../../features/data/reducers/tenderly-types.ts';
+import { styled } from '#styles/jsx';
+import { token } from '#styles/tokens';
 import { tenderlyClose } from '../../features/data/reducers/tenderly.ts';
+import type { TenderlyState } from '../../features/data/reducers/tenderly-types.ts';
 import {
   selectTenderlyErrorOrUndefined,
   selectTenderlyMode,
   selectTenderlyStatus,
 } from '../../features/data/selectors/tenderly.ts';
+import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { Card } from '../../features/vault/components/Card/Card.tsx';
 import { CardContent } from '../../features/vault/components/Card/CardContent.tsx';
 import { CardHeader } from '../../features/vault/components/Card/CardHeader.tsx';
 import { CardTitle } from '../../features/vault/components/Card/CardTitle.tsx';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import CloseIcon from '../../images/icons/mui/Close.svg?react';
 import { Modal } from '../Modal/Modal.tsx';
 import { CallsForm } from './Calls/CallsForm.tsx';
@@ -35,9 +35,7 @@ const FallbackMode = memo(function FallbackMode() {
     <>
       <div>{mode}</div>
       <div>{status}</div>
-      {error ?
-        <div>{error.message || error.name || 'unknown error'}</div>
-      : null}
+      {error ? <div>{error.message || error.name || 'unknown error'}</div> : null}
     </>
   );
 });
@@ -93,9 +91,7 @@ export const Tenderly = memo(function Tenderly() {
 
   return (
     <Modal open={open} onClose={handleClose}>
-      {open ?
-        <TenderlyModal mode={mode} onClose={handleClose} />
-      : null}
+      {open ? <TenderlyModal mode={mode} onClose={handleClose} /> : null}
     </Modal>
   );
 });

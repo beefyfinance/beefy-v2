@@ -1,8 +1,8 @@
 import BigNumber from 'bignumber.js';
+import type { Abi, Address } from 'viem';
+import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 import type { SwapFeeParams } from '../types.ts';
 import { SolidlyPool } from './SolidlyPool.ts';
-import { fetchContract } from '../../rpc-contract/viem-contract.ts';
-import type { Abi, Address } from 'viem';
 
 export type FactoryDataResponse = {
   fee: string;

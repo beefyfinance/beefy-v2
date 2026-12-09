@@ -81,14 +81,14 @@ export async function captureTransactionsFromSteps(steps: Step[], dispatch: Beef
 
   const wrapper = (provider: EIP1193Provider): EIP1193Provider => {
     return new Proxy(provider, {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // biome-ignore lint/suspicious/noExplicitAny: proxied provider members are untyped
       get(target: EIP1193Provider, p: string | symbol, receiver: unknown): any {
         const base = Reflect.get(target, p, receiver);
         if (typeof base === 'function') {
           if (p === 'request') {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            return async function (args: any) {
-              if (args && args.method && args.params) {
+            // biome-ignore lint/suspicious/noExplicitAny: request args are untyped
+            return async (args: any) => {
+              if (args?.method && args.params) {
                 const { method, params } = args;
 
                 if (method === 'eth_sendTransaction') {
@@ -242,7 +242,7 @@ export const tenderlySimulate = createAppAsyncThunk<
     throw new Error('Tenderly credentials not set');
   }
   const request = selectTenderlyRequestOrUndefined(state);
-  if (!request || !request.calls || !request.calls.length) {
+  if (!request?.calls?.length) {
     throw new Error('No calls to simulate');
   }
 

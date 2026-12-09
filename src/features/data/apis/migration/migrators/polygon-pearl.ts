@@ -1,8 +1,8 @@
-import icon from '../../../../../images/single-assets/PEARL.png?url';
 import type { Address } from 'viem';
 import { SolidlyGaugeAbi } from '../../../../../config/abi/SolidlyGaugeAbi.ts';
 import { SolidlyVoterAbi } from '../../../../../config/abi/SolidlyVoterAbi.ts';
 import { bigNumberToBigInt, toWei } from '../../../../../helpers/big-number.ts';
+import icon from '../../../../../images/single-assets/PEARL.png?url';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import type { BeefyState } from '../../../store/types.ts';

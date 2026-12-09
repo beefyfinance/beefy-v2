@@ -31,9 +31,9 @@ import type {
 } from './IStrategy.ts';
 import type { ZapStrategyId } from './strategy-configs.ts';
 
-export class ChargeFeeStrategy<
-  TId extends ZapStrategyId = ZapStrategyId,
-> implements IComposableStrategy<TId> {
+export class ChargeFeeStrategy<TId extends ZapStrategyId = ZapStrategyId>
+  implements IComposableStrategy<TId>
+{
   public readonly id: TId;
 
   constructor(
@@ -165,9 +165,8 @@ export class ChargeFeeStrategy<
     const innerQuote = await this.inner.fetchWithdrawQuote(inputs, option);
     const feeable = isOptionFeeable(option) && innerQuote.outputs.length === 1;
     const ctx = feeable ? optionFeeEndpoints(option) : undefined;
-    const resolved =
-      ctx ?
-        resolveZapFee(state, ctx, innerQuote.outputs[0].token, innerQuote.outputs[0].amount)
+    const resolved = ctx
+      ? resolveZapFee(state, ctx, innerQuote.outputs[0].token, innerQuote.outputs[0].amount)
       : undefined;
     if (!resolved) {
       return innerQuote;

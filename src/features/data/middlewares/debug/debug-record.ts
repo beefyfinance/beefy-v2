@@ -63,9 +63,9 @@ export function addDebugRecordListeners() {
       // map non-serializable objects
       const serializableAction = mapValuesDeep(smallAction, val => {
         if (val instanceof BigNumber) {
-          return '__BIG_NUM__' + val.toString(10);
+          return `__BIG_NUM__${val.toString(10)}`;
         } else if (val instanceof Date) {
-          return '__DATE__' + val.toUTCString();
+          return `__DATE__${val.toUTCString()}`;
         } else {
           return val;
         }
@@ -90,7 +90,7 @@ function downloadObjectAsJsonFile(
   a.download = filename;
   a.href = window.URL.createObjectURL(blob);
   a.dataset.downloadurl = ['text/plain', a.download, a.href].join(':');
-  // @ts-ignore
+  // @ts-expect-error
   e.initEvent('click', true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null);
   a.dispatchEvent(e);
 }

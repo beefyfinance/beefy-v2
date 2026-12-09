@@ -64,10 +64,10 @@ import {
 import {
   type IErc4626VaultType,
   type IGovVaultType,
+  type IStandardVaultType,
   isErc4626VaultType,
   isGovVaultType,
   isStandardVaultType,
-  type IStandardVaultType,
 } from '../../vaults/IVaultType.ts';
 import { fetchZapAggregatorSwap } from '../../zap/swap.ts';
 import type {
@@ -208,9 +208,8 @@ class SingleStrategyImpl implements IComposableStrategy<StrategyId> {
     }
 
     // Token Allowances
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,
@@ -361,9 +360,9 @@ class SingleStrategyImpl implements IComposableStrategy<StrategyId> {
     // Token Allowances
     const state = getState();
     const { withdrawnAmountAfterFeeWei, withdrawnToken, shareToken, sharesToWithdrawWei } =
-      isGovVaultType(this.vaultType) ?
-        getGovVaultWithdrawnFromState(input, this.vaultType.vault, state)
-      : getVaultWithdrawnFromState(input, this.vaultType, state);
+      isGovVaultType(this.vaultType)
+        ? getGovVaultWithdrawnFromState(input, this.vaultType.vault, state)
+        : getVaultWithdrawnFromState(input, this.vaultType, state);
     const withdrawnAmountAfterFee = fromWei(withdrawnAmountAfterFeeWei, withdrawnToken.decimals);
     const allowances = [
       {
@@ -377,9 +376,9 @@ class SingleStrategyImpl implements IComposableStrategy<StrategyId> {
     const withdrawOutputs = [{ token: withdrawnToken, amount: withdrawnAmountAfterFee }];
     const steps: ZapQuoteStep[] = [
       // tagging the pool lets a full exit claim its rewards first (see maybeClaimStep)
-      isNonCowcentratedMultiGovVault(vault) ?
-        { type: 'unstake', outputs: withdrawOutputs, govVaultId: vault.id }
-      : { type: 'withdraw', outputs: withdrawOutputs },
+      isNonCowcentratedMultiGovVault(vault)
+        ? { type: 'unstake', outputs: withdrawOutputs, govVaultId: vault.id }
+        : { type: 'withdraw', outputs: withdrawOutputs },
     ];
 
     // Step 2. Wrap native if needed
@@ -652,7 +651,11 @@ class SingleStrategyImpl implements IComposableStrategy<StrategyId> {
     const swapZaps = await Promise.all(
       swapQuotes.map(quoteStep => this.fetchZapSwapAggregator(quoteStep, zapHelpers, true))
     );
-    swapZaps.forEach(swap => swap.zaps.forEach(step => steps.push(step)));
+    swapZaps.forEach(swap => {
+      swap.zaps.forEach(step => {
+        steps.push(step);
+      });
+    });
 
     // Build order (note: input to order is shares, but quote inputs are the deposit token)
     const inputs: OrderInput[] = vaultWithdraw.inputs.map(input => ({

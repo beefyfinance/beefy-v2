@@ -1,10 +1,10 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
+import { styled } from '#styles/jsx';
+import { token } from '#styles/tokens';
 import type { LabelledCheckboxProps } from '../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';
 import { LabelledCheckbox } from '../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';
-import { css, type CssStyles } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
-import { token } from '@repo/styles/tokens';
 
 export type LineTogglesState = {
   average: boolean;

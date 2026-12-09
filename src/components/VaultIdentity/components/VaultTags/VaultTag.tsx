@@ -1,9 +1,9 @@
-import { styles } from './styles.ts';
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import type { ReactNode } from 'react';
 import { forwardRef, memo } from 'react';
-import { css, type CssStyles } from '@repo/styles/css';
+import { type CssStyles, css } from '#styles/css';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { DivWithTooltip, type DivWithTooltipProps } from '../../../Tooltip/DivWithTooltip.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -25,12 +25,8 @@ export const VaultTag = memo(
         className={css(styles.vaultTag, cssProp, order === 'text-icon' && styles.inverted)}
         ref={ref}
       >
-        {icon ?
-          <div className={classes.vaultTagIcon}>{icon}</div>
-        : null}
-        {text ?
-          <div className={classes.vaultTagText}>{text}</div>
-        : null}
+        {icon ? <div className={classes.vaultTagIcon}>{icon}</div> : null}
+        {text ? <div className={classes.vaultTagText}>{text}</div> : null}
       </div>
     );
   })
@@ -52,12 +48,8 @@ export const VaultTagWithTooltip = memo(
         ref={ref}
         {...rest}
       >
-        {icon ?
-          <div className={classes.vaultTagIcon}>{icon}</div>
-        : null}
-        {text ?
-          <div className={classes.vaultTagText}>{text}</div>
-        : null}
+        {icon ? <div className={classes.vaultTagIcon}>{icon}</div> : null}
+        {text ? <div className={classes.vaultTagText}>{text}</div> : null}
       </DivWithTooltip>
     );
   })

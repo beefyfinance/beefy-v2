@@ -1,11 +1,11 @@
 import { memo, type ReactElement, type ReactNode } from 'react';
+import type { CssStyles } from '#styles/css';
 import { legacyMakeStyles } from '../../../../../helpers/mui.ts';
 import { Card } from '../../Card/Card.tsx';
 import { CardContent } from '../../Card/CardContent.tsx';
 import { CardHeader } from '../../Card/CardHeader.tsx';
-import { styles } from './styles.ts';
 import { ContractsDropdown } from '../ContractsDropdown/ContractsDropdown.tsx';
-import { type CssStyles } from '@repo/styles/css';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -33,9 +33,7 @@ export const ExplainerCard = memo(function ExplainerCard({
     <Card css={cssProp}>
       <CardHeader>
         <div>{title}</div>
-        {links ?
-          <ContractsDropdown links={links} />
-        : null}
+        {links ? <ContractsDropdown links={links} /> : null}
       </CardHeader>
       <CardContent css={styles.content}>
         <div className={classes.description}>{description}</div>

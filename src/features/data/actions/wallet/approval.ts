@@ -1,14 +1,14 @@
-import type { TokenErc20 } from '../../entities/token.ts';
 import BigNumber from 'bignumber.js';
-import { captureWalletErrors, sendTransaction, txStart } from './common.ts';
-import { selectWalletAddress } from '../../selectors/wallet.ts';
-import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
-import { ERC20Abi } from '../../../../config/abi/ERC20Abi.ts';
-import { selectChainNativeToken } from '../../selectors/tokens.ts';
-import { bigNumberToBigInt, fromWei, toWei } from '../../../../helpers/big-number.ts';
-import { selectChainById } from '../../selectors/chains.ts';
-import type { Address } from 'viem';
 import { uniqBy } from 'lodash-es';
+import type { Address } from 'viem';
+import { ERC20Abi } from '../../../../config/abi/ERC20Abi.ts';
+import { bigNumberToBigInt, fromWei, toWei } from '../../../../helpers/big-number.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
+import type { TokenErc20 } from '../../entities/token.ts';
+import { selectChainById } from '../../selectors/chains.ts';
+import { selectChainNativeToken } from '../../selectors/tokens.ts';
+import { selectWalletAddress } from '../../selectors/wallet.ts';
+import { captureWalletErrors, sendTransaction, txStart } from './common.ts';
 
 export const MIN_APPROVAL_AMOUNT = new BigNumber('8000000000000000000000000000'); // wei
 

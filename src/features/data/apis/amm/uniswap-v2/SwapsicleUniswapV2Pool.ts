@@ -1,14 +1,14 @@
+import BigNumber from 'bignumber.js';
+import type { Abi } from 'viem';
+import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
+import { BIG_ZERO } from '../../../../../helpers/big-number.ts';
+import { fetchContract } from '../../rpc-contract/viem-contract.ts';
 import type {
   FactoryData as BaseFactoryData,
   FactoryDataResponse as BaseFactoryDataResponse,
   MintFeeResult,
 } from './UniswapV2Pool.ts';
 import { UniswapV2Pool } from './UniswapV2Pool.ts';
-import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
-import { BIG_ZERO } from '../../../../../helpers/big-number.ts';
-import BigNumber from 'bignumber.js';
-import { fetchContract } from '../../rpc-contract/viem-contract.ts';
-import type { Abi } from 'viem';
 
 export type FactoryDataResponse = BaseFactoryDataResponse & {
   feeToStake: string;

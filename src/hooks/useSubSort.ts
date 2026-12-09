@@ -1,17 +1,17 @@
 import { useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { filteredVaultsActions } from '../features/data/reducers/filtered-vaults.ts';
 import type {
   SortType,
   SortWithSubSort,
   SubSortsState,
 } from '../features/data/reducers/filtered-vaults-types.ts';
-import { useAppDispatch, useAppSelector } from '../features/data/store/hooks.ts';
 import {
   selectFilterEffectiveSort,
   selectFilterSubSort,
 } from '../features/data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../features/data/store/hooks.ts';
 import { AVG_APY_PERIODS } from '../helpers/apy.ts';
-import { filteredVaultsActions } from '../features/data/reducers/filtered-vaults.ts';
-import { useTranslation } from 'react-i18next';
 
 type SubColumnValuesMap = {
   [K in SortWithSubSort]: { label: string; value: SubSortsState[K] }[];

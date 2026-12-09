@@ -85,9 +85,9 @@ export function chainLoadersPlugin(): Plugin {
         for (const [name, source] of Object.entries(sources)) {
           const modules = await findChainModules(name, source, resolve);
           const loaders = modules.map(module =>
-            source.singleChunk ?
-              loaderEntry(module.chainId, `${VIRTUAL_ID}/${name}`, module.chainId)
-            : loaderEntry(module.chainId, module.specifier, module.exportName)
+            source.singleChunk
+              ? loaderEntry(module.chainId, `${VIRTUAL_ID}/${name}`, module.chainId)
+              : loaderEntry(module.chainId, module.specifier, module.exportName)
           );
           exports.push(`export const ${name} = {\n${loaders.join('\n')}\n};`);
         }

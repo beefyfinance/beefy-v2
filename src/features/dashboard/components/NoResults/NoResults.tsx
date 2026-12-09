@@ -3,14 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { ButtonLink } from '../../../../components/Button/ButtonLink.tsx';
 import { Container } from '../../../../components/Container/Container.tsx';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import { isValidAddress } from '../../../../helpers/addresses.ts';
 import { formatAddressShort } from '../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
 import iconEmptyState from '../../../../images/empty-state.svg';
 import { askForWalletConnection, doDisconnectWallet } from '../../../data/actions/wallet.ts';
 import { selectWalletAddressIfKnown } from '../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { AddressInput } from '../AddressInput/AddressInput.tsx';
 import { styles } from './styles.ts';
 
@@ -21,7 +21,7 @@ export const InvalidDomain = memo(function InvalidDomain() {
   const connectedAddress = useAppSelector(selectWalletAddressIfKnown);
 
   return (
-    <Error
+    <EmptyState
       title={t('Dashboard-Title-InvalidDomain')}
       text={t(
         connectedAddress ? 'Dashboard-Text-InvalidDomain-Connected' : 'Dashboard-Text-InvalidDomain'
@@ -36,12 +36,12 @@ export const InvalidAddress = memo(function InvalidAddress() {
   const connectedAddress = useAppSelector(selectWalletAddressIfKnown);
 
   return (
-    <Error
+    <EmptyState
       title={t('Dashboard-Title-InvalidAddress')}
       text={t(
-        connectedAddress ?
-          'Dashboard-Text-InvalidAddress-Connected'
-        : 'Dashboard-Text-InvalidAddress'
+        connectedAddress
+          ? 'Dashboard-Text-InvalidAddress-Connected'
+          : 'Dashboard-Text-InvalidAddress'
       )}
       connectedAction={'dashboard'}
     />
@@ -50,7 +50,7 @@ export const InvalidAddress = memo(function InvalidAddress() {
 
 export const NotConnected = memo(function NotConnected() {
   const { t } = useTranslation();
-  return <Error title={t('Dashboard-Title-NoAddress')} text={t('Dashboard-Text-NoAddress')} />;
+  return <EmptyState title={t('Dashboard-Title-NoAddress')} text={t('Dashboard-Text-NoAddress')} />;
 });
 
 export type NoResultsProps = {
@@ -65,24 +65,30 @@ export const NoResults = memo(function NoResults({ title, address }: NoResultsPr
   }, [address, connectedAddress]);
 
   return (
-    <Error
+    <EmptyState
       title={title}
       text={t(
-        requestForConnectedWallet ? 'Dashboard-Text-NoData-ViewingConnected'
-        : connectedAddress ? 'Dashboard-Text-NoData-Connected'
-        : 'Dashboard-Text-NoData'
+        requestForConnectedWallet
+          ? 'Dashboard-Text-NoData-ViewingConnected'
+          : connectedAddress
+            ? 'Dashboard-Text-NoData-Connected'
+            : 'Dashboard-Text-NoData'
       )}
       connectedAction={!requestForConnectedWallet ? 'dashboard' : 'vaults'}
     />
   );
 });
 
-type ErrorProps = {
+type EmptyStateProps = {
   title: string;
   text: string;
   connectedAction?: 'vaults' | 'dashboard';
 };
-const Error = memo(function Error({ title, text, connectedAction = 'vaults' }: ErrorProps) {
+const EmptyState = memo(function EmptyState({
+  title,
+  text,
+  connectedAction = 'vaults',
+}: EmptyStateProps) {
   const classes = useStyles();
 
   const smDown = useBreakpoint({ to: 'sm' });
@@ -99,9 +105,7 @@ const Error = memo(function Error({ title, text, connectedAction = 'vaults' }: E
         </div>
         <div className={classes.textContainer}>
           <div className={classes.title}>{wrappedTitle}</div>
-          {text ?
-            <div className={classes.text}>{text}</div>
-          : null}
+          {text ? <div className={classes.text}>{text}</div> : null}
         </div>
         <Actions connectedAction={connectedAction} />
       </div>
@@ -129,19 +133,21 @@ const Actions = memo(function Actions({ connectedAction }: ActionProps) {
   return (
     <div className={classes.actionsContainer}>
       <div className={classes.center}>
-        {connectedAddress ?
-          connectedAction === 'dashboard' ?
+        {connectedAddress ? (
+          connectedAction === 'dashboard' ? (
             <ButtonLink css={styles.btn} to={`/dashboard/${connectedAddress}`} variant="cta">
               {t('NoResults-ViewConnectedDashboard')}
             </ButtonLink>
-          : <ButtonLink css={styles.btn} to="/" variant="cta">
+          ) : (
+            <ButtonLink css={styles.btn} to="/" variant="cta">
               {t('NoResults-ViewAllVaults')}
             </ButtonLink>
-
-        : <Button css={styles.btn} onClick={handleWalletConnect} variant="cta">
+          )
+        ) : (
+          <Button css={styles.btn} onClick={handleWalletConnect} variant="cta">
             {t('NoResults-ConnectWallet')}
           </Button>
-        }
+        )}
       </div>
       <Divider />
       <AddressInput />

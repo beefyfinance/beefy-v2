@@ -1,7 +1,7 @@
 import { type ButtonHTMLAttributes, memo } from 'react';
+import { styled } from '#styles/jsx';
+import { token } from '#styles/tokens';
 import { StatLoader } from '../../../StatLoader/StatLoader.tsx';
-import { token } from '@repo/styles/tokens';
-import { styled } from '@repo/styles/jsx';
 
 export type WalletButtonProps = {
   initializing: boolean;
@@ -20,9 +20,7 @@ export const WalletButton = memo(function WalletButton({
 }: WalletButtonProps) {
   return (
     <Button known={known} error={error} {...rest}>
-      {initializing ?
-        <Loading known={known} connected={connected} />
-      : children}
+      {initializing ? <Loading known={known} connected={connected} /> : children}
     </Button>
   );
 });
@@ -33,11 +31,7 @@ type LoadingProps = {
 };
 
 const Loading = memo(function Loading({ known, connected }: LoadingProps) {
-  const width =
-    known ?
-      connected ? 113
-      : 85
-    : 116;
+  const width = known ? (connected ? 113 : 85) : 116;
 
   return (
     <StatLoader

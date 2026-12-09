@@ -1,18 +1,18 @@
+import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
+import { type CssStyles, css, cx } from '#styles/css';
+import { ListJoin } from '../../../../../../../../components/ListJoin.tsx';
+import { TokensImage } from '../../../../../../../../components/TokenImage/TokenImage.tsx';
 import {
   formatLargeUsd,
   formatTokenDisplayCondensed,
 } from '../../../../../../../../helpers/format.ts';
-import type { ChainEntity } from '../../../../../../../data/entities/chain.ts';
-import { css, type CssStyles, cx } from '@repo/styles/css';
-import type { TokenEntity } from '../../../../../../../data/entities/token.ts';
-import type BigNumber from 'bignumber.js';
-import { TokensImage } from '../../../../../../../../components/TokenImage/TokenImage.tsx';
-import { ListJoin } from '../../../../../../../../components/ListJoin.tsx';
 import ChevronRight from '../../../../../../../../images/icons/chevron-right.svg?react';
+import type { ChainEntity } from '../../../../../../../data/entities/chain.ts';
+import type { TokenEntity } from '../../../../../../../data/entities/token.ts';
 import {
-  ListItemBalanceColumn,
   ListItemBalanceAmount,
+  ListItemBalanceColumn,
   ListItemBalanceUsd,
   ListItemButton,
   ListItemName,
@@ -59,21 +59,19 @@ export const ListItem = memo(function ListItem({
         <ListItemName>
           <ListJoin items={tokenSymbols} />
         </ListItemName>
-        {tag ?
-          <ListItemTag>{tag}</ListItemTag>
-        : null}
+        {tag ? <ListItemTag>{tag}</ListItemTag> : null}
       </ListItemSide>
       <ListItemRightSide>
-        {balance ?
+        {balance ? (
           <ListItemBalanceColumn>
             <ListItemBalanceAmount>
               {formatTokenDisplayCondensed(balance, decimals, 8)}
             </ListItemBalanceAmount>
-            {balanceValueFormatted != null ?
+            {balanceValueFormatted != null ? (
               <ListItemBalanceUsd>{balanceValueFormatted}</ListItemBalanceUsd>
-            : null}
+            ) : null}
           </ListItemBalanceColumn>
-        : null}
+        ) : null}
         <ChevronRight className={cx('list-item-arrow', css(listItemArrow))} />
       </ListItemRightSide>
     </ListItemButton>

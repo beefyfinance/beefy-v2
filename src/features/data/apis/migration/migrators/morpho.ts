@@ -1,11 +1,11 @@
-import icon from '../../../../../images/platforms/morpho.svg?url';
 import type { Abi, Address } from 'viem';
 import { fromWei } from '../../../../../helpers/big-number.ts';
+import icon from '../../../../../images/platforms/morpho.svg?url';
+import { isTokenErc20, type TokenErc20 } from '../../../entities/token.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';
 import { contractCall, fetchContract } from '../../rpc-contract/viem-contract.ts';
 import type { BaseUserData, Migrator } from '../migration-types.ts';
-import { isTokenErc20, type TokenErc20 } from '../../../entities/token.ts';
 import { buildExecute } from '../utils.ts';
 
 type UserData = BaseUserData & {

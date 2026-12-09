@@ -1,16 +1,18 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router';
+import { styled } from '#styles/jsx';
 import { AeroUpgradeBannerDashboard } from '../../components/Banners/AeroUpgradeBanner/AeroUpgradeBanner.tsx';
 import { UnstakedClmBannerDashboard } from '../../components/Banners/UnstakedClmBanner/UnstakedClmBannerDashboard.tsx';
 import { DashboardMeta } from '../../components/Meta/DashboardMeta.tsx';
+import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 import { FullscreenTechLoader, TechLoader } from '../../components/TechLoader/TechLoader.tsx';
 import { isMaybeDomain, isValidAddress } from '../../helpers/addresses.ts';
-import { useAppSelector } from '../data/store/hooks.ts';
 import { useResolveDomain } from '../data/hooks/resolver.ts';
 import { isFulfilledStatus, isRejectedStatus } from '../data/reducers/wallet/resolver-types.ts';
 import { selectUserDepositedVaultIds } from '../data/selectors/balance.ts';
 import { selectWalletAddressIfKnown } from '../data/selectors/wallet.ts';
+import { useAppSelector } from '../data/store/hooks.ts';
 import { DepositSummary, DepositSummaryPlaceholder } from './components/DepositSummary.tsx';
 import { Header } from './components/Header.tsx';
 import {
@@ -22,8 +24,6 @@ import {
 import { UserExposure } from './components/UserExposure/UserExposure.tsx';
 import { UserVaults } from './components/UserVaults/UserVaults.tsx';
 import { useInitDashboard } from './hooks.ts';
-import { styled } from '@repo/styles/jsx';
-import { PageLayout } from '../../components/PageLayout/PageLayout.tsx';
 
 export type DashboardProps = {
   mode: 'url' | 'wallet';
@@ -33,9 +33,7 @@ const DashboardPage = memo(function Dashboard({ mode }: DashboardProps) {
   return (
     <>
       <DashboardMeta />
-      {mode === 'url' ?
-        <DashboardFromUrl />
-      : <DashboardFromWallet />}
+      {mode === 'url' ? <DashboardFromUrl /> : <DashboardFromWallet />}
     </>
   );
 });
@@ -62,9 +60,7 @@ const DashboardFromUrl = memo(function DashboardFromWallet() {
       }
       content={
         <Content>
-          {addressOrDomain?.toLowerCase().startsWith('0x') ?
-            <InvalidAddress />
-          : <InvalidDomain />}
+          {addressOrDomain?.toLowerCase().startsWith('0x') ? <InvalidAddress /> : <InvalidDomain />}
         </Content>
       }
     />
@@ -147,22 +143,22 @@ const DashboardForAddress = memo(function DashboardForAddress({
             <UnstakedClmBannerDashboard address={address} />
             <AeroUpgradeBannerDashboard address={address} />
             <Header address={address} addressLabel={addressLabel}>
-              {loading ?
-                <DepositSummaryPlaceholder />
-              : <DepositSummary address={address} />}
+              {loading ? <DepositSummaryPlaceholder /> : <DepositSummary address={address} />}
             </Header>
           </>
         }
         content={
           <Content>
-            {loading ?
+            {loading ? (
               <TechLoader />
-            : userVaults.length > 0 ?
+            ) : userVaults.length > 0 ? (
               <UserInfoContainer>
                 <UserExposure address={address} />
                 <UserVaults address={address} />
               </UserInfoContainer>
-            : <NoResults title={addressLabel || address} address={address} />}
+            ) : (
+              <NoResults title={addressLabel || address} address={address} />
+            )}
           </Content>
         }
       />
@@ -193,5 +189,5 @@ const Content = styled('div', {
   },
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default DashboardPage;

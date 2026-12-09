@@ -1,4 +1,3 @@
-import type { Override } from '../utils/types-utils.ts';
 import type {
   AirdropPromoConfig,
   BoostPromoConfig,
@@ -8,6 +7,7 @@ import type {
   PromoPartnerConfig,
   PromoTokenRewardConfig,
 } from '../apis/promos/types.ts';
+import type { Override } from '../utils/types-utils.ts';
 import type { ChainEntity } from './chain.ts';
 
 export type PromoTokenReward = Override<

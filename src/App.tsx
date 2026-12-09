@@ -48,9 +48,7 @@ export const App = memo(function App() {
         </Router>
       </HelmetProvider>
       <AppVersionCheck />
-      {import.meta.env.DEV ?
-        <Tenderly />
-      : null}
+      {import.meta.env.DEV ? <Tenderly /> : null}
     </BreakpointProvider>
   );
 });

@@ -1,4 +1,4 @@
-import { forwardRef, memo, type MouseEventHandler, type ReactNode } from 'react';
+import { forwardRef, type MouseEventHandler, memo, type ReactNode } from 'react';
 import { TooltipContent } from './TooltipContent.tsx';
 import { TooltipProvider } from './TooltipProvider.tsx';
 import { TooltipTrigger } from './TooltipTrigger.ts';

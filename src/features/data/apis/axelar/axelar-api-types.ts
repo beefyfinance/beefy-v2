@@ -1,5 +1,5 @@
-import type { ChainEntity } from '../../entities/chain.ts';
 import type BigNumber from 'bignumber.js';
+import type { ChainEntity } from '../../entities/chain.ts';
 
 /** wei amounts are in the source chain's native token */
 export type AxelarEstimateGasFeeResponse = {

@@ -1,6 +1,6 @@
-import icon from '../../../../../images/platforms/aave.svg?url';
 import { type Abi, type Address, BaseError, ContractFunctionRevertedError, maxUint256 } from 'viem';
 import { ERC20Abi } from '../../../../../config/abi/ERC20Abi.ts';
+import icon from '../../../../../images/platforms/aave.svg?url';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';
 import type { BeefyState } from '../../../store/types.ts';

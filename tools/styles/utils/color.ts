@@ -27,7 +27,7 @@ export function setColorOpacity(inputColor: string, opacity: number) {
     if (opacityHex[0] === opacityHex[1]) {
       return solid + opacityHex[0];
     }
-    return '#' + solid[1].repeat(2) + solid[2].repeat(2) + solid[3].repeat(2) + opacityHex;
+    return `#${solid[1].repeat(2)}${solid[2].repeat(2)}${solid[3].repeat(2)}${opacityHex}`;
   }
 
   return color.slice(0, 7) + opacityHex;

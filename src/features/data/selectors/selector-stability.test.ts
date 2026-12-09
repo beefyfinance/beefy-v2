@@ -7,7 +7,7 @@ import { EMPTY_ARRAY } from '../utils/selector-utils.ts';
 import { selectActiveVaultBoostIds, selectAllVaultBoostIds } from './boosts.ts';
 import { selectLoaderStatus, selectStatusNotifications } from './data-loader-helpers.ts';
 import { selectMintersByVaultId } from './minters.ts';
-import { selectUsedPlatforms, selectConcentratedLiquidityManagerPlatforms } from './platforms.ts';
+import { selectConcentratedLiquidityManagerPlatforms, selectUsedPlatforms } from './platforms.ts';
 import { selectAllProposalIdsBySpace } from './proposals.ts';
 
 /** models `useSyncExternalStoreWithSelector`, which react-redux's `useSelector` is built on */

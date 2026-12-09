@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { groupBy, sortBy } from 'lodash-es';
 import { type ArgumentConfig, parse } from 'ts-command-line-args';
 import type { Address } from 'viem';
+import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
+import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
 import {
   type AddressBookChainId,
   addressBookToAppId,
@@ -12,10 +14,8 @@ import {
   excludedChainIds,
   getVaultsForChain,
 } from './common/config.ts';
-import { getViemClient } from './common/viem.ts';
 import { saveJson } from './common/files.ts';
-import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
-import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { getViemClient } from './common/viem.ts';
 
 type RunArgs = {
   help?: boolean;
@@ -210,14 +210,16 @@ async function main() {
     }
 
     if (args['dry-run']) {
-      chainRemoved.forEach(vault => console.log(`[DRY RUN] ${appChainId} ${vault.id}`));
+      chainRemoved.forEach(vault => {
+        console.log(`[DRY RUN] ${appChainId} ${vault.id}`);
+      });
       continue;
     }
 
     await saveJson(
       `./${configVaultDir}/${appChainId}.json`,
       existing.filter(vault => !removedIds.has(vault.id)),
-      'prettier'
+      'biome'
     );
     console.log(`[INFO] ${appChainId}: removed ${chainRemoved.map(vault => vault.id).join(', ')}`);
     if (excludedChainIds.includes(chainId)) {

@@ -5,9 +5,9 @@ import {
   formatTokenDisplayCondensed,
 } from '../../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { selectClmAutocompoundedPendingFeesByVaultId } from '../../../../../../data/selectors/analytics.ts';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { Stat } from '../Stat/Stat.tsx';
 import { styles } from './styles.ts';
 

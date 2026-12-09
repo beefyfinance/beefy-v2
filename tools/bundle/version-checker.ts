@@ -18,7 +18,7 @@ type WindowType = Window & {
   __beefyHandleNewVersion?: HandleNewVersionFn;
 };
 
-(function (localVersion: BuildVersion) {
+((localVersion: BuildVersion) => {
   const handleNewVersionFallback: HandleNewVersionFn = async (
     _currentVersion: BuildVersion,
     newVersion: BuildVersion,

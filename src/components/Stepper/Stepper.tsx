@@ -1,5 +1,5 @@
-import { styled } from '@repo/styles/jsx';
 import { type FC, memo, useEffect } from 'react';
+import { styled } from '#styles/jsx';
 import { stepperUpdateCurrentStep } from '../../features/data/actions/wallet/stepper.ts';
 import { StepContent as StepContentEnum } from '../../features/data/reducers/wallet/stepper-types.ts';
 import {
@@ -7,8 +7,8 @@ import {
   selectStepperState,
   selectStepperStepContent,
 } from '../../features/data/selectors/stepper.ts';
-import { isEmpty } from '../../helpers/utils.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
+import { isEmpty } from '../../helpers/utils.ts';
 import { BridgingContent } from './components/Content/BridgingContent.tsx';
 import { ErrorContent } from './components/Content/ErrorContent.tsx';
 import { RecoveryContent } from './components/Content/RecoveryContent.tsx';
@@ -40,7 +40,7 @@ const StepperImpl = () => {
       dispatch(stepperUpdateCurrentStep({ pending: true }));
       dispatch(currentStepData.action);
     }
-  }, [currentStepData, dispatch, steps.currentStep, steps.modal]);
+  }, [currentStepData, dispatch, steps.modal]);
 
   if (!steps.modal) {
     return null;

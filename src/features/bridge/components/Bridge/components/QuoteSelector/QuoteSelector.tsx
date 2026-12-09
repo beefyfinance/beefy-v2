@@ -1,14 +1,13 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { AlertError } from '../../../../../../components/Alerts/Alerts.tsx';
 import { TextLoader } from '../../../../../../components/TextLoader/TextLoader.tsx';
 import { getBridgeProviderIcon } from '../../../../../../helpers/bridgeProviderSrc.ts';
 import { formatMinutesDuration } from '../../../../../../helpers/date.ts';
 import { formatLargeUsd, formatTokenDisplayCondensed } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import Lock from '../../../../../../images/icons/mui/Lock.svg?react';
 import MonetizationOn from '../../../../../../images/icons/mui/MonetizationOn.svg?react';
 import Timer from '../../../../../../images/icons/mui/Timer.svg?react';
@@ -27,6 +26,7 @@ import {
   selectBridgeQuoteStatus,
 } from '../../../../../data/selectors/bridge.ts';
 import { selectTokenPriceByAddress } from '../../../../../data/selectors/tokens.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
@@ -184,14 +184,12 @@ const Quotes = memo(function Quotes() {
 
   return (
     <div className={classes.quotes}>
-      <>
-        {ids.map(id => (
-          <QuoteButton quoteId={id} key={id} selected={selectedId === id} />
-        ))}
-        {limitedIds.map(id => (
-          <QuoteLimited quoteId={id} key={id} />
-        ))}
-      </>
+      {ids.map(id => (
+        <QuoteButton quoteId={id} key={id} selected={selectedId === id} />
+      ))}
+      {limitedIds.map(id => (
+        <QuoteLimited quoteId={id} key={id} />
+      ))}
     </div>
   );
 });
@@ -219,9 +217,9 @@ const QuotesError = memo(function QuotesError() {
     return (
       <AlertError>
         {t(
-          errorLimits.canWait ?
-            'Bridge-Quotes-AllRateLimited-Wait'
-          : 'Bridge-Quotes-AllRateLimited',
+          errorLimits.canWait
+            ? 'Bridge-Quotes-AllRateLimited-Wait'
+            : 'Bridge-Quotes-AllRateLimited',
           {
             current: formatTokenDisplayCondensed(errorLimits.current, 18, 4),
             max: formatTokenDisplayCondensed(errorLimits.max, 18, 4),
@@ -245,9 +243,7 @@ const QuotesHolder = memo(function QuotesHolder({ status }: QuotesHolderProps) {
   return (
     <div className={classes.quotesHolder}>
       <div className={classes.quotesTitle}>{t('Bridge-Quotes-Title')}</div>
-      {status === 'fulfilled' ?
-        <Quotes />
-      : <QuotesLoading />}
+      {status === 'fulfilled' ? <Quotes /> : <QuotesLoading />}
     </div>
   );
 });
@@ -265,9 +261,7 @@ export const QuoteSelector = memo(function QuoteSelector({ css: cssProp }: Quote
 
   return (
     <div className={css(styles.container, cssProp)}>
-      {status === 'rejected' ?
-        <QuotesError />
-      : <QuotesHolder status={status} />}
+      {status === 'rejected' ? <QuotesError /> : <QuotesHolder status={status} />}
     </div>
   );
 });

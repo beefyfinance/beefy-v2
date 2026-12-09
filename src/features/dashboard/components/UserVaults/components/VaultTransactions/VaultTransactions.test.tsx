@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import type { BeefyState } from '../../../../../data/store/types.ts';
 import {
   buildFixture,
   FIXTURE_WALLET,
   FIXTURE_WALLET_KEY,
   renderTree,
 } from '../../../../../data/selectors/subscription-stability.test-helper.tsx';
+import type { BeefyState } from '../../../../../data/store/types.ts';
 import { VaultTransactions } from './VaultTransactions.tsx';
 
 let state: BeefyState;

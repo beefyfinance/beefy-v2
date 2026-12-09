@@ -16,7 +16,7 @@ function getHashLiveLocation(): LiveLocation {
   const search = parsed.search ?? '';
   let pathname = parsed.pathname ?? '/';
   if (!pathname.startsWith('/') && !pathname.startsWith('.')) {
-    pathname = '/' + pathname;
+    pathname = `/${pathname}`;
   }
   return { pathname, search };
 }

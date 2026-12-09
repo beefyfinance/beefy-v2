@@ -1,9 +1,8 @@
-import { type CssStyles } from '@repo/styles/css';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { transactSelectSelection } from '../../../../../data/actions/transact.ts';
 import {
   type SelectionRow,
@@ -13,16 +12,16 @@ import {
   selectTransactWithdrawSelectionsForChainWithBalances,
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
-import type { ListItemProps } from './components/ListItem/ListItem.tsx';
-import { ListItem } from './components/ListItem/ListItem.tsx';
-import { VaultListItem } from './components/VaultListItem/VaultListItem.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   SelectListContainer,
   SelectListItems,
   SelectListNoResults,
   SelectListSearch,
 } from '../common/CommonListStyles.tsx';
-import { selectListScrollable } from '../common/CommonListStylesRaw.ts';
+import type { ListItemProps } from './components/ListItem/ListItem.tsx';
+import { ListItem } from './components/ListItem/ListItem.tsx';
+import { VaultListItem } from './components/VaultListItem/VaultListItem.tsx';
 
 export type WithdrawTokenSelectListProps = {
   css?: CssStyles;
@@ -93,11 +92,11 @@ export const WithdrawTokenSelectList = memo(function WithdrawTokenSelectList({
       <SelectListSearch>
         <SearchInput value={search} onValueChange={setSearch} />
       </SelectListSearch>
-      <Scrollable css={selectListScrollable}>
+      <Scrollable>
         <SelectListItems noGap={true}>
-          {filteredOptions.length ?
+          {filteredOptions.length ? (
             filteredOptions.map(option =>
-              option.vaultRefId ?
+              option.vaultRefId ? (
                 <VaultListItem
                   key={option.id}
                   selectionId={option.id}
@@ -106,7 +105,8 @@ export const WithdrawTokenSelectList = memo(function WithdrawTokenSelectList({
                   mode="vault-dst"
                   onSelect={handleTokenSelect}
                 />
-              : <ListItem
+              ) : (
+                <ListItem
                   key={option.id}
                   selectionId={option.id}
                   tokens={option.tokens}
@@ -117,8 +117,11 @@ export const WithdrawTokenSelectList = memo(function WithdrawTokenSelectList({
                   chainId={selectedChain}
                   onSelect={handleTokenSelect}
                 />
+              )
             )
-          : <SelectListNoResults>{t('Transact-TokenSelect-NoResults')}</SelectListNoResults>}
+          ) : (
+            <SelectListNoResults>{t('Transact-TokenSelect-NoResults')}</SelectListNoResults>
+          )}
         </SelectListItems>
       </Scrollable>
     </SelectListContainer>

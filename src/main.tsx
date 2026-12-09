@@ -7,8 +7,8 @@ import { PersistGate } from 'redux-persist/integration/react';
 import { App } from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary.tsx';
 import { MinimalFallback } from './components/ErrorBoundary/MinimalFallback.tsx';
-import { i18n } from './i18n.ts';
 import { persistor, store } from './features/data/store/store.ts';
+import { i18n } from './i18n.ts';
 
 createRoot(document.getElementById('root') as HTMLElement).render(
   <ErrorBoundary fallback={MinimalFallback}>

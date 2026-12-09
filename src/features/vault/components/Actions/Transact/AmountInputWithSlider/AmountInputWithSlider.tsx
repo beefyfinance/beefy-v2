@@ -1,19 +1,19 @@
-import { css } from '@repo/styles/css';
 import {
   type ChangeEventHandler,
   type CSSProperties,
-  memo,
   type MouseEventHandler,
+  memo,
   type ReactNode,
   useCallback,
   useMemo,
 } from 'react';
+import { css } from '#styles/css';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import { selectStepperStepContent } from '../../../../../data/selectors/stepper.ts';
 import { selectTransactForceSelection } from '../../../../../data/selectors/transact.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { AmountInput, type AmountInputProps } from '../AmountInput/AmountInput.tsx';
 import { styles } from './styles.ts';
 
@@ -63,14 +63,14 @@ export const AmountInputWithSlider = memo(function AmountInputWithSlider({
 
   const handleSliderChange = useCallback<ChangeEventHandler<HTMLInputElement>>(
     e => {
-      handlePercentChange(parseInt(e.target.value) || 0);
+      handlePercentChange(parseInt(e.target.value, 10) || 0);
     },
     [handlePercentChange]
   );
 
   const handleButtonClick = useCallback<MouseEventHandler<HTMLButtonElement>>(
     e => {
-      handlePercentChange(parseInt(e.currentTarget.value) || 0);
+      handlePercentChange(parseInt(e.currentTarget.value, 10) || 0);
     },
     [handlePercentChange]
   );

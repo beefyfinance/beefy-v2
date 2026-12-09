@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { css } from '@repo/styles/css';
+import { css } from '#styles/css';
 import { AlertInfo } from '../../../../../components/Alerts/Alerts.tsx';
 
 const cellClass = css({

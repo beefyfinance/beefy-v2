@@ -1,6 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit';
-import { isEqual } from 'lodash-es';
 import type BigNumber from 'bignumber.js';
+import { isEqual } from 'lodash-es';
 import { createCachedSelector } from 're-reselect';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
 import {
@@ -10,7 +10,7 @@ import {
 } from '../../../helpers/string.ts';
 import type { PlatformEntity } from '../entities/platform.ts';
 import type { TokenEntity } from '../entities/token.ts';
-import { type VaultEntity } from '../entities/vault.ts';
+import type { VaultEntity } from '../entities/vault.ts';
 import {
   type EffectiveSortType,
   type FilterValues,
@@ -76,13 +76,11 @@ export const selectFilterEffectiveSort = (state: BeefyState): EffectiveSortType 
   const fv = state.ui.filteredVaults;
   // relevance ranking follows the settled (applied) result set; searchRanked keeps the label
   // honest, so all-tied results still order by the selected sort
-  return (
-      isRelevanceSortActive({
-        searchText: fv.applied.searchText,
-        sortPickedDuringSearch: fv.sortPickedDuringSearch,
-      }) && fv.searchRanked
-    ) ?
-      'relevance'
+  return isRelevanceSortActive({
+    searchText: fv.applied.searchText,
+    sortPickedDuringSearch: fv.sortPickedDuringSearch,
+  }) && fv.searchRanked
+    ? 'relevance'
     : fv.pending.sort;
 };
 export const selectFilterSortDirection = (state: BeefyState) =>
@@ -253,8 +251,8 @@ export const selectFilterPlatformIdsForVault = createCachedSelector(
       vault.chainId,
       vault.depositTokenAddress
     );
-    return depositToken?.providerId ?
-        selectPlatformIdForFilter(state, depositToken.providerId)
+    return depositToken?.providerId
+      ? selectPlatformIdForFilter(state, depositToken.providerId)
       : undefined;
   },
   (vaultPlatform, depositTokenPlatform): string[] => {

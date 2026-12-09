@@ -1,14 +1,14 @@
 import { memo } from 'react';
-import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { styles } from './styles.ts';
 import { useTranslation } from 'react-i18next';
-import IconGithub from '../../images/socials/github.svg?react';
-import IconTelegram from '../../images/socials/telegram.svg?react';
-import IconDiscord from '../../images/socials/discord.svg?react';
-import IconTwitter from '../../images/socials/twitter.svg?react';
-import IconReddit from '../../images/socials/reddit.svg?react';
+import { legacyMakeStyles } from '../../helpers/mui.ts';
 import IconDebank from '../../images/socials/debank.svg?react';
+import IconDiscord from '../../images/socials/discord.svg?react';
+import IconGithub from '../../images/socials/github.svg?react';
+import IconReddit from '../../images/socials/reddit.svg?react';
+import IconTelegram from '../../images/socials/telegram.svg?react';
+import IconTwitter from '../../images/socials/twitter.svg?react';
 import { ExternalLink } from '../Links/ExternalLink.tsx';
+import { styles } from './styles.ts';
 
 // Re-using header translations, allowing overwrite with footer specific ones
 const navLinks = [

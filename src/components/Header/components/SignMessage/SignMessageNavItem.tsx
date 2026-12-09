@@ -1,8 +1,8 @@
 import { memo } from 'react';
 import type { NavItemProps } from '../DropNavItem/types.ts';
 import { NavItemInner } from '../NavItem/NavItemInner.tsx';
-import { RightArrow } from '../NavItem/RightArrow.tsx';
 import { NavLink } from '../NavItem/NavLink.tsx';
+import { RightArrow } from '../NavItem/RightArrow.tsx';
 
 export const SignMessageNavItem = memo<NavItemProps>(function SignMessageNavItem({
   title,

@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
 import { formatDistanceToNowStrict } from 'date-fns';
 import { Fragment, memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import {
   isCowcentratedStandardVault,
   isGovVault,
@@ -14,8 +14,8 @@ import {
   selectVaultById,
   selectVaultLastHarvestByVaultId,
 } from '../../features/data/selectors/vaults.ts';
-import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { useAppSelector } from '../../features/data/store/hooks.ts';
+import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { ValueBlock } from '../ValueBlock/ValueBlock.tsx';
 
 type LastHarvestProps = {
@@ -114,7 +114,7 @@ export const LastHarvestCowcentratedVault = memo(function LastHarvestCowcentrate
       value={data.harvests[0].formatted}
       usdValue={t(`Vault-LastHarvest-Label-${data.harvests[0].type}`)}
       tooltip={
-        data.showTooltip ?
+        data.showTooltip ? (
           <div className={classes.tooltip}>
             {data.harvests.map(({ type, formatted }) => (
               <Fragment key={type}>
@@ -123,7 +123,7 @@ export const LastHarvestCowcentratedVault = memo(function LastHarvestCowcentrate
               </Fragment>
             ))}
           </div>
-        : undefined
+        ) : undefined
       }
     />
   );

@@ -1,12 +1,12 @@
-import { type CssStyles } from '@repo/styles/css';
 import { memo, useCallback } from 'react';
+import type { CssStyles } from '#styles/css';
+import { styled } from '#styles/jsx';
 import {
   ReloadSpinner,
   type ReloadSpinnerState,
 } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
-import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { transactFetchQuotes } from '../../../../../data/actions/transact.ts';
-import { styled } from '@repo/styles/jsx';
+import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 
 export type QuoteTitleRefreshProps = {
   title: string;

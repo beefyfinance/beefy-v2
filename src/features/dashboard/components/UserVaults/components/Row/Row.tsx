@@ -1,6 +1,6 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import type { PropsWithChildren } from 'react';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 
 const styles = {
   rowContainer: css.raw({

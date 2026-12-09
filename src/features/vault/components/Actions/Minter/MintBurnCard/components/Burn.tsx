@@ -1,20 +1,20 @@
 import BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { AlertWarning } from '../../../../../../../components/Alerts/Alerts.tsx';
 import { AssetsImage } from '../../../../../../../components/AssetsImage/AssetsImage.tsx';
 import { Button } from '../../../../../../../components/Button/Button.tsx';
 import { fromWei, toWei } from '../../../../../../../helpers/big-number.ts';
 import { formatTokenDisplayCondensed } from '../../../../../../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../../data/store/hooks.ts';
 import iconArrowDown from '../../../../../../../images/icons/arrowDown.svg';
-import { stepperStart, stepperAddStep } from '../../../../../../data/actions/wallet/stepper.ts';
+import { approve } from '../../../../../../data/actions/wallet/approval.ts';
+import { burnWithdraw } from '../../../../../../data/actions/wallet/minters.ts';
+import { stepperAddStep, stepperStart } from '../../../../../../data/actions/wallet/stepper.ts';
 import {
   askForNetworkChange,
   askForWalletConnection,
 } from '../../../../../../data/actions/wallet.ts';
-import { approve } from '../../../../../../data/actions/wallet/approval.ts';
-import { burnWithdraw } from '../../../../../../data/actions/wallet/minters.ts';
 import { isTokenErc20 } from '../../../../../../data/entities/token.ts';
 import { useInputForm } from '../../../../../../data/hooks/input.ts';
 import { selectAllowanceByTokenAddress } from '../../../../../../data/selectors/allowances.ts';
@@ -35,11 +35,11 @@ import {
   selectCurrentChainId,
   selectIsWalletConnected,
 } from '../../../../../../data/selectors/wallet.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { CardContent } from '../../../../Card/CardContent.tsx';
 import { AmountInput } from '../../../Transact/AmountInput/AmountInput.tsx';
 import type { MinterCardParams } from '../../MinterCard.tsx';
 import { styles } from '../styles.ts';
-import { css } from '@repo/styles/css';
 export const Burn = memo(function Burn({ vaultId, minterId }: MinterCardParams) {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
@@ -159,7 +159,7 @@ export const Burn = memo(function Burn({ vaultId, minterId }: MinterCardParams) 
           }
         )}
       </div>
-      {minter.canBurn === 'reserves' ?
+      {minter.canBurn === 'reserves' ? (
         <div className={css(styles.boxReserves)}>
           <div className={css(styles.reservesText)}>
             {t('reserves', { token: minter.depositToken.symbol })}
@@ -169,7 +169,7 @@ export const Burn = memo(function Burn({ vaultId, minterId }: MinterCardParams) 
             {reserves.shiftedBy(-depositToken.decimals).toFixed(2)} {depositToken.symbol}
           </div>
         </div>
-      : null}
+      ) : null}
       <div className={css(styles.inputContainer)}>
         <div className={css(styles.balances)}>
           <div className={css(styles.label)}>
@@ -221,30 +221,30 @@ export const Burn = memo(function Burn({ vaultId, minterId }: MinterCardParams) 
           startAdornment={<AssetsImage assets={[depositToken]} size={24} />}
         />
       </div>
-      <>
-        {isWalletConnected ?
-          !isWalletOnVaultChain ?
-            <Button onClick={handleNetworkChange} borderless={true} css={styles.btn}>
-              {t('Network-Change', { network: chain.name.toUpperCase() })}
-            </Button>
-          : <Button
-              disabled={
-                formData.amount.isGreaterThan(reserves.shiftedBy(-mintedToken.decimals)) ||
-                formData.amount.isLessThanOrEqualTo(0) ||
-                isStepping
-              }
-              onClick={handleWithdraw}
-              borderless={true}
-              css={styles.btn}
-            >
-              {t('action', { action: t('burn'), token: minter.mintedToken.symbol })}
-            </Button>
-
-        : <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
-            {t('Network-ConnectWallet')}
+      {isWalletConnected ? (
+        !isWalletOnVaultChain ? (
+          <Button onClick={handleNetworkChange} borderless={true} css={styles.btn}>
+            {t('Network-Change', { network: chain.name.toUpperCase() })}
           </Button>
-        }
-      </>
+        ) : (
+          <Button
+            disabled={
+              formData.amount.isGreaterThan(reserves.shiftedBy(-mintedToken.decimals)) ||
+              formData.amount.isLessThanOrEqualTo(0) ||
+              isStepping
+            }
+            onClick={handleWithdraw}
+            borderless={true}
+            css={styles.btn}
+          >
+            {t('action', { action: t('burn'), token: minter.mintedToken.symbol })}
+          </Button>
+        )
+      ) : (
+        <Button onClick={handleConnectWallet} borderless={true} css={styles.btn}>
+          {t('Network-ConnectWallet')}
+        </Button>
+      )}
       {formData.amount.isGreaterThan(reserves.shiftedBy(-mintedToken.decimals)) && (
         <AlertWarning css={styles.noReserves}>
           {t('noreserves', { token: minter.depositToken.symbol })}

@@ -1,5 +1,9 @@
-import type { BalancerFeature, IBalancerAllPool } from '../types.ts';
+import type BigNumber from 'bignumber.js';
+import type { GetContractReturnType } from 'viem';
+import { BIG_ONE, BIG_ZERO, bigNumberToStringDeep } from '../../../../../../helpers/big-number.ts';
 import type { ChainEntity } from '../../../../entities/chain.ts';
+import type { ZapStep } from '../../../transact/zap/types.ts';
+import type { BalancerFeature, IBalancerAllPool } from '../types.ts';
 import type {
   ExitPoolRequest,
   JoinPoolRequest,
@@ -10,9 +14,6 @@ import type {
   QueryJoinPoolResponse,
   VaultConfig,
 } from '../vault/types.ts';
-import { BIG_ONE, BIG_ZERO, bigNumberToStringDeep } from '../../../../../../helpers/big-number.ts';
-import type { ZapStep } from '../../../transact/zap/types.ts';
-import type BigNumber from 'bignumber.js';
 import { CommonPool } from './CommonPool.ts';
 import {
   type ExitPoolUserData,
@@ -20,7 +21,6 @@ import {
   PoolExitKind,
   PoolJoinKind,
 } from './types.ts';
-import type { GetContractReturnType } from 'viem';
 
 /** Join/Exit with all tokens in ratio */
 export abstract class AllPool extends CommonPool implements IBalancerAllPool {

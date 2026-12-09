@@ -1,7 +1,7 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
-import { useAppSelector } from '../../../data/store/hooks.ts';
+import { css } from '#styles/css';
 import { selectBoostPartnerById } from '../../../data/selectors/boosts.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { Socials } from './Socials.tsx';
 
 type PartnerSubCardProps = {

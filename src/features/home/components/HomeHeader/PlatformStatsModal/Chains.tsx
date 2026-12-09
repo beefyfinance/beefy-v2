@@ -1,12 +1,12 @@
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { orderBy } from 'lodash-es';
 import { memo, useMemo } from 'react';
+import { styled } from '#styles/jsx';
 import { entries } from '../../../../../helpers/object.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import type { ChainEntity } from '../../../../data/entities/chain.ts';
 import { selectActiveChainIds } from '../../../../data/selectors/chains.ts';
 import { selectTvlByChain } from '../../../../data/selectors/tvl.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { Chain } from './Chain.tsx';
 
 export const Chains = memo(function Chains() {
@@ -16,7 +16,7 @@ export const Chains = memo(function Chains() {
   const sortedTvls = useMemo(() => {
     return orderBy(
       entries(tvls)
-        .filter((entry): entry is [ChainEntity['id'], BigNumber] => !!(entry && entry[1]))
+        .filter((entry): entry is [ChainEntity['id'], BigNumber] => !!entry?.[1])
         .filter(([chainId]) => activeChainIds.includes(chainId))
         .map(([chainId, tvl]) => ({
           chainId,

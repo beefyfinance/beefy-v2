@@ -165,9 +165,9 @@ class CowcentratedDualStrategyImpl implements IComposableStrategy<StrategyId> {
 
     // Token allowances for non-zero ERC20 inputs
     const allowances = inputs.flatMap(input =>
-      isTokenErc20(input.token) && input.amount.gt(BIG_ZERO) ?
-        [{ token: input.token, amount: input.amount, spenderAddress: zap.manager }]
-      : []
+      isTokenErc20(input.token) && input.amount.gt(BIG_ZERO)
+        ? [{ token: input.token, amount: input.amount, spenderAddress: zap.manager }]
+        : []
     );
 
     const steps: ZapQuoteStep[] = [];
@@ -275,9 +275,8 @@ class CowcentratedDualStrategyImpl implements IComposableStrategy<StrategyId> {
       allowances,
       steps,
       fee: ZERO_FEE,
-      lpQuotes:
-        rebalance.needsSwap ?
-          [steps.filter(isZapQuoteStepSwap).find(isZapQuoteStepSwapAggregator)?.quote]
+      lpQuotes: rebalance.needsSwap
+        ? [steps.filter(isZapQuoteStepSwap).find(isZapQuoteStepSwapAggregator)?.quote]
         : [],
       vaultType: 'cowcentrated',
       isCalm,
@@ -320,7 +319,9 @@ class CowcentratedDualStrategyImpl implements IComposableStrategy<StrategyId> {
       swapQuotes.map(quoteStep => this.fetchZapSwap(quoteStep, zapHelpers, insertBalance))
     );
     swapZaps.forEach(swap => {
-      swap.zaps.forEach(step => steps.push(step));
+      swap.zaps.forEach(step => {
+        steps.push(step);
+      });
       minBalances.subtractMany(swap.inputs);
       minBalances.addMany(swap.minOutputs);
     });
@@ -334,7 +335,9 @@ class CowcentratedDualStrategyImpl implements IComposableStrategy<StrategyId> {
       })),
       zapHelpers
     );
-    depositZap.zaps.forEach(step => steps.push(step));
+    depositZap.zaps.forEach(step => {
+      steps.push(step);
+    });
     minBalances.subtractMany(depositZap.inputs);
     minBalances.addMany(depositZap.minOutputs);
 

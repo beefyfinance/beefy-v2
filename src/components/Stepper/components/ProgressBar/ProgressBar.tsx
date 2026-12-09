@@ -1,13 +1,13 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { css } from '#styles/css';
 import {
   selectErrorBar,
   selectRecoveryBar,
   selectStepperProgress,
   selectSuccessBar,
 } from '../../../../features/data/selectors/stepper.ts';
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

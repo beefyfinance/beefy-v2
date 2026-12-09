@@ -1,4 +1,4 @@
-import { sva } from '@repo/styles/css';
+import { sva } from '#styles/css';
 
 export const refreshRecipe = sva({
   slots: ['container', 'button', 'icon'],

@@ -1,9 +1,9 @@
-import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { styles } from './styles.ts';
 import { memo } from 'react';
+import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import type { BreakdownMode, CalculatedBreakdownData } from '../../types.ts';
-import { Legend } from '../Legend/Legend.tsx';
 import { Chart } from '../Chart/Chart.tsx';
+import { Legend } from '../Legend/Legend.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

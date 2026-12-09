@@ -1,23 +1,23 @@
+import { memo, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
+import ArrowBackIcon from '../../../../../../images/icons/chevron-right.svg?react';
+import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
+import { selectAllChains } from '../../../../../data/selectors/chains.ts';
+import { selectFilterChainIds } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import { ChainCheckList } from '../ChainFilters/ChainCheckList.tsx';
 import {
-  ButtonLabelContainer,
   ButtonFilter,
+  ButtonLabelContainer,
+  IconContainer,
   Label,
   MobileContentContainer,
-  IconContainer,
 } from './FilterContainers.tsx';
-import { ChainCheckList } from '../ChainFilters/ChainCheckList.tsx';
-import { memo, useMemo } from 'react';
-import { selectFilterChainIds } from '../../../../../data/selectors/filtered-vaults.ts';
-import { type FilterContentProps } from './FilterContent.tsx';
-import { useTranslation } from 'react-i18next';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
-import { selectAllChains } from '../../../../../data/selectors/chains.ts';
-import ArrowBackIcon from '../../../../../../images/icons/chevron-right.svg?react';
-import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
-import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
+import type { FilterContentProps } from './FilterContent.tsx';
 export const Chains = memo<FilterContentProps>(function Chains() {
   return (
-    <Scrollable autoHeight={true}>
+    <Scrollable sizing="content">
       <MobileContentContainer>
         <ChainCheckList />
       </MobileContentContainer>
@@ -42,11 +42,11 @@ export const ChainsContentButton = memo<FilterContentProps>(function ChainsConte
   }, [allChainsById, selectedChainIds]);
 
   const label = useMemo(() => {
-    return (
-      selectedChainIds.length === 0 ? t('All')
-      : selectedChainIds.length === 1 && chainNameLabel ? chainNameLabel.name
-      : t('Select-CountSelected', { count: selectedChainIds.length })
-    );
+    return selectedChainIds.length === 0
+      ? t('All')
+      : selectedChainIds.length === 1 && chainNameLabel
+        ? chainNameLabel.name
+        : t('Select-CountSelected', { count: selectedChainIds.length });
   }, [selectedChainIds.length, t, chainNameLabel]);
 
   return (

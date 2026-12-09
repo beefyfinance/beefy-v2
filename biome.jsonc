@@ -1,0 +1,261 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**/*.{ts,tsx,js,cjs,mjs,json,jsonc,css,html,md,yml,yaml}"],
+    "maxSize": 4194304
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "trailingCommas": "es5",
+      "arrowParentheses": "asNeeded"
+    }
+  },
+  "css": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "html": {
+    "formatter": {
+      "enabled": true,
+      "selfCloseVoidElements": "always"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "includes": ["**/*.{ts,tsx}"],
+    "domains": {
+      "react": "recommended",
+      "types": "recommended"
+    },
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "noRedundantRoles": "off",
+        "noStaticElementInteractions": "off",
+        "noSvgWithoutTitle": "off",
+        "useButtonType": "error",
+        "useKeyWithClickEvents": "off"
+      },
+      "complexity": {
+        "noAdjacentSpacesInRegex": "error",
+        "noArguments": "error",
+        "noBannedTypes": "error",
+        "noExtraBooleanCast": "error",
+        "noUselessCatch": "error",
+        "noUselessEscapeInRegex": "error",
+        "noUselessThisAlias": "error",
+        "noUselessTypeConstraint": "error",
+        "useLiteralKeys": "off"
+      },
+      "correctness": {
+        "noConstantCondition": "error",
+        "noEmptyCharacterClassInRegex": "error",
+        "noEmptyPattern": "error",
+        "noNestedComponentDefinitions": "error",
+        "noNonoctalDecimalEscape": "error",
+        "noPrecisionLoss": "error",
+        "noSelfAssign": "error",
+        "noSwitchDeclarations": "error",
+        "noUnsafeFinally": "error",
+        "noUnsafeOptionalChaining": "error",
+        "noUnusedFunctionParameters": "error",
+        "noUnusedImports": "error",
+        "noUnusedLabels": "error",
+        "noUnusedPrivateClassMembers": "error",
+        "noUnusedVariables": "error",
+        "noVoidElementsWithChildren": "error",
+        "useImportExtensions": "error",
+        "useIsNan": "error",
+        "useValidForDirection": "error",
+        "useValidTypeof": "error",
+        "useYield": "error"
+      },
+      "nursery": {
+        "noArrayDelete": "error",
+        "noBaseToString": "error",
+        "noDuplicateTypeConstituents": "error",
+        "noFloatingPromises": "error",
+        "noImpliedEval": "error",
+        "noMisusedPromises": "error",
+        "noOctal": "error",
+        "noReactDirectStateMutation": "error",
+        "noReactObjectTypeAsDefaultProp": "error",
+        "noRedundantTypeConstituents": "error",
+        "noTripleSlashReference": "error",
+        "noUnsafeIframeSandbox": "error",
+        "noUnsafePlusOperands": "error",
+        "noUnsafeReturn": "error",
+        "noUnsafeUnaryMinus": "error",
+        "noUselessTypeAssertion": "error",
+        "useAwaitThenable": "error",
+        "usePromiseRejectErrors": "error"
+      },
+      "performance": {
+        "noBarrelFile": "error",
+        "noReExportAll": "error"
+      },
+      "security": {
+        "noScriptUrl": "error"
+      },
+      "style": {
+        "noCommonJs": "error",
+        "noDefaultExport": "error",
+        "noNamespace": "error",
+        "noNonNullAssertion": "off",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "lodash": "Use lodash-es instead",
+              "react": {
+                "importNames": ["default"],
+                "message": "Use named imports only for React"
+              },
+              "bignumber.js": {
+                "allowImportNames": ["default"],
+                "message": "There is only a default export for bignumber.js now"
+              },
+              "@floating-ui/react-dom": "Use @floating-ui/react instead",
+              "react-redux": {
+                "importNames": ["connect"],
+                "message": "Use useAppSelector hook, not connect"
+              },
+              "react-router": {
+                "importNames": ["useNavigate"],
+                "message": "Use useAppNavigate, navigate is synchronous with our declarative router"
+              }
+            },
+            "patterns": [
+              { "group": ["lodash/*"], "message": "Use lodash-es instead" },
+              {
+                "group": ["**/*.test-helper", "**/*.test-helper.ts", "**/*.test-helper.tsx"],
+                "message": "Test helpers are test-only: import them from a *.test.*, *.spec.* or *.test-helper.* file, or move the shared code into src proper"
+              }
+            ]
+          }
+        },
+        "useArrayLiterals": "error",
+        "useAsConstAssertion": "error",
+        "useComponentExportOnlyModules": "error",
+        "useConst": "error",
+        "useImportType": "error",
+        "useSpreadOverApply": "error",
+        "useThrowOnlyError": "error"
+      },
+      "suspicious": {
+        // no unique id per item; index keys are fine as they are never reordered
+        "noArrayIndexKey": "off",
+        "noAssignInExpressions": "off",
+        "noAsyncPromiseExecutor": "error",
+        "noCatchAssign": "error",
+        "noCommentText": "error",
+        "noCompareNegZero": "error",
+        "noConfusingVoidType": "off",
+        "noConstantBinaryExpressions": "error",
+        "noControlCharactersInRegex": "error",
+        "noDebugger": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateElseIf": "error",
+        "noDuplicateEnumValues": "error",
+        "noExplicitAny": "error",
+        "noExtraNonNullAssertion": "error",
+        "noFallthroughSwitchClause": "error",
+        "noGlobalAssign": "error",
+        "noIrregularWhitespace": "error",
+        "noMisleadingCharacterClass": "error",
+        "noMisleadingInstantiator": "error",
+        "noNonNullAssertedOptionalChain": "error",
+        "noPrototypeBuiltins": "error",
+        "noReactForwardRef": "error",
+        "noShadowRestrictedNames": "error",
+        "noSparseArray": "error",
+        "noUnsafeDeclarationMerging": "error",
+        "noUnusedExpressions": "error",
+        "noUselessEscapeInString": "error",
+        "noUselessRegexBackrefs": "error",
+        "noVar": "error",
+        "useNamespaceKeyword": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      // test files may import *.test-helper.* and are not fast refreshed
+      "includes": ["**/*.test.{ts,tsx}", "**/*.spec.{ts,tsx}", "**/*.test-helper.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lodash": "Use lodash-es instead",
+                  "react": {
+                    "importNames": ["default"],
+                    "message": "Use named imports only for React"
+                  },
+                  "bignumber.js": {
+                    "allowImportNames": ["default"],
+                    "message": "There is only a default export for bignumber.js now"
+                  },
+                  "@floating-ui/react-dom": "Use @floating-ui/react instead",
+                  "react-redux": {
+                    "importNames": ["connect"],
+                    "message": "Use useAppSelector hook, not connect"
+                  },
+                  "react-router": {
+                    "importNames": ["useNavigate"],
+                    "message": "Use useAppNavigate, navigate is synchronous with our declarative router"
+                  }
+                },
+                "patterns": [{ "group": ["lodash/*"], "message": "Use lodash-es instead" }]
+              }
+            },
+            "useComponentExportOnlyModules": "off"
+          }
+        }
+      }
+    }
+  ],
+  "assist": {
+    "includes": ["**/*.{ts,tsx}"],
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "sortBareImports": false,
+            "identifierOrder": "natural",
+            "groups": [
+              [":URL:"],
+              [":NODE:"],
+              [":BUN:"],
+              [":PACKAGE_WITH_PROTOCOL:"],
+              [":PACKAGE:"],
+              [":ALIAS:"],
+              [":PATH:", "!**/*.json"],
+              ["**/*.json"]
+            ]
+          }
+        }
+      }
+    }
+  }
+}

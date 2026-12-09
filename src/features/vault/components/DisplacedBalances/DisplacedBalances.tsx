@@ -1,12 +1,11 @@
-import { css } from '@repo/styles/css';
 import { groupBy } from 'lodash-es';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { css } from '#styles/css';
 import { TokenAmountFromEntity } from '../../../../components/TokenAmount/TokenAmount.tsx';
 import { TokenImage } from '../../../../components/TokenImage/TokenImage.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import type { TokenEntity } from '../../../data/entities/token.ts';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import {
@@ -15,6 +14,7 @@ import {
   type UserVaultBalanceBreakdownEntry,
 } from '../../../data/selectors/balance.ts';
 import { selectChainById } from '../../../data/selectors/chains.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
@@ -122,9 +122,9 @@ const DisplacedBalancesList = memo(function DisplacedBalancesList({
 
   return (
     <div className={classes.container}>
-      {byType.bridged ?
+      {byType.bridged ? (
         <BridgedEntries entries={byType.bridged} depositToken={depositToken} />
-      : null}
+      ) : null}
     </div>
   );
 });

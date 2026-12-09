@@ -1,13 +1,13 @@
 import type { FC } from 'react';
+import { css } from '#styles/css';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { styles } from './styles.ts';
+import { useBreakpoint } from '../../hooks/useBreakpoint.ts';
 import OpenInNewRoundedIcon from '../../images/icons/external-link.svg?react';
 import CodeRoundedIcon from '../../images/icons/mui/CodeRounded.svg?react';
 import InsertIcon from '../../images/icons/mui/InsertLink.svg?react';
-import type { LinkButtonProps } from './LinkButtonProps.ts';
-import { css } from '@repo/styles/css';
-import { useBreakpoint } from '../../hooks/useBreakpoint.ts';
 import { ExternalLink } from '../Links/ExternalLink.tsx';
+import type { LinkButtonProps } from './LinkButtonProps.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 

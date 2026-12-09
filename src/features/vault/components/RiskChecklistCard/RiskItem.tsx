@@ -1,18 +1,18 @@
-import { css } from '@repo/styles/css';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { IconWithBasicTooltip } from '../../../../components/Tooltip/IconWithBasicTooltip.tsx';
+import Cross from '../../../../images/icons/cross.svg?react';
 import InfoRoundedSquare from '../../../../images/icons/info-rounded-square.svg?react';
 import Tick from '../../../../images/icons/tick.svg?react';
-import Cross from '../../../../images/icons/cross.svg?react';
-import { styled } from '@repo/styles/jsx';
 
 type RiskItemProps = {
   risk: string;
   mode: 'passed' | 'failed';
 };
 
-export const RiskItem = memo(function ({ risk, mode }: RiskItemProps) {
+export const RiskItem = memo(function RiskItem({ risk, mode }: RiskItemProps) {
   const { t } = useTranslation();
   const descriptionComponents = useMemo(() => {
     return {
@@ -78,7 +78,7 @@ type TooltipProps = {
   key?: string;
 };
 
-const Tooltip = memo(function ({ key }: TooltipProps) {
+const Tooltip = memo(function Tooltip({ key }: TooltipProps) {
   const { t } = useTranslation();
   if (!key) {
     return null;

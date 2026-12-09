@@ -1,19 +1,19 @@
+import { isEmpty } from 'lodash-es';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { useTranslation } from 'react-i18next';
+import { cva } from '#styles/css';
+import { styled } from '#styles/jsx';
+import { NewBadge } from '../../../../../../components/Badges/NewBadge.tsx';
+import { SelectMultipleContent } from '../../../../../../components/Form/Select/Multi/SelectMultipleContent.tsx';
+import type { ChainEntity, ChainId } from '../../../../../data/entities/chain.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import {
   selectActiveChains,
   selectChainByIdOrUndefined,
 } from '../../../../../data/selectors/chains.ts';
 import { selectFilterChainIds } from '../../../../../data/selectors/filtered-vaults.ts';
-import type { ChainEntity, ChainId } from '../../../../../data/entities/chain.ts';
-import { SelectMultipleContent } from '../../../../../../components/Form/Select/Multi/SelectMultipleContent.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { getNetworkIcon } from './hooks.ts';
-import { cva } from '@repo/styles/css';
-import { useTranslation } from 'react-i18next';
-import { NewBadge } from '../../../../../../components/Badges/NewBadge.tsx';
-import { styled } from '@repo/styles/jsx';
-import { isEmpty } from 'lodash-es';
 
 const iconRecipe = cva({
   base: {
@@ -87,9 +87,9 @@ export const ChainCheckList = memo(function ChainCheckList() {
       dispatch(
         filteredVaultsActions.update({
           chainIds:
-            selected.length === activeChains.length ?
-              []
-            : selected.filter((id): id is ChainId => id !== 'all'),
+            selected.length === activeChains.length
+              ? []
+              : selected.filter((id): id is ChainId => id !== 'all'),
         })
       );
     },
@@ -101,9 +101,8 @@ export const ChainCheckList = memo(function ChainCheckList() {
       onClick: () => {
         const option = options[index];
         if (option) {
-          const newSelected =
-            selectedChainIds.includes(option.value as ChainId) ?
-              selectedChainIds.filter(id => id !== option.value)
+          const newSelected = selectedChainIds.includes(option.value as ChainId)
+            ? selectedChainIds.filter(id => id !== option.value)
             : [...selectedChainIds, option.value as ChainEntity['id'] | 'all'];
           handleChange(newSelected);
         }

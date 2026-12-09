@@ -1,13 +1,13 @@
-import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
 import BigNumber from 'bignumber.js';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { formatDateTime } from '../../../../../../../helpers/date.ts';
 import {
   formatLargeUsd,
   formatTokenDisplayCondensed,
 } from '../../../../../../../helpers/format.ts';
-import { css } from '@repo/styles/css';
+import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
 
 const useStyles = legacyMakeStyles({
   container: css.raw({
@@ -49,7 +49,7 @@ interface TooltipProps {
 export const PnLTooltip = memo(function PnLTooltip({ active, payload }: TooltipProps) {
   const classes = useStyles();
   const { t } = useTranslation();
-  if (active && payload && payload.length) {
+  if (active && payload?.length) {
     const formattedDate = formatDateTime(new Date(payload[0].payload.datetime));
     const shares = new BigNumber(payload[0].payload.underlyingBalance);
     const usdBalance = new BigNumber(payload[0].payload.usdBalance);

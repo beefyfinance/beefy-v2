@@ -1,7 +1,7 @@
 import { memo } from 'react';
+import clmIcon from '../../../images/icons/clm.svg';
 import { Banner } from '../Banner/Banner.tsx';
 import type { ClmBannerProps } from './types.ts';
-import clmIcon from '../../../images/icons/clm.svg';
 
 export const ClmBanner = memo<ClmBannerProps>(function ClmBanner(rest) {
   return (

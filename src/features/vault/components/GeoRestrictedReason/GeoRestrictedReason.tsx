@@ -1,15 +1,15 @@
-import { type CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import type { CssStyles } from '#styles/css';
 import { AlertWarning } from '../../../../components/Alerts/Alerts.tsx';
-import { useAppSelector } from '../../../data/store/hooks.ts';
-import { type VaultEntity } from '../../../data/entities/vault.ts';
+import type { VaultEntity } from '../../../data/entities/vault.ts';
 import {
   selectUserCountryCode,
   selectVaultGeoRestriction,
 } from '../../../data/selectors/restrictions.ts';
 import { selectTokenByAddressOrUndefined } from '../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 
 const regionNames = new Intl.DisplayNames('en', { type: 'region' });
 
@@ -35,9 +35,9 @@ export const GeoRestrictedReason = memo(function GeoRestrictedReason({
   const restriction = useAppSelector(state => selectVaultGeoRestriction(state, vaultId));
   const countryCode = useAppSelector(selectUserCountryCode);
   const matchedToken = useAppSelector(state =>
-    restriction?.tokenAddress ?
-      selectTokenByAddressOrUndefined(state, vault.chainId, restriction.tokenAddress)
-    : undefined
+    restriction?.tokenAddress
+      ? selectTokenByAddressOrUndefined(state, vault.chainId, restriction.tokenAddress)
+      : undefined
   );
   const asset = matchedToken?.symbol ?? restriction?.assetId ?? t('Vault-GeoRestricted-ThisAsset');
   const region = countryCode && getRegionDisplayName(countryCode);
@@ -47,18 +47,15 @@ export const GeoRestrictedReason = memo(function GeoRestrictedReason({
       <Trans
         t={t}
         i18nKey={
-          region ?
-            [`Vault-GeoRestricted-${restriction?.profileId}`, 'Vault-GeoRestricted-default']
-          : [
-              `Vault-GeoRestricted-${restriction?.profileId}-UnknownRegion`,
-              'Vault-GeoRestricted-default-UnknownRegion',
-            ]
+          region
+            ? [`Vault-GeoRestricted-${restriction?.profileId}`, 'Vault-GeoRestricted-default']
+            : [
+                `Vault-GeoRestricted-${restriction?.profileId}-UnknownRegion`,
+                'Vault-GeoRestricted-default-UnknownRegion',
+              ]
         }
         values={{
-          type:
-            vault.type === 'cowcentrated' ? 'CLM'
-            : vault.type === 'gov' ? 'pool'
-            : 'vault',
+          type: vault.type === 'cowcentrated' ? 'CLM' : vault.type === 'gov' ? 'pool' : 'vault',
           asset,
           region,
         }}

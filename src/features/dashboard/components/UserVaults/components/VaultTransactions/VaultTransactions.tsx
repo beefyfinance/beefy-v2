@@ -1,20 +1,20 @@
 import { forwardRef, memo, type Ref, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { VaultEntity } from '../../../../../data/entities/vault.ts';
-import { Transaction, TransactionMobile } from './components/Transaction/Transaction.tsx';
-import { TransactionsFilter } from './components/TransactionsFilter/TransactionsFilter.tsx';
-import { useSortedTransactionHistory } from './hook.ts';
-import { css } from '@repo/styles/css';
+import { type Components, GroupedVirtuoso, type ListProps } from 'react-virtuoso';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
+import { countBy } from '../../../../../../helpers/collection.ts';
+import { keys } from '../../../../../../helpers/object.ts';
 import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
 import type {
   TimelineEntryCowcentratedPool,
   TimelineEntryCowcentratedVault,
   TimelineEntryStandard,
 } from '../../../../../data/entities/analytics.ts';
-import { type Components, GroupedVirtuoso, type ListProps } from 'react-virtuoso';
-import { styled } from '@repo/styles/jsx';
-import { countBy } from '../../../../../../helpers/collection.ts';
-import { keys } from '../../../../../../helpers/object.ts';
+import type { VaultEntity } from '../../../../../data/entities/vault.ts';
+import { Transaction, TransactionMobile } from './components/Transaction/Transaction.tsx';
+import { TransactionsFilter } from './components/TransactionsFilter/TransactionsFilter.tsx';
+import { useSortedTransactionHistory } from './hook.ts';
 
 type VaultTransactionsProps = {
   vaultId: VaultEntity['id'];
@@ -47,7 +47,7 @@ const listClass = css({
 });
 
 const StyledList = memo(
-  forwardRef(function (props: ListProps, ref: Ref<HTMLDivElement>) {
+  forwardRef(function StyledList(props: ListProps, ref: Ref<HTMLDivElement>) {
     return <div ref={ref} {...props} className={listClass} />;
   })
 );
@@ -107,9 +107,10 @@ export const VaultTransactions = memo(function VaultTransactions({
   return (
     <TransactionsGrid>
       <TransactionsFilter sortOptions={sortedOptions} handleSort={handleSort} />
-      {sortedTimeline.length === 0 ?
+      {sortedTimeline.length === 0 ? (
         <TransactionsEmpty>{t('Dashboard-Transactions-Empty')}</TransactionsEmpty>
-      : <Transactions style={{ height: `${containerHeight}px` }}>
+      ) : (
+        <Transactions style={{ height: `${containerHeight}px` }}>
           <GroupedVirtuoso
             className={scrollerClass}
             groupCounts={groupCounts}
@@ -121,7 +122,7 @@ export const VaultTransactions = memo(function VaultTransactions({
             increaseViewportBy={increaseViewportBy}
           />
         </Transactions>
-      }
+      )}
     </TransactionsGrid>
   );
 });

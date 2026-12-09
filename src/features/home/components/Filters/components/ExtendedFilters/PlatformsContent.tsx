@@ -1,25 +1,26 @@
+import { memo, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
+import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
+import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
+import ArrowBackIcon from '../../../../../../images/icons/chevron-right.svg?react';
+import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
+import { selectFilterPlatformIds } from '../../../../../data/selectors/filtered-vaults.ts';
+import { selectFilterPlatforms } from '../../../../../data/selectors/platforms.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { PlatformChecklist } from '../PlatformFilters/PlatformCheckList.tsx';
-import { type FilterContentProps } from './FilterContent.tsx';
 import {
+  ArrowBack,
   ButtonFilter,
-  Label,
   ButtonLabelContainer,
   ContentHeader,
   IconContainer,
-  Title,
-  ArrowBack,
+  Label,
   MobileContentContainer,
+  Title,
 } from './FilterContainers.tsx';
-import { memo, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
-import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
-import { selectFilterPlatforms } from '../../../../../data/selectors/platforms.ts';
-import { selectFilterPlatformIds } from '../../../../../data/selectors/filtered-vaults.ts';
-import ArrowBackIcon from '../../../../../../images/icons/chevron-right.svg?react';
-import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
-import { styled } from '@repo/styles/jsx';
+import type { FilterContentProps } from './FilterContent.tsx';
 
 export const PlatformsButton = memo<FilterContentProps>(function PlatformsButton({
   handleContent,
@@ -37,11 +38,11 @@ export const PlatformsButton = memo<FilterContentProps>(function PlatformsButton
   }, [platforms, platformsIds]);
 
   const label = useMemo(() => {
-    return (
-      platformsIds.length === 0 ? t('All')
-      : platformsIds.length === 1 && platformLabel ? platformLabel.name
-      : t('Select-CountSelected', { count: platformsIds.length })
-    );
+    return platformsIds.length === 0
+      ? t('All')
+      : platformsIds.length === 1 && platformLabel
+        ? platformLabel.name
+        : t('Select-CountSelected', { count: platformsIds.length });
   }, [platformLabel, platformsIds.length, t]);
 
   return (
@@ -66,22 +67,28 @@ export const Platforms = memo<FilterContentProps>(function Platforms({ handleCon
   const isDesktop = useBreakpoint({ from: 'lg' });
   return (
     <>
-      {isDesktop ?
+      {isDesktop ? (
         <ContentHeader>
           <BackButton onClick={() => handleContent(FilterContent.Filter)}>
             <ArrowBack />
           </BackButton>
           <Title>{t('Platforms')}</Title>
         </ContentHeader>
-      : null}
+      ) : null}
 
-      <Scrollable autoHeight={isDesktop ? 340 : true}>
+      <Scrollable sizing="content" css={scrollableCss}>
         <ScrollableContainer>
           <PlatformChecklist />
         </ScrollableContainer>
       </Scrollable>
     </>
   );
+});
+
+const scrollableCss = css.raw({
+  lg: {
+    maxHeight: '340px',
+  },
 });
 
 const BackButton = styled('button', {
@@ -105,6 +112,7 @@ const ScrollableContainer = styled(MobileContentContainer, {
       paddingBottom: '16px',
       borderRadius: '0px',
       padding: '0px',
+      paddingInline: '16px',
     },
   },
 });

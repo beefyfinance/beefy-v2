@@ -1,7 +1,7 @@
-import type { DatabarnTimeBucket } from '../../features/data/apis/databarn/databarn-types.ts';
-import type { ApiTimeBucket } from '../../features/data/apis/beefy/beefy-data-api-types.ts';
-import type { NameType, Payload, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import type { TooltipProps } from 'recharts';
+import type { NameType, Payload, ValueType } from 'recharts/types/component/DefaultTooltipContent';
+import type { ApiTimeBucket } from '../../features/data/apis/beefy/beefy-data-api-types.ts';
+import type { DatabarnTimeBucket } from '../../features/data/apis/databarn/databarn-types.ts';
 import type { SamplingPeriod } from '../sampling-period.ts';
 
 /** only buckets both databarn and data apis support */

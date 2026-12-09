@@ -1,12 +1,12 @@
 import { debounce } from 'lodash-es';
 import { memo, useEffect, useMemo } from 'react';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { validateBridgeForm } from '../../../../../data/actions/bridge.ts';
 import { selectUserBalanceOfToken } from '../../../../../data/selectors/balance.ts';
 import {
   selectBridgeDepositTokenForChainId,
   selectBridgeFormState,
 } from '../../../../../data/selectors/bridge.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export const FormValidator = memo(function FormValidator() {
   const dispatch = useAppDispatch();
@@ -26,6 +26,7 @@ export const FormValidator = memo(function FormValidator() {
     [dispatch]
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-validate triggers; the thunk reads them from state
   useEffect(() => {
     debouncedValidate();
   }, [

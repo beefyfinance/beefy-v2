@@ -4,13 +4,20 @@ import {
   arcUsdc,
   baseNative,
   baseUsdc,
+  baseWeth,
   bn,
   makeState,
   metisNative,
 } from '../apis/transact/helpers/same-balance.test-helper.ts';
 import type { TokenEntity } from '../entities/token.ts';
+import { TransactMode, TransactStatus } from '../reducers/wallet/transact-types.ts';
 import { selectTokenInputDecimals } from '../selectors/tokens.ts';
-import { transactSetInputAmount, transactSetTokenInputAmount } from './transact.ts';
+import type { BeefyState } from '../store/types.ts';
+import {
+  transactFetchQuotesIfNeeded,
+  transactSetInputAmount,
+  transactSetTokenInputAmount,
+} from './transact.ts';
 
 const state = makeState();
 
@@ -59,5 +66,56 @@ describe('transactSetTokenInputAmount', () => {
     expect(dispatched(metisNative, '1.000000000000000001').amount.toString(10)).toBe(
       '1.000000000000000001'
     );
+  });
+});
+
+describe('transactFetchQuotesIfNeeded', () => {
+  const option = {
+    id: 'single-v1-weth',
+    strategyId: 'single',
+    vaultId: 'v1',
+    chainId: 'base',
+    selectionId: 'weth',
+    mode: TransactMode.Withdraw,
+  };
+
+  function withdrawState(inputMax: boolean, quoteMax: boolean) {
+    return {
+      ui: {
+        transact: {
+          mode: TransactMode.Withdraw,
+          vaultId: 'v1',
+          selectedChainId: 'base',
+          selectedSelectionId: 'weth',
+          selectedQuoteId: 'q1',
+          inputAmounts: [bn('5')],
+          inputMaxes: [inputMax],
+          options: { byOptionId: { [option.id]: option } },
+          quotes: {
+            status: TransactStatus.Fulfilled,
+            byQuoteId: {
+              q1: { option, inputs: [{ token: baseWeth, amount: bn('5'), max: quoteMax }] },
+            },
+          },
+        },
+      },
+      entities: { promos: { byVaultId: {} } },
+    } as unknown as BeefyState;
+  }
+
+  async function refetches(state: BeefyState) {
+    const dispatch = vi.fn();
+    await transactFetchQuotesIfNeeded()(dispatch, () => state, undefined);
+    return dispatch.mock.calls.some(([action]) => typeof action === 'function');
+  }
+
+  it('keeps a quote for the same amount and MAX', async () => {
+    expect(await refetches(withdrawState(true, true))).toBe(false);
+    expect(await refetches(withdrawState(false, false))).toBe(false);
+  });
+
+  it('quotes again when only MAX changed', async () => {
+    expect(await refetches(withdrawState(false, true))).toBe(true);
+    expect(await refetches(withdrawState(true, false))).toBe(true);
   });
 });

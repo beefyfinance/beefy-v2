@@ -1,10 +1,10 @@
+import { createFactory } from '../../../utils/factory-utils.ts';
+import type { OmitNever, PromiseReturnType } from '../../../utils/types-utils.ts';
 import type {
   IAnyStrategyStatic,
   IComposableStrategyStatic,
   IComposerStrategyStatic,
 } from './IStrategy.ts';
-import { createFactory } from '../../../utils/factory-utils.ts';
-import type { OmitNever, PromiseReturnType } from '../../../utils/types-utils.ts';
 import type { ZapStrategyId } from './strategy-configs.ts';
 
 type AnyLoader = {
@@ -64,8 +64,9 @@ export type BasicZapStrategyStatic = Exclude<
 >;
 
 type StrategyIdToPromiseLoader = {
-  [K in ZapStrategyId]: () => StrategyIdToStatic[K]['id'] extends K ? Promise<StrategyIdToStatic[K]>
-  : never;
+  [K in ZapStrategyId]: () => StrategyIdToStatic[K]['id'] extends K
+    ? Promise<StrategyIdToStatic[K]>
+    : never;
 };
 
 function memoizeLoaders<T extends Record<string, () => Promise<unknown>>>(loaders: T): T {

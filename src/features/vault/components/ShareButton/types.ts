@@ -1,6 +1,6 @@
+import type { Placement } from '@floating-ui/react';
 import type { VaultEntity } from '../../../data/entities/vault.ts';
 import type { AllValuesAsString } from '../../../data/utils/types-utils.ts';
-import type { Placement } from '@floating-ui/react';
 
 export type ShareButtonProps = {
   vaultId: VaultEntity['id'];

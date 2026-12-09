@@ -1,7 +1,7 @@
-import type { Plugin, ResolvedConfig } from 'vite';
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import type { Plugin, ResolvedConfig } from 'vite';
 
 /** Path pattern (e.g. "/*") to header name to header value */
 type HeaderRules = Map<string, Map<string, string>>;
@@ -85,7 +85,7 @@ function patternToRegExp(pattern: string): RegExp {
   return new RegExp(`^${source}$`);
 }
 
-// eslint-disable-next-line no-restricted-syntax -- required for Vite plugin
+// biome-ignore lint/style/noDefaultExport: required for Vite plugin
 export default function ({
   target = 'cloudflare',
   headers = {},

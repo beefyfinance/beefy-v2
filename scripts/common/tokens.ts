@@ -1,11 +1,6 @@
-import {
-  addressBookToAppId,
-  getPromosForChain,
-  getMintersForChain,
-  getVaultsForChain,
-} from './config.ts';
-import { chainsByAppId } from './chains.ts';
+import { keyBy, mapValues } from 'lodash-es';
 import { isEnabledChainId } from '../../src/config/config.ts';
+import { getChainAddressBook } from '../../src/features/data/apis/addressbook.ts';
 import type { ChainEntity } from '../../src/features/data/entities/chain.ts';
 import {
   isTokenErc20,
@@ -14,8 +9,13 @@ import {
   type TokenErc20,
   type TokenNative,
 } from '../../src/features/data/entities/token.ts';
-import { keyBy, mapValues } from 'lodash-es';
-import { getChainAddressBook } from '../../src/features/data/apis/addressbook.ts';
+import { chainsByAppId } from './chains.ts';
+import {
+  addressBookToAppId,
+  getMintersForChain,
+  getPromosForChain,
+  getVaultsForChain,
+} from './config.ts';
 
 /**
  * Simulates how the app loads tokens
@@ -203,9 +203,9 @@ export async function getTokensForChain(chainId: string): Promise<TokensByChainI
       token.address.toLowerCase()
     );
 
-    [...vaultTokens, ...boostTokens, ...minterTokens].forEach(token =>
-      addToken(token, byId, byAddress)
-    );
+    [...vaultTokens, ...boostTokens, ...minterTokens].forEach(token => {
+      addToken(token, byId, byAddress);
+    });
 
     for (const [abId, token] of Object.entries(abTokens)) {
       addToken(token, byId, byAddress);

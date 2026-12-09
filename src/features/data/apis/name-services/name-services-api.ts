@@ -1,15 +1,15 @@
-import { type Address } from 'viem';
-import { getAllChainsFromTldToChain, normalizeAddress } from './utils.ts';
-import type { ChainId } from '../../entities/chain.ts';
-import type { Resolver } from './types.ts';
-import { resolvers } from './resolvers/resolvers.ts';
+import type { Address } from 'viem';
 import { isFulfilledResult } from '../../../../helpers/promises.ts';
+import type { ChainId } from '../../entities/chain.ts';
 import { isDefined } from '../../utils/array-utils.ts';
+import { resolvers } from './resolvers/resolvers.ts';
+import type { Resolver } from './types.ts';
+import { getAllChainsFromTldToChain, normalizeAddress } from './utils.ts';
 
 export class NameServicesApi {
   /** Get the domain for an address */
   public async resolveAddressToDomain(address: string): Promise<string | undefined> {
-    if (!address || !address.length) {
+    if (!address?.length) {
       return undefined;
     }
 
@@ -46,7 +46,7 @@ export class NameServicesApi {
 
   /** Get the address for a domain */
   public async resolveDomainToAddress(domain: string): Promise<Address | undefined> {
-    if (!domain || !domain.length) {
+    if (!domain?.length) {
       return undefined;
     }
 
@@ -63,7 +63,7 @@ export class NameServicesApi {
     for (const resolver of resolvers) {
       const tldToChain = await resolver.tldToChain();
       const chainIds = tldToChain[tld];
-      if (chainIds && chainIds.length) {
+      if (chainIds?.length) {
         for (const chainId of chainIds) {
           lookups.push({ resolver, chainId });
         }

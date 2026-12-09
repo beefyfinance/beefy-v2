@@ -1,17 +1,18 @@
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
+import { selectChainById } from '../../../../features/data/selectors/chains.ts';
 import { selectTokenPriceByTokenOracleId } from '../../../../features/data/selectors/tokens.ts';
-import { formatLargeUsd } from '../../../../helpers/format.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
+import { formatLargeUsd } from '../../../../helpers/format.ts';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
+import BaseExternalLinkRegularIcon from '../../../../images/icons/externalLinkRegular.svg?react';
 import llamaSwapIcon from '../../../../images/icons/llama-swap.png';
 import shadowSwapIcon from '../../../../images/platforms/shadow.svg';
 import { ActionLink } from './Action.tsx';
 import { AddToWalletButton } from './AddToWalletButton.tsx';
 import { type Token, tokens } from './config.ts';
 import { ChainSquareIcon, Icon } from './Icon.tsx';
-import { styled } from '@repo/styles/jsx';
-import { selectChainById } from '../../../../features/data/selectors/chains.ts';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
-import BaseExternalLinkRegularIcon from '../../../../images/icons/externalLinkRegular.svg?react';
+
 const ExternalLinkRegularIcon = styled(BaseExternalLinkRegularIcon, {
   base: {
     width: '20px',
@@ -57,18 +58,20 @@ const TokenRow = memo<TooltipTokenProps>(function TokenRow({ token }) {
     <TokenRowContainer>
       <LeftContainer>
         <Icon alt={symbol} src={icon} first />
-        <Symbol>{symbol}</Symbol>
+        <TokenSymbol>{symbol}</TokenSymbol>
         <ChainLink
           target="_blank"
           rel="noopener"
           href={explorer.url}
           title={`View at ${explorer.name}`}
         >
-          {isMobile ?
+          {isMobile ? (
             <ChainMobileContainer>
               <ChainSquareIcon chainId={chainId} />
             </ChainMobileContainer>
-          : `${chain.name}`}
+          ) : (
+            `${chain.name}`
+          )}
           <ExternalLinkRegularIcon />
         </ChainLink>
       </LeftContainer>
@@ -80,12 +83,12 @@ const TokenRow = memo<TooltipTokenProps>(function TokenRow({ token }) {
           tokenAddress={address}
           customIconUrl={walletIconUrl}
         />
-        {buyLink ?
+        {buyLink ? (
           <ActionLink link href={buyLink.url} title={buyPlatforms[buyLink.platform].title}>
             Buy
             <ExternalLinkRegularIcon />
           </ActionLink>
-        : null}
+        ) : null}
       </RightContainer>
     </TokenRowContainer>
   );
@@ -101,7 +104,7 @@ const ChainMobileContainer = styled('div', {
   },
 });
 
-const Symbol = styled('div', {
+const TokenSymbol = styled('div', {
   base: {
     textStyle: 'body',
     color: 'text.light',

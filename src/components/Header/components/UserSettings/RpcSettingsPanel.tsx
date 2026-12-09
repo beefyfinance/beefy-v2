@@ -1,8 +1,8 @@
 import { memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
 import { RpcEdit } from './RpcEdit.tsx';
 import { RpcMenu } from './RpcMenu.tsx';
-import { styled } from '@repo/styles/jsx';
 
 export const RpcSettingsPanel = memo(function RpcSettingsPanel({
   chainsWithErrors,
@@ -19,12 +19,13 @@ export const RpcSettingsPanel = memo(function RpcSettingsPanel({
 
   return (
     <Container edit={!!editChainId}>
-      {editChainId ?
+      {editChainId ? (
         <RpcEdit chainId={editChainId} onBack={onBack} />
-      : <PanelContent>
+      ) : (
+        <PanelContent>
           <RpcMenu chainsWithErrors={chainsWithErrors} onSelect={setEditChainId} />
         </PanelContent>
-      }
+      )}
     </Container>
   );
 });
@@ -46,6 +47,7 @@ const Container = styled('div', {
   },
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const PanelContent = styled('div', {
   base: {
     flex: '1 1 auto',

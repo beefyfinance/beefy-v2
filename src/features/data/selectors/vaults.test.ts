@@ -37,17 +37,17 @@ function clmFamily(
       status: opts.poolStatus ?? 'active',
       cowcentratedIds: ids,
     },
-    ...(opts.noVault ?
-      []
-    : [
-        {
-          id: `${clm}-vault`,
-          type: 'standard',
-          subType: 'cowcentrated',
-          status: opts.vaultStatus ?? 'active',
-          cowcentratedIds: ids,
-        },
-      ]),
+    ...(opts.noVault
+      ? []
+      : [
+          {
+            id: `${clm}-vault`,
+            type: 'standard',
+            subType: 'cowcentrated',
+            status: opts.vaultStatus ?? 'active',
+            cowcentratedIds: ids,
+          },
+        ]),
   ];
   return vaults;
 }

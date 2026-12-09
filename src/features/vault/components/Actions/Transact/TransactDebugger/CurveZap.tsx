@@ -1,25 +1,25 @@
 import { uniqBy } from 'lodash-es';
 import { Fragment, memo, useEffect, useState } from 'react';
+import { shallowEqual } from 'react-redux';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatLargeUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { shallowEqual } from 'react-redux';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
-import { deepEqualBigNumberAware } from '../../../../../data/utils/selector-equality.ts';
 import { getSwapAggregator } from '../../../../../data/apis/instances.ts';
 import type { CurveStrategyConfig } from '../../../../../data/apis/transact/strategies/strategy-configs.ts';
 import type { ISwapAggregator } from '../../../../../data/apis/transact/swap/ISwapAggregator.ts';
 import { isTokenEqual, type TokenEntity } from '../../../../../data/entities/token.ts';
 import { isStandardVault, type VaultStandard } from '../../../../../data/entities/vault.ts';
+import { selectIsAddressBookLoaded } from '../../../../../data/selectors/data-loader/tokens.ts';
+import { selectIsZapLoaded } from '../../../../../data/selectors/data-loader/zap.ts';
 import {
   selectTokenByAddressOrUndefined,
   selectTokenPriceByTokenOracleId,
 } from '../../../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { useAppStore } from '../../../../../data/store/store.ts';
+import { deepEqualBigNumberAware } from '../../../../../data/utils/selector-equality.ts';
 import { styles } from './styles.ts';
-import { selectIsZapLoaded } from '../../../../../data/selectors/data-loader/zap.ts';
-import { selectIsAddressBookLoaded } from '../../../../../data/selectors/data-loader/tokens.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -29,17 +29,14 @@ type CurveZapProps = {
 export const CurveZap = memo(function CurveZap({ vaultId }: CurveZapProps) {
   const classes = useStyles();
   const vault = useAppSelector(state => selectVaultById(state, vaultId));
-  const zap =
-    isStandardVault(vault) ?
-      vault.zaps.find((zap): zap is CurveStrategyConfig => zap.strategyId === 'curve')
+  const zap = isStandardVault(vault)
+    ? vault.zaps.find((zap): zap is CurveStrategyConfig => zap.strategyId === 'curve')
     : undefined;
 
   return (
     <div className={classes.item}>
       <h1>Curve Zap</h1>
-      {zap && isStandardVault(vault) ?
-        <ZapLoader vault={vault} zap={zap} />
-      : <NoZap />}
+      {zap && isStandardVault(vault) ? <ZapLoader vault={vault} zap={zap} /> : <NoZap />}
     </div>
   );
 });
@@ -80,6 +77,7 @@ const ZapLoader = memo(function ZapLoader({ vault, zap }: ZapLoaderProps) {
   );
   const [tokensSupported, setTokensSupported] = useState<TokenEntity[] | undefined>(undefined);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: dev only component
   useEffect(() => {
     if (swapLoaded) {
       getSwapAggregator()
@@ -101,8 +99,7 @@ const ZapLoader = memo(function ZapLoader({ vault, zap }: ZapLoaderProps) {
     } else {
       setTokensSupported(undefined);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- this is dev only component
-  }, [setTokensSupported, vault.id, swapLoaded]);
+  }, [vault.id, swapLoaded]);
 
   if (swapLoaded && tokensSupported) {
     return <Zap vault={vault} zap={zap} aggregatorSupportedTokens={tokensSupported} />;
@@ -144,8 +141,7 @@ const Zap = memo(function Zap({ aggregatorSupportedTokens, vault, zap }: ZapProp
             {method.tokens.map(token => (
               <Fragment key={token.address}>
                 <div className={classes.address}>
-                  {token.token && token.price && token.price.gt(BIG_ZERO) ? '✔' : '❌'}{' '}
-                  {token.address}
+                  {token.token && token.price?.gt(BIG_ZERO) ? '✔' : '❌'} {token.address}
                 </div>
                 <div>{token.token ? token.token.symbol : '❌'}</div>
                 <div>{token.price ? formatLargeUsd(token.price) : '❌'}</div>

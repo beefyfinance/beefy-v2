@@ -1,4 +1,4 @@
-import { token } from '@repo/styles/tokens';
+import { token } from '#styles/tokens';
 
 export const CHART_COLORS = [
   '#5C70D6',

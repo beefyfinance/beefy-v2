@@ -1,17 +1,17 @@
-import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AssetsImage } from '../AssetsImage/AssetsImage.tsx';
 import { BIG_ZERO } from '../../helpers/big-number.ts';
 import { formatLargePercent, formatLargeUsd } from '../../helpers/format.ts';
-import { styles } from './styles.ts';
+import { legacyMakeStyles } from '../../helpers/mui.ts';
 import { getNetworkSrc } from '../../helpers/networkSrc.ts';
+import { AssetsImage } from '../AssetsImage/AssetsImage.tsx';
 import type {
   ChainExposurePayloadData,
   GenericExposurePayloadData,
   PieChartType,
   TokenExposurePayloadData,
 } from '../PieChart/types.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -78,7 +78,7 @@ function extractProps(props: ChainExposureTooltipProps): InactiveData | ChainDat
 function extractProps(props: TokenExposureTooltipProps): InactiveData | TokenData;
 function extractProps(props: GenericExposureTooltipProps): InactiveData | GenericData;
 function extractProps(props: TooltipProps): InactiveData | ChainData | TokenData | GenericData {
-  if (!props.active || !props.payload || !props.payload.length || !props.payload[0].payload) {
+  if (!props.active || !props.payload?.length || !props.payload[0].payload) {
     return { active: false };
   }
 
@@ -128,16 +128,14 @@ export const PieChartTooltip = memo(function PieChartTooltip(props: TooltipProps
     return (
       <div className={classes.container}>
         <div className={classes.titleContainer}>
-          {data.key !== 'others' ?
+          {data.key !== 'others' ? (
             <>
-              {data.type === 'chain' && data.chainId !== 'others' ?
+              {data.type === 'chain' && data.chainId !== 'others' ? (
                 <img className={classes.icon} src={getNetworkSrc(data.chainId)} alt={title} />
-              : null}
-              {data.type === 'token' ?
-                <AssetsImage size={24} assets={data.assets} />
-              : null}
+              ) : null}
+              {data.type === 'token' ? <AssetsImage size={24} assets={data.assets} /> : null}
             </>
-          : null}
+          ) : null}
           <div className={classes.title}>{title}</div>
         </div>
         <div className={classes.infoContainer}>

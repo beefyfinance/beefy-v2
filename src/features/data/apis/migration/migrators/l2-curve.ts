@@ -1,8 +1,8 @@
-import icon from '../../../../../images/single-assets/CRV.png?url';
 import type { Abi, Address } from 'viem';
 import { ERC20Abi } from '../../../../../config/abi/ERC20Abi.ts';
 import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
 import { bigNumberToBigInt, toWei } from '../../../../../helpers/big-number.ts';
+import icon from '../../../../../images/single-assets/CRV.png?url';
 import type { ChainEntity } from '../../../entities/chain.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
@@ -15,9 +15,9 @@ import type { BuildUnstakeCallParams } from '../utils-types.ts';
 const id = 'l2-curve';
 
 const crvFactory = (chainId: ChainEntity['id']) =>
-  chainId === 'fraxtal' ?
-    '0xeF672bD94913CB6f1d2812a6e18c1fFdEd8eFf5c'
-  : '0xabC000d88f23Bb45525E447528DBF656A9D55bf5';
+  chainId === 'fraxtal'
+    ? '0xeF672bD94913CB6f1d2812a6e18c1fFdEd8eFf5c'
+    : '0xabC000d88f23Bb45525E447528DBF656A9D55bf5';
 
 const override: Record<string, string> = {
   'spell-mim-crv': '0x6d2070b13929Df15B13D96cFC509C574168988Cd',

@@ -1,11 +1,10 @@
-import { css } from '@repo/styles/css';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { AssetsImage } from '../../../../components/AssetsImage/AssetsImage.tsx';
 import { IconButtonLink } from '../../../../components/IconButtonLink/IconButtonLink.tsx';
 import { PriceWithChange } from '../../../../components/PriceWithChange/PriceWithChange.tsx';
 import { explorerTokenUrl } from '../../../../helpers/url.ts';
-import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import Code from '../../../../images/icons/mui/Code.svg?react';
 import Link from '../../../../images/icons/mui/Link.svg?react';
 import DocsIcon from '../../../../images/icons/navigation/docs.svg?react';
@@ -15,22 +14,23 @@ import type { TokenEntity } from '../../../data/entities/token.ts';
 import { isTokenErc20, isTokenNative } from '../../../data/entities/token.ts';
 import { selectBridgeByIdIfKnown } from '../../../data/selectors/bridges.ts';
 import { selectChainById } from '../../../data/selectors/chains.ts';
+import {
+  selectIsAddressBookLoaded,
+  selectShouldInitAddressBook,
+} from '../../../data/selectors/data-loader/tokens.ts';
 import { selectIsTokenLoaded, selectTokenById } from '../../../data/selectors/tokens.ts';
+import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { BridgeTag, NativeTag } from '../BridgeTag/BridgeTag.tsx';
 import {
   AssetIconSymbol,
-  AssetsBridgePrice,
   AssetSymbol,
+  AssetsBridgePrice,
   Container,
   Description,
   Links,
   styles,
   TitleContainer,
 } from './styles.ts';
-import {
-  selectIsAddressBookLoaded,
-  selectShouldInitAddressBook,
-} from '../../../data/selectors/data-loader/tokens.ts';
 
 function TokenCardDisplay({ token }: { token: TokenEntity }) {
   const { t } = useTranslation();
@@ -75,11 +75,11 @@ function TokenCardDisplay({ token }: { token: TokenEntity }) {
           )}
         </Links>
         <AssetsBridgePrice>
-          {isNative ?
+          {isNative ? (
             <NativeTag chain={chain} />
-          : bridge ?
+          ) : bridge ? (
             <BridgeTag bridge={bridge} chain={chain} />
-          : null}
+          ) : null}
           {chain.features.price && <PriceWithChange oracleId={token.oracleId} />}
         </AssetsBridgePrice>
       </TitleContainer>
@@ -120,7 +120,7 @@ function TokenCardComponent({
   // so we never know if a token will ever load or not
   // see: vault beets-sound-of-moosic
   if (!tokenLoaded || !token) {
-    return <></>;
+    return null;
   }
 
   return <TokenCardDisplay token={token} />;

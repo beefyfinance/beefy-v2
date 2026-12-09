@@ -23,19 +23,19 @@ import {
 } from '../entities/vault.ts';
 import type { AnalyticsIntervalData, AnalyticsState } from '../reducers/analytics-types.ts';
 import type { BeefyState } from '../store/types.ts';
-import { getCowcentratedAddressFromCowcentratedLikeVault } from '../utils/vault-utils.ts';
 import { valueOrThrow } from '../utils/selector-utils.ts';
-import {
-  type AmountUsd,
-  type PnlYieldSource,
-  type PnlYieldTotal,
-  type TokenEntryNow,
-  type UsdChange,
-  type UserClmPnl,
-  type UserErc4626Pnl,
-  type UserGovPnl,
-  type UserStandardPnl,
-  type UserVaultPnl,
+import { getCowcentratedAddressFromCowcentratedLikeVault } from '../utils/vault-utils.ts';
+import type {
+  AmountUsd,
+  PnlYieldSource,
+  PnlYieldTotal,
+  TokenEntryNow,
+  UsdChange,
+  UserClmPnl,
+  UserErc4626Pnl,
+  UserGovPnl,
+  UserStandardPnl,
+  UserVaultPnl,
 } from './analytics-types.ts';
 import {
   selectGovVaultPendingRewardsWithPrice,
@@ -43,6 +43,10 @@ import {
   selectUserVaultBalanceInShareTokenIncludingDisplaced,
 } from './balance.ts';
 import { selectAllChainIds } from './chains.ts';
+import {
+  selectIsAnalyticsIdleByAddress,
+  selectIsAnalyticsLoadedByAddress,
+} from './data-loader/analytics.ts';
 import { selectHasBalanceSettledForChainUser } from './data-loader/balance.ts';
 import { selectIsConfigAvailable } from './data-loader/config.ts';
 import { hasLoaderFulfilledOnce } from './data-loader-helpers.ts';
@@ -63,10 +67,6 @@ import {
   selectVaultShouldShowPrice,
 } from './vaults.ts';
 import { selectWalletAddress } from './wallet.ts';
-import {
-  selectIsAnalyticsIdleByAddress,
-  selectIsAnalyticsLoadedByAddress,
-} from './data-loader/analytics.ts';
 
 const PENDING_SHARES_PERCENT = new BigNumber(0.1 / 100); // 0.1%
 
@@ -453,8 +453,9 @@ const selectClmPnlInner = createCachedSelector(
       underlyingAmount: BigNumber,
       totalSupply: BigNumber
     ): { token0: BigNumber; token1: BigNumber } => {
-      const shareOfPool =
-        totalSupply.gt(BIG_ZERO) ? underlyingAmount.dividedBy(totalSupply) : BIG_ZERO;
+      const shareOfPool = totalSupply.gt(BIG_ZERO)
+        ? underlyingAmount.dividedBy(totalSupply)
+        : BIG_ZERO;
       return {
         token0: shareOfPool.times(liveBreakdown.balances[0]),
         token1: shareOfPool.times(liveBreakdown.balances[1]),
@@ -556,9 +557,8 @@ const selectClmPnlInner = createCachedSelector(
       const rewardTokenEntity =
         tokensByChainId[reward.token.chainId]?.byAddress[reward.token.address.toLowerCase()];
       const token = rewardTokenEntity ?? reward.token;
-      const tokenPrice =
-        rewardTokenEntity ?
-          priceLookup(rewardTokenEntity.chainId, rewardTokenEntity.oracleId)
+      const tokenPrice = rewardTokenEntity
+        ? priceLookup(rewardTokenEntity.chainId, rewardTokenEntity.oracleId)
         : BIG_ZERO;
       if (claimedAmount.gt(BIG_ZERO)) {
         claimed.push({
@@ -779,9 +779,8 @@ export const selectHasDataToShowGraphByVaultId = createCachedSelector(
     selectVaultShouldShowPrice(state, vaultId),
   (userVaults, isLoaded, timeline, vault, showPrice) => {
     // show clm data for 1 month after vault is retired
-    const statusCondition =
-      isCowcentratedLikeVault(vault) ?
-        vault.status !== 'eol' ||
+    const statusCondition = isCowcentratedLikeVault(vault)
+      ? vault.status !== 'eol' ||
         (vault.status === 'eol' && Date.now() / 1000 - (vault.retiredAt || 0) <= 60 * 60 * 24 * 30)
       : vault.status === 'active';
 
@@ -824,8 +823,8 @@ export const selectUserClmHarvestTimelineByVaultId = createCachedSelector(
       return undefined;
     }
 
-    return isCowcentratedStandardVault(vault) ?
-        userAnalytics.clmVaultHarvests.byVaultId[vault.id] || undefined
+    return isCowcentratedStandardVault(vault)
+      ? userAnalytics.clmVaultHarvests.byVaultId[vault.id] || undefined
       : userAnalytics.clmHarvests.byVaultId[vault.id] || undefined;
   }
 )((_state: BeefyState, vaultId: VaultEntity['id'], _address?: string) => vaultId);
@@ -888,13 +887,11 @@ export const selectClmAutocompoundedPendingFeesByVaultId = (
   const { price: token1Price, symbol: token1Symbol, decimals: token1Decimals } = token1;
 
   const vault = selectCowcentratedLikeVaultById(state, vaultId);
-  const harvestTimeline =
-    isCowcentratedStandardVault(vault) ?
-      selectUserClmVaultHarvestTimelineByVaultId(state, vaultId, walletAddress)
+  const harvestTimeline = isCowcentratedStandardVault(vault)
+    ? selectUserClmVaultHarvestTimelineByVaultId(state, vaultId, walletAddress)
     : selectUserClmHarvestTimelineByVaultId(state, vaultId, walletAddress);
-  const compoundedYield =
-    harvestTimeline ?
-      {
+  const compoundedYield = harvestTimeline
+    ? {
         token0AccruedRewards: harvestTimeline.totals[0],
         token1AccruedRewards: harvestTimeline.totals[1],
         token0AccruedRewardsToUsd: harvestTimeline.totalsUsd[0],

@@ -1,10 +1,10 @@
+import type { PandaContext } from '@pandacss/node';
 import type {
   Artifact,
   CodegenPrepareHookArgs,
   LoggerInterface,
   PandaPlugin,
 } from '@pandacss/types';
-import type { PandaContext } from '@pandacss/node';
 
 export const pluginMoreTypes = (): PandaPlugin => {
   let logger: LoggerInterface;
@@ -28,7 +28,7 @@ export const pluginMoreTypes = (): PandaPlugin => {
 const transforms: Partial<Record<Artifact['id'], Record<string, (content: string) => string>>> = {
   'css-fn': {
     'css.d.ts': (content: string) => {
-      return content + `\n\nexport type CssStyles = Styles | Styles[];`;
+      return `${content}\n\nexport type CssStyles = Styles | Styles[];`;
     },
   },
   'types-gen-system': {

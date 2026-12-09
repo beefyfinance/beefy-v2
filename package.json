@@ -8,8 +8,13 @@
     "node": "^22.23.4 || ^24.22.1"
   },
   "packageManager": "npm@11.4.2",
+  "imports": {
+    "#styles/*": {
+      "types": "./.cache/styles/*/index.d.ts",
+      "default": "./.cache/styles/*/index.mjs"
+    }
+  },
   "scripts": {
-    "prepare": "husky",
     "start": "vite-node ./scripts/cli.ts dev",
     "build": "vite-node ./scripts/cli.ts build",
     "build:skip-validate": "vite-node ./scripts/cli.ts build --skip-validate",
@@ -39,19 +44,17 @@
     "updateCctpBridgeFees": "vite-node ./scripts/updateCctpBridgeFees.ts",
     "test": "vitest run",
     "test:watch": "vitest",
+    "typecheck": "panda codegen --silent && tsc --build",
     "tsc": "tsc --project tsconfig.app.json",
     "tsc:watch": "tsc --project tsconfig.app.json --watch",
-    "tsc:scripts": "tsc --project tsconfig.scripts.json",
-    "tsc:scripts:watch": "tsc --project tsconfig.scripts.json --watch",
+    "tsc:scripts": "tsc --project scripts/tsconfig.json",
+    "tsc:scripts:watch": "tsc --project scripts/tsconfig.json --watch",
     "analyze:bundle": "vite-node ./scripts/cli.ts analyze:bundle",
     "analyze:source": "madge --extensions ts,tsx --ts-config tsconfig.app.json ./src --image ./analyze-source.svg",
     "analyze:source:unused": "echo 'DOES NOT ACCOUNT FOR DYNAMIC IMPORTS / VITE GLOBS' && madge --extensions ts,tsx --ts-config tsconfig.app.json ./src --orphans",
     "analyze:source:circular": "madge --extensions ts,tsx --ts-config tsconfig.app.json ./src --circular",
-    "prettier": "prettier --check src/**/*.{ts,tsx,json}",
-    "prettier:fix": "prettier --write src/**/*.{ts,tsx,json}",
-    "lint": "eslint -c eslint.config.mjs --no-config-lookup --cache --cache-location .cache/eslint/ src",
-    "lint:fix": "eslint -c eslint.config.mjs --no-config-lookup --cache --cache-location .cache/eslint/ --fix src",
-    "lint:scripts": "eslint -c eslint.config.mjs --no-config-lookup --cache --cache-location .cache/eslint/ scripts",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
     "packages:update": "node ./scripts/updatePackages.js"
   },
   "dependencies": {
@@ -76,7 +79,6 @@
     "re-reselect": "^5.1.0",
     "react": "^18.3.1",
     "react-content-loader": "^6.2.1",
-    "react-custom-scrollbars-2": "^4.5.0",
     "react-dom": "^18.3.1",
     "react-helmet-async": "^1.3.0",
     "react-i18next": "^11.18.6",
@@ -100,7 +102,6 @@
     "viem": "^2.37.6",
     "@types/react": "^18.3.24",
     "@types/react-dom": "^18.3.7",
-    "rollup": "^4.50.2",
     "esbuild": "^0.25.9",
     "bnc-sdk": {
       "crypto-es": "^2.1.0"
@@ -117,8 +118,8 @@
     }
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@esbuild-plugins/node-globals-polyfill": "^0.2.3",
-    "@eslint/js": "^9.35.0",
     "@inquirer/prompts": "^8.0.2",
     "@pandacss/dev": "^0.54.0",
     "@types/babel__core": "^7.20.5",
@@ -130,32 +131,20 @@
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
     "browserslist": "^4.28.8",
+    "chalk": "^5.6.2",
     "cross-spawn": "^7.0.6",
     "csv-parser": "^3.2.0",
     "esbuild": "^0.25.9",
-    "eslint": "^9.35.0",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-no-barrel-files": "^1.2.2",
-    "eslint-plugin-react-dom": "^1.53.1",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.20",
-    "eslint-plugin-react-x": "^1.53.1",
-    "globals": "^16.4.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^15.5.2",
+    "lefthook": "^2.3.2",
     "madge": "^8.0.0",
-    "prettier": "^3.6.2",
     "rollup": "^4.50.2",
     "rollup-plugin-polyfill-node": "^0.13.0",
     "rollup-plugin-visualizer": "^5.14.0",
     "ts-command-line-args": "^2.5.1",
     "typescript": "5.9.2",
-    "typescript-eslint": "^8.44.0",
     "vite": "^6.3.6",
     "vite-node": "^3.2.4",
-    "vite-plugin-eslint": "^1.8.1",
     "vite-plugin-svgr": "^4.5.0",
-    "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^4.1.10"
   }
 }

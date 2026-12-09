@@ -1,16 +1,15 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useState } from 'react';
+import { styled } from '#styles/jsx';
 import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
 import {
   selectChainById,
   selectChainHasModifiedRpc,
 } from '../../../../features/data/selectors/chains.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
-import { ChainIcon } from '../../../ChainIcon/ChainIcon.tsx';
-import ForwardArrowIcon from '../../../../images/icons/forward-arrow.svg?react';
-
-import Edit from '../../../../images/icons/edit_pen.svg?react';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
+import Edit from '../../../../images/icons/edit_pen.svg?react';
+import ForwardArrowIcon from '../../../../images/icons/forward-arrow.svg?react';
+import { ChainIcon } from '../../../ChainIcon/ChainIcon.tsx';
 
 export const ChainRpcItem = memo(function ChainRpcItem({
   error = false,
@@ -34,9 +33,7 @@ export const ChainRpcItem = memo(function ChainRpcItem({
     >
       <NameContainer>
         <Name>
-          {isMobile ?
-            <ChainIcon size={20} chainId={id} />
-          : null}
+          {isMobile ? <ChainIcon size={20} chainId={id} /> : null}
           {chain.name}
         </Name>
         {error && (
@@ -46,25 +43,26 @@ export const ChainRpcItem = memo(function ChainRpcItem({
           </>
         )}
       </NameContainer>
-      {isHover ?
+      {isHover ? (
         <EditContainer>
           <span>Modify RPC</span>
           <EditIconContainer>
             <Edit />
           </EditIconContainer>
         </EditContainer>
-      : isMobile ?
+      ) : isMobile ? (
         <ModifiedContainer>
           {hasModifiedRpc && <span>Modified RPC</span>}
           <FowardIconContainer>
             <ForwardArrowIcon />
           </FowardIconContainer>
         </ModifiedContainer>
-      : <ModifiedContainer>
+      ) : (
+        <ModifiedContainer>
           {hasModifiedRpc && <span>Modified RPC</span>}
           <ChainIcon size={20} chainId={id} />
         </ModifiedContainer>
-      }
+      )}
     </Container>
   );
 });

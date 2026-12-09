@@ -1,9 +1,9 @@
 import { memo } from 'react';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
 import type { ItemInnerProps } from '../../../../../../components/SearchableList/Item.tsx';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import { selectChainById } from '../../../../../data/selectors/chains.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 export const ChainListItem = memo(function ChainListItem({

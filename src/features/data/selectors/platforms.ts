@@ -1,10 +1,10 @@
 import { createSelector } from '@reduxjs/toolkit';
 import type { PlatformEntity } from '../entities/platform.ts';
-import type { BeefyState } from '../store/types.ts';
-import { arrayOrStaticEmpty } from '../utils/selector-utils.ts';
 import type { VaultEntity } from '../entities/vault.ts';
-import { selectVaultById } from './vaults.ts';
+import type { BeefyState } from '../store/types.ts';
 import { isDefined } from '../utils/array-utils.ts';
+import { arrayOrStaticEmpty } from '../utils/selector-utils.ts';
+import { selectVaultById } from './vaults.ts';
 
 export const selectPlatformById = (state: BeefyState, platformId: PlatformEntity['id']) => {
   const platform = state.entities.platforms.byId[platformId];

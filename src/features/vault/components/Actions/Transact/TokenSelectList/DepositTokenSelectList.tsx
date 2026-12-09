@@ -1,10 +1,11 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
+import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import buildLpIcon from '../../../../../../images/icons/build-lp.svg';
 import OpenInNewRoundedIcon from '../../../../../../images/icons/external-link.svg?react';
 import { transactSelectSelection } from '../../../../../data/actions/transact.ts';
@@ -19,9 +20,7 @@ import {
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
 import { selectIsWalletKnown } from '../../../../../data/selectors/wallet.ts';
-import type { ListItemProps } from './components/ListItem/ListItem.tsx';
-import { ListItem } from './components/ListItem/ListItem.tsx';
-import { ExternalLink } from '../../../../../../components/Links/ExternalLink.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   BuildLpContent,
   BuildLpIcon,
@@ -30,9 +29,10 @@ import {
   SelectListNoResults,
   SelectListSearch,
 } from '../common/CommonListStyles.tsx';
-import { selectListScrollable, buildLpLink } from '../common/CommonListStylesRaw.ts';
-import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
+import { buildLpLink } from '../common/CommonListStylesRaw.ts';
 import { DustList } from './components/DustList/DustList.tsx';
+import type { ListItemProps } from './components/ListItem/ListItem.tsx';
+import { ListItem } from './components/ListItem/ListItem.tsx';
 
 // 1 USD
 const DUST_THRESHOLD = new BigNumber('1');
@@ -80,7 +80,7 @@ export const DepositTokenSelectList = memo(function DepositTokenSelectList({
     for (const option of searchFiltered) {
       if (option.vaultRefId) continue;
       const isVaultDeposit = option.tokens.length > 1 || option.order === 0;
-      const hasBalance = option.balance && option.balance.gt(BIG_ZERO);
+      const hasBalance = option.balance?.gt(BIG_ZERO);
       const isDustUsd = !hasBalance || option.balanceValue.lt(DUST_THRESHOLD);
 
       if (isVaultDeposit) {
@@ -100,7 +100,7 @@ export const DepositTokenSelectList = memo(function DepositTokenSelectList({
         .join(' ')
         .toLowerCase();
     // Dust: non-zero balances by USD desc (same idea as main list), then $0 A–Z
-    const dustWithBalance = dust.filter(o => o.balance !== undefined && o.balance.gt(BIG_ZERO));
+    const dustWithBalance = dust.filter(o => o.balance?.gt(BIG_ZERO));
     const dustZeroBalance = dust.filter(o => o.balance === undefined || !o.balance.gt(BIG_ZERO));
     dustWithBalance.sort((a, b): number => {
       const byUsd = b.balanceValue.comparedTo(a.balanceValue) || 0;
@@ -137,9 +137,9 @@ export const DepositTokenSelectList = memo(function DepositTokenSelectList({
       <SelectListSearch>
         <SearchInput value={search} onValueChange={setSearch} />
       </SelectListSearch>
-      <Scrollable css={selectListScrollable}>
+      <Scrollable>
         <SelectListItems noGap={true}>
-          {normalOptions.length ?
+          {normalOptions.length ? (
             normalOptions.map(option => (
               <ListItem
                 key={option.id}
@@ -153,9 +153,9 @@ export const DepositTokenSelectList = memo(function DepositTokenSelectList({
                 onSelect={handleTokenSelect}
               />
             ))
-          : !dustOptions.length ?
+          ) : !dustOptions.length ? (
             <SelectListNoResults>{t('Transact-TokenSelect-NoResults')}</SelectListNoResults>
-          : null}
+          ) : null}
           {dustOptions.length > 0 && (
             <DustList dustTotalUsd={dustTotalUsd}>
               {dustOptions.map(option => (

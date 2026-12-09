@@ -1,4 +1,4 @@
-import { css } from '@repo/styles/css';
+import { css } from '#styles/css';
 
 export const buildLpLink = css.raw({
   display: 'flex',
@@ -13,9 +13,4 @@ export const buildLpLink = css.raw({
 export const listItemArrow = css.raw({
   color: 'inherit',
   flexShrink: 0,
-});
-
-export const selectListScrollable = css.raw({
-  flexGrow: 1,
-  height: '100%',
 });

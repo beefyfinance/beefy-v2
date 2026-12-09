@@ -1,6 +1,6 @@
-import type { Address } from 'viem';
 import BigNumber from 'bignumber.js';
 import type { TFunction } from 'react-i18next';
+import type { Address } from 'viem';
 import { BoostAbi } from '../../../../config/abi/BoostAbi.ts';
 import { BIG_ZERO, bigNumberToBigInt } from '../../../../helpers/big-number.ts';
 import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
@@ -11,9 +11,8 @@ import { selectBoostById } from '../../selectors/boosts.ts';
 import { selectChainById } from '../../selectors/chains.ts';
 import { selectErc20TokenByAddress, selectTokenByAddress } from '../../selectors/tokens.ts';
 import { selectVaultByIdWithReceipt } from '../../selectors/vaults.ts';
-import { selectIsApprovalNeededForBoostStaking } from '../../selectors/wallet-actions.ts';
 import { selectWalletAddress } from '../../selectors/wallet.ts';
-import { stepperStartWithSteps } from './stepper.ts';
+import { selectIsApprovalNeededForBoostStaking } from '../../selectors/wallet-actions.ts';
 import { approve } from './approval.ts';
 import {
   captureWalletErrors,
@@ -21,6 +20,7 @@ import {
   sendTransaction,
   txStart,
 } from './common.ts';
+import { stepperStartWithSteps } from './stepper.ts';
 
 export const claimBoost = (boostId: BoostPromoEntity['id']) => {
   return captureWalletErrors(async (dispatch, getState) => {

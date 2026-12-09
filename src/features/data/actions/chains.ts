@@ -1,10 +1,10 @@
 import { createAction } from '@reduxjs/toolkit';
 import { isObject, isPlainObject } from 'lodash-es';
+import { storageGet, storageSet } from '../../../helpers/storage.ts';
 import type { ChainConfig } from '../apis/config-types.ts';
 import { getConfigApi } from '../apis/instances.ts';
 import { rpcClientManager } from '../apis/rpc-contract/rpc-manager.ts';
 import type { ChainEntity, ChainId } from '../entities/chain.ts';
-import { storageGet, storageSet } from '../../../helpers/storage.ts';
 import { createAppAsyncThunk } from '../utils/store-utils.ts';
 
 export interface FulfilledPayload {
@@ -17,8 +17,8 @@ const RPCS_STORAGE_KEY = 'activeRpcsByChainId';
 const fetchLocalStoredRpcs = (): Partial<Record<ChainEntity['id'], string[]>> => {
   try {
     const readStorage = storageGet(RPCS_STORAGE_KEY);
-    if (readStorage && readStorage.startsWith('{') && readStorage.endsWith('}')) {
-      const parsedValues = JSON.parse(readStorage);
+    if (readStorage?.startsWith('{') && readStorage.endsWith('}')) {
+      const parsedValues: unknown = JSON.parse(readStorage);
       if (
         isObject(parsedValues) &&
         Object.values(parsedValues).every(

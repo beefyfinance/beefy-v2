@@ -1,4 +1,4 @@
-import { cva } from '@repo/styles/css';
+import { cva } from '#styles/css';
 
 const navItemStyles = {
   base: {

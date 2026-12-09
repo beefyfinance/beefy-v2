@@ -1,14 +1,14 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../../../../../../../components/Button/Button.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../../../data/store/hooks.ts';
-import { stepperStartWithSteps } from '../../../../../../../data/actions/wallet/stepper.ts';
 import { claimGovVault } from '../../../../../../../data/actions/wallet/gov.ts';
+import { stepperStartWithSteps } from '../../../../../../../data/actions/wallet/stepper.ts';
 import type { VaultGov } from '../../../../../../../data/entities/vault.ts';
 import { selectIsStepperStepping } from '../../../../../../../data/selectors/stepper.ts';
-import { selectGovVaultById } from '../../../../../../../data/selectors/vaults.ts';
-import { ActionConnectSwitch } from '../../../CommonActions/CommonActions.tsx';
 import { selectTransactExecuting } from '../../../../../../../data/selectors/transact.ts';
+import { selectGovVaultById } from '../../../../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../../../data/store/hooks.ts';
+import { ActionConnectSwitch } from '../../../CommonActions/CommonActions.tsx';
 
 type ClaimProps = {
   vaultId: VaultGov['id'];

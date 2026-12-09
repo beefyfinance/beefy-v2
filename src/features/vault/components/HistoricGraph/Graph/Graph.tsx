@@ -1,4 +1,3 @@
-import { token } from '@repo/styles/tokens';
 import { fromUnixTime } from 'date-fns';
 import { max as lodashMax } from 'lodash-es';
 import { memo, useCallback, useMemo } from 'react';
@@ -14,7 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
+import { token } from '#styles/tokens';
 import { XAxisTick } from '../../../../../components/XAxisTick/XAxisTick.tsx';
 import { formatChartDate, formatTime } from '../../../../../helpers/date.ts';
 import {
@@ -23,12 +22,13 @@ import {
   formatUsd,
 } from '../../../../../helpers/format.ts';
 import { domainOffSet, getXInterval, mapRangeToTicks } from '../../../../../helpers/graph/graph.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
-import type { ApiTimeBucket } from '../../../../data/apis/beefy/beefy-data-api-types.ts';
+import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
 import { getBucketParams } from '../../../../data/apis/beefy/beefy-data-api-helpers.ts';
+import type { ApiTimeBucket } from '../../../../data/apis/beefy/beefy-data-api-types.ts';
 import type { TokenEntity } from '../../../../data/entities/token.ts';
 import type { VaultEntity } from '../../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import type { LineTogglesState } from '../LineToggles/LineToggles.tsx';
 import type { BaseTooltipProps } from '../TooltipContent/TooltipContent.tsx';
 import { TooltipContent } from '../TooltipContent/TooltipContent.tsx';
@@ -79,11 +79,11 @@ export const Graph = memo(function Graph<TStat extends ChartStat>({
   }, [data.length, isMobile]);
 
   const yTickFormatter = useMemo(() => {
-    return (
-      stat === 'apy' ? (value: number) => formatLargePercent(value)
-      : stat === 'clm' ? (value: number) => formatTokenDisplayCondensed(value, 18)
-      : (value: number) => formatUsd(value)
-    );
+    return stat === 'apy'
+      ? (value: number) => formatLargePercent(value)
+      : stat === 'clm'
+        ? (value: number) => formatTokenDisplayCondensed(value, 18)
+        : (value: number) => formatUsd(value);
   }, [stat]);
 
   const diff = useMemo(() => {
@@ -149,29 +149,27 @@ export const Graph = memo(function Graph<TStat extends ChartStat>({
             fill={token('colors.graph.area.amount.fill')}
             fillOpacity={isClm ? 0 : 100}
           />
-          {isClm ?
-            <Bar dataKey="ranges" fill={token('colors.graph.bar.range')} />
-          : null}
+          {isClm ? <Bar dataKey="ranges" fill={token('colors.graph.bar.range')} /> : null}
           <Tooltip
             content={tooltipContentCreator}
             wrapperStyle={{ outline: 'none', zIndex: token('zIndex.tooltip') }}
           />
-          {!isClm && toggles.movingAverage ?
+          {!isClm && toggles.movingAverage ? (
             <Area
               dataKey="ma"
               stroke={token('colors.graph.line.movingAverage')}
               strokeWidth={1.5}
               fill="none"
             />
-          : null}
-          {!isClm && toggles.average ?
+          ) : null}
+          {!isClm && toggles.average ? (
             <ReferenceLine
               y={avg}
               stroke={token('colors.graph.line.average')}
               strokeWidth={1.5}
               strokeDasharray="3 3"
             />
-          : null}
+          ) : null}
           <YAxis
             dataKey="v"
             tickFormatter={yTickFormatter}

@@ -1,7 +1,7 @@
 import type { FC, SVGProps } from 'react';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { styles } from './styles.ts';
 import { ExternalLink } from '../Links/ExternalLink.tsx';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -17,9 +17,11 @@ export const LinkIcon: FC<LinkIconProps> = ({ href, logo, alt }) => {
 
   return (
     <ExternalLink className={classes.link} href={href}>
-      {typeof logo === 'string' ?
+      {typeof logo === 'string' ? (
         <img alt={alt} src={logo} />
-      : <IconComponent className={classes.svgIcon} />}
+      ) : (
+        <IconComponent className={classes.svgIcon} />
+      )}
     </ExternalLink>
   );
 };

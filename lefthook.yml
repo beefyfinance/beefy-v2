@@ -1,0 +1,11 @@
+pre-commit:
+  jobs:
+    - name: biome
+      glob: '*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc,css,html,md,yml,yaml}'
+      run: npx biome check --write --staged --no-errors-on-unmatched
+      stage_fixed: true
+    - name: typecheck
+      glob:
+        - '*.{ts,tsx}'
+        - '*tsconfig*.json'
+      run: npm run typecheck

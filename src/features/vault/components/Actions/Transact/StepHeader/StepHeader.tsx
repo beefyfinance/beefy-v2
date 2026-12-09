@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import BackArrow from '../../../../../../images/back-arrow.svg?react';
-import { styled } from '@repo/styles/jsx';
 
 export type StepHeaderProps = {
   onBack?: () => void;
@@ -10,11 +10,11 @@ export type StepHeaderProps = {
 export const StepHeader = memo(function StepHeader({ onBack, children }: StepHeaderProps) {
   return (
     <HeaderTitle>
-      {onBack ?
+      {onBack ? (
         <BackButton type="button" onClick={onBack}>
           <BackIcon />
         </BackButton>
-      : null}
+      ) : null}
       {children}
     </HeaderTitle>
   );

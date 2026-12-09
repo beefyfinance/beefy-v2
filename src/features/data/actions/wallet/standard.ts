@@ -1,24 +1,24 @@
-import type { VaultEntity, VaultStandard } from '../../entities/vault.ts';
 import type BigNumber from 'bignumber.js';
-import {
-  captureWalletErrors,
-  selectVaultTokensToRefresh,
-  sendTransaction,
-  txStart,
-} from './common.ts';
-import { selectWalletAddress } from '../../selectors/wallet.ts';
+import type { Address } from 'viem';
+import { StandardVaultAbi } from '../../../../config/abi/StandardVaultAbi.ts';
+import { bigNumberToBigInt, toWei } from '../../../../helpers/big-number.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
+import { getVaultWithdrawnFromContract } from '../../apis/transact/helpers/vault.ts';
+import { WalletShareSource } from '../../apis/transact/vaults/ShareSource.ts';
+import type { VaultEntity, VaultStandard } from '../../entities/vault.ts';
 import { selectChainById } from '../../selectors/chains.ts';
 import {
   selectChainNativeToken,
   selectErc20TokenByAddress,
   selectTokenByAddress,
 } from '../../selectors/tokens.ts';
-import { getVaultWithdrawnFromContract } from '../../apis/transact/helpers/vault.ts';
-import { WalletShareSource } from '../../apis/transact/vaults/ShareSource.ts';
-import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
-import { StandardVaultAbi } from '../../../../config/abi/StandardVaultAbi.ts';
-import type { Address } from 'viem';
-import { bigNumberToBigInt, toWei } from '../../../../helpers/big-number.ts';
+import { selectWalletAddress } from '../../selectors/wallet.ts';
+import {
+  captureWalletErrors,
+  selectVaultTokensToRefresh,
+  sendTransaction,
+  txStart,
+} from './common.ts';
 
 export const deposit = (vault: VaultEntity, amount: BigNumber, max: boolean) => {
   return captureWalletErrors(async (dispatch, getState) => {
@@ -42,19 +42,19 @@ export const deposit = (vault: VaultEntity, amount: BigNumber, max: boolean) => 
       dispatch,
       chain: selectChainById(state, vault.chainId),
       account: address,
-      call:
-        isNativeToken ?
-          contractCall({
+      call: isNativeToken
+        ? contractCall({
             ...contract,
             functionName: 'depositBNB',
             value: bigNumberToBigInt(rawAmount),
           })
-        : max ? contractCall({ ...contract, functionName: 'depositAll' })
-        : contractCall({
-            ...contract,
-            functionName: 'deposit',
-            args: [bigNumberToBigInt(rawAmount)],
-          }),
+        : max
+          ? contractCall({ ...contract, functionName: 'depositAll' })
+          : contractCall({
+              ...contract,
+              functionName: 'deposit',
+              args: [bigNumberToBigInt(rawAmount)],
+            }),
       additionalData: { spender: contractAddr, amount, token: depositToken },
       refreshOnSuccess: {
         walletAddress: address,
@@ -98,20 +98,21 @@ export const withdraw = (vault: VaultStandard, oracleAmount: BigNumber, max: boo
       dispatch,
       chain: selectChainById(state, vault.chainId),
       account: address,
-      call:
-        isNativeToken ?
-          max ? contractCall({ ...contract, functionName: 'withdrawAllBNB' })
+      call: isNativeToken
+        ? max
+          ? contractCall({ ...contract, functionName: 'withdrawAllBNB' })
           : contractCall({
               ...contract,
               functionName: 'withdrawBNB',
               args: [bigNumberToBigInt(sharesToWithdrawWei)],
             })
-        : max ? contractCall({ ...contract, functionName: 'withdrawAll' })
-        : contractCall({
-            ...contract,
-            functionName: 'withdraw',
-            args: [bigNumberToBigInt(sharesToWithdrawWei)],
-          }),
+        : max
+          ? contractCall({ ...contract, functionName: 'withdrawAll' })
+          : contractCall({
+              ...contract,
+              functionName: 'withdraw',
+              args: [bigNumberToBigInt(sharesToWithdrawWei)],
+            }),
       additionalData: { spender: vault.contractAddress, amount: oracleAmount, token: depositToken },
       refreshOnSuccess: {
         chainId: vault.chainId,

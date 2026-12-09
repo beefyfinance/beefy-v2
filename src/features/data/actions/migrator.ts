@@ -1,3 +1,5 @@
+import { omit } from 'lodash-es';
+import { getAddress } from 'viem';
 import { getMigrationApi } from '../apis/instances.ts';
 import type {
   ExecutePayload,
@@ -7,12 +9,10 @@ import type {
   MigratorUpdateParams,
   UpdatePayload,
 } from '../apis/migration/migration-types.ts';
-import { createAppAsyncThunk } from '../utils/store-utils.ts';
-import { selectVaultById } from '../selectors/vaults.ts';
-import { getAddress } from 'viem';
 import { selectMigrationVaultUserData, selectMigratorById } from '../selectors/migration.ts';
+import { selectVaultById } from '../selectors/vaults.ts';
+import { createAppAsyncThunk } from '../utils/store-utils.ts';
 import { stepperStartWithSteps } from './wallet/stepper.ts';
-import { omit } from 'lodash-es';
 
 export const migratorLoad = createAppAsyncThunk<MigratorLoadPayload, MigratorLoadParams>(
   'migration/load',

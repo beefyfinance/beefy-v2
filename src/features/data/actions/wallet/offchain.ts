@@ -1,17 +1,17 @@
+import type { Address } from 'viem';
+import { AngleMerklDistributorAbi } from '../../../../config/abi/AngleMerklDistributor.ts';
+import { BIG_ZERO, toWeiString } from '../../../../helpers/big-number.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
-import { captureWalletErrors, sendTransaction, txStart } from './common.ts';
+import { selectChainById } from '../../selectors/chains.ts';
+import { selectChainNativeToken, selectTokenByAddressOrUndefined } from '../../selectors/tokens.ts';
 import { selectWalletAddress } from '../../selectors/wallet.ts';
+import { isDefined } from '../../utils/array-utils.ts';
 import {
   fetchUserMerklRewardsAction,
   MERKL_SUPPORTED_CHAINS,
 } from '../user-rewards/merkl-user-rewards.ts';
-import { selectChainById } from '../../selectors/chains.ts';
-import { selectChainNativeToken, selectTokenByAddressOrUndefined } from '../../selectors/tokens.ts';
-import { BIG_ZERO, toWeiString } from '../../../../helpers/big-number.ts';
-import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
-import { AngleMerklDistributorAbi } from '../../../../config/abi/AngleMerklDistributor.ts';
-import type { Address } from 'viem';
-import { isDefined } from '../../utils/array-utils.ts';
+import { captureWalletErrors, sendTransaction, txStart } from './common.ts';
 
 export const claimMerkl = (chainId: ChainEntity['id']) => {
   return captureWalletErrors(async (dispatch, getState) => {

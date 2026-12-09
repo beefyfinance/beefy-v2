@@ -1,10 +1,10 @@
+import { type Abi, type Address, getContract } from 'viem';
+import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { type AppChainId, allChainIds } from './common/chains.ts';
 import { getVaultsForChain } from './common/config.ts';
 import { saveJson } from './common/files.ts';
-import { allChainIds, type AppChainId } from './common/chains.ts';
 import { sortVaultKeys } from './common/vault-fields.ts';
-import { type Abi, type Address, getContract } from 'viem';
 import { getViemClient } from './common/viem.ts';
-import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
 
 const decimalsAbi = [
   {
@@ -62,7 +62,7 @@ async function getModifiedConfig(chainId: AppChainId) {
       }
       const existing = vault.tokenDecimals;
       const expected = decimalsByAddress[vault.tokenAddress.toLowerCase()];
-      if (!expected || isNaN(expected)) {
+      if (!expected || Number.isNaN(expected)) {
         console.error(`Failed to fetch decimals for token ${vault.tokenAddress} on ${chainId}`);
         return vault;
       }
@@ -88,7 +88,7 @@ async function start() {
       console.error(`Failed to fetch decimals for chain ${allChainIds[i]}:`, result.reason);
       continue;
     }
-    await saveJson(`./src/config/vault/${allChainIds[i]}.json`, result.value, 'prettier');
+    await saveJson(`./src/config/vault/${allChainIds[i]}.json`, result.value, 'biome');
   }
 }
 

@@ -1,6 +1,6 @@
+import { MovingAverage } from '../../../helpers/number.ts';
 import type { ApiRevenueStats, ApiTvlByChains } from '../apis/beefy/beefy-data-api-types.ts';
 import type { ChainEntity } from '../entities/chain.ts';
-import { MovingAverage } from '../../../helpers/number.ts';
 
 export const WEEK_SECONDS = 7 * 24 * 60 * 60;
 

@@ -1,10 +1,10 @@
 import type { FC } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { Item, type ItemInnerProps } from './Item.tsx';
 import { useTranslation } from 'react-i18next';
-import { Scrollable } from '../Scrollable/Scrollable.tsx';
+import { css } from '#styles/css';
 import { SearchInput } from '../Form/Input/SearchInput.tsx';
-import { css } from '@repo/styles/css';
+import { Scrollable } from '../Scrollable/Scrollable.tsx';
+import { Item, type ItemInnerProps } from './Item.tsx';
 
 export type SearchableListProps<TValue extends string = string> = {
   options: TValue[];
@@ -46,7 +46,7 @@ export const SearchableList = memo(function SearchableList<TValue extends string
       </div>
       <Scrollable hideShadows={hideShadows}>
         <div className={listClass}>
-          {filteredOptions.length ?
+          {filteredOptions.length ? (
             filteredOptions.map(value => (
               <Item
                 key={value}
@@ -56,7 +56,9 @@ export const SearchableList = memo(function SearchableList<TValue extends string
                 EndAdornmentComponent={EndComponent}
               />
             ))
-          : <div className={noMatchesClass}>{t('NoMatches')}</div>}
+          ) : (
+            <div className={noMatchesClass}>{t('NoMatches')}</div>
+          )}
         </div>
       </Scrollable>
     </div>

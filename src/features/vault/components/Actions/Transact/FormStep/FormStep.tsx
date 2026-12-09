@@ -1,7 +1,7 @@
 import { type ComponentType, lazy, memo, Suspense, useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CowAnimationProvider } from '../../../../../../components/Button/AnimatedButton.tsx';
 import { LoadingIndicator } from '../../../../../../components/LoadingIndicator/LoadingIndicator.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { transactFetchOptions, transactSwitchMode } from '../../../../../data/actions/transact.ts';
 import { TransactMode } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
@@ -14,13 +14,13 @@ import {
   selectTransactShouldShowWithdrawNotification,
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { BeefyState } from '../../../../../data/store/types.ts';
 import { CardHeaderTabs } from '../../../Card/CardHeaderTabs.tsx';
 import {
   HighlightableTab,
   type HighlightableTabOption,
 } from '../../../Card/CardHighlightableTab.tsx';
-import { CowAnimationProvider } from '../../../../../../components/Button/AnimatedButton.tsx';
 import { FormStepFooter } from '../FormStepFooter/FormStepFooter.tsx';
 
 const DepositFormLoader = lazy(() => import('../DepositForm/DepositForm.tsx'));
@@ -48,41 +48,41 @@ export const FormStep = memo(function FormStep() {
   const Component = modeToComponent[mode];
   const handleModeChange = useCallback(
     (newMode: string) => {
-      dispatch(transactSwitchMode(parseInt(newMode)));
+      dispatch(transactSwitchMode(parseInt(newMode, 10)));
     },
     [dispatch]
   );
   const modeOptions = useMemo(
     () =>
       [
-        ...(showMigrate ?
-          [{ value: TransactMode.Migrate.toString(), label: t('Transact-Migrate') }]
-        : []),
+        ...(showMigrate
+          ? [{ value: TransactMode.Migrate.toString(), label: t('Transact-Migrate') }]
+          : []),
         { value: TransactMode.Deposit.toString(), label: t('Transact-Deposit') },
-        ...(showClaim ?
-          [
-            {
-              value: TransactMode.Claim.toString(),
-              label: t('Transact-Claim'),
-              context: {
-                shouldHighlight: (state: BeefyState) =>
-                  selectTransactShouldShowClaimsNotification(state, vaultId),
+        ...(showClaim
+          ? [
+              {
+                value: TransactMode.Claim.toString(),
+                label: t('Transact-Claim'),
+                context: {
+                  shouldHighlight: (state: BeefyState) =>
+                    selectTransactShouldShowClaimsNotification(state, vaultId),
+                },
               },
-            },
-          ]
-        : []),
-        ...(showBoost ?
-          [
-            {
-              value: TransactMode.Boost.toString(),
-              label: t('Transact-Boost'),
-              context: {
-                shouldHighlight: (state: BeefyState) =>
-                  selectTransactShouldShowBoostNotification(state, vaultId),
+            ]
+          : []),
+        ...(showBoost
+          ? [
+              {
+                value: TransactMode.Boost.toString(),
+                label: t('Transact-Boost'),
+                context: {
+                  shouldHighlight: (state: BeefyState) =>
+                    selectTransactShouldShowBoostNotification(state, vaultId),
+                },
               },
-            },
-          ]
-        : []),
+            ]
+          : []),
         {
           value: TransactMode.Withdraw.toString(),
           label: t('Transact-Withdraw'),

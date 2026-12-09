@@ -1,6 +1,6 @@
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { memo } from 'react';
 import { PieChart } from '../../../../components/PieChart/PieChart.tsx';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { ChartDetails } from '../ChartDetails/ChartDetails.tsx';
 import { styles } from './styles.ts';
 import type { ExposureDashboardChartProps } from './types.ts';
@@ -15,15 +15,13 @@ export const ExposureChart = memo(function ExposureChart({
 
   return (
     <div className={classes.container}>
-      {title ?
-        <div className={classes.title}>{title}</div>
-      : null}
-      {rest.data ?
+      {title ? <div className={classes.title}>{title}</div> : null}
+      {rest.data ? (
         <div className={classes.infoContainer}>
           <PieChart {...rest} />
           <ChartDetails data={rest.data} />
         </div>
-      : null}
+      ) : null}
     </div>
   );
 });

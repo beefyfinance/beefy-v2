@@ -77,9 +77,9 @@ export function useVaultSharesAmountInput(
 
   const value = useMemo(
     () =>
-      isVaultWithPricePerFullShare(vault) ?
-        vaultSharesInputValue(receiptToken, depositToken, ppfs, storeAmount, enteredAmount)
-      : storeAmount,
+      isVaultWithPricePerFullShare(vault)
+        ? vaultSharesInputValue(receiptToken, depositToken, ppfs, storeAmount, enteredAmount)
+        : storeAmount,
     [vault, receiptToken, depositToken, ppfs, storeAmount, enteredAmount]
   );
 

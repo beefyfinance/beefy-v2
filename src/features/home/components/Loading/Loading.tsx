@@ -1,6 +1,6 @@
 import { memo } from 'react';
-import { FullscreenTechLoader } from '../../../../components/TechLoader/TechLoader.tsx';
 import { useTranslation } from 'react-i18next';
+import { FullscreenTechLoader } from '../../../../components/TechLoader/TechLoader.tsx';
 
 export const Loading = memo(function Loading() {
   const { t } = useTranslation();

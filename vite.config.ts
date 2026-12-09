@@ -1,14 +1,13 @@
-import { defineConfig, type Plugin } from 'vite';
 import { NodeGlobalsPolyfillPlugin } from '@esbuild-plugins/node-globals-polyfill';
-import RollupNodePolyFillPlugin from 'rollup-plugin-polyfill-node';
 import react from '@vitejs/plugin-react';
+import RollupNodePolyFillPlugin from 'rollup-plugin-polyfill-node';
 import { visualizer } from 'rollup-plugin-visualizer';
-import versionPlugin from './tools/bundle/version-plugin.ts';
+import { defineConfig, type Plugin } from 'vite';
+import { chainLoadersPlugin } from './tools/bundle/chain-loaders-plugin.ts';
 import cspPlugin from './tools/bundle/csp-plugin.ts';
 import headersPlugin from './tools/bundle/headers-plugin.ts';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import { muiCompatSvgrPlugin, standardSvgrPlugin } from './tools/bundle/svgr.ts';
-import { chainLoadersPlugin } from './tools/bundle/chain-loaders-plugin.ts';
+import versionPlugin from './tools/bundle/version-plugin.ts';
 
 const optionalPlugins: Plugin[] = [];
 
@@ -26,17 +25,13 @@ if (process.env.ANALYZE_BUNDLE) {
 }
 
 // https://vitejs.dev/config/
-// eslint-disable-next-line no-restricted-syntax -- required for Vite
+// biome-ignore lint/style/noDefaultExport: required for Vite
 export default defineConfig({
   assetsInclude: ['**/*.riv'],
   server: {
     open: true,
   },
   plugins: [
-    tsconfigPaths({
-      loose: true,
-      projects: ['./tsconfig.app.json', './tsconfig.scripts.json'],
-    }),
     react(),
     standardSvgrPlugin(),
     muiCompatSvgrPlugin(),

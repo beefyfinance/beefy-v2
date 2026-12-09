@@ -1,3 +1,5 @@
+import type BigNumber from 'bignumber.js';
+import type { SerializedError } from '../../apis/transact/strategies/error-types.ts';
 import type {
   OptionFeeCampaign,
   QuoteOutputTokenAmountChange,
@@ -7,12 +9,10 @@ import type {
   TransactQuote,
   ZapQuoteStep,
 } from '../../apis/transact/transact-types.ts';
-import type { VaultEntity } from '../../entities/vault.ts';
-import type { TokenEntity } from '../../entities/token.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
 import type { BoostPromoEntity } from '../../entities/promo.ts';
-import type BigNumber from 'bignumber.js';
-import type { SerializedError } from '../../apis/transact/strategies/error-types.ts';
+import type { TokenEntity } from '../../entities/token.ts';
+import type { VaultEntity } from '../../entities/vault.ts';
 
 export enum TransactStep {
   Loading,

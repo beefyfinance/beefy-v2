@@ -5,9 +5,11 @@ export type RiskKeys = keyof {
 };
 
 type RisksToType = {
-  [K in keyof VaultRisksConfig]-?: K extends RiskKeys ? ['boolean']
-  : VaultRisksConfig[K] extends number | undefined ? ['number', 'undefined']
-  : never;
+  [K in keyof VaultRisksConfig]-?: K extends RiskKeys
+    ? ['boolean']
+    : VaultRisksConfig[K] extends number | undefined
+      ? ['number', 'undefined']
+      : never;
 };
 
 const risksToTypeMap: Record<string, string[]> = {

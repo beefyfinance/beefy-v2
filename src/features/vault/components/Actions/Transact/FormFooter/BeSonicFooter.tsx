@@ -11,5 +11,5 @@ const BeSonicFooter = memo(function BeSonicFooter() {
   );
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default BeSonicFooter;
