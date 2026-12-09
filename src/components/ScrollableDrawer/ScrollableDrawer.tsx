@@ -1,16 +1,8 @@
-import {
-  type FC,
-  memo,
-  type ReactNode,
-  type RefObject,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import type { CssStyles } from '#styles/css';
+import { type FC, memo, type ReactNode } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { styled } from '#styles/jsx';
 import { Drawer } from '../Modal/Drawer.tsx';
+import { Scrollable } from '../Scrollable/Scrollable.tsx';
 
 interface ContentComponents {
   css?: CssStyles;
@@ -24,7 +16,7 @@ interface ScrollabeDrawerProps {
 
   hideShadow?: boolean;
   mobileSpacingSize?: number;
-  MainComponent?: FC<ContentComponents & { ref: RefObject<HTMLDivElement> }>;
+  MainComponent?: FC<ContentComponents>;
   LayoutComponent?: FC<ContentComponents>;
   FooterComponent?: FC<ContentComponents>;
 }
@@ -40,40 +32,33 @@ export const ScrollableDrawer = memo<ScrollabeDrawerProps>(function ScrollableDr
   LayoutComponent = Layout,
   FooterComponent = Footer,
 }) {
-  const [shadowOpacity, setShadowOpacity] = useState(100);
-  const mainRef = useRef<HTMLDivElement>(null);
-
-  const handleScroll = useCallback(() => {
-    if (mainRef.current) {
-      const { scrollTop, scrollHeight, clientHeight } = mainRef.current;
-      const maxScroll = scrollHeight - clientHeight;
-      const scrollPercentage = scrollTop / maxScroll;
-      const opacity = Math.max(0, Math.min(100, 100 - scrollPercentage * 100));
-      setShadowOpacity(opacity);
-    }
-  }, []);
-
-  useEffect(() => {
-    const mainElement = mainRef.current;
-    if (mainElement) {
-      mainElement.addEventListener('scroll', handleScroll);
-      return () => mainElement.removeEventListener('scroll', handleScroll);
-    }
-  }, [handleScroll]);
-
   return (
     <Drawer layer={1} open={open} onClose={onClose} position="bottom">
       <LayoutComponent>
-        <MainComponent ref={mainRef}>
-          {mainChildren}
-          {mobileSpacingSize > 0 && <MobileSpacing style={{ height: `${mobileSpacingSize}px` }} />}
-        </MainComponent>
-        {!hideShadow && <Shadow style={{ opacity: `${shadowOpacity}%` }} />}
+        <Scrollable
+          sizing="content"
+          background="content.darkest"
+          css={styles.scrollable}
+          hideShadows={hideShadow}
+        >
+          <MainComponent>
+            {mainChildren}
+            {mobileSpacingSize > 0 && (
+              <MobileSpacing style={{ height: `${mobileSpacingSize}px` }} />
+            )}
+          </MainComponent>
+        </Scrollable>
         <FooterComponent>{footerChildren}</FooterComponent>
       </LayoutComponent>
     </Drawer>
   );
 });
+
+const styles = {
+  scrollable: css.raw({
+    flex: '1 1 auto',
+  }),
+};
 
 // biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const Layout = styled('div', {
@@ -93,8 +78,6 @@ export const Layout = styled('div', {
 // biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const Main = styled('div', {
   base: {
-    flex: '1 1 auto',
-    overflowY: 'auto',
     position: 'relative',
   },
 });
@@ -107,19 +90,6 @@ export const Footer = styled('div', {
     padding: '0px 20px 24px 20px',
     gap: '12px',
     justifyContent: 'space-between',
-  },
-});
-
-const Shadow = styled('div', {
-  base: {
-    position: 'absolute',
-    pointerEvents: 'none',
-    transition: 'opacity 0.2s linear',
-    left: '0',
-    right: '0',
-    bottom: '72px',
-    height: '55px',
-    background: 'linear-gradient(0deg, #111321 2.91%, rgba(17, 19, 33, 0) 100%)',
   },
 });
 

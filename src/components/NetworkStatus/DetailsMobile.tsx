@@ -98,6 +98,7 @@ const CustomMain = styled(Main, {
     gap: '10px',
     paddingInline: '12px',
     overflow: 'hidden',
+    height: '100%',
   },
 });
 
