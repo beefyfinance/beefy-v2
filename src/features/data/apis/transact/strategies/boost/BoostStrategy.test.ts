@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Namespace, TFunction } from 'react-i18next';
 import type * as walletSelectors from '../../../../selectors/wallet.ts';
 import type { BoostPromoEntity } from '../../../../entities/promo.ts';
 import type { VaultStandard } from '../../../../entities/vault.ts';
@@ -319,6 +320,20 @@ describe('BoostStrategy withdraw', () => {
     expect(quote.allowances).toEqual([
       { token: mooWeth, amount: bn('4'), spenderAddress: MANAGER },
     ]);
+  });
+
+  it('names the step an unstake only when the quote unstakes', async () => {
+    const t = ((key: string, options?: { type?: string }) =>
+      options?.type ?? key) as unknown as TFunction<Namespace>;
+    walletShares = 4;
+    const boosted = makeBoosted();
+    const covered = { token: baseWeth, amount: bn('8'), max: false };
+    const short = { token: baseWeth, amount: bn('12'), max: false };
+
+    const plain = await boosted.fetchWithdrawQuote([covered], withdrawOption);
+    expect((await boosted.fetchWithdrawStep(plain, t)).message).toBe('Withdraw-noun');
+    const unstaking = await boosted.fetchWithdrawQuote([short], withdrawOption);
+    expect((await boosted.fetchWithdrawStep(unstaking, t)).message).toBe('Unstake-Withdraw-noun');
   });
 
   // the wallet came up short since the quote: the order then reverts rather than pull an unapproved receipt

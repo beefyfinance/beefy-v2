@@ -19,7 +19,7 @@ import { selectVaultPricePerFullShare } from '../../../../selectors/vaults.ts';
 import { selectWalletAddressOrThrow } from '../../../../selectors/wallet.ts';
 import type { BeefyThunk } from '../../../../store/types.ts';
 import { oracleAmountToMooAmount } from '../../../../utils/ppfs.ts';
-import { zapTxnNoun } from '../../helpers/boost.ts';
+import { unstakesFromBoost, zapTxnNoun } from '../../helpers/boost.ts';
 import { getInsertIndex } from '../../helpers/zap.ts';
 import type {
   AllowanceTokenAmount,
@@ -293,7 +293,9 @@ export class BoostStrategy implements IComposableStrategy {
 
     return {
       step: 'zap-out',
-      message: t('Vault-TxnConfirm', { type: zapTxnNoun(t, false, this.boost.id) }),
+      message: t('Vault-TxnConfirm', {
+        type: zapTxnNoun(t, false, unstakesFromBoost(quote.steps) ? this.boost.id : undefined),
+      }),
       action: zapAction,
       pending: false,
       extraInfo: { zap: true, vaultId: quote.option.vaultId },

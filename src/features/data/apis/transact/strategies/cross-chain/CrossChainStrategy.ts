@@ -30,7 +30,7 @@ import {
 } from '../../cctp/CCTPProvider.ts';
 import type { ZapPayload } from '../../cctp/types.ts';
 import { bridgeSlippageReturned, mergeTokenAmounts, slipBy } from '../../helpers/amounts.ts';
-import { boostIdForLeg, zapTxnNoun } from '../../helpers/boost.ts';
+import { boostIdForLeg, unstakesFromBoost, zapTxnNoun } from '../../helpers/boost.ts';
 import { buildFeeZapSteps, optionFeeEndpoints, resolveZapFee } from '../../helpers/fee.ts';
 import {
   createOptionId,
@@ -646,7 +646,13 @@ class CrossChainStrategyImpl implements IZapStrategy<StrategyId> {
 
     return {
       step: isDeposit ? 'zap-in' : 'zap-out',
-      message: t('Vault-TxnConfirm', { type: zapTxnNoun(t, isDeposit, quote.option.boostId) }),
+      message: t('Vault-TxnConfirm', {
+        type: zapTxnNoun(
+          t,
+          isDeposit,
+          isDeposit || unstakesFromBoost(quote.steps) ? quote.option.boostId : undefined
+        ),
+      }),
       action: crossChainZapExecuteOrder(
         sourceChainId,
         quote.option.vaultId,
