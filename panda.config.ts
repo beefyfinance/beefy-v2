@@ -208,22 +208,8 @@ const config = buildConfig(
         userSelect: 'none',
       },
       '.scrollbar': {
-        '&::-webkit-scrollbar': {
-          width: '0.5rem',
-          height: '0.5rem',
-        },
-        '&::-webkit-scrollbar-thumb': {
-          backgroundColor: '{colors.scrollbar.thumb}',
-          borderRadius: '0.5rem',
-        },
-        '&::-webkit-scrollbar-track': {
-          backgroundColor: '{colors.scrollbar.track}',
-          borderRadius: '0',
-        },
-        '@supports not selector(::-webkit-scrollbar)': {
-          scrollbarWidth: 'thin',
-          scrollbarColor: '{colors.scrollbar.thumb} {colors.scrollbar.track}',
-        },
+        scrollbarWidth: 'thin',
+        scrollbarColor: '{colors.scrollbar.thumb} {colors.scrollbar.track}',
       },
     },
     // Shorthands
