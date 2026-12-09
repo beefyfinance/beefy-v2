@@ -1122,7 +1122,6 @@ const config = buildConfig(
       },
     },
     zIndex: {
-      thumb: 10,
       highlight: 100,
       slider: 200,
       badge: 500,

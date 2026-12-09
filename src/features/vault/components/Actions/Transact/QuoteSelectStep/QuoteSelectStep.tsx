@@ -32,7 +32,7 @@ export const QuoteSelectStep = memo(function QuoteSelectStep() {
     <div>
       <StepHeader onBack={handleBack}>{t('Transact-SelectProvider')}</StepHeader>
       <div className={classes.select}>
-        <Scrollable css={styles.listContainer}>
+        <Scrollable>
           <div className={classes.list}>
             {quotes.map(quoteId => (
               <ListItem key={quoteId} quoteId={quoteId} onSelect={handleSelect} />

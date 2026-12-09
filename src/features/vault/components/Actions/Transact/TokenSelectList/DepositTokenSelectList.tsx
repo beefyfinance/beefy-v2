@@ -29,7 +29,7 @@ import {
   SelectListNoResults,
   SelectListSearch,
 } from '../common/CommonListStyles.tsx';
-import { buildLpLink, selectListScrollable } from '../common/CommonListStylesRaw.ts';
+import { buildLpLink } from '../common/CommonListStylesRaw.ts';
 import { DustList } from './components/DustList/DustList.tsx';
 import type { ListItemProps } from './components/ListItem/ListItem.tsx';
 import { ListItem } from './components/ListItem/ListItem.tsx';
@@ -137,7 +137,7 @@ export const DepositTokenSelectList = memo(function DepositTokenSelectList({
       <SelectListSearch>
         <SearchInput value={search} onValueChange={setSearch} />
       </SelectListSearch>
-      <Scrollable css={selectListScrollable}>
+      <Scrollable>
         <SelectListItems noGap={true}>
           {normalOptions.length ? (
             normalOptions.map(option => (

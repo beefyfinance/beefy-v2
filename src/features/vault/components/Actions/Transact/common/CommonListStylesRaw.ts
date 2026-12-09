@@ -14,8 +14,3 @@ export const listItemArrow = css.raw({
   color: 'inherit',
   flexShrink: 0,
 });
-
-export const selectListScrollable = css.raw({
-  flexGrow: 1,
-  height: '100%',
-});

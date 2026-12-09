@@ -57,7 +57,7 @@ const BytesDisplay = memo(function BytesDisplay({ value }: BytesDisplayProps) {
   const length = lines.length.toString().length;
 
   return (
-    <Scrollable css={styles.bytesDisplay} autoHeight={180}>
+    <Scrollable sizing="content" css={styles.bytesDisplay}>
       <div className={classes.bytesDisplayInner}>
         {lines.map((line, i) => (
           <div
@@ -163,7 +163,7 @@ type ParamsDisplayProps = {
 
 const ParamsDisplay = memo(function ParamsDisplay({ input }: ParamsDisplayProps) {
   return (
-    <Scrollable css={styles.paramsDisplay} autoHeight={300}>
+    <Scrollable sizing="content" css={styles.paramsDisplay}>
       <ObjectDisplay input={input} depth={0} />
     </Scrollable>
   );

@@ -19,7 +19,6 @@ import {
   SelectListNoResults,
   SelectListSearch,
 } from '../common/CommonListStyles.tsx';
-import { selectListScrollable } from '../common/CommonListStylesRaw.ts';
 import type { ListItemProps } from './components/ListItem/ListItem.tsx';
 import { ListItem } from './components/ListItem/ListItem.tsx';
 import { VaultListItem } from './components/VaultListItem/VaultListItem.tsx';
@@ -93,7 +92,7 @@ export const WithdrawTokenSelectList = memo(function WithdrawTokenSelectList({
       <SelectListSearch>
         <SearchInput value={search} onValueChange={setSearch} />
       </SelectListSearch>
-      <Scrollable css={selectListScrollable}>
+      <Scrollable>
         <SelectListItems noGap={true}>
           {filteredOptions.length ? (
             filteredOptions.map(option =>

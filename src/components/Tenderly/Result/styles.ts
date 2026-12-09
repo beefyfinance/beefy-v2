@@ -215,6 +215,7 @@ export const styles = {
     border: 'solid 1px {colors.purpleDarkest}',
     borderRadius: '4px',
     width: '100%',
+    maxHeight: '180px',
   }),
   bytesDisplayInner: css.raw({
     padding: '4px 8px',
@@ -236,6 +237,7 @@ export const styles = {
     border: 'solid 1px {colors.purpleDarkest}',
     borderRadius: '4px',
     width: '100%',
+    maxHeight: '300px',
   }),
   pairDisplay: css.raw({
     display: 'grid',

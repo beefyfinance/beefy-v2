@@ -17,7 +17,7 @@ import {
 import type { FilterContentProps } from './FilterContent.tsx';
 export const Chains = memo<FilterContentProps>(function Chains() {
   return (
-    <Scrollable autoHeight={true}>
+    <Scrollable sizing="content">
       <MobileContentContainer>
         <ChainCheckList />
       </MobileContentContainer>

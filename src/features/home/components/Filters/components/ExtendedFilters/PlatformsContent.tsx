@@ -1,5 +1,6 @@
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
 import { styled } from '#styles/jsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
 import { useBreakpoint } from '../../../../../../hooks/useBreakpoint.ts';
@@ -75,13 +76,19 @@ export const Platforms = memo<FilterContentProps>(function Platforms({ handleCon
         </ContentHeader>
       ) : null}
 
-      <Scrollable autoHeight={isDesktop ? 340 : true}>
+      <Scrollable sizing="content" css={scrollableCss}>
         <ScrollableContainer>
           <PlatformChecklist />
         </ScrollableContainer>
       </Scrollable>
     </>
   );
+});
+
+const scrollableCss = css.raw({
+  lg: {
+    maxHeight: '340px',
+  },
 });
 
 const BackButton = styled('button', {

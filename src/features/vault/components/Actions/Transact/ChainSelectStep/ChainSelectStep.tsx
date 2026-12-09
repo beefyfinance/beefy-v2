@@ -38,7 +38,7 @@ import {
   SelectListNoResults,
   SelectListSearch,
 } from '../common/CommonListStyles.tsx';
-import { listItemArrow, selectListScrollable } from '../common/CommonListStylesRaw.ts';
+import { listItemArrow } from '../common/CommonListStylesRaw.ts';
 import { StepHeader } from '../StepHeader/StepHeader.tsx';
 
 export const ChainSelectStep = memo(function ChainSelectStep() {
@@ -96,7 +96,7 @@ const ChainList = memo(function ChainList() {
       <SelectListSearch>
         <SearchInput value={search} onValueChange={setSearch} />
       </SelectListSearch>
-      <Scrollable css={selectListScrollable}>
+      <Scrollable>
         <SelectListItems noGap={true}>
           {filteredChains.length ? (
             filteredChains.map(({ chainId, chainName, balanceUsd, tokens }) => (

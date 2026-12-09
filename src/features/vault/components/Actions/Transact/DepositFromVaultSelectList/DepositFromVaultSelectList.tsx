@@ -36,7 +36,7 @@ import {
   SelectListNoResults,
   SelectListSearch,
 } from '../common/CommonListStyles.tsx';
-import { listItemArrow, selectListScrollable } from '../common/CommonListStylesRaw.ts';
+import { listItemArrow } from '../common/CommonListStylesRaw.ts';
 
 type VaultGroupId = 'retired' | 'vault' | 'pool' | 'clmVault' | 'clmPool';
 
@@ -141,7 +141,7 @@ export const DepositFromVaultSelectList = memo(function DepositFromVaultSelectLi
       <SelectListSearch>
         <SearchInput value={search} onValueChange={setSearch} />
       </SelectListSearch>
-      <Scrollable css={selectListScrollable}>
+      <Scrollable>
         <SelectListItems noGap={true}>
           {totalVisible === 0 ? (
             <SelectListNoResults>{t('Transact-DepositFromVault-NoResults')}</SelectListNoResults>
