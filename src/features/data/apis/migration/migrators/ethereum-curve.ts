@@ -1,8 +1,8 @@
-import icon from '../../../../../images/single-assets/CRV.png?url';
 import type { Abi, Address } from 'viem';
 import { ERC20Abi } from '../../../../../config/abi/ERC20Abi.ts';
 import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
 import { bigNumberToBigInt, toWei } from '../../../../../helpers/big-number.ts';
+import icon from '../../../../../images/single-assets/CRV.png?url';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';
@@ -35,7 +35,7 @@ async function getStakingAddress(vault: VaultEntity, state: BeefyState): Promise
   return gauge;
 }
 
-export async function getBalance(
+async function getBalance(
   vault: VaultEntity,
   walletAddress: string,
   state: BeefyState
@@ -47,7 +47,7 @@ export async function getBalance(
   return walletBalance.toString(10);
 }
 
-export async function unstakeCall({
+async function unstakeCall({
   vault,
   data: { balance },
   getState,
@@ -56,6 +56,8 @@ export async function unstakeCall({
   const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
   const amountInWei = toWei(balance, depositToken.decimals);
   const stakingAddress = await getStakingAddress(vault, state);
+  // a failed lookup would otherwise send a no-op withdraw to the zero address
+  if (stakingAddress === ZERO_ADDRESS) throw new Error(`${id} ${vault.id}: gauge not found`);
   return contractCall({
     address: stakingAddress as Address,
     abi,
