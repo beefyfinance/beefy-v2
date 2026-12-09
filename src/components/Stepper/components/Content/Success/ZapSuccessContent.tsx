@@ -227,8 +227,11 @@ type ZapSuccessMessageProps = {
 function ZapSuccessMessage({ main, note, received, dust }: ZapSuccessMessageProps) {
   return (
     <>
-      <div>{main}</div>
-      {note && <div>{note}</div>}
+      <div>
+        {main}
+        {note ? ' ' : null}
+        {note}
+      </div>
       {received || dust ?
         <Details>
           {received}
