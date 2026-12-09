@@ -16,7 +16,7 @@ import type {
 } from './beefy-data-api-types.ts';
 
 export class BeefyDataApi implements IBeefyDataApi {
-  private readonly version = 'tiger';
+  private readonly version = 'v2';
   private readonly data: string;
 
   constructor() {
