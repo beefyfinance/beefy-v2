@@ -12,7 +12,6 @@ export type ScrollableProps = {
   background?: ScrollableBackground;
   css?: CssStyles;
   hideShadows?: boolean;
-  scrollContainer?: boolean;
 };
 
 const SHADOW_DISTANCE = 20;
@@ -30,7 +29,6 @@ export const Scrollable = memo(function Scrollable({
   sizing = 'fill',
   background = 'content',
   hideShadows = false,
-  scrollContainer = true,
 }: ScrollableProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
@@ -42,7 +40,7 @@ export const Scrollable = memo(function Scrollable({
   useLayoutEffect(() => {
     const container = containerRef.current;
     const view = viewRef.current;
-    if (!container || !view || hideShadows || !scrollContainer) {
+    if (!container || !view || hideShadows) {
       return;
     }
 
@@ -88,15 +86,7 @@ export const Scrollable = memo(function Scrollable({
       mutationObserver.disconnect();
       resizeObserver.disconnect();
     };
-  }, [hideShadows, scrollContainer]);
-
-  if (!scrollContainer) {
-    return (
-      <NativeContainer css={cssProp}>
-        <NativeContent>{children}</NativeContent>
-      </NativeContainer>
-    );
-  }
+  }, [hideShadows]);
 
   return (
     <Container ref={containerRef} sizing={sizing} surface={background} css={cssProp}>
@@ -162,28 +152,6 @@ const View = styled('div', {
         minHeight: '0',
       },
     },
-  },
-});
-
-const NativeContainer = styled('div', {
-  base: {
-    position: 'relative',
-    display: 'flex',
-    flexDirection: 'column',
-    height: '100%',
-    maxHeight: '100%',
-  },
-});
-
-const NativeContent = styled('div', {
-  base: {
-    flex: '1 1 auto',
-    overflow: 'auto',
-    minHeight: '0',
-    position: 'relative',
-    width: '100%',
-    WebkitOverflowScrolling: 'touch',
-    overflowX: 'hidden',
   },
 });
 

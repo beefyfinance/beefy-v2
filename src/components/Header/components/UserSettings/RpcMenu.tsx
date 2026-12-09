@@ -30,7 +30,7 @@ export const RpcMenu = memo(function RpcMenu({ onSelect, chainsWithErrors }: Rpc
   const connectedChainIds = chainIds.length - chainsWithErrors.length;
 
   return (
-    <Scrollable scrollContainer={false} hideShadows>
+    <Scrollable background="content.dark" hideShadows>
       <RpcList>
         {chainsWithErrors.length > 0 &&
           chainsWithErrors.map(chainId => (
