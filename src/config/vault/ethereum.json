@@ -888,7 +888,7 @@
     "createdAt": 1787042836,
     "platformId": "stakedao",
     "assets": ["frxUSD", "trUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-curve"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4338,7 +4338,7 @@
     "createdAt": 1764577073,
     "platformId": "curve",
     "assets": ["USDS", "stUSDS"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-curve"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -5926,7 +5926,7 @@
     "createdAt": 1747909016,
     "platformId": "curve",
     "assets": ["BOLD", "LUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-curve"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
