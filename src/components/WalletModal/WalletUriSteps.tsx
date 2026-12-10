@@ -1,4 +1,4 @@
-import { memo, type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { styled } from '#styles/jsx';
 import type { WalletOption } from '../../features/data/apis/wallet/registry-types.ts';
@@ -39,20 +39,20 @@ export const WalletQrStep = memo(function WalletQrStep({
       <StepContent>
         <StepHeading>
           <StepTitle>{t(anyWalletKey('WalletModal-Scan', anyWallet), params)}</StepTitle>
-          {anyWallet && <StepText>{t('WalletModal-Scan-Body-any')}</StepText>}
+          <StepText>
+            {t(
+              webApp
+                ? 'WalletModal-Scan-Body-web'
+                : anyWalletKey('WalletModal-Scan-Body', anyWallet),
+              params
+            )}
+          </StepText>
         </StepHeading>
         {uri ? (
           <WalletQrCode uri={uri} label={t('WalletModal-QrLabel', params)} icon={wallet.icon} />
         ) : (
           <WalletQrPlaceholder />
         )}
-        <Steps>
-          <Step number={1}>{t(anyWalletKey('WalletModal-Step-Open', anyWallet), params)}</Step>
-          <Step number={2}>
-            {t(webApp ? 'WalletModal-Step-ScanWalletConnect' : 'WalletModal-Step-Scan')}
-          </Step>
-          {!webApp && <Step number={3}>{t('WalletModal-Step-Approve')}</Step>}
-        </Steps>
         <Actions>
           {webLink ? (
             <ActionAnchor href={webLink} target="_blank" rel="noopener noreferrer" fullWidth={true}>
@@ -149,20 +149,6 @@ export const WalletAppLinkStep = memo(function WalletAppLinkStep({
   );
 });
 
-type StepProps = {
-  number: number;
-  children: ReactNode;
-};
-
-const Step = memo(function Step({ number, children }: StepProps) {
-  return (
-    <StepItem>
-      <StepNumber aria-hidden="true">{number}</StepNumber>
-      <span>{children}</span>
-    </StepItem>
-  );
-});
-
 type CopyUriButtonProps = {
   uri: string | undefined;
   variant: 'default' | 'filter';
@@ -234,44 +220,6 @@ const QrDisclosure = memo(function QrDisclosure({
       </div>
     </DisclosureGroup>
   );
-});
-
-const Steps = styled('ol', {
-  base: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
-    width: '100%',
-    margin: 0,
-    padding: 0,
-    listStyle: 'none',
-    textAlign: 'left',
-  },
-});
-
-const StepItem = styled('li', {
-  base: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '12px',
-    textStyle: 'body.md',
-    color: 'text.middle',
-  },
-});
-
-const StepNumber = styled('span', {
-  base: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-    width: '24px',
-    height: '24px',
-    borderRadius: '50%',
-    textStyle: 'body.sm.medium',
-    color: 'text.middle',
-    backgroundColor: 'background.content',
-  },
 });
 
 const DisclosureGroup = styled('div', {

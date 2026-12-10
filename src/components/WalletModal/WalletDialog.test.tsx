@@ -131,10 +131,6 @@ function statuses(host: HTMLElement) {
   return Array.from(host.querySelectorAll('[role="status"]')).map(text);
 }
 
-function steps(host: HTMLElement) {
-  return Array.from(host.querySelectorAll('ol li')).map(step => text(step.lastElementChild));
-}
-
 function details(host: HTMLElement) {
   const disclosure = host.querySelector('details');
   return (
@@ -523,7 +519,7 @@ describe('WalletDialog', () => {
   describe('QR steps', () => {
     const QR: WalletState['modal'] = { step: 'qr', requestId: 'r1', wallet: RAINBOW_REF, uri: URI };
 
-    it('prepares the code with a placeholder, the steps and a disabled copy button', () => {
+    it('prepares the code with a placeholder, the instruction and a disabled copy button', () => {
       const host = render({
         modal: { step: 'connecting', requestId: 'r1', wallet: RAINBOW_REF },
       });
@@ -531,11 +527,9 @@ describe('WalletDialog', () => {
       expect(text(title(host))).toBe('Scan with Rainbow');
       const placeholder = host.querySelector('[role="img"][aria-label="QR code loading"]');
       expect(text(placeholder)).toBe('Preparing code…');
-      expect(steps(host)).toEqual([
-        'Open Rainbow on your phone',
-        'Open its QR scanner and scan this code',
-        'Approve the connection in the app',
-      ]);
+      expect(text(host)).toContain(
+        'Open Rainbow on your phone and scan this code with its QR scanner.'
+      );
       expect(buttonNamed(host, 'Copy connection link')?.disabled).toBe(true);
     });
 
@@ -577,26 +571,24 @@ describe('WalletDialog', () => {
       expect(buttonNamed(host, 'Link copied')).toBeUndefined();
     });
 
-    it('prepares two steps and a disabled web app button for a wallet with a web app', () => {
+    it('prepares the web app instruction and a disabled web app button for a wallet with a web app', () => {
       const host = render({
         options: options([{ ...RAINBOW, webApp: true }]),
         modal: { step: 'connecting', requestId: 'r1', wallet: RAINBOW_REF },
       });
 
-      expect(steps(host)).toEqual([
-        'Open Rainbow on your phone',
-        'Scan this code with its WalletConnect scanner',
-      ]);
+      expect(text(host)).toContain(
+        'Open Rainbow and scan this code with its WalletConnect scanner.'
+      );
       expect(buttonNamed(host, 'Open the Rainbow web app')?.disabled).toBe(true);
     });
 
-    it('offers the web app with two steps when there is a web link', () => {
+    it('offers the web app with its instruction when there is a web link', () => {
       const host = render({ modal: { ...QR, webLink: WEB_LINK } });
 
-      expect(steps(host)).toEqual([
-        'Open Rainbow on your phone',
-        'Scan this code with its WalletConnect scanner',
-      ]);
+      expect(text(host)).toContain(
+        'Open Rainbow and scan this code with its WalletConnect scanner.'
+      );
       const link = linkNamed(host, 'Open the Rainbow web app');
       expect(link?.getAttribute('href')).toBe(WEB_LINK);
       expect(link?.getAttribute('target')).toBe('_blank');
@@ -625,8 +617,9 @@ describe('WalletDialog', () => {
       });
 
       expect(text(title(host))).toBe('Scan with your wallet app');
-      expect(text(host)).toContain('Any wallet that supports WalletConnect can scan this code.');
-      expect(steps(host)[0]).toBe('Open your wallet app on your phone');
+      expect(text(host)).toContain(
+        'Open any wallet app that supports WalletConnect and scan this code.'
+      );
       expect(text(host)).not.toContain("Don't have");
     });
   });
