@@ -72,11 +72,13 @@ async function vaultData(
           : provider === 'kodiak'
             ? 'infrared'
             : provider;
+  const curveMigrationIds =
+    chain === 'ethereum' ? ['ethereum-convex', 'ethereum-curve'] : ['l2-convex', 'l2-curve'];
   const migrationIds =
-    ['curve', 'curve-lend'].includes(provider) && chain === 'ethereum'
-      ? ['ethereum-convex', 'ethereum-curve']
+    platform === 'stakedao'
+      ? [...curveMigrationIds, 'stakedao']
       : ['curve', 'curve-lend'].includes(provider)
-        ? ['l2-convex', 'l2-curve']
+        ? curveMigrationIds
         : provider === 'swapx'
           ? ['sonic-swapx']
           : platform === 'berapaw'

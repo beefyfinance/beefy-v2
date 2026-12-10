@@ -96,7 +96,7 @@
     "createdAt": 1796017559,
     "platformId": "stakedao",
     "assets": ["ETH+", "WETH"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -712,7 +712,7 @@
     "createdAt": 1792386596,
     "platformId": "stakedao",
     "assets": ["evaUSDT", "evaUSDC"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -839,7 +839,7 @@
     "platformId": "stakedao",
     "assets": ["sUSG", "reUSDxyz"],
     "pointStructureIds": ["re.xyz"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -888,7 +888,7 @@
     "createdAt": 1787042836,
     "platformId": "stakedao",
     "assets": ["frxUSD", "trUSD"],
-    "migrationIds": ["ethereum-curve"],
+    "migrationIds": ["ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -975,7 +975,7 @@
     "createdAt": 1786602678,
     "platformId": "stakedao",
     "assets": ["frxUSD", "sGHO"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1064,7 +1064,7 @@
     "createdAt": 1782715893,
     "platformId": "stakedao",
     "assets": ["USD3", "frxUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1152,7 +1152,7 @@
     "createdAt": 1782370739,
     "platformId": "stakedao",
     "assets": ["VUSD", "crvUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1347,7 +1347,7 @@
     "createdAt": 1781671906,
     "platformId": "stakedao",
     "assets": ["scrvUSD", "sUSDe"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -1432,7 +1432,7 @@
     "createdAt": 1781242771,
     "platformId": "stakedao",
     "assets": ["USG", "sDOLA"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -2189,7 +2189,7 @@
     "createdAt": 1779265467,
     "platformId": "stakedao",
     "assets": ["USG", "frxUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -2238,7 +2238,7 @@
     "createdAt": 1779265458,
     "platformId": "stakedao",
     "assets": ["USG", "USDC"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -2440,7 +2440,7 @@
     "createdAt": 1778477745,
     "platformId": "stakedao",
     "assets": ["pmUSD", "iREET"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -2674,7 +2674,7 @@
     "createdAt": 1777960085,
     "platformId": "stakedao",
     "assets": ["frxUSD", "msUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -2825,7 +2825,7 @@
     "createdAt": 1776162709,
     "platformId": "stakedao",
     "assets": ["MUSD", "USDC", "USDT"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -3006,7 +3006,7 @@
     "createdAt": 1773747198,
     "platformId": "stakedao",
     "assets": ["OUSD", "USDe"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -3558,7 +3558,7 @@
     "createdAt": 1769419905,
     "platformId": "stakedao",
     "assets": ["frxUSD", "OUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -3753,7 +3753,7 @@
     "createdAt": 1768887915,
     "platformId": "stakedao",
     "assets": ["pmUSD", "frxUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -3802,7 +3802,7 @@
     "createdAt": 1768887899,
     "platformId": "stakedao",
     "assets": ["pmUSD", "crvUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -3851,7 +3851,7 @@
     "createdAt": 1768809500,
     "platformId": "stakedao",
     "assets": ["WBTC", "cbBTC", "hemiBTC"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4089,7 +4089,7 @@
     "createdAt": 1765775427,
     "platformId": "stakedao",
     "assets": ["sdCRV", "CRV"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4188,7 +4188,7 @@
     "createdAt": 1764833234,
     "platformId": "stakedao",
     "assets": ["crvUSD", "frxUSD"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -4238,7 +4238,7 @@
     "createdAt": 1764833224,
     "platformId": "stakedao",
     "assets": ["crvUSD", "USDC"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -4288,7 +4288,7 @@
     "createdAt": 1764833212,
     "platformId": "stakedao",
     "assets": ["crvUSD", "USDT"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -4427,7 +4427,7 @@
     "createdAt": 1764059480,
     "platformId": "stakedao",
     "assets": ["MIM", "DAI", "USDC", "USDT"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -4487,7 +4487,7 @@
     "createdAt": 1764056998,
     "platformId": "stakedao",
     "assets": ["msETH", "WETH"],
-    "migrationIds": ["ethereum-convex", "ethereum-curve"],
+    "migrationIds": ["ethereum-convex", "ethereum-curve", "stakedao"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,

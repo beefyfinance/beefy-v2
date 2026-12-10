@@ -172,7 +172,7 @@
     "createdAt": 1796017557,
     "platformId": "stakedao",
     "assets": ["LCAP", "eUSD"],
-    "migrationIds": ["l2-curve"],
+    "migrationIds": ["l2-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -31301,7 +31301,7 @@
     "createdAt": 1754302381,
     "platformId": "stakedao",
     "assets": ["superOETHb", "WETH"],
-    "migrationIds": ["l2-curve"],
+    "migrationIds": ["l2-curve", "stakedao"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
