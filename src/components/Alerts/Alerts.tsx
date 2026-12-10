@@ -11,11 +11,12 @@ export const Alert = memo(function Alert({
   css: cssProp,
   children,
   variant,
+  role,
 }: AlertProps) {
   const classes = alertRecipe.raw({ variant });
 
   return (
-    <div className={css(classes.alert, cssProp)}>
+    <div className={css(classes.alert, cssProp)} role={role}>
       <IconComponent className={css(classes.icon)} />
       <div className={css(classes.content)}>{children}</div>
     </div>

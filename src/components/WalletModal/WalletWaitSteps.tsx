@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import type { WalletRef } from '../../features/data/reducers/wallet/wallet-types.ts';
 import { selectWalletPlatform } from '../../features/data/selectors/wallet.ts';
 import { useAppSelector } from '../../features/data/store/hooks.ts';
-import { WalletHint } from './WalletHint.tsx';
+import { AlertInfo } from '../Alerts/Alerts.tsx';
 import { WalletStateBody } from './WalletStateBody.tsx';
-import { UseDifferentWalletButton } from './WalletStepLayout.tsx';
-import { Actions, StepContent } from './wallet-step-styles.ts';
+import { StepContent, UseDifferentWalletButton } from './WalletStepLayout.tsx';
+import { Actions, hintCss } from './wallet-step-styles.ts';
 
 export type WalletWaitStepProps = {
   wallet: WalletRef;
@@ -45,7 +45,9 @@ export const WalletApproveStep = memo(function WalletApproveStep({ wallet }: Wal
         status={true}
       >
         {platform === 'desktop' && (
-          <WalletHint>{t('WalletModal-Connecting-Hint', { wallet: wallet.name })}</WalletHint>
+          <AlertInfo css={hintCss}>
+            {t('WalletModal-Connecting-Hint', { wallet: wallet.name })}
+          </AlertInfo>
         )}
       </WalletStateBody>
       <Actions>
@@ -68,7 +70,7 @@ export const WalletPopupStep = memo(function WalletPopupStep({ wallet }: WalletW
         body={t(`WalletModal-Popup-Body-${platform}`)}
         status={true}
       >
-        <WalletHint>{t('WalletModal-Popup-Hint')}</WalletHint>
+        <AlertInfo css={hintCss}>{t('WalletModal-Popup-Hint')}</AlertInfo>
       </WalletStateBody>
       <Actions>
         <UseDifferentWalletButton />

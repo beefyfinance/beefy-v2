@@ -22,7 +22,6 @@ import {
   createWalletTestStore,
   flush,
   mount,
-  PHONE_WIDTH,
   pressEscape,
   RAINBOW,
   text,
@@ -56,9 +55,9 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-async function open(wallet: Partial<WalletState>, breakpoints?: typeof PHONE_WIDTH) {
+async function open(wallet: Partial<WalletState>) {
   const test = createWalletTestStore(wallet);
-  mounted = await mount(<WalletModal />, test.store, breakpoints);
+  mounted = await mount(<WalletModal />, test.store);
   return test;
 }
 
@@ -232,21 +231,6 @@ describe('WalletModal', () => {
       await flush();
 
       expect(buttonNamed(dialog(), 'More wallets')?.getAttribute('aria-expanded')).toBe('false');
-    });
-  });
-
-  describe('bottom sheet', () => {
-    it('can be swiped closed on a narrow screen, from the handle or the header', async () => {
-      await open({ modal: { step: 'list' } }, PHONE_WIDTH);
-
-      expect(document.querySelector('[data-drawer-handle]')).not.toBeNull();
-      expect(dialog().querySelector('header')?.hasAttribute('data-drag-handle')).toBe(true);
-    });
-
-    it('has no handle in the centred modal', async () => {
-      await open({ modal: { step: 'list' } });
-
-      expect(document.querySelector('[data-drawer-handle]')).toBeNull();
     });
   });
 

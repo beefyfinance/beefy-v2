@@ -81,7 +81,6 @@ const STATIC_OPTIONS: WalletOption[] = [
     icon: 'wc:linked.svg',
     connect: 'qr',
     installed: false,
-    install: [],
     providedByEnvironment: false,
     webApp: true,
   },
@@ -91,7 +90,6 @@ const STATIC_OPTIONS: WalletOption[] = [
     icon: 'wc:generic.svg',
     connect: 'qr',
     installed: false,
-    install: [],
     providedByEnvironment: false,
   },
   {
@@ -100,7 +98,6 @@ const STATIC_OPTIONS: WalletOption[] = [
     icon: 'popup.svg',
     connect: 'popup',
     installed: false,
-    install: [],
     providedByEnvironment: false,
   },
 ];
@@ -111,7 +108,6 @@ const FOUND_OPTION: WalletOption = {
   icon: ICON,
   connect: 'external',
   installed: true,
-  install: [],
   providedByEnvironment: true,
 };
 

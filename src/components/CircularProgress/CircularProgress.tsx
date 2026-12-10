@@ -3,11 +3,14 @@ import { css, cx } from '#styles/css';
 
 export type CircularProgressProps = {
   size?: number;
+  /** stroke width in viewBox units; the box is 44, so it scales with size */
+  thickness?: number;
   className?: string;
 };
 
 export const CircularProgress = memo(function CircularProgress({
   size = 44,
+  thickness = 3.6,
   className,
 }: CircularProgressProps) {
   const holderStyle = useMemo(() => ({ width: size, height: size }), [size]);
@@ -15,7 +18,14 @@ export const CircularProgress = memo(function CircularProgress({
   return (
     <div className={cx(containerCss, className)} style={holderStyle}>
       <svg className={svgCss} width={size} height={size} viewBox="22 22 44 44">
-        <circle className={circleCss} cx="44" cy="44" r="20.2" strokeWidth="3.6" fill="none" />
+        <circle
+          className={circleCss}
+          cx="44"
+          cy="44"
+          r="20.2"
+          strokeWidth={thickness}
+          fill="none"
+        />
       </svg>
     </div>
   );

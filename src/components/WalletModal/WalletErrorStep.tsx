@@ -5,11 +5,10 @@ import type { WalletErrorKind } from '../../features/data/apis/wallet/connection
 import type { WalletOption } from '../../features/data/apis/wallet/registry-types.ts';
 import type { WalletRef } from '../../features/data/reducers/wallet/wallet-types.ts';
 import { useAppDispatch } from '../../features/data/store/hooks.ts';
-import Refresh from '../../images/icons/mui/Refresh.svg?react';
 import { WalletMessage } from './WalletMessage.tsx';
 import { WalletStateBody, type WalletStateIcon } from './WalletStateBody.tsx';
-import { UseDifferentWalletButton } from './WalletStepLayout.tsx';
-import { ActionButton, Actions, StepContent } from './wallet-step-styles.ts';
+import { StepContent, UseDifferentWalletButton } from './WalletStepLayout.tsx';
+import { ActionButton, Actions } from './wallet-step-styles.ts';
 import { anyWalletKey } from './wallet-strings.ts';
 
 export type WalletErrorStepProps = {
@@ -51,7 +50,6 @@ export const WalletErrorStep = memo(function WalletErrorStep({
       </WalletStateBody>
       <Actions>
         <ActionButton type="button" variant="cta" fullWidth={true} onClick={handleRetry}>
-          <Refresh aria-hidden={true} />
           {t(error === 'expired' ? `${key}-Action` : 'WalletModal-TryAgain')}
         </ActionButton>
         {error === 'load-failed' && (

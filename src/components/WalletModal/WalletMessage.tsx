@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { styled } from '#styles/jsx';
+import { focusRing } from './wallet-step-styles.ts';
 
 export type WalletMessageProps = {
   detail: string | undefined;
@@ -31,11 +32,7 @@ const Details = styled('details', {
 
 const Summary = styled('summary', {
   base: {
-    _focusVisible: {
-      outline: 'solid 2px',
-      outlineColor: 'green.40',
-      outlineOffset: '2px',
-    },
+    ...focusRing,
     display: 'list-item',
     paddingBlock: '11px',
     textStyle: 'body.md',

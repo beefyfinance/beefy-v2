@@ -12,7 +12,7 @@ import type { DiscoveredWallet } from './discovery/discovery-types.ts';
 import type { Platform } from './platform.ts';
 import type { Registry } from './registry.ts';
 import { createRegistry } from './registry.ts';
-import type { InstallLink, WalletDefinition, WalletOption } from './registry-types.ts';
+import type { WalletDefinition, WalletOption } from './registry-types.ts';
 import type * as StorageModule from './wagmi/storage.ts';
 
 type DiscoveryListener = (wallets: DiscoveredWallet[]) => void;
@@ -35,11 +35,6 @@ const DESKTOP: Platform = { mobile: false, os: 'other' };
 const IOS: Platform = { mobile: true, os: 'ios' };
 const ANDROID: Platform = { mobile: true, os: 'android' };
 
-const CHROME: InstallLink = { store: 'chrome', url: 'https://chrome.example/metamask' };
-const APP_STORE: InstallLink = { store: 'app-store', url: 'https://apps.example/metamask' };
-const PLAY_STORE: InstallLink = { store: 'play-store', url: 'https://play.example/metamask' };
-const WEB: InstallLink = { store: 'web', url: 'https://metamask.example' };
-
 const GENERIC: WalletDefinition = {
   id: 'wc:generic',
   name: 'Generic',
@@ -61,12 +56,8 @@ const METAMASK: WalletDefinition = {
   rdns: 'io.metamask',
   loadConnector: vi.fn(),
   platforms: {
-    desktop: { connect: 'qr', install: [CHROME, APP_STORE, PLAY_STORE, WEB] },
-    mobile: {
-      connect: 'app-link',
-      appLink: 'metamask://',
-      install: [CHROME, APP_STORE, PLAY_STORE, WEB],
-    },
+    desktop: { connect: 'qr' },
+    mobile: { connect: 'app-link', appLink: 'metamask://' },
   },
 };
 const SHARED_FIRST: WalletDefinition = {
@@ -263,7 +254,6 @@ describe('options', () => {
         icon: ICON,
         connect: 'external',
         installed: true,
-        install: [],
         providedByEnvironment: true,
       },
       {
@@ -272,7 +262,6 @@ describe('options', () => {
         icon: ICON,
         connect: 'external',
         installed: true,
-        install: [],
         providedByEnvironment: true,
       },
     ]);
@@ -367,43 +356,20 @@ describe('options', () => {
   });
 
   it.each([
-    { name: 'desktop', platform: DESKTOP, connect: 'qr', install: [CHROME] },
-    { name: 'iOS', platform: IOS, connect: 'app-link', install: [APP_STORE, WEB] },
-    { name: 'Android', platform: ANDROID, connect: 'app-link', install: [PLAY_STORE, WEB] },
-  ])(
-    'gives a static definition the connect mode and install links for $name',
-    ({ platform, connect, install }) => {
-      const { registry } = setup({ platform });
+    { name: 'desktop', platform: DESKTOP, connect: 'qr' },
+    { name: 'iOS', platform: IOS, connect: 'app-link' },
+    { name: 'Android', platform: ANDROID, connect: 'app-link' },
+  ])('gives a static definition the connect mode for $name', ({ platform, connect }) => {
+    const { registry } = setup({ platform });
 
-      expect(findOption(registry, 'wc:metamask')).toEqual({
-        id: 'wc:metamask',
-        name: 'MetaMask',
-        icon: 'metamask.svg',
-        connect,
-        installed: false,
-        install,
-        providedByEnvironment: false,
-      });
-    }
-  );
-
-  it('keeps the install link order of the definition', () => {
-    const reordered: WalletDefinition = {
-      ...METAMASK,
-      platforms: {
-        desktop: { connect: 'qr' },
-        mobile: { connect: 'app-link', install: [WEB, PLAY_STORE, CHROME, APP_STORE] },
-      },
-    };
-    const { registry } = setup({ platform: ANDROID, definitions: [reordered] });
-
-    expect(findOption(registry, 'wc:metamask')?.install).toEqual([WEB, PLAY_STORE]);
-  });
-
-  it('gives no install links when the platform behaviour has none', () => {
-    const { registry } = setup({ platform: IOS });
-
-    expect(findOption(registry, 'popup')).toMatchObject({ connect: 'popup', install: [] });
+    expect(findOption(registry, 'wc:metamask')).toEqual({
+      id: 'wc:metamask',
+      name: 'MetaMask',
+      icon: 'metamask.svg',
+      connect,
+      installed: false,
+      providedByEnvironment: false,
+    });
   });
 
   it('lists announced wallets in arrival order, then injected wallets, then static definitions', () => {

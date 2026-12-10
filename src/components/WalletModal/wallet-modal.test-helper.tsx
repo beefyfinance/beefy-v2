@@ -26,7 +26,6 @@ export const METAMASK: WalletOption = {
   icon: 'data:image/png;base64,bWV0YW1hc2s=',
   connect: 'external',
   installed: true,
-  install: [],
   providedByEnvironment: true,
 };
 
@@ -36,7 +35,6 @@ export const RAINBOW: WalletOption = {
   icon: '/wallets/rainbow.svg',
   connect: 'qr',
   installed: false,
-  install: [{ store: 'chrome', url: 'https://chromewebstore.google.com/detail/rainbow' }],
   providedByEnvironment: false,
 };
 
@@ -46,7 +44,6 @@ export const WALLETCONNECT: WalletOption = {
   icon: '/wallets/walletconnect.svg',
   connect: 'qr',
   installed: false,
-  install: [],
   providedByEnvironment: false,
   anyWallet: true,
 };
@@ -57,7 +54,6 @@ export const BROWSER_WALLET: WalletOption = {
   icon: '/wallets/browser-wallet.svg',
   connect: 'external',
   installed: true,
-  install: [],
   providedByEnvironment: true,
 };
 
@@ -67,7 +63,6 @@ export const BASE_ACCOUNT: WalletOption = {
   icon: '/wallets/base-account.svg',
   connect: 'popup',
   installed: false,
-  install: [],
   providedByEnvironment: false,
 };
 
@@ -169,16 +164,13 @@ export function createWalletTestStore(
 
 export type WalletTestStore = ReturnType<typeof createWalletTestStore>['store'];
 
-export const DESKTOP_WIDTH = { xs: true, sm: true, md: true, lg: true, xl: false };
-export const PHONE_WIDTH = { xs: true, sm: false, md: false, lg: false, xl: false };
+const DESKTOP_WIDTH = { xs: true, sm: true, md: true, lg: true, xl: false };
 
-type Breakpoints = typeof DESKTOP_WIDTH;
-
-function withProviders(tree: ReactNode, store: WalletTestStore, breakpoints: Breakpoints) {
+function withProviders(tree: ReactNode, store: WalletTestStore) {
   return (
     <Provider store={store}>
       <I18nextProvider i18n={i18n}>
-        <BreakpointContext.Provider value={breakpoints}>{tree}</BreakpointContext.Provider>
+        <BreakpointContext.Provider value={DESKTOP_WIDTH}>{tree}</BreakpointContext.Provider>
       </I18nextProvider>
     </Provider>
   );
@@ -186,7 +178,7 @@ function withProviders(tree: ReactNode, store: WalletTestStore, breakpoints: Bre
 
 export function renderStatic(tree: ReactNode, store: WalletTestStore): HTMLElement {
   const host = document.createElement('div');
-  host.innerHTML = renderToString(withProviders(tree, store, DESKTOP_WIDTH));
+  host.innerHTML = renderToString(withProviders(tree, store));
   return host;
 }
 
@@ -198,16 +190,12 @@ export async function flush() {
   });
 }
 
-export async function mount(
-  tree: ReactNode,
-  store: WalletTestStore,
-  breakpoints: Breakpoints = DESKTOP_WIDTH
-) {
+export async function mount(tree: ReactNode, store: WalletTestStore) {
   const container = document.createElement('div');
   document.body.appendChild(container);
   const root = createRoot(container);
   await act(async () => {
-    root.render(withProviders(tree, store, breakpoints));
+    root.render(withProviders(tree, store));
   });
   await flush();
   return {

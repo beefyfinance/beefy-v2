@@ -2,15 +2,12 @@ import type { CreateConnectorFn } from '@wagmi/core';
 import type { WalletGroupId } from './definitions/groups.ts';
 import type { PlatformKind } from './platform.ts';
 
-export type InstallLink = { store: 'chrome' | 'app-store' | 'play-store' | 'web'; url: string };
-
 export type ConnectMode = 'external' | 'qr' | 'app-link' | 'popup';
 
 export type PlatformBehaviour = {
   connect: ConnectMode;
   appLink?: string;
   webLink?: string;
-  install?: readonly InstallLink[];
 };
 
 export type WalletDefinition = {
@@ -33,7 +30,6 @@ export type WalletOption = {
   icon: string;
   connect: ConnectMode;
   installed: boolean;
-  install: readonly InstallLink[];
   providedByEnvironment: boolean;
   group?: WalletGroupId;
   anyWallet?: true;

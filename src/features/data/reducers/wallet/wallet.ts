@@ -49,7 +49,7 @@ export const walletSlice = createSlice({
       const { status, list, platform } = action.payload;
       sliceState.options = {
         status,
-        list: list.map(option => ({ ...option, install: [...option.install] })),
+        list,
         platform,
       };
       settle(sliceState);

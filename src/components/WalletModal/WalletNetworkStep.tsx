@@ -11,10 +11,10 @@ import {
   selectChainByNetworkChainId,
 } from '../../features/data/selectors/chains.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
-import ChevronRight from '../../images/icons/mui/ChevronRight.svg?react';
 import { WalletMessage } from './WalletMessage.tsx';
 import { WalletStateBody } from './WalletStateBody.tsx';
-import { ActionButton, Actions, StepContent } from './wallet-step-styles.ts';
+import { StepContent } from './WalletStepLayout.tsx';
+import { ActionButton, Actions, Chevron } from './wallet-step-styles.ts';
 import { anyWalletKey } from './wallet-strings.ts';
 
 export type WalletNetworkStepProps = {
@@ -66,9 +66,9 @@ export const WalletNetworkStep = memo(function WalletNetworkStep({
               </NetworkLabel>
               <NetworkName>{current ?? t('Network-Unsupported')}</NetworkName>
             </NetworkBox>
-            <Arrow aria-hidden={true} />
-            <NetworkBox target={true}>
-              <NetworkLabel target={true}>{t('WalletModal-Network-Target')}</NetworkLabel>
+            <Chevron aria-hidden={true} />
+            <NetworkBox>
+              <NetworkLabel>{t('WalletModal-Network-Target')}</NetworkLabel>
               <NetworkName>{target}</NetworkName>
             </NetworkBox>
           </Networks>
@@ -108,27 +108,12 @@ const NetworkBox = styled('div', {
     backgroundColor: 'background.content',
     textAlign: 'left',
   },
-  variants: {
-    target: {
-      true: {
-        borderColor: 'green.40',
-        backgroundColor: 'status.ready.background',
-      },
-    },
-  },
 });
 
 const NetworkLabel = styled('span', {
   base: {
     textStyle: 'body.sm',
     color: 'text.dark',
-  },
-  variants: {
-    target: {
-      true: {
-        color: 'status.ready.text',
-      },
-    },
   },
 });
 
@@ -139,14 +124,5 @@ const NetworkName = styled('span', {
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
-  },
-});
-
-const Arrow = styled(ChevronRight, {
-  base: {
-    flexShrink: 0,
-    width: '20px',
-    height: '20px',
-    color: 'text.dark',
   },
 });
