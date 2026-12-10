@@ -254,7 +254,11 @@ const Header = styled('header', {
     justifyContent: 'space-between',
     gap: '12px',
     flexShrink: 0,
-    padding: '20px 24px 12px',
+    padding: '20px 24px 16px',
+    marginBottom: '12px',
+    borderBottomWidth: '2px',
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'background.border',
   },
 });
 
@@ -266,6 +270,7 @@ const WalletName = styled('span', {
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
     textStyle: 'body.medium',
+    lineHeight: 'h3', // the list title's line height, so the header divider stays put
     color: 'text.middle',
   },
 });
