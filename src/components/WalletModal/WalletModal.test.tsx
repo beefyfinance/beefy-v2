@@ -236,15 +236,11 @@ describe('WalletModal', () => {
   });
 
   describe('bottom sheet', () => {
-    it('can be swiped closed on a narrow screen, from the handle or the header', async () => {
-      await open({ modal: { step: 'list' } }, PHONE_WIDTH);
-
-      expect(document.querySelector('[data-drawer-handle]')).not.toBeNull();
-      expect(dialog().querySelector('header')?.hasAttribute('data-drag-handle')).toBe(true);
-    });
-
-    it('has no handle in the centred modal', async () => {
-      await open({ modal: { step: 'list' } });
+    it.each([
+      ['a narrow screen', PHONE_WIDTH],
+      ['the centred modal', undefined],
+    ])('has no swipe handle on %s', async (_, width) => {
+      await open({ modal: { step: 'list' } }, width);
 
       expect(document.querySelector('[data-drawer-handle]')).toBeNull();
     });

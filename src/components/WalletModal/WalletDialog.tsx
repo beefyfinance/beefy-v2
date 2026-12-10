@@ -110,7 +110,7 @@ const ListHeader = memo(function ListHeader({ onClose }: ListHeaderProps) {
   const { t } = useTranslation();
 
   return (
-    <Header data-drag-handle="">
+    <Header>
       <StepTitle>{t('WalletModal-Title')}</StepTitle>
       <HeaderButton type="button" aria-label={t('WalletModal-Close')} onClick={onClose}>
         <TapTarget aria-hidden="true" />
@@ -139,7 +139,7 @@ const WalletStep = memo(function WalletStep({ modal, onClose }: WalletStepProps)
 
   return (
     <>
-      <Header data-drag-handle="">
+      <Header>
         {modal.step !== 'switch-chain-error' && (
           <BackButton type="button" aria-label={t('WalletModal-BackToList')} onClick={handleBack}>
             <TapTarget aria-hidden="true" />
