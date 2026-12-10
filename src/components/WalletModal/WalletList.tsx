@@ -300,7 +300,7 @@ const SectionGroup = styled('div', {
 const SectionLabel = styled('p', {
   base: {
     paddingInline: '8px',
-    textStyle: 'body.sm',
+    textStyle: 'subline.sm.semiBold',
     color: 'text.dark',
   },
 });
