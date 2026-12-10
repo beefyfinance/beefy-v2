@@ -242,6 +242,7 @@ const Frame = styled(Card, {
     backgroundColor: 'background.content.dark',
     sm: {
       width: '400px',
+      maxHeight: 'min(calc(100dvh - 48px), 680px)', // the dialog's 24px padding, not the phone sheet's 85dvh
       borderBottomRadius: '12px',
     },
   },
