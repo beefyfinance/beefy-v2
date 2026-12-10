@@ -15,7 +15,7 @@
     "createdAt": 1786222915,
     "platformId": "aave-v4",
     "assets": ["USDC"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -51,7 +51,7 @@
     "createdAt": 1786222914,
     "platformId": "aave-v4",
     "assets": ["USDT"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
