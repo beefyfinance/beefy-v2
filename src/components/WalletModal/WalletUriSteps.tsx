@@ -5,11 +5,9 @@ import type { WalletOption } from '../../features/data/apis/wallet/registry-type
 import type { WalletRef } from '../../features/data/reducers/wallet/wallet-types.ts';
 import { prefersReducedMotion } from '../../helpers/motion.ts';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard.ts';
-import CheckIcon from '../../images/icons/checkmark.svg?react';
 import ExternalLinkIcon from '../../images/icons/external-link.svg?react';
 import ExpandLess from '../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../images/icons/mui/ExpandMore.svg?react';
-import CopyIcon from '../../images/icons/mui/FileCopy.svg?react';
 import { WalletInstallFooter } from './WalletInstallFooter.tsx';
 import { WalletQrCode, WalletQrPlaceholder } from './WalletQrCode.tsx';
 import { WalletStateBody } from './WalletStateBody.tsx';
@@ -134,7 +132,6 @@ export const WalletAppLinkStep = memo(function WalletAppLinkStep({
           {uri && link ? (
             <ActionAnchor href={link} variant="cta" fullWidth={true}>
               {openLabel}
-              <ExternalLinkIcon aria-hidden={true} />
             </ActionAnchor>
           ) : (
             <ActionButton type="button" variant="cta" fullWidth={true} disabled={true}>
@@ -184,7 +181,6 @@ const CopyUriButton = memo(function CopyUriButton({ uri, variant }: CopyUriButto
   if (status === 'success') {
     return (
       <CopiedButton type="button" fullWidth={true} onClick={handleCopy}>
-        <CheckIcon aria-hidden={true} />
         {t('WalletModal-Copied')}
       </CopiedButton>
     );
@@ -198,7 +194,6 @@ const CopyUriButton = memo(function CopyUriButton({ uri, variant }: CopyUriButto
       disabled={!uri}
       onClick={handleCopy}
     >
-      <CopyIcon aria-hidden={true} />
       {t('WalletModal-Copy')}
     </ActionButton>
   );

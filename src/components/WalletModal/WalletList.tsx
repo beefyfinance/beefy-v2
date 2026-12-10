@@ -16,7 +16,6 @@ import {
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { formatAddressShort } from '../../helpers/format.ts';
 import ExpandMore from '../../images/icons/mui/ExpandMore.svg?react';
-import Refresh from '../../images/icons/mui/Refresh.svg?react';
 import { AlertWarning } from '../Alerts/Alerts.tsx';
 import { IconLoader } from '../IconLoader/IconLoader.tsx';
 import { Scrollable } from '../Scrollable/Scrollable.tsx';
@@ -95,7 +94,6 @@ const FailedList = memo(function FailedList() {
       </StepHeading>
       <Actions>
         <ActionButton type="button" variant="cta" fullWidth={true} onClick={handleReload}>
-          <Refresh aria-hidden={true} />
           {t('WalletModal-Reload')}
         </ActionButton>
       </Actions>
