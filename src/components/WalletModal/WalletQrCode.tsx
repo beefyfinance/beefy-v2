@@ -7,6 +7,15 @@ import { CircularProgress } from '../CircularProgress/CircularProgress.tsx';
 const QR_SIZE = 248;
 const ICON_SIZE = 44;
 
+// smaller on short windows so the QR step fits; 188px still gives ~2.6px per module
+const qrBox = {
+  flexShrink: 0,
+  width: '248px',
+  height: '248px',
+  '@media (max-height: 700px)': { width: '208px', height: '208px' },
+  '@media (max-height: 620px)': { width: '188px', height: '188px' },
+} as const;
+
 const QR_OPTIONS = {
   type: 'svg',
   margin: 4,
@@ -91,9 +100,7 @@ const QrFrame = styled('div', {
   base: {
     display: 'grid',
     placeItems: 'center',
-    flexShrink: 0,
-    width: '248px',
-    height: '248px',
+    ...qrBox,
     overflow: 'hidden',
     borderRadius: '12px',
     backgroundColor: 'white',
@@ -113,12 +120,13 @@ const QrIcon = styled('div', {
   base: {
     gridArea: '1 / 1',
     display: 'flex',
+    width: '21%', // the icon keeps its share of the code as the code shrinks
     padding: '4px',
     borderRadius: '12px',
     backgroundColor: 'white',
     '& img': {
-      width: '44px',
-      height: '44px',
+      width: '100%',
+      height: 'auto',
       borderRadius: '10px',
     },
   },
@@ -131,9 +139,7 @@ const Placeholder = styled('div', {
     alignItems: 'center',
     justifyContent: 'center',
     gap: '12px',
-    flexShrink: 0,
-    width: '248px',
-    height: '248px',
+    ...qrBox,
     borderRadius: '12px',
     borderWidth: '2px',
     borderStyle: 'dashed',
