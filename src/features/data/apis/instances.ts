@@ -10,7 +10,7 @@ import {
   featureFlag_disableOneInch,
 } from '../utils/feature-flags.ts';
 import type { ISwapProvider } from './transact/swap/ISwapProvider.ts';
-import type { WalletConnectionOptions } from './wallet/wallet-connection-types.ts';
+import type { WalletConnectionOptions } from './wallet/connection-types.ts';
 
 export const getBeefyApi = createDependencyFactory(
   async ({ BeefyAPI }) => new BeefyAPI(),
@@ -93,7 +93,7 @@ export const getSwapAggregator = createDependencyFactory(
 export const getWalletConnectionApi = createDependencyInitializerFactory(
   async (options: WalletConnectionOptions, { WalletConnectionApi }) =>
     new WalletConnectionApi(options),
-  () => import('./wallet/wallet-connection.ts')
+  () => import('./wallet/connection.ts')
 );
 
 export const getGasApi = createDependencyFactoryWithCacheByChain(

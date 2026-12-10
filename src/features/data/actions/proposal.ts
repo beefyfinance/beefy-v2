@@ -1,5 +1,5 @@
 import { uniq } from 'lodash-es';
-import { storageGet, storageSet } from '../../../helpers/storage.ts';
+import { safeStorage } from '../../../helpers/storage.ts';
 import type {
   BeefySnapshotActiveResponse,
   BeefySnapshotProposal,
@@ -13,7 +13,7 @@ const READ_STORAGE_KEY = 'readProposals';
 
 function getReadProposals(): ProposalEntity['id'][] {
   try {
-    const readStorage = storageGet(READ_STORAGE_KEY);
+    const readStorage = safeStorage.getItem(READ_STORAGE_KEY);
     if (readStorage?.startsWith('[') && readStorage.endsWith(']')) {
       const read: unknown = JSON.parse(readStorage);
       if (Array.isArray(read) && read.every((id: unknown) => typeof id === 'string')) {
@@ -29,7 +29,7 @@ function getReadProposals(): ProposalEntity['id'][] {
 
 function setReadProposals(read: ProposalEntity['id'][], joinExisting: boolean = false) {
   const toStore = joinExisting ? uniq([...getReadProposals(), ...read]) : read;
-  storageSet(READ_STORAGE_KEY, JSON.stringify(toStore));
+  safeStorage.setItem(READ_STORAGE_KEY, JSON.stringify(toStore));
   return toStore;
 }
 
