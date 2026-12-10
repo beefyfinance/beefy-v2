@@ -985,10 +985,6 @@
     "type": "perps"
   },
   {
-    "id": "kyber",
-    "name": "Kyber"
-  },
-  {
     "id": "solidly",
     "name": "Solidly"
   },
@@ -1322,8 +1318,8 @@
     "website": "https://sky.money/",
     "twitter": "SkyEcosystem",
     "documentation": "https://docs.sky.money/",
-    "description": "",
-    "type": ""
+    "description": "Sky, formerly MakerDAO, is the protocol behind the USDS stablecoin and the SKY governance token. SKY holders can stake in the Sky Staking Engine for rewards funded by protocol profits, and USDS holders can earn token rewards such as SPK.",
+    "type": "farm"
   },
   {
     "id": "oku",
@@ -1547,6 +1543,7 @@
     "name": "Blackhole",
     "type": "amm",
     "website": "https://blackhole.xyz/",
+    "twitter": "BlackHoleDEX",
     "documentation": "https://docs.blackhole.xyz/",
     "description": "Blackhole is a next-generation decentralized exchange (DEX) built on the Avalanche blockchain. It serves as a specialized liquidity hub designed to support emerging blockchain projects and empower community participation in the growth of Web3 ecosystems."
   },
