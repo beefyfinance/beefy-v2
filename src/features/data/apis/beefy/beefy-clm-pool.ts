@@ -1,10 +1,6 @@
-import type { ChainEntity } from '../../entities/chain.ts';
+import BigNumber from 'bignumber.js';
 import { BeefyCowcentratedLiquidityStrategyAbi } from '../../../../config/abi/BeefyCowcentratedLiquidityStrategyAbi.ts';
 import { BeefyCowcentratedLiquidityVaultAbi } from '../../../../config/abi/BeefyCowcentratedLiquidityVaultAbi.ts';
-import BigNumber from 'bignumber.js';
-import { isTokenEqual, type TokenEntity } from '../../entities/token.ts';
-import type { VaultCowcentrated } from '../../entities/vault.ts';
-import type { InputTokenAmount, TokenAmount } from '../transact/transact-types.ts';
 import {
   BIG_ONE,
   BIG_ZERO,
@@ -12,8 +8,12 @@ import {
   fromWei,
   toWei,
 } from '../../../../helpers/big-number.ts';
+import type { ChainEntity } from '../../entities/chain.ts';
+import { isTokenEqual, type TokenEntity } from '../../entities/token.ts';
+import type { VaultCowcentrated } from '../../entities/vault.ts';
 import { rpcClientManager } from '../rpc-contract/rpc-manager.ts';
 import { fetchContract } from '../rpc-contract/viem-contract.ts';
+import type { InputTokenAmount, TokenAmount } from '../transact/transact-types.ts';
 
 export const ACTIONABLE_AT_FROM = 1776378070;
 
@@ -106,8 +106,9 @@ export class BeefyCLMPool {
       return { swapFromTokenIndex: 0, swapAmount: BIG_ZERO, needsSwap: false };
     }
 
-    const totalInBalancingWei =
-      balancingIsToken0 ? totalInToken1.times(this.PRECISION).div(price) : totalInToken1;
+    const totalInBalancingWei = balancingIsToken0
+      ? totalInToken1.times(this.PRECISION).div(price)
+      : totalInToken1;
 
     const ratios = this.computeRatiosCore(
       totalInBalancingWei,
@@ -117,9 +118,8 @@ export class BeefyCLMPool {
 
     const targetToken1Wei = totalInToken1.times(ratios[1]).integerValue(BigNumber.ROUND_FLOOR);
     const targetToken0InToken1 = totalInToken1.minus(targetToken1Wei);
-    const targetToken0Wei =
-      price.gt(BIG_ZERO) ?
-        targetToken0InToken1.times(this.PRECISION).div(price).integerValue(BigNumber.ROUND_FLOOR)
+    const targetToken0Wei = price.gt(BIG_ZERO)
+      ? targetToken0InToken1.times(this.PRECISION).div(price).integerValue(BigNumber.ROUND_FLOOR)
       : BIG_ZERO;
 
     const excess0Wei = input0Wei.minus(targetToken0Wei);
@@ -174,9 +174,8 @@ export class BeefyCLMPool {
     const price = new BigNumber(priceResult);
     const bal0inToken1 = balance0.times(price).div(this.PRECISION);
 
-    const balancingAmount: TokenAmount =
-      balance1.gt(bal0inToken1) ?
-        {
+    const balancingAmount: TokenAmount = balance1.gt(bal0inToken1)
+      ? {
           token: this.tokens[0],
           amount: balance1.minus(bal0inToken1).times(this.PRECISION).div(price),
         }
@@ -197,13 +196,13 @@ export class BeefyCLMPool {
     balancingIsToken0: boolean
   ): BigNumber {
     if (isTokenEqual(inputToken.token, this.tokens[0])) {
-      return balancingIsToken0 ? inputAmountInWei : (
-          inputAmountInWei.times(price).div(this.PRECISION)
-        );
+      return balancingIsToken0
+        ? inputAmountInWei
+        : inputAmountInWei.times(price).div(this.PRECISION);
     }
     if (isTokenEqual(inputToken.token, this.tokens[1])) {
-      return balancingIsToken0 ?
-          inputAmountInWei.times(this.PRECISION).div(price)
+      return balancingIsToken0
+        ? inputAmountInWei.times(this.PRECISION).div(price)
         : inputAmountInWei;
     }
     // Foreign token: use oracle prices to derive token1-wei value, convert to balancing side if needed
@@ -233,8 +232,8 @@ export class BeefyCLMPool {
     const remaining = inputInBalancingWei.minus(balancingAmount);
     const half = remaining.div(2);
     const total = balancingAmount.plus(half).plus(half);
-    return balancingIsToken0 ?
-        [balancingAmount.plus(half).div(total), half.div(total)]
+    return balancingIsToken0
+      ? [balancingAmount.plus(half).div(total), half.div(total)]
       : [half.div(total), balancingAmount.plus(half).div(total)];
   }
 
@@ -253,13 +252,13 @@ export class BeefyCLMPool {
         strategyContract.read.actionable(),
         strategyContract.read.actionableBlock(),
       ]);
-      return actionable ?
-          { actionable: true }
+      return actionable
+        ? { actionable: true }
         : { actionable: false, actionableAt: await this.estimateBlockTimestamp(actionableBlock) };
     }
     const actionableAt = Number(await strategyContract.read.actionableAt());
-    return actionableAt > Math.floor(Date.now() / 1000) ?
-        { actionable: false, actionableAt }
+    return actionableAt > Math.floor(Date.now() / 1000)
+      ? { actionable: false, actionableAt }
       : { actionable: true };
   }
 

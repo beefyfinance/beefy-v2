@@ -1,9 +1,10 @@
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { selectUnreadActiveProposalsCountBySpace } from '../../../../features/data/selectors/proposals.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
-import type { BadgeComponentProps } from './types.ts';
 import { Count } from '../../../Count/Count.tsx';
-import { styled } from '@repo/styles/jsx';
+import type { BadgeComponentProps } from './types.ts';
+
 type UnreadSpaceProposalsCountProps = BadgeComponentProps & {
   space: string;
 };

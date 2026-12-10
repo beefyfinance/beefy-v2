@@ -1,7 +1,7 @@
-import type { IComposableStrategyStatic } from '../IStrategy.ts';
-import { UniswapLikeStrategy } from '../UniswapLikeStrategy.ts';
 import type { AmmEntity, AmmEntityUniswapV2 } from '../../../../entities/zap.ts';
+import type { IComposableStrategyStatic } from '../IStrategy.ts';
 import type { UniswapV2StrategyConfig } from '../strategy-configs.ts';
+import { UniswapLikeStrategy } from '../UniswapLikeStrategy.ts';
 
 const strategyId = 'uniswap-v2';
 type StrategyId = typeof strategyId;

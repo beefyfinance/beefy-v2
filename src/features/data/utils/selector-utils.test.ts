@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
 import BigNumber from 'bignumber.js';
+import { describe, expect, it } from 'vitest';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
 import { arrayOrStaticEmpty, bigNumberOrStaticZero, EMPTY_ARRAY } from './selector-utils.ts';
 

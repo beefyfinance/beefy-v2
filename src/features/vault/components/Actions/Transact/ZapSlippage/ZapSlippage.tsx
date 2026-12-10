@@ -1,4 +1,3 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import type {
   ButtonHTMLAttributes,
   ChangeEventHandler,
@@ -8,19 +7,20 @@ import type {
 } from 'react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { BasicTooltipContent } from '../../../../../../components/Tooltip/BasicTooltipContent.tsx';
 import { IconWithBasicTooltip } from '../../../../../../components/Tooltip/IconWithBasicTooltip.tsx';
 import { IconWithTooltip } from '../../../../../../components/Tooltip/IconWithTooltip.tsx';
 import { formatPercent } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import ErrorOutline from '../../../../../../images/icons/mui/ErrorOutline.svg?react';
 import ExpandLess from '../../../../../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../../../../../images/icons/mui/ExpandMore.svg?react';
 import ReportProblemOutlined from '../../../../../../images/icons/mui/ReportProblemOutlined.svg?react';
 import { transactSetSlippage } from '../../../../../data/actions/transact.ts';
-import { selectTransactSlippage } from '../../../../../data/selectors/transact.ts';
 import { selectIsStepperStepping } from '../../../../../data/selectors/stepper.ts';
+import { selectTransactSlippage } from '../../../../../data/selectors/transact.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
@@ -36,7 +36,7 @@ const INPUT_MIN = 0.1;
 const INPUT_MAX = 49;
 
 function isValidNumberInputString(value: string): boolean {
-  const regex = new RegExp(`^[0-9]*\\.?[0-9]*$`);
+  const regex = /^[0-9]*\.?[0-9]*$/;
   return !!value.match(regex);
 }
 
@@ -46,7 +46,7 @@ function numberInputStringToNumber(value: string): number {
 }
 
 function clampRangeDecimals(value: number, min: number, max: number, decimals: number): number {
-  if (isNaN(value) || !isFinite(value)) {
+  if (Number.isNaN(value) || !Number.isFinite(value)) {
     value = min;
   } else {
     const multiplier = 10 ** decimals;
@@ -103,38 +103,35 @@ const CustomSlippageInput = memo(function CustomSlippageInput({
 
   const handleClick = useCallback<MouseEventHandler<HTMLButtonElement>>(() => {
     inputRef.current?.focus();
-  }, [inputRef]);
+  }, []);
 
-  const handleChange = useCallback<ChangeEventHandler<HTMLInputElement>>(
-    e => {
-      const rawInput = e.target.value;
+  const handleChange = useCallback<ChangeEventHandler<HTMLInputElement>>(e => {
+    const rawInput = e.target.value;
 
-      if (!isValidNumberInputString(rawInput)) {
-        return;
-      }
+    if (!isValidNumberInputString(rawInput)) {
+      return;
+    }
 
-      const parsedNumber = numberInputStringToNumber(rawInput);
-      if (isNaN(parsedNumber) || !isFinite(parsedNumber) || parsedNumber < 0) {
-        setInput('');
-        return;
-      }
+    const parsedNumber = numberInputStringToNumber(rawInput);
+    if (Number.isNaN(parsedNumber) || !Number.isFinite(parsedNumber) || parsedNumber < 0) {
+      setInput('');
+      return;
+    }
 
-      // 1inch will not quote over 49% slippage
-      if (parsedNumber > INPUT_MAX) {
-        setInput(INPUT_MAX.toString());
-        return;
-      }
+    // 1inch will not quote over 49% slippage
+    if (parsedNumber > INPUT_MAX) {
+      setInput(INPUT_MAX.toString());
+      return;
+    }
 
-      setInput(rawInput);
-    },
-    [setInput]
-  );
+    setInput(rawInput);
+  }, []);
 
   const handleBlur = useCallback<FocusEventHandler<HTMLInputElement>>(() => {
     setInputMode(false);
     onChange(clampRangeDecimals(numberInputStringToNumber(input), INPUT_MIN, INPUT_MAX, 1));
     onFocus(false);
-  }, [onFocus, input, onChange, setInputMode]);
+  }, [onFocus, input, onChange]);
 
   const handleFocus = useCallback<FocusEventHandler<HTMLInputElement>>(
     e => {
@@ -149,7 +146,7 @@ const CustomSlippageInput = memo(function CustomSlippageInput({
     if (!inputMode) {
       setInput(typeof value === 'number' && value >= 0 ? numberToString(value) : '');
     }
-  }, [value, setInput, inputMode]);
+  }, [value, inputMode]);
 
   return (
     <div className={css(cssProp, styles.custom)}>
@@ -163,7 +160,7 @@ const CustomSlippageInput = memo(function CustomSlippageInput({
         disabled={disabled}
         ref={inputRef}
       />
-      {showPlaceholder ?
+      {showPlaceholder ? (
         <button
           type="button"
           className={css(styles.option, styles.button, styles.customPlaceholder)}
@@ -172,7 +169,7 @@ const CustomSlippageInput = memo(function CustomSlippageInput({
         >
           {placeholder}
         </button>
-      : null}
+      ) : null}
     </div>
   );
 });
@@ -211,12 +208,9 @@ export const ZapSlippage = memo(function ZapSlippage({ css: cssProp }: ZapSlippa
   const [open, setOpen] = useState(false);
   const slippage = useAppSelector(selectTransactSlippage);
   const isStepping = useAppSelector(selectIsStepperStepping);
-  const handleToggle = useCallback(() => setOpen(o => !o), [setOpen]);
+  const handleToggle = useCallback(() => setOpen(o => !o), []);
   const Icon = open ? ExpandLess : ExpandMore;
-  const selectedIndex = useMemo(
-    () => SLIPPAGE_PRESETS.findIndex(percent => percent === slippage),
-    [slippage]
-  );
+  const selectedIndex = useMemo(() => SLIPPAGE_PRESETS.indexOf(slippage), [slippage]);
   const isCustom = selectedIndex === -1;
   const [customFocused, setCustomFocused] = useState(false);
   const handleChange = useCallback<CustomSlippageInputProps['onChange']>(
@@ -244,7 +238,7 @@ export const ZapSlippage = memo(function ZapSlippage({ css: cssProp }: ZapSlippa
               slippage >= SLIPPAGE_DANGER && styles.danger
             )}
           >
-            {slippage >= SLIPPAGE_WARNING ?
+            {slippage >= SLIPPAGE_WARNING ? (
               <IconWithBasicTooltip
                 iconSize={16}
                 title={t(
@@ -257,13 +251,13 @@ export const ZapSlippage = memo(function ZapSlippage({ css: cssProp }: ZapSlippa
                 )}
                 Icon={slippage >= SLIPPAGE_DANGER ? ReportProblemOutlined : ErrorOutline}
               />
-            : null}
+            ) : null}
             {formatPercent(slippage, 1)}
           </div>
           <Icon />
         </div>
       </button>
-      {open ?
+      {open ? (
         <div className={classes.selector}>
           {SLIPPAGE_PRESETS.map((percent, i) => (
             <SlippageButton
@@ -289,7 +283,7 @@ export const ZapSlippage = memo(function ZapSlippage({ css: cssProp }: ZapSlippa
             disabled={isStepping}
           />
         </div>
-      : null}
+      ) : null}
     </div>
   );
 });

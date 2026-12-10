@@ -1,11 +1,12 @@
 // Redirects component
 import { memo, useEffect } from 'react';
+import { matchPath, useLocation } from 'react-router';
 import { REDIRECTS } from '../../config/redirects.ts';
-import { matchPath, useNavigate, useLocation } from 'react-router';
 import { routerMode } from '../Router/router-mode.ts';
+import { useAppNavigate } from '../Router/useAppNavigate.ts';
 
 export const Redirects = memo(function Redirects() {
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const location = useLocation();
 
   useEffect(() => {

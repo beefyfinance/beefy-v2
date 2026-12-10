@@ -1,5 +1,5 @@
-import svgrPlugin from 'vite-plugin-svgr';
 import { types as t } from '@babel/core';
+import svgrPlugin from 'vite-plugin-svgr';
 
 export function standardSvgrPlugin() {
   return svgrPlugin({
@@ -35,7 +35,7 @@ export function muiCompatSvgrPlugin() {
         const className = t.identifier('className');
         const importCx = t.importDeclaration(
           [t.importSpecifier(cx, cx)],
-          t.stringLiteral('@repo/styles/css')
+          t.stringLiteral('#styles/css')
         );
         const mergeClassNameProp = t.variableDeclaration('const', [
           t.variableDeclarator(

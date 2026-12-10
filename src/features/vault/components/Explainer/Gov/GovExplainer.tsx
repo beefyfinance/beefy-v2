@@ -1,10 +1,10 @@
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { explorerAddressUrl } from '../../../../../helpers/url.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import type { VaultGov } from '../../../../data/entities/vault.ts';
 import { selectChainById } from '../../../../data/selectors/chains.ts';
 import { selectGovVaultById } from '../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { CardTitle } from '../../Card/CardTitle.tsx';
 import { GovDescription } from '../Description/GovDescription.tsx';
 import { ExplainerCard } from '../ExplainerCard/ExplainerCard.tsx';
@@ -33,5 +33,5 @@ const GovExplainer = memo(function GovExplainer({ vaultId }: GovExplainerProps) 
   );
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default GovExplainer;

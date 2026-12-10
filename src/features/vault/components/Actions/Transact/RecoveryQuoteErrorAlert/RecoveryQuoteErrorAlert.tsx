@@ -1,5 +1,5 @@
-import type { CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
+import type { CssStyles } from '#styles/css';
 import { TransactStatus } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
   selectCrossChainRecoveryQuoteError,

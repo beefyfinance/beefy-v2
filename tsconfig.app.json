@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./.cache/tsc/app.tsbuildinfo",
+    "incremental": true,
     "target": "ES2023",
     "useDefineForClassFields": true,
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
@@ -23,10 +24,7 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     /* Types */
-    "typeRoots": ["./node_modules/@types", "./src/types"],
-    "paths": {
-      "@repo/styles/*": ["./.cache/styles/*"]
-    }
+    "typeRoots": ["./node_modules/@types", "./src/types"]
   },
   "include": ["src"],
   "exclude": ["node_modules"]

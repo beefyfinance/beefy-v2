@@ -1,11 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import {
-  areSameSingleAssets,
-  getSingleAssetSrc,
-  isSameSingleAsset,
-  type SingleAsset,
-  singleAssetKeys,
-} from './singleAssetSrc.ts';
 import avaxBenqiUrl from '../images/single-assets/avax/by-id/aQI.png?url';
 import qiDaoUrl from '../images/single-assets/QI.png?url';
 import ramUrl from '../images/single-assets/RAM.png?url';
@@ -13,6 +6,13 @@ import robinhoodRamUrl from '../images/single-assets/robinhood/RAM.png?url';
 import up33Url from '../images/single-assets/UP33.svg?url';
 import usdcUrl from '../images/single-assets/USDC.svg?url';
 import usdceUrl from '../images/single-assets/USDCe.svg?url';
+import {
+  areSameSingleAssets,
+  getSingleAssetSrc,
+  isSameSingleAsset,
+  type SingleAsset,
+  singleAssetKeys,
+} from './singleAssetSrc.ts';
 
 describe('singleAssetKeys', () => {
   it('tries chain id, chain symbol, then symbol', () => {

@@ -1,30 +1,31 @@
 import { memo, useCallback, useState } from 'react';
-import { Button } from '../../../../../../components/Button/Button.tsx';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
-import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import {
-  selectFilterAvgApySort,
-  selectFilterSort,
-} from '../../../../../data/selectors/filtered-vaults.ts';
+import { styled } from '#styles/jsx';
+import { Button } from '../../../../../../components/Button/Button.tsx';
 import { LabelledCheckbox } from '../../../../../../components/LabelledCheckbox/LabelledCheckbox.tsx';
+import {
+  Layout,
+  Main,
+  ScrollableDrawer,
+} from '../../../../../../components/ScrollableDrawer/ScrollableDrawer.tsx';
 import { ToggleButtons } from '../../../../../../components/ToggleButtons/ToggleButtons.tsx';
+import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import type {
   AvgApySortType,
   FilterValues,
   SubSortsState,
 } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import {
-  Layout,
-  Main,
-  ScrollableDrawer,
-} from '../../../../../../components/ScrollableDrawer/ScrollableDrawer.tsx';
+  selectFilterAvgApySort,
+  selectFilterSort,
+} from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 
 type SortKey = FilterValues['sort'];
 type SortKeysWithSubSort = keyof SubSortsState;
-type SubSortValuesOf<T extends SortKey> =
-  T extends SortKeysWithSubSort ? SubSortsState[T] : 'default';
+type SubSortValuesOf<T extends SortKey> = T extends SortKeysWithSubSort
+  ? SubSortsState[T]
+  : 'default';
 type SortOptionKey = SortKey | 'avgApy';
 type SortOption = {
   label: string;
@@ -68,11 +69,11 @@ export const Sort = memo(function Sort() {
 
   const handleOpen = useCallback(() => {
     setIsOpen(true);
-  }, [setIsOpen]);
+  }, []);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
-  }, [setIsOpen]);
+  }, []);
 
   return (
     <>
@@ -95,34 +96,31 @@ const SortContent = memo<SortContentProps>(function SortContent({ onClose, open 
   const sortField = useAppSelector(selectFilterSort);
   const subSortApy = useAppSelector(selectFilterAvgApySort);
   const [pendingState, setPendingState] = useState<PendingSort>(() =>
-    sortField === 'apy' ?
-      { changed: false, sort: 'apy', subSort: subSortApy }
-    : { changed: false, sort: sortField, subSort: 'default' }
+    sortField === 'apy'
+      ? { changed: false, sort: 'apy', subSort: subSortApy }
+      : { changed: false, sort: sortField, subSort: 'default' }
   );
   const selectedOption =
-    pendingState.sort === 'apy' && pendingState.subSort !== 'default' ?
-      'avgApy'
-    : pendingState.sort;
+    pendingState.sort === 'apy' && pendingState.subSort !== 'default'
+      ? 'avgApy'
+      : pendingState.sort;
 
-  const handleChange = useCallback(
-    <T extends SortKey>(sort: T, subSort?: SubSortValuesOf<T>) => {
-      if (sort === 'apy') {
-        setPendingState({ changed: true, sort, subSort: subSort || 'default' });
-      } else {
-        setPendingState({ changed: true, sort, subSort: 'default' });
-      }
-    },
-    [setPendingState]
-  );
+  const handleChange = useCallback(<T extends SortKey>(sort: T, subSort?: SubSortValuesOf<T>) => {
+    if (sort === 'apy') {
+      setPendingState({ changed: true, sort, subSort: subSort || 'default' });
+    } else {
+      setPendingState({ changed: true, sort, subSort: 'default' });
+    }
+  }, []);
 
   const handleApply = useCallback(() => {
     if (pendingState.changed) {
       dispatch(
         filteredVaultsActions.update({
           sort: pendingState.sort,
-          ...(pendingState.sort === 'apy' ?
-            { subSort: { apy: pendingState.subSort || 'default' } }
-          : {}),
+          ...(pendingState.sort === 'apy'
+            ? { subSort: { apy: pendingState.subSort || 'default' } }
+            : {}),
         })
       );
     }

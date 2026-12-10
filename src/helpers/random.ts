@@ -5,7 +5,7 @@ import { sortBy } from 'lodash-es';
  * Same seed always produces the same sequence, so it can drive reproducible shuffles.
  */
 function makePRNG(seed: number) {
-  return function () {
+  return () => {
     seed |= 0;
     seed = (seed + 0x9e3779b9) | 0;
     let num = seed ^ (seed >>> 16);

@@ -1,3 +1,4 @@
+import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
 import {
   type AddressBookChainId,
   appToAddressBookId,
@@ -94,12 +95,11 @@ const getCreationTimestampHarmonyRpc = async (vaultAddress: string, chain: Addre
     throw new Error('Malformed response');
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // biome-ignore lint/suspicious/noExplicitAny: untyped API response
   const data: any = await resp.json();
 
   if (
-    !data ||
-    data.id !== 1 ||
+    data?.id !== 1 ||
     !data.result ||
     !data.result.transactions ||
     data.result.transactions.length !== 1
@@ -140,7 +140,7 @@ const getPoolDate = async () => {
   let address = poolId;
 
   if (!address.startsWith('0x')) {
-    let pool;
+    let pool: VaultConfig;
     try {
       const pools = await getVaultsForChain(chain);
       pool = pools.filter(p => p.id === poolId)[0];

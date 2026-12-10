@@ -14,18 +14,18 @@ import createWalletConnectModule from '@web3-onboard/walletconnect';
 import type { WalletConnectOptions } from '@web3-onboard/walletconnect/dist/types';
 import { find, sample, uniq } from 'lodash-es';
 import { createWalletClient, custom, isHex, numberToHex } from 'viem';
+import { isEip6963AnnounceProviderEvent } from '../../../../helpers/eip6963.ts';
 import { maybeHexToNumber } from '../../../../helpers/format.ts';
 import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
-import appIcon from '../../../../images/bifi-logos/header-logo-notext.svg';
+import { storageGet, storageRemove, storageSet } from '../../../../helpers/storage.ts';
 import appLogo from '../../../../images/bifi-logos/header-logo.svg';
+import appIcon from '../../../../images/bifi-logos/header-logo-notext.svg';
 import fireblocksLogo from '../../../../images/wallets/fireblocks.svg?url';
 import type { ChainEntity } from '../../entities/chain.ts';
 import { isDefined } from '../../utils/array-utils.ts';
-import { storageGet, storageRemove, storageSet } from '../../../../helpers/storage.ts';
 import { featureFlag_walletConnectChainId } from '../../utils/feature-flags.ts';
 import { customInjectedWallets } from './custom-injected-wallets.ts';
 import type { IWalletConnectionApi, WalletConnectionOptions } from './wallet-connection-types.ts';
-import { isEip6963AnnounceProviderEvent } from '../../../../helpers/eip6963.ts';
 
 declare const window: {
   [K in InjectedNameSpace]?: unknown;
@@ -181,9 +181,9 @@ export class WalletConnectionApi implements IWalletConnectionApi {
           },
           eth_chainId: async ({ baseRequest }) => {
             const value = await baseRequest({ method: 'eth_chainId' });
-            return isHex(value, { strict: true }) ? value : (
-                `0x${parseInt(value + '', 10).toString(16)}`
-              );
+            return isHex(value, { strict: true })
+              ? value
+              : `0x${parseInt(`${value}`, 10).toString(16)}`;
           },
         });
 
@@ -194,9 +194,9 @@ export class WalletConnectionApi implements IWalletConnectionApi {
             originalOn(event, value => {
               // call original handler with modified value -- chainId: Dec->Hex
               (listener as ChainListener)(
-                isHex(value, { strict: true }) ? value : (
-                  `0x${parseInt(value + '', 10).toString(16)}`
-                )
+                isHex(value, { strict: true })
+                  ? value
+                  : `0x${parseInt(`${value}`, 10).toString(16)}`
               );
             });
           } else {
@@ -249,7 +249,7 @@ export class WalletConnectionApi implements IWalletConnectionApi {
       const toRemove: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith('wc@2:')) {
+        if (key?.startsWith('wc@2:')) {
           toRemove.push(key);
         }
       }
@@ -310,8 +310,9 @@ export class WalletConnectionApi implements IWalletConnectionApi {
      * withProviderWrapper(), which sets providerWrapper, is only called from Tenderly actions
      * otherwise providerWrapper is undefined and the original unmodified provider is used
      */
-    const wrappedProvider =
-      this.providerWrapper ? this.providerWrapper(realProvider) : realProvider;
+    const wrappedProvider = this.providerWrapper
+      ? this.providerWrapper(realProvider)
+      : realProvider;
 
     return createWalletClient({
       transport: custom(wrappedProvider),
@@ -349,9 +350,9 @@ export class WalletConnectionApi implements IWalletConnectionApi {
     try {
       await WalletConnectionApi.connect(
         onboard,
-        autoConnectWallet ?
-          { autoSelect: { label: autoConnectWallet, disableModals: false } }
-        : undefined
+        autoConnectWallet
+          ? { autoSelect: { label: autoConnectWallet, disableModals: false } }
+          : undefined
       );
     } catch (err) {
       // We clear last connected wallet here so that attempting to reconnect opens the modal

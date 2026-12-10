@@ -1,8 +1,8 @@
 import { memo, useCallback } from 'react';
-import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { transactSwitchMode } from '../../../../../data/actions/transact.ts';
 import { TransactMode } from '../../../../../data/reducers/wallet/transact-types.ts';
 import type { UnifiedRewardToken } from '../../../../../data/selectors/rewards.ts';
+import { useAppDispatch } from '../../../../../data/store/hooks.ts';
 import { DepositTokensNotice } from './DepositTokensNotice.tsx';
 
 export type DepositClaimNoticeProps = {
@@ -25,5 +25,5 @@ const DepositClaimNotice = memo(function DepositClaimNotice({
   );
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default DepositClaimNotice;

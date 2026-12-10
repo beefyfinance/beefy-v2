@@ -12,6 +12,7 @@ import { selectErc20TokenByAddress, selectTokenByAddress } from '../../../../sel
 import { selectTransactSlippage } from '../../../../selectors/transact.ts';
 import type { BeefyThunk } from '../../../../store/types.ts';
 import { slipBy } from '../../helpers/amounts.ts';
+import { Balances } from '../../helpers/Balances.ts';
 import { onlyOneInput } from '../../helpers/options.ts';
 import { calculatePriceImpact, ZERO_FEE } from '../../helpers/quotes.ts';
 import { pickTokens } from '../../helpers/tokens.ts';
@@ -39,22 +40,21 @@ import type {
 } from '../../transact-types.ts';
 import {
   type ICowcentratedVaultType,
-  isStandardVaultType,
   type IStandardVaultType,
+  isStandardVaultType,
 } from '../../vaults/IVaultType.ts';
 import type { OrderInput, OrderOutput, UserlessZapRequest, ZapStep } from '../../zap/types.ts';
-import { Balances } from '../../helpers/Balances.ts';
-import {
-  type AnyComposableStrategy,
-  type IComposableStrategy,
-  type IComposerStrategy,
-  type IComposerStrategyStatic,
-  type UserlessZapDepositBreakdown,
-  type UserlessZapWithdrawBreakdown,
-  type ZapTransactHelpers,
+import { resolveCowcentratedUnderlyings } from '../cowcentrated/resolveCowcentratedUnderlyings.ts';
+import type {
+  AnyComposableStrategy,
+  IComposableStrategy,
+  IComposerStrategy,
+  IComposerStrategyStatic,
+  UserlessZapDepositBreakdown,
+  UserlessZapWithdrawBreakdown,
+  ZapTransactHelpers,
 } from '../IStrategy.ts';
 import type { VaultComposerStrategyConfig } from '../strategy-configs.ts';
-import { resolveCowcentratedUnderlyings } from '../cowcentrated/resolveCowcentratedUnderlyings.ts';
 
 const strategyId = 'vault-composer';
 type StrategyId = typeof strategyId;
@@ -131,12 +131,12 @@ class VaultComposerStrategyImpl implements IComposerStrategy<StrategyId> {
 
     // Fall back to the vault's 2-token deposit when cowcentrated-dual produced no option.
     const baseOptions =
-      dualOptions.length > 0 ?
-        allOptions
-      : [
-          (await this.underlyingVaultType.fetchDepositOption()) as CowcentratedVaultDepositOption,
-          ...allOptions,
-        ];
+      dualOptions.length > 0
+        ? allOptions
+        : [
+            (await this.underlyingVaultType.fetchDepositOption()) as CowcentratedVaultDepositOption,
+            ...allOptions,
+          ];
     return baseOptions.map(option => ({
       ...option,
       strategyId,

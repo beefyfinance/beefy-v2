@@ -1,5 +1,5 @@
 import { memo, type ReactNode } from 'react';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { StatLoader } from '../../../../../components/StatLoader/StatLoader.tsx';
 
 export type StatProps = {
@@ -24,16 +24,10 @@ export const Stat = memo<StatProps>(function UserStat({
   return (
     <StatContainer onClick={onClick} clickable={!!onClick} withTrend={showTrend}>
       <Value blurred={!loading && blurred}>
-        {loading ?
-          <StatLoader />
-        : blurred ?
-          '$100'
-        : value}
+        {loading ? <StatLoader /> : blurred ? '$100' : value}
       </Value>
       <Label>{label}</Label>
-      {showTrend ?
-        <Trend>{trend}</Trend>
-      : null}
+      {showTrend ? <Trend>{trend}</Trend> : null}
     </StatContainer>
   );
 });

@@ -9,14 +9,14 @@ import {
   useRef,
   useState,
 } from 'react';
-import CloseRounded from '../../../images/icons/clear.svg?react';
-import SearchIcon from '../../../images/icons/search.svg?react';
-import { css, cx } from '@repo/styles/css';
-import { BaseInput, type BaseInputProps } from './BaseInput.tsx';
+import { css, cx } from '#styles/css';
+import { styled } from '#styles/jsx';
 import type { Override } from '../../../features/data/utils/types-utils.ts';
 import { useMediaQuery } from '../../../hooks/useMediaQuery.ts';
+import CloseRounded from '../../../images/icons/clear.svg?react';
+import SearchIcon from '../../../images/icons/search.svg?react';
 import SlashIcon from '../../../images/icons/slash.svg?react';
-import { styled } from '@repo/styles/jsx';
+import { BaseInput, type BaseInputProps } from './BaseInput.tsx';
 
 const buttonCss = css({
   background: 'transparent',
@@ -86,13 +86,13 @@ export const SearchInput = memo(function SearchInput({
   const showClear = value.length > 0;
   const showSlash = focusOnSlash && !isFocused && !isTouch && value.length === 0;
   const endAdornment = useMemo(() => {
-    const suffix =
-      showSlash ? <SlashIcon />
-      : showClear ?
-        <button type="button" onClick={handleClear} className={cx(buttonCss, pointerCss)}>
-          <CloseRounded />
-        </button>
-      : null;
+    const suffix = showSlash ? (
+      <SlashIcon />
+    ) : showClear ? (
+      <button type="button" onClick={handleClear} className={cx(buttonCss, pointerCss)}>
+        <CloseRounded />
+      </button>
+    ) : null;
     if (!extraEndAdornment) {
       return suffix ?? undefined;
     }
@@ -108,14 +108,14 @@ export const SearchInput = memo(function SearchInput({
     if (ref.current) {
       ref.current.focus();
     }
-  }, [ref]);
+  }, []);
 
   const handleFocus = useCallback<FocusEventHandler<HTMLInputElement>>(
     e => {
       onFocus?.(e);
       setInputFocused(true);
     },
-    [onFocus, setInputFocused]
+    [onFocus]
   );
 
   const handleBlur = useCallback<FocusEventHandler<HTMLInputElement>>(
@@ -123,7 +123,7 @@ export const SearchInput = memo(function SearchInput({
       onBlur?.(e);
       setInputFocused(false);
     },
-    [onBlur, setInputFocused]
+    [onBlur]
   );
 
   useEffect(() => {

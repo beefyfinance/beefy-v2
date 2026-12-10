@@ -1,6 +1,6 @@
-import type { VaultEntity } from '../../entities/vault.ts';
-import type { BaseUserData, MigratorLoadPayload } from '../../apis/migration/migration-types.ts';
 import type { SerializedError } from '@reduxjs/toolkit';
+import type { BaseUserData, MigratorLoadPayload } from '../../apis/migration/migration-types.ts';
+import type { VaultEntity } from '../../entities/vault.ts';
 
 type MigratorPending = {
   status: 'pending';

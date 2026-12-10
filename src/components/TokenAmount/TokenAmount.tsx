@@ -1,11 +1,11 @@
+import type BigNumber from 'bignumber.js';
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
+import type { TokenEntity } from '../../features/data/entities/token.ts';
 import { formatTokenDisplay, formatTokenDisplayCondensed } from '../../helpers/format.ts';
 import { BasicTooltipContent } from '../Tooltip/BasicTooltipContent.tsx';
-import type BigNumber from 'bignumber.js';
-import type { TokenEntity } from '../../features/data/entities/token.ts';
-import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
 import { DivWithTooltip } from '../Tooltip/DivWithTooltip.tsx';
+import { styles } from './styles.ts';
 
 export type TokenAmountProps = {
   amount: BigNumber;
@@ -25,22 +25,24 @@ export const TokenAmount = memo(function TokenAmount({
   const shortAmount = formatTokenDisplayCondensed(amount, decimals);
   const needTooltip = shortAmount.length < fullAmount.length;
 
-  return (
-    needTooltip ?
-      disableTooltip ?
-        <span onClick={onClick} className={css(cssProp, onClick && styles.withOnClick)}>
-          {shortAmount}
-        </span>
-      : <DivWithTooltip
-          onClick={onClick}
-          className={css(styles.withTooltip, onClick && styles.withOnClick, cssProp)}
-          tooltip={<BasicTooltipContent title={fullAmount} />}
-        >
-          {shortAmount}
-        </DivWithTooltip>
-    : <span onClick={onClick} className={css(cssProp, onClick && styles.withOnClick)}>
-        {fullAmount}
+  return needTooltip ? (
+    disableTooltip ? (
+      <span onClick={onClick} className={css(cssProp, onClick && styles.withOnClick)}>
+        {shortAmount}
       </span>
+    ) : (
+      <DivWithTooltip
+        onClick={onClick}
+        className={css(styles.withTooltip, onClick && styles.withOnClick, cssProp)}
+        tooltip={<BasicTooltipContent title={fullAmount} />}
+      >
+        {shortAmount}
+      </DivWithTooltip>
+    )
+  ) : (
+    <span onClick={onClick} className={css(cssProp, onClick && styles.withOnClick)}>
+      {fullAmount}
+    </span>
   );
 });
 

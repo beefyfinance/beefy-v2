@@ -1,9 +1,14 @@
 import BigNumber from 'bignumber.js';
 import { uniqBy } from 'lodash-es';
+import type { Namespace, TFunction } from 'react-i18next';
 import { encodeFunctionData } from 'viem';
 import { BoostAbi } from '../../../../../../config/abi/BoostAbi.ts';
-import { bigNumberToBigInt } from '../../../../../../helpers/big-number.ts';
-import type { Namespace, TFunction } from 'react-i18next';
+import {
+  BIG_ZERO,
+  bigNumberToBigInt,
+  fromWei,
+  toWei,
+} from '../../../../../../helpers/big-number.ts';
 import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
 import type { BoostPromoEntity } from '../../../../entities/promo.ts';
 import { isTokenEqual, type TokenEntity, type TokenErc20 } from '../../../../entities/token.ts';
@@ -11,11 +16,13 @@ import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
 import { selectBoostById } from '../../../../selectors/boosts.ts';
 import { selectErc20TokenByAddress, selectTokenByAddress } from '../../../../selectors/tokens.ts';
 import { selectVaultPricePerFullShare } from '../../../../selectors/vaults.ts';
+import { selectWalletAddressOrThrow } from '../../../../selectors/wallet.ts';
 import type { BeefyThunk } from '../../../../store/types.ts';
 import { oracleAmountToMooAmount } from '../../../../utils/ppfs.ts';
-import { zapTxnNoun } from '../../helpers/boost.ts';
+import { unstakesFromBoost, zapTxnNoun } from '../../helpers/boost.ts';
 import { getInsertIndex } from '../../helpers/zap.ts';
 import type {
+  AllowanceTokenAmount,
   InputTokenAmount,
   ZapDepositQuote,
   ZapQuoteStepStake,
@@ -25,6 +32,12 @@ import type {
   ZapStrategyIdToWithdrawOption,
   ZapStrategyIdToWithdrawQuote,
 } from '../../transact-types.ts';
+import { isStandardVaultType } from '../../vaults/IVaultType.ts';
+import {
+  BoostShareSource,
+  CombinedShareSource,
+  WalletShareSource,
+} from '../../vaults/ShareSource.ts';
 import type { ZapStep } from '../../zap/types.ts';
 import type {
   IComposableStrategy,
@@ -34,8 +47,9 @@ import type {
   ZapTransactHelpers,
 } from '../IStrategy.ts';
 import type { ZapStrategyId } from '../strategy-configs.ts';
-import { isStandardVaultType } from '../../vaults/IVaultType.ts';
-import { BoostShareSource } from '../../vaults/ShareSource.ts';
+
+const quotePulls = (allowances: AllowanceTokenAmount[], token: TokenEntity) =>
+  allowances.some(allowance => isTokenEqual(allowance.token, token));
 
 type DepositOption = ZapStrategyIdToDepositOption<ZapStrategyId>;
 type DepositQuote = ZapStrategyIdToDepositQuote<ZapStrategyId>;
@@ -52,6 +66,7 @@ export class BoostStrategy implements IComposableStrategy {
   public readonly id: ZapStrategyId;
   private readonly shareToken: TokenErc20;
   private readonly receiptToken: TokenErc20;
+  private readonly walletShares: WalletShareSource;
 
   constructor(
     private readonly inner: IComposableStrategy,
@@ -63,6 +78,7 @@ export class BoostStrategy implements IComposableStrategy {
     const state = getState();
     this.shareToken = selectErc20TokenByAddress(state, vault.chainId, vault.contractAddress);
     this.receiptToken = selectErc20TokenByAddress(state, boost.chainId, boost.contractAddress);
+    this.walletShares = new WalletShareSource(this.shareToken);
   }
 
   get disableVaultDeposit() {
@@ -183,17 +199,28 @@ export class BoostStrategy implements IComposableStrategy {
     if (!shareAllowance) {
       throw new Error('Boost: inner route does not pull the share token');
     }
+    const walletWei = this.walletShares.sharesWeiFromState(this.helpers.getState());
+    const inWallet = BigNumber.min(
+      shareAllowance.amount,
+      fromWei(walletWei, this.shareToken.decimals)
+    );
+    const staked = shareAllowance.amount.minus(inWallet);
     const unstake: ZapQuoteStepUnstake = {
       type: 'unstake',
       boostId: this.boost.id,
-      outputs: [{ token: this.shareToken, amount: shareAllowance.amount }],
+      outputs: [{ token: this.shareToken, amount: staked }],
     };
     return {
       ...quote,
-      steps: [unstake, ...quote.steps],
-      // the router pulls the receipt, not the shares
-      allowances: quote.allowances.map(allowance =>
-        allowance === shareAllowance ? { ...allowance, token: this.receiptToken } : allowance
+      steps: staked.gt(0) ? [unstake, ...quote.steps] : quote.steps,
+      // the wallet's shares go first, the receipt covers the rest
+      allowances: quote.allowances.flatMap(allowance =>
+        allowance === shareAllowance
+          ? [
+              ...(staked.gt(0) ? [{ ...allowance, token: this.receiptToken, amount: staked }] : []),
+              ...(inWallet.gt(0) ? [{ ...allowance, amount: inWallet }] : []),
+            ]
+          : [allowance]
       ),
     } as WithdrawQuote;
   }
@@ -214,15 +241,40 @@ export class BoostStrategy implements IComposableStrategy {
       throw new Error('Boost: inner route has no share token input to unstake');
     }
 
-    // the receipt is 1:1 with shares: pull it instead, unstake it into shares, return any leftover
-    order.inputs = order.inputs.map(input =>
-      input === shareInput ? { ...input, token: this.receiptToken.address } : input
+    // follow the quote's split: wallet shares first (a partial no more than quoted), the receipt (1:1 with shares) unstaked for the rest
+    const walletAllowance = quote.allowances.find(allowance =>
+      isTokenEqual(allowance.token, this.shareToken)
     );
-    steps.unshift(this.buildUnstakeZapStep(new BigNumber(shareInput.amount)));
-    order.outputs = uniqBy(
-      [...order.outputs, { token: this.receiptToken.address, minOutputAmount: '0' }],
-      output => output.token.toLowerCase()
+    const isMax = quote.inputs.every(input => input.max);
+    const inWalletWei = !quotePulls(quote.allowances, this.receiptToken)
+      ? new BigNumber(shareInput.amount)
+      : walletAllowance
+        ? BigNumber.min(
+            shareInput.amount,
+            await this.walletShares.fetchSharesWei(
+              selectWalletAddressOrThrow(this.helpers.getState())
+            ),
+            ...(isMax ? [] : [toWei(walletAllowance.amount, this.shareToken.decimals)])
+          )
+        : BIG_ZERO;
+    const unstakeWei = new BigNumber(shareInput.amount).minus(inWalletWei);
+    order.inputs = order.inputs.flatMap(input =>
+      input === shareInput
+        ? [
+            ...(unstakeWei.gt(0)
+              ? [{ token: this.receiptToken.address, amount: unstakeWei.toString(10) }]
+              : []),
+            ...(inWalletWei.gt(0) ? [{ ...input, amount: inWalletWei.toString(10) }] : []),
+          ]
+        : [input]
     );
+    if (unstakeWei.gt(0)) {
+      steps.unshift(this.buildUnstakeZapStep(unstakeWei));
+      order.outputs = uniqBy(
+        [...order.outputs, { token: this.receiptToken.address, minOutputAmount: '0' }],
+        output => output.token.toLowerCase()
+      );
+    }
 
     return breakdown;
   }
@@ -241,7 +293,9 @@ export class BoostStrategy implements IComposableStrategy {
 
     return {
       step: 'zap-out',
-      message: t('Vault-TxnConfirm', { type: zapTxnNoun(t, false, this.boost.id) }),
+      message: t('Vault-TxnConfirm', {
+        type: zapTxnNoun(t, false, unstakesFromBoost(quote.steps) ? this.boost.id : undefined),
+      }),
       action: zapAction,
       pending: false,
       extraInfo: { zap: true, vaultId: quote.option.vaultId },
@@ -311,15 +365,16 @@ export function withBoost(
   helpers: ZapTransactHelpers,
   boostId: BoostPromoEntity['id'] | undefined
 ): IComposableStrategy {
-  return boostId ?
-      new BoostStrategy(strategy, helpers, selectBoostOfVault(helpers, boostId))
+  return boostId
+    ? new BoostStrategy(strategy, helpers, selectBoostOfVault(helpers, boostId))
     : strategy;
 }
 
-/** helpers for building a route that stakes into / unstakes from `boostId`: its shares are in the boost */
+/** helpers for a route that stakes into / unstakes from `boostId`; pass the quote's allowances when building its order */
 export function withBoostShares(
   helpers: ZapTransactHelpers,
-  boostId: BoostPromoEntity['id'] | undefined
+  boostId: BoostPromoEntity['id'] | undefined,
+  quotedAllowances?: AllowanceTokenAmount[]
 ): ZapTransactHelpers {
   if (!boostId) {
     return helpers;
@@ -329,8 +384,15 @@ export function withBoostShares(
     throw new Error(`Boost ${boostId}: only standard vault shares can be staked`);
   }
   const boost = selectBoostOfVault(helpers, boostId);
+  const staked = new BoostShareSource(boost, vaultType.shareToken);
+  // the wallet only if the quote pulls from it (before quoting: if the app sees shares there)
+  const inWallet = quotedAllowances
+    ? quotePulls(quotedAllowances, vaultType.shareToken)
+    : vaultType.shareSource.sharesWeiFromState(helpers.getState()).gt(0);
   return {
     ...helpers,
-    vaultType: vaultType.withShareSource(new BoostShareSource(boost, vaultType.shareToken)),
+    vaultType: vaultType.withShareSource(
+      inWallet ? new CombinedShareSource([staked, vaultType.shareSource]) : staked
+    ),
   };
 }

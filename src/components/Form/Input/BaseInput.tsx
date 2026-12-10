@@ -1,7 +1,7 @@
 import { type ComponentPropsWithoutRef, forwardRef, memo, type ReactNode, type Ref } from 'react';
-import { styled } from '@repo/styles/jsx';
-import type { RecipeVariantProps } from '@repo/styles/types';
-import { cx, sva } from '@repo/styles/css';
+import { cx, sva } from '#styles/css';
+import { styled } from '#styles/jsx';
+import type { RecipeVariantProps } from '#styles/types';
 
 export type BaseInputProps = CustomProps &
   Omit<ComponentPropsWithoutRef<'input'>, keyof CustomProps>;
@@ -24,11 +24,7 @@ export const BaseInput = memo(
     const [recipeProps, inputProps] = recipe.splitVariantProps(rest);
     const classes = recipe({
       ...recipeProps,
-      status:
-        error ? 'error'
-        : warning ? 'warning'
-        : success ? 'success'
-        : undefined,
+      status: error ? 'error' : warning ? 'warning' : success ? 'success' : undefined,
     });
 
     return (

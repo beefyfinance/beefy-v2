@@ -1,6 +1,6 @@
 import type { FC, FunctionComponent, SVGProps } from 'react';
-import type { BadgeComponent } from '../Badges/types.ts';
 import type { SvgProps } from '../../../../features/data/utils/types-utils.ts';
+import type { BadgeComponent } from '../Badges/types.ts';
 
 type BaseNavItemProps = {
   title: string;

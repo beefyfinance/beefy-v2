@@ -1,3 +1,4 @@
+import { getJson } from '../../../../helpers/http/http.ts';
 import { mapValuesDeep } from '../../utils/array-utils.ts';
 import { featureFlag_simulateBeefyApiError } from '../../utils/feature-flags.ts';
 import type { TreasuryConfig } from '../config-types.ts';
@@ -15,7 +16,6 @@ import type {
   BeefySnapshotActiveResponse,
   ZapAggregatorTokenSupportResponse,
 } from './beefy-api-types.ts';
-import { getJson } from '../../../../helpers/http/http.ts';
 
 export const API_URL = import.meta.env.VITE_API_URL || 'https://api.beefy.finance';
 export const API_ZAP_URL = import.meta.env.VITE_API_ZAP_URL || `${API_URL}/zap`;

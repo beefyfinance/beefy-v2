@@ -1,9 +1,8 @@
 import { memo, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { AnimatedButton } from '../../../../../../components/Button/AnimatedButton.tsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   transactClearQuotes,
   transactFetchQuotes,
@@ -11,15 +10,15 @@ import {
   transactSetSuccessClosed,
   transactSwitchMode,
 } from '../../../../../data/actions/transact.ts';
-import { transactSteps } from '../../../../../data/actions/wallet/transact.ts';
 import { stepperReset } from '../../../../../data/actions/wallet/stepper.ts';
+import { transactSteps } from '../../../../../data/actions/wallet/transact.ts';
+import { isZapQuote } from '../../../../../data/apis/transact/transact-types.ts';
+import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import {
   TransactMode,
   TransactStatus,
 } from '../../../../../data/reducers/wallet/transact-types.ts';
-import type { VaultEntity } from '../../../../../data/entities/vault.ts';
-import { isZapQuote } from '../../../../../data/apis/transact/transact-types.ts';
 import { selectUserVaultBalanceInShareToken } from '../../../../../data/selectors/balance.ts';
 import {
   selectIsStepperStepping,
@@ -37,16 +36,17 @@ import {
   selectTransactSuccessClosed,
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { ActionConnectSwitch } from '../CommonActions/CommonActions.tsx';
 import { ConfirmNotice } from '../ConfirmNotice/ConfirmNotice.tsx';
-import { PriceImpactNotice } from '../PriceImpactNotice/PriceImpactNotice.tsx';
-import { usePriceImpactState } from '../hooks/usePriceImpactState.ts';
 import { useConfirmDisabled } from '../hooks/useActionGates.ts';
-import { QuoteErrorAlert, QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
+import { usePriceImpactState } from '../hooks/usePriceImpactState.ts';
 import { quoteRetryOf, useQuoteAutoRefresh } from '../hooks/useQuoteAutoRefresh.ts';
+import { PriceImpactNotice } from '../PriceImpactNotice/PriceImpactNotice.tsx';
+import { QuoteErrorAlert, QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
+import { VaultFees } from '../VaultFees/VaultFees.tsx';
 import { ZapRoute, ZapRoutePlaceholder } from '../ZapRoute/ZapRoute.tsx';
 import { ZapSlippage } from '../ZapSlippage/ZapSlippage.tsx';
-import { VaultFees } from '../VaultFees/VaultFees.tsx';
 
 type MigrateActionsProps = {
   oldVaultId: VaultEntity['id'];
@@ -91,6 +91,7 @@ export const MigrateActions = memo(function MigrateActions({
 
   // re-quote when slippage changes, but only once a quote has been previewed and not mid-stepper
   const skipInitialSlippageRequote = useRef(true);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally keyed on slippage only
   useEffect(() => {
     if (skipInitialSlippageRequote.current) {
       skipInitialSlippageRequote.current = false;
@@ -99,7 +100,6 @@ export const MigrateActions = memo(function MigrateActions({
     if (quote && !isStepping && !hasNothingToMigrate) {
       dispatch(transactFetchQuotes());
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally keyed on slippage only
   }, [slippage]);
 
   // prefill middleware only fires on a fresh fetch; re-fill on remount when options are cached
@@ -177,15 +177,15 @@ export const MigrateActions = memo(function MigrateActions({
               disabled={isDisabled}
               onClick={isComplete ? handleClose : handleMigrate}
             >
-              {isComplete ?
-                t('Transactn-Close')
-              : isCreating ?
-                t('Transact-CreatingTransaction')
-              : isStepping ?
-                t('Transact-DepositInProgress')
-              : confirmNeededWithChanges ?
-                t('ReplacementVault-Confirm')
-              : t('ReplacementVault-Action')}
+              {isComplete
+                ? t('Transactn-Close')
+                : isCreating
+                  ? t('Transact-CreatingTransaction')
+                  : isStepping
+                    ? t('Transact-DepositInProgress')
+                    : confirmNeededWithChanges
+                      ? t('ReplacementVault-Confirm')
+                      : t('ReplacementVault-Action')}
             </AnimatedButton>
           </ActionConnectSwitch>
           <VaultFees />
@@ -197,21 +197,15 @@ export const MigrateActions = memo(function MigrateActions({
   return (
     <>
       <ZapRoutePlaceholder
-        enableRefresh={
-          retrying ?
-            isQuotePending ?
-              'disabled'
-            : true
-          : false
-        }
+        enableRefresh={retrying ? (isQuotePending ? 'disabled' : true) : false}
         autoRefresh={showAutoRefresh}
         autoRefreshSeconds={autoRefreshSeconds}
       />
-      {quoteStatus === TransactStatus.Rejected && quoteError ?
+      {quoteStatus === TransactStatus.Rejected && quoteError ? (
         <QuoteErrorAlert error={quoteError} action="deposit" fallbackKey="ReplacementVault-Error" />
-      : stickyRetry ?
+      ) : stickyRetry ? (
         <QuoteRetryAlert retry={stickyRetry} />
-      : null}
+      ) : null}
       <ActionsContainer>
         <ActionConnectSwitch chainId={newVault.chainId}>
           <Button

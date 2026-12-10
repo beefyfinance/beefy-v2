@@ -1,5 +1,5 @@
-import { isEqualWith } from 'lodash-es';
 import BigNumber from 'bignumber.js';
+import { isEqualWith } from 'lodash-es';
 import type { TokenAmount } from '../apis/transact/transact-types.ts';
 
 export function bigNumberEqual(a: BigNumber, b: BigNumber): boolean {

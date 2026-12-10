@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PartnerCard } from '../PartnerCard/PartnerCard.tsx';
 import { getPartnerSrc } from '../../../../helpers/partnerSrc.ts';
+import { PartnerCard } from '../PartnerCard/PartnerCard.tsx';
 
 export const NexusCard = memo(function NexusCard() {
   const { t } = useTranslation();

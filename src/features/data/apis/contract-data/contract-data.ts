@@ -18,12 +18,12 @@ import type {
 import { selectTokenByAddress, selectTokenByAddressOrUndefined } from '../../selectors/tokens.ts';
 import { selectVaultById } from '../../selectors/vaults.ts';
 import type { BeefyState } from '../../store/types.ts';
+import { toCallAddress } from '../../utils/address-utils.ts';
 import {
   featureFlag_getContractDataApiChunkSize,
   featureFlag_simulateLiveBoost,
 } from '../../utils/feature-flags.ts';
 import { fetchContract } from '../rpc-contract/viem-contract.ts';
-import { toCallAddress } from '../../utils/address-utils.ts';
 import type {
   BoostContractData,
   BoostRawContractData,
@@ -396,11 +396,11 @@ export class ContractDataAPI<T extends ChainEntity> implements IContractDataApi 
     const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
     // ending soonest, ending furthest, ended recently, ended furthest, never active
     const sortedRewards = sortBy(rewards, ({ periodFinish }) =>
-      periodFinish ?
-        periodFinish.getTime() > now.getTime() ?
-          Number.MIN_SAFE_INTEGER + periodFinish.getTime()
-        : -periodFinish.getTime()
-      : Number.MAX_SAFE_INTEGER
+      periodFinish
+        ? periodFinish.getTime() > now.getTime()
+          ? Number.MIN_SAFE_INTEGER + periodFinish.getTime()
+          : -periodFinish.getTime()
+        : Number.MAX_SAFE_INTEGER
     );
 
     return {
@@ -417,7 +417,7 @@ export class ContractDataAPI<T extends ChainEntity> implements IContractDataApi 
       return undefined;
     }
 
-    const epochSeconds = parseInt(periodFinish);
+    const epochSeconds = parseInt(periodFinish, 10);
     if (isFiniteNumber(epochSeconds)) {
       return new Date(epochSeconds * 1000);
     }

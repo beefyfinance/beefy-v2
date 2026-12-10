@@ -1,13 +1,12 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { AlertError } from '../../../../../../components/Alerts/Alerts.tsx';
 import { LoadingIndicator } from '../../../../../../components/LoadingIndicator/LoadingIndicator.tsx';
 import { TextLoader } from '../../../../../../components/TextLoader/TextLoader.tsx';
 import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { errorToString } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   transactSetInputAmount,
   transactSetTokenInputAmount,
@@ -20,6 +19,7 @@ import {
   selectUserVaultBalanceInDepositTokenWithToken,
   selectUserVaultBalanceInShareToken,
 } from '../../../../../data/selectors/balance.ts';
+import { selectVaultGeoStatus } from '../../../../../data/selectors/restrictions.ts';
 import {
   selectTransactDepositInputVaultId,
   selectTransactForceSelection,
@@ -28,21 +28,21 @@ import {
   selectTransactSelected,
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
-import { selectVaultGeoStatus } from '../../../../../data/selectors/restrictions.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { GeoRestrictedReason } from '../../../GeoRestrictedReason/GeoRestrictedReason.tsx';
 import { RetirePauseReason } from '../../../RetirePauseReason/RetirePauseReason.tsx';
 import { Actions } from '../Actions/Actions.tsx';
 import { CrossChainBelowFeeNotice } from '../CrossChainBelowFeeNotice/CrossChainBelowFeeNotice.tsx';
 import { DepositActions } from '../DepositActions/DepositActions.tsx';
 import { DepositBuyLinks } from '../DepositBuyLinks/DepositBuyLinks.tsx';
+import { DepositFromVaultBoostNotice } from '../DepositFromVaultBoostNotice/DepositFromVaultBoostNotice.tsx';
 import { DepositSourceToggle } from '../DepositSourceToggle/DepositSourceToggle.tsx';
 import { DepositTokenAmountInput } from '../DepositTokenAmountInput/DepositTokenAmountInput.tsx';
 import { FormFooter } from '../FormFooter/FormFooter.tsx';
-import { TransactQuote } from '../TransactQuote/TransactQuote.tsx';
 import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
+import { TransactQuote } from '../TransactQuote/TransactQuote.tsx';
 import { styles } from './styles.ts';
-import { DepositFromVaultBoostNotice } from '../DepositFromVaultBoostNotice/DepositFromVaultBoostNotice.tsx';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -114,15 +114,17 @@ const DepositFormLoader = memo(function DepositFormLoader() {
 
   return (
     <Container noPadding={isLoading && isVaultActive(vault) && geoStatus !== 'blocked'}>
-      {!isVaultActive(vault) ?
+      {!isVaultActive(vault) ? (
         <RetirePauseReason vaultId={vaultId} />
-      : geoStatus === 'blocked' ?
+      ) : geoStatus === 'blocked' ? (
         <GeoRestrictedReason vaultId={vaultId} />
-      : isLoading ?
+      ) : isLoading ? (
         <LoadingIndicator text={t('Transact-Loading')} height={468} />
-      : isError ?
+      ) : isError ? (
         <AlertError>{t('Transact-Options-Error', { error: errorToString(error) })}</AlertError>
-      : <DepositForm />}
+      ) : (
+        <DepositForm />
+      )}
     </Container>
   );
 });
@@ -169,9 +171,11 @@ const DepositFormInputs = memo(function DepositFormInputs() {
       token={token}
       selectLabel={!multipleInputs && index === 0 ? firstSelectLabel : token.symbol}
       tokenAvailable={
-        fromVaultId ?
+        fromVaultId ? (
           <VaultBalance index={0} vaultId={fromVaultId} />
-        : <TokenInWallet token={token} index={index} />
+        ) : (
+          <TokenInWallet token={token} index={index} />
+        )
       }
     />
   ));
@@ -197,12 +201,12 @@ const DepositFormInput = memo(function DepositFormInput({
     <div>
       <div className={classes.labels}>
         <div className={classes.selectLabel}>{selectLabel}</div>
-        {tokenAvailable ?
+        {tokenAvailable ? (
           <div className={classes.availableLabel}>
             {t('Transact-Available')}{' '}
             <span className={classes.availableLabelAmount}>{tokenAvailable}</span>
           </div>
-        : null}
+        ) : null}
       </div>
       <div className={classes.amount}>
         <DepositTokenAmountInput token={token} index={index} />
@@ -231,5 +235,5 @@ const Container = styled('div', {
   },
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default DepositFormLoader;

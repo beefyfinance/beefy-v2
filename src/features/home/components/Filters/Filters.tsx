@@ -1,15 +1,15 @@
 import { memo } from 'react';
-import { ChainButtonFilter } from './components/ChainFilters/ChainButtonFilter.tsx';
-import { UserCategoryButtonFilter } from './components/UserCategoryFilters/UserCategoryButtonFilter.tsx';
-import { AssetTypeButtonFilter } from './components/AssetTypeFilters/AssetTypeButtonFilter.tsx';
-import { ExtendedFiltersButtonDropdown } from './components/ExtendedFilters/ExtendedFiltersButtonDropdown.tsx';
-import { ClearFiltersButton } from './components/ClearFiltersButton/ClearFiltersButton.tsx';
-import { VaultCategoryButtonFilter } from './components/VaultCategoryFilters/VaultCategoryButtonFilter.tsx';
-import { StrategyTypeButtonFilter } from './components/StrategyTypeFilters/StrategyTypeButtonFilter.tsx';
+import { styled } from '#styles/jsx';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
-import { styled } from '@repo/styles/jsx';
-import { Sort } from './components/Sort/Sort.tsx';
+import { AssetTypeButtonFilter } from './components/AssetTypeFilters/AssetTypeButtonFilter.tsx';
+import { ChainButtonFilter } from './components/ChainFilters/ChainButtonFilter.tsx';
+import { ClearFiltersButton } from './components/ClearFiltersButton/ClearFiltersButton.tsx';
+import { ExtendedFiltersButtonDropdown } from './components/ExtendedFilters/ExtendedFiltersButtonDropdown.tsx';
 import { ExtendedFiltersButtonMobileFilters } from './components/ExtendedFilters/ExtendedFiltersButtonMobileFilters.tsx';
+import { Sort } from './components/Sort/Sort.tsx';
+import { StrategyTypeButtonFilter } from './components/StrategyTypeFilters/StrategyTypeButtonFilter.tsx';
+import { UserCategoryButtonFilter } from './components/UserCategoryFilters/UserCategoryButtonFilter.tsx';
+import { VaultCategoryButtonFilter } from './components/VaultCategoryFilters/VaultCategoryButtonFilter.tsx';
 
 export const Filters = memo(function Filters() {
   const isDesktop = useBreakpoint({ from: 'lg' });

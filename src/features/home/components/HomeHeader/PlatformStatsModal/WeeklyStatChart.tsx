@@ -1,6 +1,5 @@
-import { memo, useCallback, useMemo } from 'react';
-import { token } from '@repo/styles/tokens';
 import { fromUnixTime } from 'date-fns';
+import { memo, useCallback, useMemo } from 'react';
 import {
   Area,
   Bar,
@@ -12,13 +11,14 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { token } from '#styles/tokens';
 import { XAxisTick } from '../../../../../components/XAxisTick/XAxisTick.tsx';
 import { minMaxAverage } from '../../../../../helpers/collection.ts';
 import { formatUtcChartDate, formatUtcDate } from '../../../../../helpers/date.ts';
 import { useXAxis, useYAxis } from '../../../../../helpers/graph/hooks.ts';
 import type { TimePointWithMa } from '../../../../data/utils/platform-stats.ts';
-import type { LineTogglesState } from '../../../../vault/components/HistoricGraph/LineToggles/LineToggles.tsx';
 import { ChartBox } from '../../../../vault/components/HistoricGraph/Graph/styles.ts';
+import type { LineTogglesState } from '../../../../vault/components/HistoricGraph/LineToggles/LineToggles.tsx';
 import {
   type BaseTooltipProps,
   TooltipContent,
@@ -94,7 +94,7 @@ export const WeeklyStatChart = memo(function WeeklyStatChart({
             tick={XAxisTick}
             padding="no-gap"
           />
-          {series === 'bar' ?
+          {series === 'bar' ? (
             <Bar
               dataKey="v"
               fill={token('colors.graph.bar.range')}
@@ -102,7 +102,8 @@ export const WeeklyStatChart = memo(function WeeklyStatChart({
               radius={[2, 2, 0, 0]}
               isAnimationActive={false}
             />
-          : <Area
+          ) : (
+            <Area
               dataKey="v"
               stroke={token('colors.graph.bar.range')}
               strokeWidth={1.5}
@@ -111,8 +112,8 @@ export const WeeklyStatChart = memo(function WeeklyStatChart({
               fillOpacity={1}
               isAnimationActive={false}
             />
-          }
-          {toggles.movingAverage ?
+          )}
+          {toggles.movingAverage ? (
             <Area
               dataKey="ma"
               stroke={token('colors.graph.line.movingAverage')}
@@ -120,15 +121,15 @@ export const WeeklyStatChart = memo(function WeeklyStatChart({
               fill="none"
               isAnimationActive={false}
             />
-          : null}
-          {toggles.average ?
+          ) : null}
+          {toggles.average ? (
             <ReferenceLine
               y={avg}
               stroke={token('colors.graph.line.average')}
               strokeWidth={1.5}
               strokeDasharray="3 3"
             />
-          : null}
+          ) : null}
           <Tooltip
             content={tooltipContent}
             cursor={series === 'bar' ? false : { stroke: token('colors.graph.axis') }}

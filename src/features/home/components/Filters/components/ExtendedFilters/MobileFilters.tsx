@@ -1,21 +1,21 @@
-import { memo, useCallback, useState, useEffect } from 'react';
-import { ExtendedFilters } from './ExtendedFilters.tsx';
+import { isEqual } from 'lodash-es';
+import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Button } from '../../../../../../components/Button/Button.tsx';
+import { ScrollableDrawer } from '../../../../../../components/ScrollableDrawer/ScrollableDrawer.tsx';
 import ClearIcon from '../../../../../../images/icons/clear.svg?react';
-import { styled } from '@repo/styles/jsx';
+import type { ChainId } from '../../../../../data/entities/chain.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
+import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import {
   selectFilterChainIds,
   selectFilterContent,
   selectFilteredVaultCount,
   selectFilterPlatformIds,
 } from '../../../../../data/selectors/filtered-vaults.ts';
-import { FilterContent } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import type { ChainId } from '../../../../../data/entities/chain.ts';
-import { isEqual } from 'lodash-es';
-import { ScrollableDrawer } from '../../../../../../components/ScrollableDrawer/ScrollableDrawer.tsx';
+import { ExtendedFilters } from './ExtendedFilters.tsx';
 
 export type MobileFiltersProps = {
   open: boolean;
@@ -61,6 +61,7 @@ export const MobileFilters = memo<MobileFiltersProps>(function MobileFilters({ o
     }
   }, [content, dispatch, onClose]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: snapshot the filters only when the panel changes
   useEffect(() => {
     if (content === FilterContent.Platform) {
       setPlatformsCopy(platforms);
@@ -69,8 +70,7 @@ export const MobileFilters = memo<MobileFiltersProps>(function MobileFilters({ o
     if (content === FilterContent.Chains) {
       setChainsCopy(chains);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [content, dispatch]);
+  }, [content]);
 
   return (
     <ScrollableDrawer
@@ -80,13 +80,14 @@ export const MobileFilters = memo<MobileFiltersProps>(function MobileFilters({ o
       footerChildren={
         <>
           <ClearButton borderless={true} onClick={handleReset}>
-            {content !== FilterContent.Filter ?
-              <>{t('Filter-Cancel')}</>
-            : <>
+            {content !== FilterContent.Filter ? (
+              t('Filter-Cancel')
+            ) : (
+              <>
                 {t('Filter-Clear')}
                 <ClearIcon />
               </>
-            }
+            )}
           </ClearButton>
           <Button style={{ width: '70%' }} variant="cta" borderless={true} onClick={handleShow}>
             {t('Filter-ShownVaults', { number: filteredVaultCount })}

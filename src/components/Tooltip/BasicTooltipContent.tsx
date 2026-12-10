@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { memo } from 'react';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 
 export type BasicTooltipContentProps = {
   title: string;
@@ -14,9 +14,7 @@ export const BasicTooltipContent = memo(function BasicTooltipContent({
   return (
     <>
       <Title>{title}</Title>
-      {content ?
-        <Text>{content}</Text>
-      : null}
+      {content ? <Text>{content}</Text> : null}
     </>
   );
 });

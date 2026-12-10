@@ -1,9 +1,8 @@
-import CloseRounded from '../../../../images/icons/clear.svg?react';
-import Search from '../../../../images/icons/search.svg?react';
 import {
   type ChangeEvent,
   type KeyboardEvent,
   memo,
+  type ReactNode,
   useCallback,
   useEffect,
   useMemo,
@@ -11,22 +10,24 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
-import { IconButton, IconDiv, LoaderContainer } from './styles.ts';
-import { css } from '@repo/styles/css';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
+import { CircularProgress } from '../../../../components/CircularProgress/CircularProgress.tsx';
+import { BaseInput } from '../../../../components/Form/Input/BaseInput.tsx';
+import { useAppNavigate } from '../../../../components/Router/useAppNavigate.ts';
 import { isMaybeDomain, isValidAddress } from '../../../../helpers/addresses.ts';
-import { FloatingError } from './FloatingError/FloatingError.tsx';
+import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
+import CloseRounded from '../../../../images/icons/clear.svg?react';
+import EnterIcon from '../../../../images/icons/enter.svg?react';
+import Search from '../../../../images/icons/search.svg?react';
 import { useResolveDomain } from '../../../data/hooks/resolver.ts';
 import {
   isFulfilledStatus,
   isPendingStatus,
   isRejectedStatus,
 } from '../../../data/reducers/wallet/resolver-types.ts';
-import { BaseInput } from '../../../../components/Form/Input/BaseInput.tsx';
-import { CircularProgress } from '../../../../components/CircularProgress/CircularProgress.tsx';
-import EnterIcon from '../../../../images/icons/enter.svg?react';
-import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
-import { styled } from '@repo/styles/jsx';
+import { FloatingError } from './FloatingError/FloatingError.tsx';
+import { IconButton, IconDiv, LoaderContainer } from './styles.ts';
 
 type AddressInputProps = {
   active?: boolean;
@@ -50,27 +51,24 @@ export const AddressInput = memo(function AddressInput({
   const setActive = controlledSetActive ?? localSetActive;
   const { t } = useTranslation();
   const anchorEl = useRef<HTMLInputElement | null>(null);
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
   const isMobile = useBreakpoint({ to: 'xs' });
 
   const placeholder = useMemo(() => {
-    return isMobile ?
-        t('Dashboard-SearchInput-Placeholder-Mobile')
+    return isMobile
+      ? t('Dashboard-SearchInput-Placeholder-Mobile')
       : t('Dashboard-SearchInput-Placeholder');
   }, [isMobile, t]);
 
-  const handleChange = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      const input = e.target.value;
-      if (isMaybeDomain(input)) {
-        setInputMode('domain');
-      } else {
-        setInputMode('address');
-      }
-      setUserInput(input);
-    },
-    [setUserInput, setInputMode]
-  );
+  const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    const input = e.target.value;
+    if (isMaybeDomain(input)) {
+      setInputMode('domain');
+    } else {
+      setInputMode('address');
+    }
+    setUserInput(input);
+  }, []);
 
   const handleClear = useCallback(() => {
     setUserInput('');
@@ -95,11 +93,11 @@ export const AddressInput = memo(function AddressInput({
 
   const handleFocus = useCallback(() => {
     setHasFocus(true);
-  }, [setHasFocus]);
+  }, []);
 
   const handleBlur = useCallback(() => {
     setHasFocus(false);
-  }, [setHasFocus]);
+  }, []);
 
   const inputLength = userInput.length;
   useEffect(() => {
@@ -112,7 +110,7 @@ export const AddressInput = memo(function AddressInput({
     } else {
       setInputMode('address');
     }
-  }, [userInput, setInputMode]);
+  }, [userInput]);
 
   useEffect(() => {
     if (inputMode === 'domain') {
@@ -130,7 +128,7 @@ export const AddressInput = memo(function AddressInput({
       setIsDomainValid(false);
       setIsDomainResolving(false);
     }
-  }, [inputMode, resolverStatus, setIsDomainValid, setIsDomainResolving]);
+  }, [inputMode, resolverStatus]);
 
   return (
     <>
@@ -148,11 +146,11 @@ export const AddressInput = memo(function AddressInput({
         fullWidth={true}
         onKeyDown={handleGoToDashboardOnEnterKey}
         startAdornment={
-          variant === 'default' ?
+          variant === 'default' ? (
             <IconDiv variant={variant} state="disabled">
               <Search />
             </IconDiv>
-          : null
+          ) : null
         }
         endAdornment={
           <SearchIndicatorButton
@@ -167,13 +165,11 @@ export const AddressInput = memo(function AddressInput({
         placeholder={placeholder}
       />
 
-      {(
-        hasFocus &&
-        !isValid &&
-        userInput.length > 0 &&
-        !isPendingStatus(resolverStatus) &&
-        !isFulfilledStatus(resolverStatus)
-      ) ?
+      {hasFocus &&
+      !isValid &&
+      userInput.length > 0 &&
+      !isPendingStatus(resolverStatus) &&
+      !isFulfilledStatus(resolverStatus) ? (
         <FloatingError
           userInput={userInput}
           reference={anchorEl}
@@ -182,7 +178,7 @@ export const AddressInput = memo(function AddressInput({
           isDomainValid={isDomainValid}
           isDomainResolving={isDomainResolving}
         />
-      : null}
+      ) : null}
     </>
   );
 });
@@ -204,14 +200,14 @@ const SearchIndicatorButton = memo(function SearchIndicatorButton({
   inputMode,
   variant,
 }: SearchIndicatorButtonProps) {
-  const navigate = useNavigate();
+  const navigate = useAppNavigate();
 
   const handleGoToDashboard = useCallback(() => {
     navigate(`/dashboard/${userInput}`);
     handleClear();
   }, [userInput, handleClear, navigate]);
 
-  let children = (
+  let children: ReactNode = (
     <IconDiv variant={variant} state="disabled">
       <Search />
     </IconDiv>
@@ -236,7 +232,7 @@ const SearchIndicatorButton = memo(function SearchIndicatorButton({
       </IconButton>
     );
   } else if (variant === 'default') {
-    children = <></>;
+    children = null;
   }
 
   return <SearchIndicatorLayout variant={variant}>{children}</SearchIndicatorLayout>;

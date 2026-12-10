@@ -6,6 +6,12 @@ import { extractTagFromLpSymbol } from '../../../helpers/tokens.ts';
 import type { PulseHighlightProps } from '../../vault/components/PulseHighlight/PulseHighlight.tsx';
 import type { BoostReward } from '../apis/balance/balance-types.ts';
 import {
+  getBridgeFeeForUsdcAmount,
+  getSupportedChainIds,
+} from '../apis/transact/cctp/CCTPProvider.ts';
+import { computeOptionZapFee } from '../apis/transact/helpers/fee.ts';
+import { convertVaultShareToDepositTokenAmount } from '../apis/transact/helpers/quotes.ts';
+import {
   type CrossChainChainOption,
   type CrossChainTokenOption,
   isCrossChainOption,
@@ -19,32 +25,34 @@ import {
   type TransactQuote,
   type ZapFee,
 } from '../apis/transact/transact-types.ts';
-import { computeOptionZapFee } from '../apis/transact/helpers/fee.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import type { TokenEntity } from '../entities/token.ts';
 import { isSingleGovVault, type VaultEntity } from '../entities/vault.ts';
+import { StepContent } from '../reducers/wallet/stepper-types.ts';
 import {
   DepositSource,
-  TransactMode,
-  TransactStatus,
   type PendingCrossChainOp,
+  TransactMode,
   type TransactSelection,
+  TransactStatus,
 } from '../reducers/wallet/transact-types.ts';
 import type { BeefyState } from '../store/types.ts';
-import { EMPTY_ARRAY, valueOrThrow } from '../utils/selector-utils.ts';
+import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
 import { bigNumberEqual } from '../utils/selector-equality.ts';
+import { EMPTY_ARRAY, valueOrThrow } from '../utils/selector-utils.ts';
 import {
   selectAddressHasVaultPendingWithdrawal,
-  selectBoostUserRewardsInToken,
   selectBalanceKeyForToken,
+  selectBoostUserBalanceInToken,
+  selectBoostUserRewardsInToken,
   selectPastBoostIdsWithUserBalance,
   selectUserBalanceOfToken,
+  selectUserVaultBalanceInDepositToken,
   selectUserVaultBalanceInDepositTokenWithToken,
   selectUserVaultBalanceInShareToken,
   selectUserVaultBalanceInShareTokenIncludingDisplaced,
   selectUserVaultBalanceInUsdIncludingDisplaced,
   selectUserVaultBalanceNotInActiveBoostInShareToken,
-  selectBoostUserBalanceInToken,
   selectVaultSharesToDepositTokenData,
 } from './balance.ts';
 import {
@@ -53,23 +61,16 @@ import {
   selectZapStakeableBoostOrUndefined,
   selectZapUnstakeableBoostOrUndefined,
 } from './boosts.ts';
+import { selectChainById } from './chains.ts';
 import { selectVaultHasActiveGovRewards, selectVaultHasActiveMerklCampaigns } from './rewards.ts';
-import { selectTokenPriceByAddress } from './tokens.ts';
 import { selectIsStepperStepping, selectStepperStepContent } from './stepper.ts';
-import { StepContent } from '../reducers/wallet/stepper-types.ts';
-import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
+import { selectTokenPriceByAddress } from './tokens.ts';
 import {
   selectConnectedUserHasGovRewardsForVault,
   selectConnectedUserHasMerklRewardsForVault,
 } from './user-rewards.ts';
 import { selectVaultById, selectVaultReplacementMigration } from './vaults.ts';
-import { convertVaultShareToDepositTokenAmount } from '../apis/transact/helpers/quotes.ts';
 import { selectWalletAddressIfKnown } from './wallet.ts';
-import { selectChainById } from './chains.ts';
-import {
-  getSupportedChainIds,
-  getBridgeFeeForUsdcAmount,
-} from '../apis/transact/cctp/CCTPProvider.ts';
 
 export const selectTransactStep = (state: BeefyState) => state.ui.transact.step;
 export const selectTransactVaultId = (state: BeefyState) =>
@@ -235,11 +236,12 @@ export const selectTransactSelected = createSelector(
 export const selectTransactIsActiveSelectionVaultSourceWithdraw = (state: BeefyState): boolean => {
   const selectionId = state.ui.transact.selectedSelectionId;
   if (!selectionId) return false;
-  const options = selectTransactOptionsForSelectionId(state, selectionId);
-  if (options.length === 0) return false;
-  return options.every(
-    o => o.strategyId === 'cross-chain' || o.strategyId === 'vault-to-vault-single-token'
-  );
+  const optionIds = selectTransactOptionIdsForSelectionId(state, selectionId) ?? [];
+  if (optionIds.length === 0) return false;
+  return optionIds.every(id => {
+    const strategyId = state.ui.transact.options.byOptionId[id]?.strategyId;
+    return strategyId === 'cross-chain' || strategyId === 'vault-to-vault-single-token';
+  });
 };
 
 export const selectTransactDepositInputAmountExceedsBalance = (state: BeefyState) => {
@@ -261,13 +263,7 @@ export const selectTransactDepositInputAmountExceedsBalance = (state: BeefyState
 };
 
 export const selectTransactWithdrawInputAmountExceedsBalance = (state: BeefyState) => {
-  const isVaultSourceWithdraw = selectTransactIsActiveSelectionVaultSourceWithdraw(state);
-  // Vault-source withdraw (cross-chain or same-chain v2v) dispatches in share-math.
-  // Composer-path withdraws still dispatch in deposit-token math.
-  const userBalance =
-    isVaultSourceWithdraw ?
-      selectTransactWithdrawAvailableInShareToken(state)
-    : selectTransactWithdrawAvailableWithToken(state).amount;
+  const userBalance = selectTransactWithdrawAvailableAsInput(state);
   const value = selectTransactInputIndexAmount(state, 0);
 
   return value.gt(userBalance);
@@ -583,17 +579,10 @@ export const selectTransactOptionIdsForSelectionId = createSelector(
 
 export const selectTransactWithBoostChoice = (state: BeefyState) => state.ui.transact.withBoost;
 
-// deposit: boost by default; withdraw: unstake by default only when the wallet holds no shares
-const selectTransactWithBoostDefault = (state: BeefyState) => {
-  if (state.ui.transact.mode !== TransactMode.Withdraw) {
-    return true;
-  }
-  const vaultId = selectTransactVaultIdOrUndefined(state);
-  return !!vaultId && selectUserVaultBalanceInShareToken(state, vaultId).isZero();
-};
-
+// a deposit stakes unless unticked; a withdraw may always unstake what the wallet's shares can't cover
 export const selectTransactWithBoost = (state: BeefyState) =>
-  selectTransactWithBoostChoice(state) ?? selectTransactWithBoostDefault(state);
+  state.ui.transact.mode === TransactMode.Withdraw ||
+  (selectTransactWithBoostChoice(state) ?? true);
 
 // the vault's one boost a route can stake into (deposit) or unstake from (withdraw), if any fetched option does
 export const selectTransactLiveBoostId = createSelector(
@@ -604,15 +593,15 @@ export const selectTransactLiveBoostId = createSelector(
       return undefined;
     }
     const boost =
-      state.ui.transact.mode === TransactMode.Withdraw ?
-        selectZapUnstakeableBoostOrUndefined(state, vaultId)
-      : selectZapStakeableBoostOrUndefined(state, vaultId);
+      state.ui.transact.mode === TransactMode.Withdraw
+        ? selectZapUnstakeableBoostOrUndefined(state, vaultId)
+        : selectZapStakeableBoostOrUndefined(state, vaultId);
     return boost?.id;
   },
   (byOptionId, liveBoostId) =>
-    liveBoostId && Object.values(byOptionId).some(option => option.boostId === liveBoostId) ?
-      liveBoostId
-    : undefined
+    liveBoostId && Object.values(byOptionId).some(option => option.boostId === liveBoostId)
+      ? liveBoostId
+      : undefined
 );
 
 export const selectTransactBoostAvailable = (state: BeefyState) =>
@@ -628,14 +617,15 @@ export const selectTransactIsLocked = (state: BeefyState) =>
   selectStepperStepContent(state) === StepContent.SuccessTx ||
   selectTransactSuccessClosed(state);
 
-// what a withdraw can spend: the boost's staked shares when unstaking, else the wallet's
-export const selectTransactWithdrawAvailableInShareToken = (state: BeefyState): BigNumber => {
-  const vaultId = selectTransactVaultId(state);
-  const boostId = selectTransactBoostInEffect(state) ? selectTransactLiveBoostId(state) : undefined;
-  return boostId ?
-      selectBoostUserBalanceInToken(state, boostId)
-    : selectUserVaultBalanceInShareToken(state, vaultId);
-};
+// what a withdraw can spend: the wallet's shares, plus the boost's staked shares when unstaking
+export const selectTransactWithdrawAvailableInShareToken = createSelector(
+  (state: BeefyState) => selectUserVaultBalanceInShareToken(state, selectTransactVaultId(state)),
+  (state: BeefyState) => {
+    const boostId = selectTransactBoostInEffect(state) && selectTransactLiveBoostId(state);
+    return boostId ? selectBoostUserBalanceInToken(state, boostId) : undefined;
+  },
+  (inWallet, staked): BigNumber => (staked ? inWallet.plus(staked) : inWallet)
+);
 
 export const selectTransactWithdrawAvailableWithToken = createSelector(
   selectTransactWithdrawAvailableInShareToken,
@@ -646,12 +636,33 @@ export const selectTransactWithdrawAvailableWithToken = createSelector(
   })
 );
 
-/** the selection's options for the current checkbox state: the boosted counterparts, or the plain ones */
+// vault-source withdraws take exact shares (no round-trip wei loss), the rest take deposit tokens
+export const selectTransactWithdrawAvailableAsInput = (state: BeefyState): BigNumber =>
+  selectTransactIsActiveSelectionVaultSourceWithdraw(state)
+    ? selectTransactWithdrawAvailableInShareToken(state)
+    : selectTransactWithdrawAvailableWithToken(state).amount;
+
+// a withdraw unstakes only what the wallet's shares can't cover
+export const selectTransactRouteUsesBoost = (state: BeefyState): boolean => {
+  if (!selectTransactBoostInEffect(state)) {
+    return false;
+  }
+  if (state.ui.transact.mode !== TransactMode.Withdraw || selectTransactInputMaxes(state)[0]) {
+    return true;
+  }
+  const vaultId = selectTransactVaultId(state);
+  const inWallet = selectTransactIsActiveSelectionVaultSourceWithdraw(state)
+    ? selectUserVaultBalanceInShareToken(state, vaultId)
+    : selectUserVaultBalanceInDepositToken(state, vaultId);
+  return selectTransactInputIndexAmount(state, 0).gt(inWallet);
+};
+
+/** the selection's options for the current route: the boosted counterparts, or the plain ones */
 export const selectTransactOptionsForSelectionId = createSelector(
   (state: BeefyState, selectionId: string) =>
     selectTransactOptionIdsForSelectionId(state, selectionId),
   (state: BeefyState) => state.ui.transact.options.byOptionId,
-  selectTransactBoostInEffect,
+  selectTransactRouteUsesBoost,
   (optionIds, byOptionId, withBoost) =>
     optionIds.map(id => byOptionId[id]).filter(option => !!option.boostId === withBoost)
 );
@@ -682,9 +693,9 @@ export const selectTransactVisibleSelectionIdsForChain = createSelector(
   (state: BeefyState) => state.ui.transact.options.byOptionId,
   selectTransactBoostInEffect,
   (selectionIds, optionIdsBySelectionId, byOptionId, withBoost) =>
-    selectionIds ?
-      selectionIds.filter(hasRouteForChoice(optionIdsBySelectionId, byOptionId, withBoost))
-    : EMPTY_ARRAY
+    selectionIds
+      ? selectionIds.filter(hasRouteForChoice(optionIdsBySelectionId, byOptionId, withBoost))
+      : EMPTY_ARRAY
 );
 
 export type SelectedZapFee = {
@@ -792,16 +803,20 @@ export function selectTransactCrossChainPreflight(state: BeefyState): boolean {
   if (slippageDivisor <= 0) return true;
 
   const inputUsd =
-    option.srcHandlerKind === 'vault' ?
-      selectTokenAmountValue(
-        state,
-        convertVaultShareToDepositTokenAmount(state, option.srcVaultId, inputAmounts[0] || BIG_ZERO)
-      )
-    : BigNumber.sum(
-        ...option.inputs.map((token, i) =>
-          selectTokenAmountValue(state, { token, amount: inputAmounts[i] || BIG_ZERO })
+    option.srcHandlerKind === 'vault'
+      ? selectTokenAmountValue(
+          state,
+          convertVaultShareToDepositTokenAmount(
+            state,
+            option.srcVaultId,
+            inputAmounts[0] || BIG_ZERO
+          )
         )
-      );
+      : BigNumber.sum(
+          ...option.inputs.map((token, i) =>
+            selectTokenAmountValue(state, { token, amount: inputAmounts[i] || BIG_ZERO })
+          )
+        );
 
   const usdcPriceUsd = selectTokenPriceByAddress(
     state,
@@ -879,9 +894,8 @@ export const selectCrossChainSortedChains = (
   const walletAddress = selectWalletAddressIfKnown(state);
   const chainsWithBalance: CrossChainChainOption[] = allChainIds.map(chainId => {
     const chain = selectChainById(state, chainId);
-    const totalBalanceUsd =
-      walletAddress ?
-        selectDepositOptionTokensBalanceByChainId(state, chainId, walletAddress)
+    const totalBalanceUsd = walletAddress
+      ? selectDepositOptionTokensBalanceByChainId(state, chainId, walletAddress)
       : BIG_ZERO;
 
     const selectionIds = selectTransactVisibleSelectionIdsForChain(state, chainId);
@@ -892,8 +906,9 @@ export const selectCrossChainSortedChains = (
         const selection = state.ui.transact.selections.bySelectionId[selectionId];
         if (!selection) continue;
         if (selectVaultRefIdForSelection(state, selectionId)) continue;
-        const tokenBalances =
-          walletAddress ? selectSelectionTokenBalances(state, selection, walletAddress) : undefined;
+        const tokenBalances = walletAddress
+          ? selectSelectionTokenBalances(state, selection, walletAddress)
+          : undefined;
         for (const [index, token] of selection.tokens.entries()) {
           const key = selectBalanceKeyForToken(state, token.chainId, token.address);
           if (seenAddresses.has(key)) continue;

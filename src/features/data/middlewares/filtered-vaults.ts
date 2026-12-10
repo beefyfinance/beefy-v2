@@ -18,10 +18,9 @@ import {
 } from '../actions/tokens.ts';
 import { fetchAllVaults } from '../actions/vaults.ts';
 import { calculateZapAvailabilityAction } from '../actions/zap.ts';
-import { storeFilters } from '../reducers/filtered-vaults-storage.ts';
 import { filteredVaultsActions } from '../reducers/filtered-vaults.ts';
+import { storeFilters } from '../reducers/filtered-vaults-storage.ts';
 import { savedVaultsActions } from '../reducers/saved-vaults.ts';
-import { diffFilterValues } from '../utils/filter-values.ts';
 import {
   accountHasChanged,
   chainHasChanged,
@@ -32,6 +31,7 @@ import {
 import { selectActiveChainIds } from '../selectors/chains.ts';
 import { selectIsConfigAvailable } from '../selectors/data-loader/config.ts';
 import { selectWalletAddress } from '../selectors/wallet.ts';
+import { diffFilterValues } from '../utils/filter-values.ts';
 import { startAppListening } from './listener-middleware.ts';
 
 const hasDataLoaded = isFulfilled(fetchChainConfigs, fetchAllVaults, fetchPlatforms, initPromos);

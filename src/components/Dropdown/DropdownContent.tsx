@@ -1,7 +1,7 @@
-import { memo, type ReactNode } from 'react';
-import { useDropdownContext } from './useDropdownContext.ts';
 import { FloatingArrow, FloatingPortal } from '@floating-ui/react';
-import { type HTMLStyledProps, styled } from '@repo/styles/jsx';
+import { memo, type ReactNode } from 'react';
+import { type HTMLStyledProps, styled } from '#styles/jsx';
+import { useDropdownContext } from './useDropdownContext.ts';
 
 export type DropdownContentProps = {
   children: ReactNode;
@@ -31,6 +31,7 @@ export const DropdownContent = memo(function DropdownContent(innerProps: Dropdow
   );
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const DropdownOuter = styled('div', {
   base: {
     colorPalette: 'dropdown.base',
@@ -72,6 +73,7 @@ const DropdownArrow = styled(FloatingArrow, {
   },
 });
 
+// biome-ignore lint/style/useComponentExportOnlyModules: styled() returns a component
 export const DropdownInner = styled('div', {
   base: {
     background: 'colorPalette.background',

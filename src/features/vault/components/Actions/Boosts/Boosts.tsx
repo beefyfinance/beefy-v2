@@ -1,13 +1,13 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
+import { styled } from '#styles/jsx';
 import { selectPastBoostIdsWithUserBalance } from '../../../../data/selectors/balance.ts';
 import { selectVaultCurrentBoostId } from '../../../../data/selectors/boosts.ts';
 import { selectTransactVaultId } from '../../../../data/selectors/transact.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { ActiveBoost } from './ActiveBoost.tsx';
 import { PastBoosts } from './PastBoosts.tsx';
 
-export const Boosts = memo(function Boosts() {
+const Boosts = memo(function Boosts() {
   const vaultId = useAppSelector(selectTransactVaultId);
   const boostId = useAppSelector(state => selectVaultCurrentBoostId(state, vaultId));
   const hasPast = useAppSelector(
@@ -47,5 +47,5 @@ const Divider = styled('div', {
   },
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default Boosts;

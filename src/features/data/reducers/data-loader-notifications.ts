@@ -1,3 +1,5 @@
+import { strictEntries } from '../../../helpers/object.ts';
+import type { ChainId } from '../entities/chain.ts';
 import type {
   DataLoaderState,
   LoaderKeys,
@@ -7,8 +9,6 @@ import type {
   LoaderNotificationKey,
   LoaderState,
 } from './data-loader-types.ts';
-import type { ChainId } from '../entities/chain.ts';
-import { strictEntries } from '../../../helpers/object.ts';
 
 const notificationCategories: LoaderNotificationCategoryMap = {
   rpc: {
@@ -149,8 +149,9 @@ export function getNotifications(
   walletAddress?: string
 ): { common: LoaderNotification[]; user?: LoaderNotification[] } {
   const ignoredChains = new Set(sliceState.statusIndicator.excludeChainIds);
-  const addressState =
-    walletAddress ? sliceState.byAddress[walletAddress.toLowerCase()] : undefined;
+  const addressState = walletAddress
+    ? sliceState.byAddress[walletAddress.toLowerCase()]
+    : undefined;
   const commonErrors = new Map<LoaderNotificationKey, LoaderNotification>();
   const userErrors = new Map<LoaderNotificationKey, LoaderNotification>();
   const addError = (

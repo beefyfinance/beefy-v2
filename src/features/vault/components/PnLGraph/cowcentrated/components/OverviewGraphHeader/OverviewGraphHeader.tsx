@@ -10,14 +10,14 @@ import {
   formatTokenDisplayCondensed,
 } from '../../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import HelpOutline from '../../../../../../../images/icons/mui/HelpOutline.svg?react';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import { selectClmPnl } from '../../../../../../data/selectors/analytics.ts';
 import { selectCowcentratedLikeVaultById } from '../../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
+import { PendingIndexNotice } from '../../../common/PendingIndexNotice.tsx';
 import { Stat } from '../Stat/Stat.tsx';
 import { styles } from './styles.ts';
-import { PendingIndexNotice } from '../../../common/PendingIndexNotice.tsx';
 
 interface OverviewGraphHeaderProps {
   vaultId: VaultEntity['id'];
@@ -96,7 +96,7 @@ export const OverviewGraphHeader = memo(function OverviewGraphHeader({
             tokens[1].token.symbol
           )}
           value2={
-            hasPnlTooltip ?
+            hasPnlTooltip ? (
               <DivWithTooltip
                 tooltip={<ClmPnlTooltipContent userPnl={userPnl} />}
                 variant="dark"
@@ -114,12 +114,14 @@ export const OverviewGraphHeader = memo(function OverviewGraphHeader({
                   <HelpOutline />
                 </div>
               </DivWithTooltip>
-            : <span
+            ) : (
+              <span
                 className={pnl.withClaimedPending.usd.gt(BIG_ZERO) ? classes.green : classes.red}
               >
                 {formatLargeUsd(pnl.withClaimedPending.usd, { positivePrefix: '+$' })}
                 {' PNL'}
               </span>
+            )
           }
           subValue2={
             <DivWithTooltip

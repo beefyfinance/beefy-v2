@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import { Fragment, memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 
 export type InterestTooltipContentProps = {
   rows: {
@@ -28,10 +28,10 @@ export const InterestTooltipContent = memo(function InterestTooltipContent({
       <Rows>
         {rows.map(({ label, value, labelTextParams }, index) => (
           <Fragment key={`${typeof label === 'string' ? label : label[0]}-${index}`}>
-            <Label highlight={highLightLast && lastIndex == index}>
+            <Label highlight={highLightLast && lastIndex === index}>
               {t(label, labelTextParams)}
             </Label>
-            <Value highlight={highLightLast && lastIndex == index}>{t(value)}</Value>
+            <Value highlight={highLightLast && lastIndex === index}>{t(value)}</Value>
           </Fragment>
         ))}
       </Rows>

@@ -1,18 +1,18 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import { memo, type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { AssetsImage } from '../../../../components/AssetsImage/AssetsImage.tsx';
 import { Button } from '../../../../components/Button/Button.tsx';
 import { LinkButton } from '../../../../components/LinkButton/LinkButton.tsx';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import { explorerTokenUrl } from '../../../../helpers/url.ts';
-import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import PlusIcon from '../../../../images/icons/plus.svg?react';
 import { addTokenToWalletAction } from '../../../data/actions/add-to-wallet.ts';
 import type { ChainEntity } from '../../../data/entities/chain.ts';
 import type { TokenEntity } from '../../../data/entities/token.ts';
 import { selectChainById } from '../../../data/selectors/chains.ts';
 import { selectTokenByAddress } from '../../../data/selectors/tokens.ts';
+import { useAppDispatch, useAppSelector } from '../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);

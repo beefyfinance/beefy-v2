@@ -4,8 +4,8 @@ import { groupBy, uniqBy } from 'lodash-es';
 import { BIG_ZERO, compareBigNumber } from '../../../helpers/big-number.ts';
 import { uniqueTokens } from '../../../helpers/tokens.ts';
 import { getTransactApi } from '../apis/instances.ts';
-import type { SerializedError } from '../apis/transact/strategies/error-types.ts';
 import { isSerializableError } from '../apis/transact/strategies/error.ts';
+import type { SerializedError } from '../apis/transact/strategies/error-types.ts';
 import type {
   InputTokenAmount,
   ITransactApi,
@@ -37,10 +37,10 @@ import {
   selectTransactOptionsMode,
   selectTransactOptionsVaultId,
   selectTransactQuoteStatus,
+  selectTransactRouteUsesBoost,
   selectTransactSelectedChainId,
   selectTransactSelectedQuoteOrUndefined,
   selectTransactSelectedSelectionId,
-  selectTransactBoostInEffect,
   selectTransactSelectionById,
   selectTransactVaultId,
 } from '../selectors/transact.ts';
@@ -325,7 +325,7 @@ export const transactFetchQuotes = createAppAsyncThunk<
     // update allowances
     if (walletAddress) {
       const uniqueAllowances = uniqBy(
-        quotes.map(quote => quote.allowances).flat(),
+        quotes.flatMap(quote => quote.allowances),
         allowance =>
           `${allowance.token.chainId}-${allowance.spenderAddress}-${allowance.token.address}`
       );
@@ -379,9 +379,14 @@ export const transactFetchQuotesIfNeeded = createAppAsyncThunk(
       const chainId = selectTransactSelectedChainId(state);
       const selectionId = selectTransactSelectedSelectionId(state);
       const inputAmounts = selectTransactInputAmounts(state);
+      const inputMaxes = selectTransactInputMaxes(state);
       const matchingInputs =
         inputAmounts.length === quote.inputs.length &&
-        inputAmounts.every((amount, index) => amount.eq(quote.inputs[index].amount));
+        inputAmounts.every(
+          (amount, index) =>
+            amount.eq(quote.inputs[index].amount) &&
+            !!inputMaxes[index] === !!quote.inputs[index].max
+        );
 
       shouldFetch =
         option.chainId !== chainId ||
@@ -389,7 +394,7 @@ export const transactFetchQuotesIfNeeded = createAppAsyncThunk(
         // vaultId never matches selectionId/inputs already capture any real change
         (!isVaultSourceDepositOption(option) && option.vaultId !== vaultId) ||
         option.selectionId !== selectionId ||
-        !!option.boostId !== selectTransactBoostInEffect(state) ||
+        !!option.boostId !== selectTransactRouteUsesBoost(state) ||
         !matchingInputs;
     }
 

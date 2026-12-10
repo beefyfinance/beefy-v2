@@ -1,5 +1,5 @@
 import { memo, type ReactNode } from 'react';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 
 interface TitleProps {
   text: ReactNode;

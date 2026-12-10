@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchUserMerklRewardsAction } from '../../actions/user-rewards/merkl-user-rewards.ts';
 import type { Draft } from 'immer';
+import { fetchUserMerklRewardsAction } from '../../actions/user-rewards/merkl-user-rewards.ts';
 import type { UserRewardsState } from './user-rewards-types.ts';
 
 const initialState: UserRewardsState = {

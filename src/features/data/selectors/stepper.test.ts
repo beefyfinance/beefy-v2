@@ -1,7 +1,7 @@
 import BigNumber from 'bignumber.js';
-import { pad, parseEventLogs, toEventSelector, toHex } from 'viem';
 import type * as Viem from 'viem';
 import type { Hex, Log, TransactionReceipt } from 'viem';
+import { pad, parseEventLogs, toEventSelector, toHex } from 'viem';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ZERO_ADDRESS } from '../../../helpers/addresses.ts';
 import type { BeefyState } from '../store/types.ts';
@@ -10,6 +10,7 @@ import {
   selectMintResult,
   selectZapReceived,
   selectZapReturned,
+  selectZapUnstaked,
 } from './stepper.ts';
 
 vi.mock('viem', async importOriginal => {
@@ -151,6 +152,7 @@ function makeState(walletActions: unknown): BeefyState {
             id: 'test-boost',
             type: 'boost',
             chainId: CHAIN,
+            vaultId: 'test-vault',
             contractAddress: BOOST_CONTRACT,
           },
         },
@@ -371,6 +373,38 @@ describe('stepper success selectors', () => {
         expect(selectZapReceived(state, 'test-vault')).toEqual(first);
       }
       expect(parseEventLogsMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('selectZapUnstaked', () => {
+    const unstakeLogs = () => [
+      transferLog(BOOST_CONTRACT, USER, ZAP_CONTRACT, 2n * 10n ** 18n),
+      transferLog(BOOST_CONTRACT, ZAP_CONTRACT, ZERO_ADDRESS, 2n * 10n ** 18n),
+      transferLog(MINT_CONTRACT, BOOST_CONTRACT, ZAP_CONTRACT, 2n * 10n ** 18n),
+      transferLog(MINT_CONTRACT, USER, ZAP_CONTRACT, 4n * 10n ** 18n),
+    ];
+
+    it('reads the boost receipt the zap pulled in, as shares or the deposit token', () => {
+      const state = zapState(unstakeLogs());
+      const shares = selectZapUnstaked(state, 'test-boost', undefined);
+      expect(shares.map(item => [item.token.symbol, item.amount.toString(10)])).toEqual([
+        ['mooMOO', '2'],
+      ]);
+      // 2 shares at a ppfs of 1.5
+      const deposit = selectZapUnstaked(state, 'test-boost', 'test-vault');
+      expect(deposit.map(item => [item.token.symbol, item.amount.toString(10)])).toEqual([
+        ['MOO', '3'],
+      ]);
+    });
+
+    it('is empty when the wallet shares covered the withdraw', () => {
+      const logs = [transferLog(MINT_CONTRACT, USER, ZAP_CONTRACT, 4n * 10n ** 18n)];
+      expect(selectZapUnstaked(zapState(logs), 'test-boost', 'test-vault')).toHaveLength(0);
+    });
+
+    it('ignores the receipt a boosted deposit mints to the router', () => {
+      const logs = [transferLog(BOOST_CONTRACT, ZERO_ADDRESS, ZAP_CONTRACT, 2n * 10n ** 18n)];
+      expect(selectZapUnstaked(zapState(logs), 'test-boost', 'test-vault')).toHaveLength(0);
     });
   });
 

@@ -1,6 +1,6 @@
-import type { Plugin } from 'vite';
-import type { OutputAsset } from 'rollup';
 import { createHash } from 'node:crypto';
+import type { OutputAsset } from 'rollup';
+import type { Plugin } from 'vite';
 import { getHeadersApi, type HeadersPluginApi } from './headers-plugin.ts';
 
 /** Directive name to source list; `true` for valueless directives like upgrade-insecure-requests */
@@ -70,7 +70,7 @@ function assetSourceToString(asset: OutputAsset): string {
   return typeof asset.source === 'string' ? asset.source : Buffer.from(asset.source).toString();
 }
 
-// eslint-disable-next-line no-restricted-syntax -- required for Vite plugin
+// biome-ignore lint/style/noDefaultExport: required for Vite plugin
 export default function ({ directives, reportOnly = false, reportTo }: CspPluginOptions): Plugin {
   const headerName = reportOnly ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy';
   const policyDirectives = reportTo ? withReportTo(directives) : directives;
@@ -88,7 +88,7 @@ export default function ({ directives, reportOnly = false, reportTo }: CspPlugin
       order: 'post',
       handler(_options, bundle) {
         const index = bundle['index.html'];
-        if (!index || index.type !== 'asset') {
+        if (index?.type !== 'asset') {
           throw new Error('index.html not found in bundle');
         }
         const hashes = getInlineScriptHashes(assetSourceToString(index));

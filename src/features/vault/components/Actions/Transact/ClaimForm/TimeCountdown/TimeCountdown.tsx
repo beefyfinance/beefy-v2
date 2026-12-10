@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef } from 'react';
-import Timer from '../../../../../../../images/icons/mui/Timer.svg?react';
 import { legacyMakeStyles } from '../../../../../../../helpers/mui.ts';
+import Timer from '../../../../../../../images/icons/mui/Timer.svg?react';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
@@ -31,7 +31,7 @@ export const TimeCountdown = memo(function TimeCountdown({ until }: TimeCountdow
         ref.current.innerHTML = '';
       }
     }
-  }, [ref, until]);
+  }, [until]);
 
   return (
     <div className={classes.timer}>

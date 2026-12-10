@@ -1,12 +1,12 @@
 import { memo, type ReactNode, useLayoutEffect, useState } from 'react';
-import { getMatchMedia } from '../../hooks/useMediaQuery.ts';
 import { entries } from '../../helpers/object.ts';
-import type { BreakpointMatches } from './types.ts';
 import {
   BreakpointContext,
   defaultBreakpointMatches,
   getQueries,
 } from '../../hooks/useBreakpoints.ts';
+import { getMatchMedia } from '../../hooks/useMediaQuery.ts';
+import type { BreakpointMatches } from './types.ts';
 
 export const BreakpointProvider = memo<{ children: ReactNode }>(function BreakpointProvider({
   children,
@@ -30,11 +30,11 @@ export const BreakpointProvider = memo<{ children: ReactNode }>(function Breakpo
     });
 
     return () => {
-      listeners.forEach(({ matchMedia, listener }) =>
-        matchMedia.removeEventListener('change', listener)
-      );
+      listeners.forEach(({ matchMedia, listener }) => {
+        matchMedia.removeEventListener('change', listener);
+      });
     };
-  }, [setMatches]);
+  }, []);
 
   return <BreakpointContext.Provider value={matches}>{children}</BreakpointContext.Provider>;
 });

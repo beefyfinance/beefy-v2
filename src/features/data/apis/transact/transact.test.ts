@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
+import type * as VaultSelectors from '../../selectors/vaults.ts';
 import type { BeefyState } from '../../store/types.ts';
 import type { ZapTransactHelpers } from './strategies/IStrategy.ts';
-import type { ISwapAggregator } from './swap/ISwapAggregator.ts';
 import type { ZapStrategyConfig } from './strategies/strategy-configs.ts';
+import type { ISwapAggregator } from './swap/ISwapAggregator.ts';
 import { TransactApi } from './transact.ts';
-import type * as VaultSelectors from '../../selectors/vaults.ts';
 
 vi.mock('../../selectors/vaults.ts', async importOriginal => ({
   ...(await importOriginal<typeof VaultSelectors>()),

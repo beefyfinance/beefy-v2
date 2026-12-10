@@ -203,7 +203,7 @@ export function createFulfilledActionCapturer(dispatch: BeefyDispatchFn, getStat
   function prepareAction(action: CustomAction<unknown>): () => CustomAction<unknown> {
     return () => {
       // replace the action state with the latest available state
-      if (action.payload && action.payload.state) {
+      if (action.payload?.state) {
         return {
           ...action,
           payload: {
@@ -240,9 +240,8 @@ export function createFulfilledActionCapturer(dispatch: BeefyDispatchFn, getStat
     const extra = {};
     return new Promise((resolve, reject) => {
       try {
-        // eslint-disable-next-line @typescript-eslint/no-floating-promises
-        asyncAction(
-          // @ts-ignore I could not find a proper TS type here
+        void asyncAction(
+          // @ts-expect-error I could not find a proper TS type here
           (action: AsyncThunkAction) => {
             // if this is the fulfilled action
             if (action.type.endsWith('/fulfilled')) {
@@ -254,7 +253,6 @@ export function createFulfilledActionCapturer(dispatch: BeefyDispatchFn, getStat
               // we reject to avoid being stuck on awaiting the returned promise
               console.error(`Rejected action: ${action.type}`);
               dispatch(action);
-              // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
               return reject(action);
             } else if (action.type.endsWith('/pending')) {
               // dispatch the action to the store reducers as normal
@@ -270,7 +268,6 @@ export function createFulfilledActionCapturer(dispatch: BeefyDispatchFn, getStat
           extra
         );
       } catch (e) {
-        // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
         reject(e);
       }
     });

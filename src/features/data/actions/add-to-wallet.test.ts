@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import aaplUrl from '../../../images/single-assets/AAPL.png?url';
+import usdt0Url from '../../../images/single-assets/USDT0.svg?url';
 import { erc20Token } from '../apis/transact/helpers/same-balance.test-helper.ts';
 import type { TokenEntity } from '../entities/token.ts';
 import type { BeefyState } from '../store/types.ts';
 import { addTokenToWalletAction } from './add-to-wallet.ts';
-import aaplUrl from '../../../images/single-assets/AAPL.png?url';
-import usdt0Url from '../../../images/single-assets/USDT0.svg?url';
 
 const ORIGIN = 'https://app.beefy.test';
 

@@ -80,9 +80,8 @@ export type UserlessZapWithdrawBreakdown = {
   expectedTokens: TokenEntity[];
 };
 
-export interface IComposableStrategy<
-  TId extends ZapStrategyId = ZapStrategyId,
-> extends IZapStrategy<TId> {
+export interface IComposableStrategy<TId extends ZapStrategyId = ZapStrategyId>
+  extends IZapStrategy<TId> {
   getHelpers(): TransactHelpers;
   fetchDepositUserlessZapBreakdown(
     quote: ZapStrategyIdToDepositQuote<TId>

@@ -1,4 +1,3 @@
-import { type HTMLProps, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   arrow as arrowMiddleware,
   autoUpdate,
@@ -13,6 +12,7 @@ import {
   useInteractions,
   useRole,
 } from '@floating-ui/react';
+import { type HTMLProps, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TooltipData, TooltipOptions } from './types.ts';
 
 export function useTooltip<TRef extends ReferenceType = Element>({
@@ -68,7 +68,7 @@ export function useTooltip<TRef extends ReferenceType = Element>({
   const interactions = useInteractions([click, hover, dismiss, role]);
   const arrow = useMemo(
     () => ({ width: arrowWidth, height: arrowHeight, ref: arrowRef }),
-    [arrowWidth, arrowHeight, arrowRef]
+    [arrowWidth, arrowHeight]
   );
   const baseGetReferenceProps = interactions.getReferenceProps;
   const getReferenceProps = useCallback(
@@ -88,7 +88,7 @@ export function useTooltip<TRef extends ReferenceType = Element>({
     if (disabled && open) {
       setOpen(false);
     }
-  }, [open, disabled, setOpen]);
+  }, [open, disabled]);
 
   return useMemo(
     () => ({
@@ -102,6 +102,6 @@ export function useTooltip<TRef extends ReferenceType = Element>({
       ...data,
       layer,
     }),
-    [open, setOpen, variant, size, arrow, interactions, data, getReferenceProps, layer]
+    [open, variant, size, arrow, interactions, data, getReferenceProps, layer]
   );
 }

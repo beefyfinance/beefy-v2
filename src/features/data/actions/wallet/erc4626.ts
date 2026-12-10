@@ -1,29 +1,29 @@
+import type BigNumber from 'bignumber.js';
+import { getAddress, type PublicClient, parseAbiItem } from 'viem';
+import { readContract } from 'viem/actions';
+import { Erc4626VaultAbi } from '../../../../config/abi/Erc4626VaultAbi.ts';
+import { fromWei, toWeiBigInt } from '../../../../helpers/big-number.ts';
+import { bigintRange } from '../../../../helpers/bigint.ts';
+import { formatTokenDisplay } from '../../../../helpers/format.ts';
+import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
+import { contractCall, fetchContract } from '../../apis/rpc-contract/viem-contract.ts';
+import { isTokenErc20 } from '../../entities/token.ts';
 import {
   isErc4626AsyncWithdrawVault,
   isErc4626Vault,
   type VaultEntity,
 } from '../../entities/vault.ts';
-import type BigNumber from 'bignumber.js';
+import { selectUserVaultPendingWithdrawal } from '../../selectors/balance.ts';
+import { selectChainById } from '../../selectors/chains.ts';
+import { selectErc20TokenByAddress, selectTokenByAddress } from '../../selectors/tokens.ts';
+import { selectVaultById } from '../../selectors/vaults.ts';
+import { selectWalletAddress } from '../../selectors/wallet.ts';
 import {
   captureWalletErrors,
   selectVaultTokensToRefresh,
   sendTransaction,
   txStart,
 } from './common.ts';
-import { selectWalletAddress } from '../../selectors/wallet.ts';
-import { rpcClientManager } from '../../apis/rpc-contract/rpc-manager.ts';
-import { selectChainById } from '../../selectors/chains.ts';
-import { selectErc20TokenByAddress, selectTokenByAddress } from '../../selectors/tokens.ts';
-import { contractCall, fetchContract } from '../../apis/rpc-contract/viem-contract.ts';
-import { fromWei, toWeiBigInt } from '../../../../helpers/big-number.ts';
-import { getAddress, parseAbiItem, type PublicClient } from 'viem';
-import { isTokenErc20 } from '../../entities/token.ts';
-import { Erc4626VaultAbi } from '../../../../config/abi/Erc4626VaultAbi.ts';
-import { selectUserVaultPendingWithdrawal } from '../../selectors/balance.ts';
-import { selectVaultById } from '../../selectors/vaults.ts';
-import { formatTokenDisplay } from '../../../../helpers/format.ts';
-import { bigintRange } from '../../../../helpers/bigint.ts';
-import { readContract } from 'viem/actions';
 
 export const deposit = (vault: VaultEntity, amount: BigNumber) => {
   return captureWalletErrors(async (dispatch, getState) => {
@@ -129,10 +129,7 @@ export const requestRedeem = (vault: VaultEntity, oracleAmount: BigNumber, max: 
       contract.read.convertToShares([wantedAssets]),
       contract.read.balanceOf([account]),
     ]);
-    const redeemShares =
-      max ? maxShares
-      : wantedShares > maxShares ? maxShares
-      : wantedShares;
+    const redeemShares = max || wantedShares > maxShares ? maxShares : wantedShares;
 
     await sendTransaction({
       dispatch,

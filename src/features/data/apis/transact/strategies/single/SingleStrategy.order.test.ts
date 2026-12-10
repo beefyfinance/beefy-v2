@@ -12,8 +12,8 @@ import {
 } from '../../helpers/same-balance.test-helper.ts';
 import { SwapAggregator } from '../../swap/SwapAggregator.ts';
 import { WNativeSwapProvider } from '../../swap/wnative/WNativeSwapProvider.ts';
-import { StandardVaultType } from '../../vaults/StandardVaultType.ts';
 import type { SingleDepositOption } from '../../transact-types.ts';
+import { StandardVaultType } from '../../vaults/StandardVaultType.ts';
 import type { ZapTransactHelpers } from '../IStrategy.ts';
 import { SingleStrategy } from './SingleStrategy.ts';
 

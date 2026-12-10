@@ -101,7 +101,7 @@ async function main() {
     network: chain,
     zaps: [{ strategyId: 'solidly', ammId: `${chain}-aero-v2` }],
   };
-  await saveJson(path, [vault, ...vaults], 'prettier');
+  await saveJson(path, [vault, ...vaults], 'biome');
   console.log(
     `Added ${id} to ${path}. Review the risk flags and createdAt before using this config.`
   );

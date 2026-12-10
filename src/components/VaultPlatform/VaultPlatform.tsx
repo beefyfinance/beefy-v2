@@ -24,9 +24,9 @@ export const VaultPlatform = memo(function VaultPlatform({ vaultId }: VaultPlatf
 
   return (
     <>
-      {providerName && providerName !== platformName ?
-        t('VaultTag-PlatformWithProvider', { platform: platformName, provider: providerName })
-      : t('VaultTag-Platform', { platform: platformName })}
+      {providerName && providerName !== platformName
+        ? t('VaultTag-PlatformWithProvider', { platform: platformName, provider: providerName })
+        : t('VaultTag-Platform', { platform: platformName })}
     </>
   );
 });

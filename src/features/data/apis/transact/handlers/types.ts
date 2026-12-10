@@ -3,6 +3,7 @@ import type { ChainEntity } from '../../../entities/chain.ts';
 import type { BoostPromoEntity } from '../../../entities/promo.ts';
 import type { TokenEntity } from '../../../entities/token.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
+import type { ChainTransactHelpers, ZapTransactHelpers } from '../strategies/IStrategy.ts';
 import type {
   AllowanceTokenAmount,
   InputTokenAmount,
@@ -12,7 +13,6 @@ import type {
   ZapQuoteStepSwapAggregator,
 } from '../transact-types.ts';
 import type { OrderInput, OrderOutput, ZapStep } from '../zap/types.ts';
-import type { ChainTransactHelpers, ZapTransactHelpers } from '../strategies/IStrategy.ts';
 
 /** Source handler kind: 'swap' (token-in → output), 'vault' (vault-share-in → output). */
 export type SourceHandlerKind = 'swap' | 'vault';

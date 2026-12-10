@@ -68,6 +68,8 @@ export function listActiveBlockerCategories(filters: FilterValues): BlockerCateg
         return filters.minimumUnderlyingTvl.gt(0);
       case 'userCategory':
         return filters.userCategory !== 'all';
+      default:
+        return false;
     }
   });
 }

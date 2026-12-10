@@ -1,22 +1,22 @@
+import { getJson } from '../../../../helpers/http/http.ts';
+import type { ChainEntity } from '../../entities/chain.ts';
+import type { TokenEntity } from '../../entities/token.ts';
+import type { VaultEntity } from '../../entities/vault.ts';
 import type {
   ApiAvgApys,
   ApiChartData,
   ApiCowcentratedChartData,
-  ApiRevenueStats,
   ApiRanges,
-  ApiStat,
+  ApiRevenueStats,
   ApiRevenueStatType,
+  ApiStat,
   ApiTimeBucket,
   ApiTvlByChains,
   IBeefyDataApi,
 } from './beefy-data-api-types.ts';
-import type { VaultEntity } from '../../entities/vault.ts';
-import type { TokenEntity } from '../../entities/token.ts';
-import type { ChainEntity } from '../../entities/chain.ts';
-import { getJson } from '../../../../helpers/http/http.ts';
 
 export class BeefyDataApi implements IBeefyDataApi {
-  private readonly version = 'tiger';
+  private readonly version = 'v2';
   private readonly data: string;
 
   constructor() {

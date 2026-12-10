@@ -1,23 +1,25 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import type BigNumber from 'bignumber.js';
 import type { ComponentType, ReactNode } from 'react';
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import { useCollapse } from '../../../../../../components/Collapsable/hooks.ts';
 import { Trans, useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
-import { SpinLoader } from '../../../../../../components/SpinLoader/SpinLoader.tsx';
+import { useCollapse } from '../../../../../../components/Collapsable/hooks.ts';
 import { ListJoin } from '../../../../../../components/ListJoin.tsx';
+import type { ReloadSpinnerState } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
+import { SpinLoader } from '../../../../../../components/SpinLoader/SpinLoader.tsx';
+import { ExplorerAddressLink } from '../../../../../../components/Tenderly/Links/ExplorerAddressLink.tsx';
 import {
   TokenAmount as TokenAmountDisplay,
   TokenAmountFromEntity,
 } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
-import { ExplorerAddressLink } from '../../../../../../components/Tenderly/Links/ExplorerAddressLink.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { formatPercent } from '../../../../../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import CheckmarkIcon from '../../../../../../images/icons/checkmark.svg?react';
+import ExpandMore from '../../../../../../images/icons/mui/ExpandMore.svg?react';
+import PlayIcon from '../../../../../../images/icons/play.svg?react';
 import { transactSwitchStep } from '../../../../../data/actions/transact.ts';
 import { selectZapClaimRewards } from '../../../../../data/actions/wallet/transact.ts';
-import type { ContractRewardToken } from '../../../../../data/entities/token.ts';
 import {
   type AllowanceTokenAmount,
   isCowcentratedDepositQuote,
@@ -26,6 +28,7 @@ import {
   type TokenAmount,
   type ZapQuote,
   type ZapQuoteStep,
+  type ZapQuoteStepBridge,
   type ZapQuoteStepBuild,
   type ZapQuoteStepDeposit,
   type ZapQuoteStepFee,
@@ -35,22 +38,22 @@ import {
   type ZapQuoteStepUnstake,
   type ZapQuoteStepUnused,
   type ZapQuoteStepWithdraw,
-  type ZapQuoteStepBridge,
 } from '../../../../../data/apis/transact/transact-types.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
+import type { ContractRewardToken } from '../../../../../data/entities/token.ts';
 import { StepContent } from '../../../../../data/reducers/wallet/stepper-types.ts';
 import { TransactStep } from '../../../../../data/reducers/wallet/transact-types.ts';
+import { selectPendingAllowances } from '../../../../../data/selectors/allowances.ts';
+import {
+  selectChainById,
+  selectChainIdsNativeSharedWithWrapped,
+} from '../../../../../data/selectors/chains.ts';
 import {
   selectIsStepperRecoveryExecution,
   selectIsStepperStepping,
   selectStepperCurrentStep,
   selectStepperStepContent,
 } from '../../../../../data/selectors/stepper.ts';
-import { selectPendingAllowances } from '../../../../../data/selectors/allowances.ts';
-import {
-  selectChainById,
-  selectChainIdsNativeSharedWithWrapped,
-} from '../../../../../data/selectors/chains.ts';
 import {
   selectCrossChainRecoveryQuote,
   selectCrossChainRecoveryQuoteOpId,
@@ -59,14 +62,13 @@ import {
   selectTransactSuccessClosed,
 } from '../../../../../data/selectors/transact.ts';
 import { selectZapSwapProviderName } from '../../../../../data/selectors/zap.ts';
-import { QuoteTitle } from '../QuoteTitle/QuoteTitle.tsx';
-import type { ReloadSpinnerState } from '../../../../../../components/ReloadSpinner/ReloadSpinner.tsx';
-import { QuoteTitleRefresh } from '../QuoteTitleRefresh/QuoteTitleRefresh.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { ProviderIcon } from '../ProviderIcon/ProviderIcon.tsx';
-import ExpandMore from '../../../../../../images/icons/mui/ExpandMore.svg?react';
+import { QuoteTitle } from '../QuoteTitle/QuoteTitle.tsx';
+import { QuoteTitleRefresh } from '../QuoteTitleRefresh/QuoteTitleRefresh.tsx';
 import { styles } from './styles.ts';
-import CheckmarkIcon from '../../../../../../images/icons/checkmark.svg?react';
-import PlayIcon from '../../../../../../images/icons/play.svg?react';
+
+const noChain = <></>;
 
 export type StepStatusState = 'list' | 'finished' | 'inProgress' | 'notStarted' | 'failed';
 
@@ -256,7 +258,7 @@ const ClaimStep = memo(function ClaimStep({ rewards, number, status }: ClaimStep
           i18nKey="Transact-Route-Step-Claim"
           components={{
             tokenAmounts: <ListJoin items={tokenAmounts} />,
-            chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+            chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
           }}
         />
       </div>
@@ -275,11 +277,11 @@ const StepContentSwap = memo(function StepContentSwap({
   );
 
   const textKey =
-    via === 'aggregator' && providerId === 'wnative' ?
-      step.toToken.type === 'native' ?
-        'Transact-Route-Step-Unwrap'
-      : 'Transact-Route-Step-Wrap'
-    : 'Transact-Route-Step-Swap';
+    via === 'aggregator' && providerId === 'wnative'
+      ? step.toToken.type === 'native'
+        ? 'Transact-Route-Step-Unwrap'
+        : 'Transact-Route-Step-Wrap'
+      : 'Transact-Route-Step-Swap';
 
   return (
     <Trans
@@ -293,7 +295,7 @@ const StepContentSwap = memo(function StepContentSwap({
       components={{
         fromAmount: <TokenAmountFromEntity amount={step.fromAmount} token={step.fromToken} />,
         toAmount: <TokenAmountFromEntity amount={step.toAmount} token={step.toToken} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -313,7 +315,7 @@ const StepContentBuild = memo(function StepContentBuild({
       i18nKey="Transact-Route-Step-Build"
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -332,7 +334,7 @@ const StepContentDeposit = memo(function StepContentDeposit({
       i18nKey="Transact-Route-Step-Deposit"
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -351,7 +353,7 @@ const StepContentStake = memo(function StepContentStake({
       i18nKey={step.boostId ? 'Transact-Route-Step-StakeBoost' : 'Transact-Route-Step-Stake'}
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -371,7 +373,7 @@ const StepContentUnstake = memo(function StepContentUnstake({
       i18nKey={step.boostId ? 'Transact-Route-Step-UnstakeBoost' : 'Transact-Route-Step-Unstake'}
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -391,7 +393,7 @@ const StepContentWithdraw = memo(function StepContentWithdraw({
       i18nKey="Transact-Route-Step-Withdraw"
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -410,7 +412,7 @@ const StepContentSplit = memo(function StepContentSplit({
       i18nKey="Transact-Route-Step-Split"
       components={{
         tokenAmounts: <ListJoin items={tokenAmounts} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -431,16 +433,14 @@ const StepContentUnused = memo(function StepContentUnused({
   }, [step]);
 
   return (
-    <>
-      <Trans
-        t={t}
-        i18nKey="Transact-Route-Step-Unused"
-        components={{
-          tokenAmounts: <ListJoin items={tokenAmounts} />,
-          chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
-        }}
-      />
-    </>
+    <Trans
+      t={t}
+      i18nKey="Transact-Route-Step-Unused"
+      components={{
+        tokenAmounts: <ListJoin items={tokenAmounts} />,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
+      }}
+    />
   );
 });
 
@@ -461,7 +461,7 @@ const StepContentBridge = memo(function StepContentBridge({
       }}
       components={{
         fromAmount: <TokenAmountFromEntity amount={step.fromAmount} token={step.fromToken} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -478,12 +478,12 @@ const StepFeeRate = memo(function StepFeeRate({
   return (
     <>
       {formatPercent(bps / 10000, 2)}
-      {discounted ?
+      {discounted ? (
         <>
           {' '}
           <span className={css(styles.feeOriginal)}>{formatPercent(originalBps / 10000, 2)}</span>
         </>
-      : null}
+      ) : null}
     </>
   );
 });
@@ -505,7 +505,7 @@ const StepContentFee = memo(function StepContentFee({
         feeAmount: <TokenAmountFromEntity amount={step.feeAmount} token={step.token} />,
         rate: <StepFeeRate bps={step.bps} originalBps={step.originalBps} />,
         recipient: <ExplorerAddressLink chainId={step.token.chainId} address={step.recipient} />,
-        chain: chainId ? <ChainTag chainId={chainId} /> : <></>,
+        chain: chainId ? <ChainTag chainId={chainId} /> : noChain,
       }}
     />
   );
@@ -748,40 +748,39 @@ export const ZapRoute = memo(function ZapRoute({
   }
 
   const headerClickable = expandable || hasMultipleOptions;
-  const onHeaderClick =
-    expandable ? handleToggle
-    : hasMultipleOptions ? handleSwitch
-    : undefined;
+  const onHeaderClick = expandable ? handleToggle : hasMultipleOptions ? handleSwitch : undefined;
   const showContent = !expandable || open;
 
   return (
     <div className={css(cssProp)}>
-      {enableRefresh ?
+      {enableRefresh ? (
         <QuoteTitleRefresh
           title={t('Transact-ZapRoute')}
           enableRefresh={true}
           autoRefresh={autoRefresh}
           autoRefreshSeconds={autoRefreshSeconds}
         />
-      : <div className={css(styles.title)}>{t('Transact-ZapRoute')}</div>}
+      ) : (
+        <div className={css(styles.title)}>{t('Transact-ZapRoute')}</div>
+      )}
       <div className={css(styles.routeHolder)}>
         <div
           className={css(styles.routeHeader, headerClickable && styles.routerHeaderClickable)}
           onClick={onHeaderClick}
         >
           <QuoteTitle quote={quote} />
-          {expandable ?
+          {expandable ? (
             <Icon className={css(styles.expandIcon)} />
-          : hasMultipleOptions ?
+          ) : hasMultipleOptions ? (
             '>'
-          : undefined}
+          ) : undefined}
         </div>
-        {showContent ?
+        {showContent ? (
           <div className={css(styles.routeContent)}>
             <div className={css(styles.steps)}>
-              {claimRewards ?
+              {claimRewards ? (
                 <ClaimStep rewards={claimRewards} number={1} status={stepStatuses[0]} />
-              : null}
+              ) : null}
               {pendingAllowances.map((allowance, i) => (
                 <ApprovalStep
                   allowance={allowance}
@@ -800,7 +799,7 @@ export const ZapRoute = memo(function ZapRoute({
               ))}
             </div>
           </div>
-        : null}
+        ) : null}
       </div>
     </div>
   );
@@ -821,14 +820,16 @@ export const ZapRoutePlaceholder = memo(function ZapRoutePlaceholder({
   const { t } = useTranslation();
   return (
     <div className={css(cssProp)}>
-      {enableRefresh !== false ?
+      {enableRefresh !== false ? (
         <QuoteTitleRefresh
           title={t('Transact-ZapRoute')}
           enableRefresh={enableRefresh}
           autoRefresh={autoRefresh}
           autoRefreshSeconds={autoRefreshSeconds}
         />
-      : <div className={css(styles.title)}>{t('Transact-ZapRoute')}</div>}
+      ) : (
+        <div className={css(styles.title)}>{t('Transact-ZapRoute')}</div>
+      )}
       <div className={css(styles.routeHolder, styles.routeHolderDisabled)}>
         <div className={css(styles.routeHeader, styles.routeHeaderDisabled)}>
           <div className={css(styles.placeholderTitle)}>

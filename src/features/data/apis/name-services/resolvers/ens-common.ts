@@ -1,4 +1,4 @@
-import { type Abi, type Address, type Hash } from 'viem';
+import type { Abi, Address, Hash } from 'viem';
 import { ZERO_ADDRESS } from '../../../../../helpers/addresses.ts';
 import type { ChainId } from '../../../entities/chain.ts';
 import { fetchContract } from '../../rpc-contract/viem-contract.ts';

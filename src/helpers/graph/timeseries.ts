@@ -1,29 +1,29 @@
 import BigNumber from 'bignumber.js';
 import { fromUnixTime, getUnixTime, isAfter, isBefore, isEqual, max, subDays } from 'date-fns';
 import { pick, sortBy, sortedUniq } from 'lodash-es';
-import type { DatabarnProductPriceRow } from '../../features/data/apis/databarn/databarn-types.ts';
-import {
-  type TimelineEntryCowcentratedPool,
-  type TimelineEntryCowcentratedVault,
-  type TimelineEntryStandard,
-} from '../../features/data/entities/analytics.ts';
-import { BIG_ONE, BIG_ZERO } from '../big-number.ts';
-import { roundDownMinutes } from '../date.ts';
-import { samplingPeriodMs } from '../sampling-period.ts';
 import type {
   ClmUserHarvestsTimeline,
   ClmUserHarvestsTimelineHarvest,
 } from '../../features/data/actions/analytics.ts';
 import type { ApiPoint } from '../../features/data/apis/beefy/beefy-data-api-types.ts';
-import { ClmPnl } from '../pnl.ts';
-import type { TokenEntity } from '../../features/data/entities/token.ts';
-import { getBigNumberInterpolator, type Interpolator } from '../math.ts';
-import type { GraphBucket } from './types.ts';
-import { graphTimeBucketToSamplingPeriod } from './graph.ts';
 import type {
   ClmPriceHistoryEntryClassic,
   ClmPriceHistoryEntryClm,
 } from '../../features/data/apis/clm/clm-api-types.ts';
+import type { DatabarnProductPriceRow } from '../../features/data/apis/databarn/databarn-types.ts';
+import type {
+  TimelineEntryCowcentratedPool,
+  TimelineEntryCowcentratedVault,
+  TimelineEntryStandard,
+} from '../../features/data/entities/analytics.ts';
+import type { TokenEntity } from '../../features/data/entities/token.ts';
+import { BIG_ONE, BIG_ZERO } from '../big-number.ts';
+import { roundDownMinutes } from '../date.ts';
+import { getBigNumberInterpolator, type Interpolator } from '../math.ts';
+import { ClmPnl } from '../pnl.ts';
+import { samplingPeriodMs } from '../sampling-period.ts';
+import { graphTimeBucketToSamplingPeriod } from './graph.ts';
+import type { GraphBucket } from './types.ts';
 
 // simulate a join between the 3 price series locally
 export interface PriceTsRow {
@@ -63,7 +63,7 @@ export function getInvestorTimeseries(
   const bucketSize = samplingPeriodMs[bucketSizeStr];
   const timeRange = samplingPeriodMs[timeRangeStr];
 
-  const lastDate = new Date(Math.floor(new Date().getTime() / bucketSize) * bucketSize);
+  const lastDate = new Date(Math.floor(Date.now() / bucketSize) * bucketSize);
   const firstDate1 = new Date(lastDate.getTime() - timeRange);
 
   const fixedDate = max([firstDate, firstDate1]);
@@ -382,9 +382,9 @@ class ClmInvestorOverviewTimeSeriesGenerator {
         ...this.historicalVaultData.map(p => ({
           t: p.timestamp,
           v:
-            p.totalSupply === '0' ?
-              BIG_ONE
-            : new BigNumber(p.totalUnderlyingAmount).dividedBy(p.totalSupply),
+            p.totalSupply === '0'
+              ? BIG_ONE
+              : new BigNumber(p.totalUnderlyingAmount).dividedBy(p.totalSupply),
         }))
       );
     }
@@ -410,9 +410,9 @@ class ClmInvestorOverviewTimeSeriesGenerator {
         this.historicalClmData.map(p => ({
           t: p.timestamp,
           v:
-            p.totalSupply === '0' ?
-              BIG_ZERO
-            : new BigNumber(p[`totalAmount${i}`]).dividedBy(p.totalSupply),
+            p.totalSupply === '0'
+              ? BIG_ZERO
+              : new BigNumber(p[`totalAmount${i}`]).dividedBy(p.totalSupply),
         }))
       );
 
@@ -421,11 +421,11 @@ class ClmInvestorOverviewTimeSeriesGenerator {
         ...this.historicalVaultData.map(p => ({
           t: p.timestamp,
           v:
-            p.totalUnderlyingSupply === '0' ?
-              BIG_ZERO
-            : new BigNumber(p.totalUnderlyingBreakdown[i].amount).dividedBy(
-                p.totalUnderlyingSupply
-              ),
+            p.totalUnderlyingSupply === '0'
+              ? BIG_ZERO
+              : new BigNumber(p.totalUnderlyingBreakdown[i].amount).dividedBy(
+                  p.totalUnderlyingSupply
+                ),
         }))
       );
     }
@@ -712,7 +712,7 @@ export function getClmInvestorTimeSeries(
     graphTimeBucketToSamplingPeriod(timeBucket);
   const bucketSize = samplingPeriodMs[bucketSizeStr];
   const timeRange = samplingPeriodMs[timeRangeStr];
-  const lastDate = new Date(Math.floor(new Date().getTime() / bucketSize) * bucketSize);
+  const lastDate = new Date(Math.floor(Date.now() / bucketSize) * bucketSize);
   const rangeStartDate = new Date(lastDate.getTime() - timeRange);
   const firstDate = max([firstDepositDate, rangeStartDate]);
 
@@ -757,7 +757,7 @@ export function getClmInvestorFeesTimeSeries(
     graphTimeBucketToSamplingPeriod(timeBucket);
   const bucketSize = samplingPeriodMs[bucketSizeStr];
   const timeRange = samplingPeriodMs[timeRangeStr];
-  const lastDate = new Date(Math.floor(new Date().getTime() / bucketSize) * bucketSize);
+  const lastDate = new Date(Math.floor(Date.now() / bucketSize) * bucketSize);
   const rangeStartDate = new Date(lastDate.getTime() - timeRange);
   const firstDate = max([firstDepositDate, rangeStartDate]);
   const generator = new ClmInvestorFeesTimeSeriesGenerator(

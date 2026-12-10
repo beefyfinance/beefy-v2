@@ -1,7 +1,7 @@
 import { memo, useCallback } from 'react';
-import type { DismissibleBannerProps } from './types.ts';
-import { Banner } from './Banner.tsx';
 import { useLocalStorageBoolean } from '../../../helpers/useLocalStorageBoolean.ts';
+import { Banner } from './Banner.tsx';
+import type { DismissibleBannerProps } from './types.ts';
 
 export const DismissibleBanner = memo<DismissibleBannerProps>(function DismissibleBanner({
   id,

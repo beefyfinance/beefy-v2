@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { selectMinterById } from '../../../../../data/selectors/minters.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { Card } from '../../../Card/Card.tsx';
 import { CardHeaderTabs } from '../../../Card/CardHeaderTabs.tsx';
 import type { MinterCardParams } from '../MinterCard.tsx';
@@ -34,9 +34,11 @@ export const MintBurnCard = memo(function MintBurn({ vaultId, minterId }: Minter
   return (
     <Card>
       <CardHeaderTabs selected={mintBurn} options={options} onChange={setMintBurn} />
-      {mintBurn === 'mint' ?
+      {mintBurn === 'mint' ? (
         <Mint vaultId={vaultId} minterId={minterId} />
-      : <Burn vaultId={vaultId} minterId={minterId} />}
+      ) : (
+        <Burn vaultId={vaultId} minterId={minterId} />
+      )}
     </Card>
   );
 });

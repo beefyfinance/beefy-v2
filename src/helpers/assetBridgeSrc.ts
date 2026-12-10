@@ -1,5 +1,5 @@
-import { createGlobLoader } from './globLoader.ts';
 import type { BridgeEntity } from '../features/data/entities/bridge.ts';
+import { createGlobLoader } from './globLoader.ts';
 
 const iconPathToUrl = import.meta.glob<string>('../images/bridges/*.svg', {
   query: '?url',

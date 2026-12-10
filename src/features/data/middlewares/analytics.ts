@@ -10,12 +10,12 @@ import { recalculateDepositedVaultsAction } from '../actions/balance.ts';
 import { selectUserDepositedTimelineByVaultId } from '../selectors/analytics.ts';
 import { selectIsUserBalanceAvailable } from '../selectors/balance.ts';
 import { selectIsConfigAvailable } from '../selectors/data-loader/config.ts';
-import { startAppListening } from './listener-middleware.ts';
-import { selectIsAddressBookLoadedGlobal } from '../selectors/data-loader/tokens.ts';
 import {
   selectIsWalletTimelineForUserPending,
   selectIsWalletTimelineForUserRecent,
 } from '../selectors/data-loader/dashboard.ts';
+import { selectIsAddressBookLoadedGlobal } from '../selectors/data-loader/tokens.ts';
+import { startAppListening } from './listener-middleware.ts';
 
 export function addAnalyticsListeners() {
   const timelineDebouncer = createWalletDebouncer(100);

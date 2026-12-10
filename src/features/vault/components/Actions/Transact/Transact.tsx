@@ -1,6 +1,5 @@
 import type { ComponentType } from 'react';
 import { memo, useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../../../../data/store/hooks.ts';
 import { transactClearInput, transactInit } from '../../../../data/actions/transact.ts';
 import type { VaultEntity } from '../../../../data/entities/vault.ts';
 import { TransactStep } from '../../../../data/reducers/wallet/transact-types.ts';
@@ -8,13 +7,14 @@ import {
   selectTransactStep,
   selectTransactVaultIdOrUndefined,
 } from '../../../../data/selectors/transact.ts';
+import { useAppDispatch, useAppSelector } from '../../../../data/store/hooks.ts';
 import { Card } from '../../Card/Card.tsx';
+import { ChainSelectStep } from './ChainSelectStep/ChainSelectStep.tsx';
 import { DepositFromVaultSelectStep } from './DepositFromVaultSelectStep/DepositFromVaultSelectStep.tsx';
 import { FormStep } from './FormStep/FormStep.tsx';
 import { LoadingStep } from './LoadingStep/LoadingStep.tsx';
 import { QuoteSelectStep } from './QuoteSelectStep/QuoteSelectStep.tsx';
 import { TokenSelectStep } from './TokenSelectStep/TokenSelectStep.tsx';
-import { ChainSelectStep } from './ChainSelectStep/ChainSelectStep.tsx';
 
 const stepToComponent: Record<TransactStep, ComponentType> = {
   [TransactStep.Loading]: LoadingStep,

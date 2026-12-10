@@ -1,21 +1,21 @@
 import { memo, useMemo } from 'react';
-import { type VaultEntity } from '../../features/data/entities/vault.ts';
+import { useTranslation } from 'react-i18next';
+import type { VaultEntity } from '../../features/data/entities/vault.ts';
+import { selectChainHasFeature } from '../../features/data/selectors/chains.ts';
 import { selectIsContractDataLoadedOnChain } from '../../features/data/selectors/data-loader/contract-data.ts';
-import { selectPlatformById } from '../../features/data/selectors/platforms.ts';
 import { selectIsPricesAvailable } from '../../features/data/selectors/data-loader/prices.ts';
-import type { TvlBreakdownUnderlying } from '../../features/data/selectors/tvl-types.ts';
+import { selectPlatformById } from '../../features/data/selectors/platforms.ts';
 import {
   selectTvlBreakdownByVaultId,
   tvlBreakdownEqual,
 } from '../../features/data/selectors/tvl.ts';
-import { selectChainHasFeature } from '../../features/data/selectors/chains.ts';
+import type { TvlBreakdownUnderlying } from '../../features/data/selectors/tvl-types.ts';
 import { selectVaultById } from '../../features/data/selectors/vaults.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import type { BeefyState } from '../../features/data/store/types.ts';
 import { formatLargeUsd, formatPercent } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { InterestTooltipContent } from '../InterestTooltipContent/InterestTooltipContent.tsx';
 import { VaultValueStat, type VaultValueStatProps } from '../VaultValueStat/VaultValueStat.tsx';
-import { useTranslation } from 'react-i18next';
 
 type VaultTvlStatResult = {
   label: string;
@@ -31,7 +31,10 @@ export type VaultTvlStatProps = {
   vaultId: VaultEntity['id'];
 } & Omit<VaultValueStatProps, keyof VaultTvlStatResult>;
 
-export const VaultTvlStat = memo(function ({ vaultId, ...passthrough }: VaultTvlStatProps) {
+export const VaultTvlStat = memo(function VaultTvlStat({
+  vaultId,
+  ...passthrough
+}: VaultTvlStatProps) {
   const { t } = useTranslation();
   // @dev don't do this - temp migration away from connect()
   const { label, tvlBreakdown, ...statProps } = useAppSelector(
@@ -125,9 +128,9 @@ type TvlShareTooltipProps = {
 
 export const TvlShareTooltip = memo(function TvlShareTooltip({ breakdown }: TvlShareTooltipProps) {
   const platform = useAppSelector(state =>
-    breakdown.underlyingPlatformId ?
-      selectPlatformById(state, breakdown.underlyingPlatformId)
-    : undefined
+    breakdown.underlyingPlatformId
+      ? selectPlatformById(state, breakdown.underlyingPlatformId)
+      : undefined
   );
 
   const rows = useMemo(() => {

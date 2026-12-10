@@ -17,7 +17,6 @@ import {
 } from '../actions/analytics.ts';
 import { fetchApyAction, fetchAvgApyAction } from '../actions/apy.ts';
 import { fetchLastArticle } from '../actions/articles.ts';
-import { fetchUserGeoCountry } from '../actions/restrictions.ts';
 import { fetchAllBalanceAction, recalculateDepositedVaultsAction } from '../actions/balance.ts';
 import { initiateBoostForm } from '../actions/boosts.ts';
 import { fetchBridgeConfig } from '../actions/bridge.ts';
@@ -32,6 +31,8 @@ import { fetchPlatforms } from '../actions/platforms.ts';
 import { fetchAllPricesAction } from '../actions/prices.ts';
 import { initPromos } from '../actions/promos.ts';
 import { fetchActiveProposals } from '../actions/proposal.ts';
+import { fetchUserGeoCountry } from '../actions/restrictions.ts';
+import { fetchWeeklyRevenueStats } from '../actions/revenue.ts';
 import { fetchOffChainCampaignsAction } from '../actions/rewards.ts';
 import {
   fetchAddressBookAction,
@@ -40,6 +41,7 @@ import {
   reloadBalanceAndAllowanceAndGovRewardsAndBoostData,
 } from '../actions/tokens.ts';
 import { fetchTreasury } from '../actions/treasury.ts';
+import { fetchTvlHistoryMonth, fetchTvlHistoryYear } from '../actions/tvl-history.ts';
 import { fetchUserMerklRewardsAction } from '../actions/user-rewards/merkl-user-rewards.ts';
 import { fetchAllVaults, fetchVaultsLastHarvests } from '../actions/vaults.ts';
 import { initWallet } from '../actions/wallet.ts';
@@ -50,6 +52,7 @@ import {
   fetchZapSwapAggregatorsAction,
 } from '../actions/zap.ts';
 import type { ChainEntity, ChainId } from '../entities/chain.ts';
+import { getNotifications } from './data-loader-notifications.ts';
 import type {
   ByAddressByChainDataEntity,
   ByChainDataEntity,
@@ -64,9 +67,6 @@ import type {
   LoaderStatePending,
   LoaderStateRejected,
 } from './data-loader-types.ts';
-import { fetchWeeklyRevenueStats } from '../actions/revenue.ts';
-import { fetchTvlHistoryMonth, fetchTvlHistoryYear } from '../actions/tvl-history.ts';
-import { getNotifications } from './data-loader-notifications.ts';
 
 const dataLoaderStateInit: LoaderStateIdle = {
   lastFulfilled: undefined,
@@ -532,9 +532,9 @@ function addByAddressAsyncThunkActions<
         );
       }
 
-      globalKeys?.forEach(globalKey =>
-        setGlobalPending(sliceState, globalKey, action.meta.requestId)
-      );
+      globalKeys?.forEach(globalKey => {
+        setGlobalPending(sliceState, globalKey, action.meta.requestId);
+      });
     })
     .addCase(action.rejected, (sliceState, action) => {
       const addressState = getOrCreateAddressState(sliceState, action.meta.arg.walletAddress);
@@ -548,9 +548,9 @@ function addByAddressAsyncThunkActions<
         );
       }
 
-      globalKeys?.forEach(globalKey =>
-        setGlobalRejected(sliceState, globalKey, action.meta.requestId, action.error)
-      );
+      globalKeys?.forEach(globalKey => {
+        setGlobalRejected(sliceState, globalKey, action.meta.requestId, action.error);
+      });
 
       recalculateNotifications(sliceState, action.meta.arg.walletAddress);
     })
@@ -564,9 +564,9 @@ function addByAddressAsyncThunkActions<
         );
       }
 
-      globalKeys?.forEach(globalKey =>
-        setGlobalFulfilled(sliceState, globalKey, action.meta.requestId)
-      );
+      globalKeys?.forEach(globalKey => {
+        setGlobalFulfilled(sliceState, globalKey, action.meta.requestId);
+      });
 
       recalculateNotifications(sliceState, action.meta.arg.walletAddress);
     });

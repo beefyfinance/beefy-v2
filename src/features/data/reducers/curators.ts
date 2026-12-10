@@ -1,9 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { Draft } from 'immer';
-import type { CuratorEntity } from '../entities/curator.ts';
-import type { NormalizedEntity } from '../utils/normalized-entity.ts';
 import { fetchCurators } from '../actions/curators.ts';
 import type { CuratorConfig } from '../apis/config-types.ts';
+import type { CuratorEntity } from '../entities/curator.ts';
+import type { NormalizedEntity } from '../utils/normalized-entity.ts';
 
 /**
  * State containing Curator infos

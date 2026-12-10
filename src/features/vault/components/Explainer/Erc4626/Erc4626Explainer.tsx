@@ -2,7 +2,6 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getApyLabelsTypeForVault } from '../../../../../helpers/apy.ts';
 import { explorerAddressUrl } from '../../../../../helpers/url.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../../data/entities/vault.ts';
 import { selectVaultTotalApyOrUndefined } from '../../../../data/selectors/apy.ts';
 import { selectCurrentBoostByVaultIdOrUndefined } from '../../../../data/selectors/boosts.ts';
@@ -11,6 +10,7 @@ import {
   selectErc4626VaultById,
   selectVaultShouldShowInterest,
 } from '../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { CardTitle } from '../../Card/CardTitle.tsx';
 import { ApyDetails } from '../ApyDetails/ApyDetails.tsx';
 import { Erc4626Description } from '../Description/Erc4626Description.tsx';
@@ -53,13 +53,13 @@ const Erc4626Explainer = memo(function Erc4626Explainer({ vaultId }: Erc4626Expl
       links={links}
       description={<Erc4626Description vaultId={vaultId} />}
       details={
-        showApy ?
+        showApy ? (
           <ApyDetails type={getApyLabelsTypeForVault(vault, apys.totalType)} values={apys} />
-        : null
+        ) : null
       }
     />
   );
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default Erc4626Explainer;

@@ -1,6 +1,5 @@
 import { createSelector, weakMapMemoize } from '@reduxjs/toolkit';
 import BigNumber from 'bignumber.js';
-import { arrayOrStaticEmpty, EMPTY_ARRAY } from '../utils/selector-utils.ts';
 import { type Abi, parseEventLogs, type TransactionReceipt } from 'viem';
 import { ZERO_ADDRESS } from '../../../helpers/addresses.ts';
 import { BIG_ZERO, fromWei } from '../../../helpers/big-number.ts';
@@ -12,9 +11,12 @@ import {
 import { toDepositTokenIfVaultShare } from '../apis/transact/helpers/quotes.ts';
 import type { TokenAmount } from '../apis/transact/transact-types.ts';
 import type { ChainEntity } from '../entities/chain.ts';
+import type { BoostPromoEntity } from '../entities/promo.ts';
 import { isTokenErc20, isTokenNative } from '../entities/token.ts';
+import { isErc4626Vault, isStandardVault, type VaultEntity } from '../entities/vault.ts';
 import type { DstTokenReturned } from '../reducers/wallet/stepper-types.ts';
 import { type Step, StepContent } from '../reducers/wallet/stepper-types.ts';
+import type { CrossChainRecoveryParams } from '../reducers/wallet/transact-types.ts';
 import {
   type BridgeAdditionalData,
   isBaseAdditionalData,
@@ -24,18 +26,17 @@ import {
 } from '../reducers/wallet/wallet-action-types.ts';
 import type { BeefyState } from '../store/types.ts';
 import { isDefined } from '../utils/array-utils.ts';
-import type { CrossChainRecoveryParams } from '../reducers/wallet/transact-types.ts';
+import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
+import { arrayOrStaticEmpty, EMPTY_ARRAY } from '../utils/selector-utils.ts';
 import { selectBoostById } from './boosts.ts';
 import {
   selectChainNativeToken,
   selectChainWrappedNativeToken,
+  selectTokenByAddress,
   selectTokenByAddressOrUndefined,
 } from './tokens.ts';
-import { isStandardVault, isErc4626Vault, type VaultEntity } from '../entities/vault.ts';
-import { selectTokenByAddress } from './tokens.ts';
 import { selectVaultById, selectVaultPricePerFullShare } from './vaults.ts';
 import { selectZapByChainId } from './zap.ts';
-import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
 
 const NO_TOKEN_AMOUNTS = EMPTY_ARRAY;
 
@@ -207,7 +208,7 @@ export function selectBoostClaimed(state: BeefyState): TokenAmount[] {
   const { receipt } = state.user.walletActions.data;
   const { boostId, token, walletAddress } = state.user.walletActions.additional;
 
-  if (!boostId || !receipt || !receipt.logs) {
+  if (!boostId || !receipt?.logs) {
     return NO_TOKEN_AMOUNTS;
   }
 
@@ -344,7 +345,7 @@ function selectZapRouterOutputs(state: BeefyState, expected: boolean): TokenAmou
   }
 
   // We need to know what normal tokens to expect, so we don't show them as dust
-  if (!expectedTokens || !expectedTokens.length) {
+  if (!expectedTokens?.length) {
     return NO_TOKEN_AMOUNTS;
   }
   const expectedTokensAddresses: Set<string> = new Set(
@@ -372,9 +373,9 @@ function selectZapRouterOutputs(state: BeefyState, expected: boolean): TokenAmou
   const tokenAmounts: TokenAmount[] = returnEvents
     .map(e => {
       const token =
-        e.args.token === ZERO_ADDRESS ?
-          native
-        : selectTokenByAddressOrUndefined(state, vault.chainId, e.args.token);
+        e.args.token === ZERO_ADDRESS
+          ? native
+          : selectTokenByAddressOrUndefined(state, vault.chainId, e.args.token);
 
       return {
         amount: token ? fromWei(e.args.amount.toString(10), token.decimals) : BIG_ZERO,
@@ -405,6 +406,49 @@ export function selectZapReceived(
   return received.map(item => toDepositTokenIfVaultShare(state, sharesVaultId, item));
 }
 
+/** The boost receipt a zap pulled to unstake, as the shares it is 1:1 with; shares of `sharesVaultId` are shown as its deposit token */
+export function selectZapUnstaked(
+  state: BeefyState,
+  boostId: BoostPromoEntity['id'] | undefined,
+  sharesVaultId: VaultEntity['id'] | undefined
+): TokenAmount[] {
+  if (!boostId || !isWalletActionSuccess(state.user.walletActions)) {
+    return NO_TOKEN_AMOUNTS;
+  }
+  if (!isZapAdditionalData(state.user.walletActions.additional)) {
+    return NO_TOKEN_AMOUNTS;
+  }
+
+  const { receipt } = state.user.walletActions.data;
+  const boost = selectBoostById(state, boostId);
+  const vault = selectVaultById(state, boost.vaultId);
+  const shareToken = selectTokenByAddressOrUndefined(state, vault.chainId, vault.contractAddress);
+  const zap = selectZapByChainId(state, boost.chainId);
+  if (!receipt || !shareToken || !zap) {
+    return NO_TOKEN_AMOUNTS;
+  }
+
+  const receiptToken = boost.contractAddress.toLowerCase();
+  const router = zap.router.toLowerCase();
+  const pulledWei = parseTransferEvents(receipt.logs)
+    .filter(
+      e =>
+        e.address.toLowerCase() === receiptToken &&
+        e.args.to.toLowerCase() === router &&
+        e.args.from.toLowerCase() !== ZERO_ADDRESS
+    )
+    .reduce((sum, e) => sum + e.args.value, 0n);
+  if (pulledWei === 0n) {
+    return NO_TOKEN_AMOUNTS;
+  }
+
+  const unstaked = {
+    token: shareToken,
+    amount: fromWei(pulledWei.toString(10), shareToken.decimals),
+  };
+  return [sharesVaultId ? toDepositTokenIfVaultShare(state, sharesVaultId, unstaked) : unstaked];
+}
+
 function selectDstTokensReturned(
   state: BeefyState,
   events: DstTokenReturned[],
@@ -414,9 +458,9 @@ function selectDstTokensReturned(
   return events
     .map(e => {
       const token =
-        e.tokenAddress === ZERO_ADDRESS ?
-          native
-        : selectTokenByAddressOrUndefined(state, chainId, e.tokenAddress);
+        e.tokenAddress === ZERO_ADDRESS
+          ? native
+          : selectTokenByAddressOrUndefined(state, chainId, e.tokenAddress);
       return {
         amount: token ? fromWei(e.amount, token.decimals) : BIG_ZERO,
         token,

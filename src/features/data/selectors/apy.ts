@@ -1,6 +1,4 @@
 import { first } from 'lodash-es';
-import { arrayOrStaticEmpty } from '../utils/selector-utils.ts';
-import { bigNumberEqual } from '../utils/selector-equality.ts';
 import { createCachedSelector } from 're-reselect';
 import { EMPTY_AVG_APY } from '../../../helpers/apy.ts';
 import { BIG_ZERO } from '../../../helpers/big-number.ts';
@@ -15,6 +13,8 @@ import {
 import type { AvgApy, TotalApy } from '../reducers/apy-types.ts';
 import type { BeefyState } from '../store/types.ts';
 import { mooAmountToOracleAmount } from '../utils/ppfs.ts';
+import { bigNumberEqual } from '../utils/selector-equality.ts';
+import { arrayOrStaticEmpty } from '../utils/selector-utils.ts';
 import {
   selectBoostUserBalanceInToken,
   selectIsUserBalanceAvailable,
@@ -24,12 +24,12 @@ import {
   selectVaultSharesToDepositTokenData,
 } from './balance.ts';
 import { selectActiveVaultBoostIds, selectVaultCurrentBoostIdWithStatus } from './boosts.ts';
+import { selectIsApyAvailable } from './data-loader/apy.ts';
 import { selectIsConfigAvailable } from './data-loader/config.ts';
 import { selectIsContractDataLoadedOnChain } from './data-loader/contract-data.ts';
 import { selectTokenPriceByAddress } from './tokens.ts';
 import { selectVaultById, selectVaultShouldShowInterest } from './vaults.ts';
 import { selectWalletAddress } from './wallet.ts';
-import { selectIsApyAvailable } from './data-loader/apy.ts';
 
 const EMPTY_TOTAL_APY: TotalApy = {
   totalApy: 0,
@@ -198,9 +198,8 @@ const selectYieldStatsByVaultIdUncached = (
     if (activeBoostId) {
       const sharesInBoost = selectBoostUserBalanceInToken(state, activeBoostId, walletAddress);
       if (sharesInBoost.gt(BIG_ZERO)) {
-        const tokensInBoost =
-          shareData.shareToken ?
-            mooAmountToOracleAmount(
+        const tokensInBoost = shareData.shareToken
+          ? mooAmountToOracleAmount(
               shareData.shareToken,
               shareData.depositToken,
               shareData.ppfs,

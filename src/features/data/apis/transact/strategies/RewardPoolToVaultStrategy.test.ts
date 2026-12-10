@@ -4,12 +4,12 @@ import { decodeFunctionData } from 'viem';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { StandardVaultAbi } from '../../../../../config/abi/StandardVaultAbi.ts';
 import { zapExecuteOrder } from '../../../actions/wallet/zap.ts';
+import type { TokenEntity } from '../../../entities/token.ts';
 import type {
   VaultEntity,
   VaultGovCowcentrated,
   VaultStandardCowcentrated,
 } from '../../../entities/vault.ts';
-import type { TokenEntity } from '../../../entities/token.ts';
 import type { ZapEntity } from '../../../entities/zap.ts';
 import type * as WalletSelectors from '../../../selectors/wallet.ts';
 import type { BeefyState } from '../../../store/types.ts';
@@ -139,9 +139,9 @@ async function makeStrategy(pageVault: typeof rewardPool | typeof mooClmVault = 
   const state = makeState();
   const getState = () => state;
   const vaultType =
-    pageVault === rewardPool ?
-      new GovVaultType(rewardPool as unknown as VaultGovCowcentrated, getState)
-    : new StandardVaultType(mooClmVault as unknown as VaultStandardCowcentrated, getState);
+    pageVault === rewardPool
+      ? new GovVaultType(rewardPool as unknown as VaultGovCowcentrated, getState)
+      : new StandardVaultType(mooClmVault as unknown as VaultStandardCowcentrated, getState);
   const strategy = new RewardPoolToVaultStrategy(
     { strategyId: 'reward-pool-to-vault' },
     {

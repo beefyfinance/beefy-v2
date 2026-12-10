@@ -13,4 +13,4 @@ const { domainToAddress, addressToDomain } = makeEnsResolver<
   },
 });
 
-export { domainToAddress, addressToDomain };
+export { addressToDomain, domainToAddress };

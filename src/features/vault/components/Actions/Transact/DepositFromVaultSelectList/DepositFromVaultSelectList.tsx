@@ -1,16 +1,16 @@
-import { css, type CssStyles, cx } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css, cx } from '#styles/css';
+import { styled } from '#styles/jsx';
 import { ChainIcon } from '../../../../../../components/ChainIcon/ChainIcon.tsx';
 import { SearchInput } from '../../../../../../components/Form/Input/SearchInput.tsx';
 import { Scrollable } from '../../../../../../components/Scrollable/Scrollable.tsx';
 import { VaultIcon } from '../../../../../../components/VaultIdentity/components/VaultIcon/VaultIcon.tsx';
 import { VaultPlatformTag } from '../../../../../../components/VaultIdentity/components/VaultTags/VaultTags.tsx';
-import ChevronRight from '../../../../../../images/icons/chevron-right.svg?react';
 import { formatLargeUsd, formatTokenDisplayCondensed } from '../../../../../../helpers/format.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { simplifySearchText } from '../../../../../../helpers/string.ts';
+import ChevronRight from '../../../../../../images/icons/chevron-right.svg?react';
 import { transactSelectSelection } from '../../../../../data/actions/transact.ts';
 import {
   isCowcentratedGovVault,
@@ -25,8 +25,8 @@ import {
   selectTransactDepositFromVaultEntries,
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { BeefyState } from '../../../../../data/store/types.ts';
-import { simplifySearchText } from '../../../../../../helpers/string.ts';
 import {
   ListItemBalanceAmount,
   ListItemBalanceUsd,
@@ -36,7 +36,7 @@ import {
   SelectListNoResults,
   SelectListSearch,
 } from '../common/CommonListStyles.tsx';
-import { listItemArrow, selectListScrollable } from '../common/CommonListStylesRaw.ts';
+import { listItemArrow } from '../common/CommonListStylesRaw.ts';
 
 type VaultGroupId = 'retired' | 'vault' | 'pool' | 'clmVault' | 'clmPool';
 
@@ -141,11 +141,12 @@ export const DepositFromVaultSelectList = memo(function DepositFromVaultSelectLi
       <SelectListSearch>
         <SearchInput value={search} onValueChange={setSearch} />
       </SelectListSearch>
-      <Scrollable css={selectListScrollable}>
+      <Scrollable>
         <SelectListItems noGap={true}>
-          {totalVisible === 0 ?
+          {totalVisible === 0 ? (
             <SelectListNoResults>{t('Transact-DepositFromVault-NoResults')}</SelectListNoResults>
-          : groups.map(group => (
+          ) : (
+            groups.map(group => (
               <Group key={group.id}>
                 <GroupHeader variant={group.id}>{group.label}</GroupHeader>
                 {group.entries.map(entry => (
@@ -161,7 +162,7 @@ export const DepositFromVaultSelectList = memo(function DepositFromVaultSelectLi
                 ))}
               </Group>
             ))
-          }
+          )}
         </SelectListItems>
       </Scrollable>
     </SelectListContainer>
@@ -214,9 +215,9 @@ const VaultListItem = memo(function VaultListItem({
           <ListItemBalanceAmount className="vault-row-balance">
             {formatTokenDisplayCondensed(balance, decimals, 8)}
           </ListItemBalanceAmount>
-          {balanceUsdFormatted != null ?
+          {balanceUsdFormatted != null ? (
             <ListItemBalanceUsd>{balanceUsdFormatted}</ListItemBalanceUsd>
-          : null}
+          ) : null}
         </BalanceColumn>
         <ChevronRight className={cx('list-item-arrow', css(listItemArrow))} />
       </ListItemRightSide>

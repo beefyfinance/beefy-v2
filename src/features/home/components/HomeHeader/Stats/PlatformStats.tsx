@@ -1,17 +1,17 @@
-import { memo, type MouseEvent, useCallback, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import type BigNumber from 'bignumber.js';
-import { styled } from '@repo/styles/jsx';
+import { type MouseEvent, memo, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Modal } from '../../../../../components/Modal/Modal.tsx';
 import { Sparkline } from '../../../../../components/Sparkline/Sparkline.tsx';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
+import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
+import ExpandMore from '../../../../../images/icons/mui/ExpandMore.svg?react';
 import { selectTotalActiveVaults } from '../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
+import type { BuybackUnit } from '../../../../data/utils/platform-stats.ts';
 import { PlatformStatsModal } from '../PlatformStatsModal/PlatformStatsModal.tsx';
 import { Stat } from './Stat.tsx';
 import { PlatformStatsContainer } from './Stats.tsx';
-import { useBreakpoint } from '../../../../../hooks/useBreakpoint.ts';
-import ExpandMore from '../../../../../images/icons/mui/ExpandMore.svg?react';
-import type { BuybackUnit } from '../../../../data/utils/platform-stats.ts';
 import {
   formatMetricValue,
   METRIC_CONFIG,
@@ -53,7 +53,7 @@ export const PlatformStats = memo(function PlatformStats() {
         onClose={handleClose}
         scrollable={false}
       >
-        {openMetric ?
+        {openMetric ? (
           <PlatformStatsModal
             metric={openMetric}
             onMetricChange={setOpenMetric}
@@ -62,7 +62,7 @@ export const PlatformStats = memo(function PlatformStats() {
             onBuybackUnitChange={setBuybackUnit}
             close={handleClose}
           />
-        : null}
+        ) : null}
       </Modal>
     </PlatformStatsContainer>
   );
@@ -90,20 +90,22 @@ const MetricStat = memo(function MetricStat({
     <Stat
       label={t(METRIC_CONFIG[metric].label)}
       value={
-        metric === 'buyback' ?
+        metric === 'buyback' ? (
           <BuybackAmountStat
             value={data.value}
             unit={buybackUnit}
             onUnitChange={onBuybackUnitChange}
           />
-        : <ValueWithChevron value={formatMetricValue(metric, data.value, buybackUnit)} />
+        ) : (
+          <ValueWithChevron value={formatMetricValue(metric, data.value, buybackUnit)} />
+        )
       }
       onClick={handleClick}
       loading={data.loading}
       trend={
-        data.trend.length > 1 ?
+        data.trend.length > 1 ? (
           <Sparkline values={data.trend} variant={METRIC_CONFIG[metric].trend} />
-        : undefined
+        ) : undefined
       }
     />
   );

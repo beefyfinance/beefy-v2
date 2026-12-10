@@ -45,25 +45,28 @@ const UnstakedClmBannerVaultImpl = memo<UnstakedClmBannerVaultImplProps>(
       )
     );
     const availableTypes =
-      vault.cowcentratedIds.pool && vault.cowcentratedIds.vault ? 'both'
-      : vault.cowcentratedIds.pool ? 'gov'
-      : 'standard';
+      vault.cowcentratedIds.pool && vault.cowcentratedIds.vault
+        ? 'both'
+        : vault.cowcentratedIds.pool
+          ? 'gov'
+          : 'standard';
     const thisType = vault.type;
-    const endOfKey =
-      !fromVault ?
-        `link-${availableTypes}`
+    const endOfKey = !fromVault
+      ? `link-${availableTypes}`
       : `this-${thisType}${availableTypes === 'both' ? '-both' : ''}`;
 
     const components = useMemo(() => {
       return {
-        GovLink:
-          vault.cowcentratedIds.pool ?
-            <InternalLink to={`/vault/${vault.cowcentratedIds.pool}`} />
-          : <span />,
-        VaultLink:
-          vault.cowcentratedIds.vault ?
-            <InternalLink to={`/vault/${vault.cowcentratedIds.vault}`} />
-          : <span />,
+        GovLink: vault.cowcentratedIds.pool ? (
+          <InternalLink to={`/vault/${vault.cowcentratedIds.pool}`} />
+        ) : (
+          <span />
+        ),
+        VaultLink: vault.cowcentratedIds.vault ? (
+          <InternalLink to={`/vault/${vault.cowcentratedIds.vault}`} />
+        ) : (
+          <span />
+        ),
       };
     }, [vault.cowcentratedIds.pool, vault.cowcentratedIds.vault]);
 

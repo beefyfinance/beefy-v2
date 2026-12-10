@@ -1,19 +1,19 @@
+import type { AnyAction } from '@reduxjs/toolkit';
 import BigNumber from 'bignumber.js';
 import { isString } from 'lodash-es';
 import { fetchChainConfigs } from '../../actions/chains.ts';
 import { fetchAllVaults } from '../../actions/vaults.ts';
+import { store } from '../../store/store.ts';
 import { mapValuesDeep } from '../../utils/array-utils.ts';
 import { sleep } from '../../utils/async-utils.ts';
 import { featureFlag_replayReduxActions } from '../../utils/feature-flags.ts';
-import { store } from '../../store/store.ts';
-import type { AnyAction } from '@reduxjs/toolkit';
 
 declare const window: {
   __replay_action_log?: typeof replayReduxActions;
 } & Window &
   typeof globalThis;
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// biome-ignore lint/suspicious/noExplicitAny: recorded actions are untyped
 export async function replayReduxActions(actionsList: any[], delayMs: 200) {
   for (const action of actionsList) {
     // replay removed actions from log

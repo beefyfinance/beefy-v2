@@ -1,4 +1,4 @@
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { DropdownContent as BaseDropdownContent } from '../Dropdown/DropdownContent.tsx';
 
 export const DropdownContent = styled(

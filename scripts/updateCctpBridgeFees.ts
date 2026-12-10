@@ -5,13 +5,13 @@
  * Run: npx tsx scripts/updateCctpBridgeFees.ts
  */
 
-import { getContract } from 'viem';
 import { addressBook } from '@beefyfinance/blockchain-addressbook';
-import { getViemClient } from './common/viem.ts';
-import { appToAddressBookId } from './common/config.ts';
-import type { AppChainId } from './common/chains.ts';
-import { loadString, saveString } from './common/files.ts';
+import { getContract } from 'viem';
 import { CCTP_CONFIG } from '../src/config/cctp/cctp-config.ts';
+import type { AppChainId } from './common/chains.ts';
+import { appToAddressBookId } from './common/config.ts';
+import { loadString, saveString } from './common/files.ts';
+import { getViemClient } from './common/viem.ts';
 
 const receiverFeeAbi = [
   {

@@ -1,6 +1,6 @@
-import { styled } from '@repo/styles/jsx';
 import type BigNumber from 'bignumber.js';
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { TokenAmount } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { VaultDepositTokenImage } from '../../../../../../components/TokenImage/TokenImage.tsx';
 import { extractTagFromLpSymbol } from '../../../../../../helpers/tokens.ts';

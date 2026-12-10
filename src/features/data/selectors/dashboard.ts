@@ -1,10 +1,10 @@
-import { EMPTY_ARRAY } from '../utils/selector-utils.ts';
-import { bigNumberEqual, numberEqual } from '../utils/selector-equality.ts';
 import { createSelector } from '@reduxjs/toolkit';
-import { createCachedSelector } from 're-reselect';
-import { countBy, orderBy } from 'lodash-es';
 import type BigNumber from 'bignumber.js';
+import { countBy, orderBy } from 'lodash-es';
+import { createCachedSelector } from 're-reselect';
 import { BIG_ONE, BIG_ZERO } from '../../../helpers/big-number.ts';
+import { recordEqualBy } from '../../../helpers/object.ts';
+import { areSameSingleAssets, type SingleAsset } from '../../../helpers/singleAssetSrc.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import {
   isCowcentratedLikeVault,
@@ -16,16 +16,16 @@ import {
 } from '../entities/vault.ts';
 import type { BeefyState } from '../store/types.ts';
 import { getTopNArray } from '../utils/array-utils.ts';
-import { isUserClmPnl, type PnlYieldSource, type UserVaultPnl } from './analytics-types.ts';
-import type { UnifiedRewardToken } from './rewards.ts';
+import { bigNumberEqual, numberEqual } from '../utils/selector-equality.ts';
+import { EMPTY_ARRAY } from '../utils/selector-utils.ts';
 import {
   selectClmPnl,
   selectStandardGovPnl,
   selectUserDepositedTimelineByVaultId,
   selectVaultPnl,
 } from './analytics.ts';
+import { isUserClmPnl, type PnlYieldSource, type UserVaultPnl } from './analytics-types.ts';
 import { selectYieldStatsByVaultId } from './apy.ts';
-import type { UserLpBreakdownBalanceAsset } from './balance-types.ts';
 import {
   selectBoostUserRewardsInToken,
   selectGovVaultPendingRewardsWithPrice,
@@ -34,11 +34,16 @@ import {
   selectUserLpBreakdownBalance,
   selectUserVaultBalanceInUsdIncludingDisplaced,
 } from './balance.ts';
+import type { UserLpBreakdownBalanceAsset } from './balance-types.ts';
 import { selectAllVaultBoostIds } from './boosts.ts';
 import { selectChainById } from './chains.ts';
+import { selectIsAnalyticsLoadedByAddress } from './data-loader/analytics.ts';
 import { selectIsConfigAvailable } from './data-loader/config.ts';
+import { selectShouldInitDashboardForUserImpl } from './data-loader/dashboard.ts';
+import { selectIsAddressBookLoadedGlobal } from './data-loader/tokens.ts';
 import { selectIsVaultStable } from './filtered-vaults.ts';
 import { selectPlatformById } from './platforms.ts';
+import type { UnifiedRewardToken } from './rewards.ts';
 import {
   isTokenStock,
   resolveStockCompanyName,
@@ -53,11 +58,6 @@ import {
 } from './tokens.ts';
 import { selectVaultById, selectVaultShouldShowPrice } from './vaults.ts';
 import { selectWalletAddress, selectWalletAddressIfKnown } from './wallet.ts';
-import { selectIsAddressBookLoadedGlobal } from './data-loader/tokens.ts';
-import { selectIsAnalyticsLoadedByAddress } from './data-loader/analytics.ts';
-import { selectShouldInitDashboardForUserImpl } from './data-loader/dashboard.ts';
-import { recordEqualBy } from '../../../helpers/object.ts';
-import { areSameSingleAssets, type SingleAsset } from '../../../helpers/singleAssetSrc.ts';
 
 export enum DashboardDataStatus {
   Loading,
@@ -428,9 +428,9 @@ const withCompanyOnSharedLabels = (
 ) => {
   const labelCounts = countBy(entries, entry => entry.label);
   return entries.map(entry =>
-    entry.company && labelCounts[entry.label] > 1 ?
-      { ...entry, label: `${entry.label} (${entry.company})` }
-    : entry
+    entry.company && labelCounts[entry.label] > 1
+      ? { ...entry, label: `${entry.label} (${entry.company})` }
+      : entry
   );
 };
 const top6TokensByPercentageSummarizer = (
@@ -461,9 +461,9 @@ const selectDashboardUserExposure = <
     selectUserVaultBalanceInUsdIncludingDisplaced(state, vaultId, walletAddress)
   );
   const totalDeposits = vaultDeposits.reduce((acc, deposit) => acc.plus(deposit), BIG_ZERO);
-  const entries = vaultIds
-    .map((vaultId, i) => vaultFn(state, vaultId, vaultDeposits[i], walletAddress))
-    .flat();
+  const entries = vaultIds.flatMap((vaultId, i) =>
+    vaultFn(state, vaultId, vaultDeposits[i], walletAddress)
+  );
   const byKey = entries.reduce(
     (acc, entry) => {
       if (!acc[entry.key]) {

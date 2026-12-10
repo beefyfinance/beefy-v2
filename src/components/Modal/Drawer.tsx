@@ -1,6 +1,6 @@
 import { memo, type ReactNode } from 'react';
-import { Overlay } from './Overlay.tsx';
 import { Dialog, type DialogVariantProps } from './Dialog.tsx';
+import { Overlay } from './Overlay.tsx';
 
 export type DrawerProps = {
   children: ReactNode;

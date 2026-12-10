@@ -6,10 +6,10 @@ type CustomHandlerFn = NonNullable<Parameters<typeof setupListeners>[1]>;
 type CustomHandlerActionCreators = Parameters<CustomHandlerFn>[1];
 type CustomHandlerActions = {
   [K in keyof CustomHandlerActionCreators]: CustomHandlerActionCreators[K] extends (
-    (noArgument: void) => PayloadAction<undefined, infer T>
-  ) ?
-    T
-  : never;
+    noArgument: void
+  ) => PayloadAction<undefined, infer T>
+    ? T
+    : never;
 };
 const internalPrefix = '__rtkq/' as const;
 const internalListenerActions = {
@@ -20,11 +20,11 @@ const internalListenerActions = {
 } as const satisfies CustomHandlerActions;
 
 function isOnline() {
-  return (
-    typeof navigator === 'undefined' ? true
-    : navigator.onLine === undefined ? true
-    : navigator.onLine
-  );
+  return typeof navigator === 'undefined'
+    ? true
+    : navigator.onLine === undefined
+      ? true
+      : navigator.onLine;
 }
 
 function isDocumentVisible(): boolean {

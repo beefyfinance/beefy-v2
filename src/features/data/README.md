@@ -71,7 +71,6 @@ BONUS:
 # REGRESSION TESTING BOOK
 
 - Test contexts
-
   - Any Desktop res (mouse)
   - Any Tablet res (touch) both portrait & landscape
   - White theme / Dark Theme

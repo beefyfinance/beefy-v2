@@ -1,5 +1,5 @@
-import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
 import type { OptionalRecord } from '../../../../utils/types-utils.ts';
+import { PoolExitKind, PoolJoinKind } from '../common/types.ts';
 import { GyroPoolExitKind, GyroPoolJoinKind } from './types.ts';
 
 export const poolJoinKindToGyroPoolJoinKind: OptionalRecord<PoolJoinKind, GyroPoolJoinKind> = {

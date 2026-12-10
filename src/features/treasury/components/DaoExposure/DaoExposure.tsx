@@ -1,10 +1,10 @@
 import { type FC, memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { Section } from '../../../../components/Section/Section.tsx';
 import { TreasuryAvailabilityExposure } from '../TreasuryAvailabilityExposure/TreasuryAvailabilityExposure.tsx';
 import { TreasuryChainExposure } from '../TreasuryChainExposure/TreasuryChainExposure.tsx';
 import { TreasuryTokensExposure } from '../TreasuryTokenExposure/TreasuryTokenExposure.tsx';
-import { styled } from '@repo/styles/jsx';
 
 enum ChartEnum {
   Token = 1,

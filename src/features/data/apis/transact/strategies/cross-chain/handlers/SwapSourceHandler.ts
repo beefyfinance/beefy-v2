@@ -2,17 +2,6 @@ import { BIG_ZERO, toWeiString } from '../../../../../../../helpers/big-number.t
 import { isTokenErc20 } from '../../../../../entities/token.ts';
 import { selectTransactSlippage } from '../../../../../selectors/transact.ts';
 import { selectZapByChainId } from '../../../../../selectors/zap.ts';
-import { Balances } from '../../../helpers/Balances.ts';
-import { getTokenAddress } from '../../../helpers/zap.ts';
-import {
-  isZapQuoteStepSwapAggregator,
-  type InputTokenAmount,
-  type ZapQuoteStep,
-  type ZapQuoteStepSwapAggregator,
-} from '../../../transact-types.ts';
-import { fetchZapAggregatorSwap } from '../../../zap/swap.ts';
-import type { OrderInput, OrderOutput, ZapStep } from '../../../zap/types.ts';
-import type { StrategySwapConfig } from '../../strategy-configs.ts';
 import { collectIntermediateTokens } from '../../../handlers/dust.ts';
 import type {
   ISourceHandler,
@@ -20,6 +9,17 @@ import type {
   SourceHandlerQuote,
   SourceHandlerSteps,
 } from '../../../handlers/types.ts';
+import { Balances } from '../../../helpers/Balances.ts';
+import { getTokenAddress } from '../../../helpers/zap.ts';
+import {
+  type InputTokenAmount,
+  isZapQuoteStepSwapAggregator,
+  type ZapQuoteStep,
+  type ZapQuoteStepSwapAggregator,
+} from '../../../transact-types.ts';
+import { fetchZapAggregatorSwap } from '../../../zap/swap.ts';
+import type { OrderInput, OrderOutput, ZapStep } from '../../../zap/types.ts';
+import type { StrategySwapConfig } from '../../strategy-configs.ts';
 
 type SwapSourceState = {
   input: InputTokenAmount;
@@ -85,15 +85,15 @@ export class SwapSourceHandler implements ISourceHandler<SwapSourceState> {
     }
 
     const allowances =
-      input.amount.gt(BIG_ZERO) && isTokenErc20(input.token) ?
-        [
-          {
-            token: input.token,
-            amount: input.amount,
-            spenderAddress: sourceZap.manager,
-          },
-        ]
-      : [];
+      input.amount.gt(BIG_ZERO) && isTokenErc20(input.token)
+        ? [
+            {
+              token: input.token,
+              amount: input.amount,
+              spenderAddress: sourceZap.manager,
+            },
+          ]
+        : [];
 
     const dustTokens = collectIntermediateTokens({
       anchorToken: outputToken,
@@ -144,7 +144,9 @@ export class SwapSourceHandler implements ISourceHandler<SwapSourceState> {
         swapAggregator,
         state
       );
-      swapZap.zaps.forEach(s => zapSteps.push(s));
+      swapZap.zaps.forEach(s => {
+        zapSteps.push(s);
+      });
       minBalances.subtractMany(swapZap.inputs);
       minBalances.addMany(swapZap.minOutputs);
     }

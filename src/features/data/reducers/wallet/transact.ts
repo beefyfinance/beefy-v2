@@ -17,10 +17,10 @@ import {
   transactSelectQuote,
   transactSelectSelection,
   transactSetExecuting,
-  transactSetSuccessClosed,
   transactSetInputAmount,
   transactSetSelectedChainId,
   transactSetSlippage,
+  transactSetSuccessClosed,
   transactSetWithBoost,
   transactSwitchDepositSource,
   transactSwitchMode,
@@ -159,8 +159,7 @@ const transactSlice = createSlice({
               sliceState.selections.bySelectionId[selectionId]?.tokens[0]?.chainId;
           }
         }
-        // a withdraw's available balance comes from the other share source now: a kept MAX would withdraw all of it
-        if (!keepsToken || sliceState.mode === TransactMode.Withdraw) {
+        if (!keepsToken) {
           clearInputs(sliceState);
         }
       })
@@ -188,7 +187,7 @@ const transactSlice = createSlice({
       })
       .addCase(transactSetInputAmount, (sliceState, action) => {
         const { index, amount, max, enteredAmount } = action.payload;
-        if (!sliceState.inputAmounts[index] || !sliceState.inputAmounts[index].isEqualTo(amount)) {
+        if (!sliceState.inputAmounts[index]?.isEqualTo(amount)) {
           sliceState.inputAmounts[index] = amount;
         }
         if (!sliceState.inputMaxes[index] || sliceState.inputMaxes[index] !== max) {
@@ -196,9 +195,9 @@ const transactSlice = createSlice({
         }
         const currentEntered = sliceState.inputEnteredAmounts[index];
         const enteredUnchanged =
-          currentEntered && enteredAmount ?
-            currentEntered.isEqualTo(enteredAmount)
-          : currentEntered === enteredAmount;
+          currentEntered && enteredAmount
+            ? currentEntered.isEqualTo(enteredAmount)
+            : currentEntered === enteredAmount;
         if (!enteredUnchanged) {
           sliceState.inputEnteredAmounts[index] = enteredAmount;
         }
@@ -411,9 +410,8 @@ const transactSlice = createSlice({
 });
 
 function clearInputs(sliceState: Draft<TransactState>) {
-  const selection =
-    sliceState.selectedSelectionId ?
-      sliceState.selections.bySelectionId[sliceState.selectedSelectionId]
+  const selection = sliceState.selectedSelectionId
+    ? sliceState.selections.bySelectionId[sliceState.selectedSelectionId]
     : undefined;
   if (selection) {
     sliceState.inputAmounts = selection.tokens.map(() => BIG_ZERO);
@@ -514,10 +512,11 @@ function addOptionsToState(sliceState: Draft<TransactState>, options: TransactOp
 
     // Cross-chain options are indexed by the chain the user interacts with:
     // deposits by sourceChainId, withdrawals by destChainId
-    const chainKey =
-      isCrossChainDepositOption(option) ? option.sourceChainId
-      : isCrossChainWithdrawOption(option) ? option.destChainId
-      : option.chainId;
+    const chainKey = isCrossChainDepositOption(option)
+      ? option.sourceChainId
+      : isCrossChainWithdrawOption(option)
+        ? option.destChainId
+        : option.chainId;
     const byChainId = sliceState.selections.byChainId[chainKey];
     if (!byChainId) {
       sliceState.selections.byChainId[chainKey] = [option.selectionId];

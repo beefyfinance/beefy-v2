@@ -1,7 +1,7 @@
 import { memo, type ReactNode } from 'react';
 import { Button } from '../../../../../../components/Button/Button.tsx';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { selectIsStepperStepping } from '../../../../../data/selectors/stepper.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 type ActionButtonProps = {
   onClick: () => void;

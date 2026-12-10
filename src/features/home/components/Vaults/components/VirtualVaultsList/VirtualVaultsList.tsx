@@ -1,5 +1,3 @@
-import { css } from '@repo/styles/css';
-import { token } from '@repo/styles/tokens';
 import { forwardRef, memo, type Ref, useMemo } from 'react';
 import { NavigationType, useNavigationType } from 'react-router';
 import {
@@ -8,10 +6,12 @@ import {
   type ListProps,
   Virtuoso,
 } from 'react-virtuoso';
+import { css } from '#styles/css';
+import { token } from '#styles/tokens';
 import { useBreakpoints } from '../../../../../../hooks/useBreakpoints.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { selectLastViewedVaultsVaultId } from '../../../../../data/selectors/vaults-list.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { Vault } from '../../../Vault/Vault.tsx';
 
 function useVaultHeightEstimate() {
@@ -52,7 +52,7 @@ function itemKey(_index: number, vaultId: VaultEntity['id']) {
 }
 
 const StyledList = memo(
-  forwardRef(function (props: ListProps, ref: Ref<HTMLDivElement>) {
+  forwardRef(function StyledList(props: ListProps, ref: Ref<HTMLDivElement>) {
     return <div ref={ref} {...props} className={listClass} />;
   })
 );

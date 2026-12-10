@@ -1,18 +1,5 @@
-import type {
-  FetchCommonJsonRequest,
-  FetchGetJsonRequest,
-  FetchPostJsonRequest,
-  FetchRequestInit,
-  HttpHelper,
-} from './types.ts';
-import {
-  ABORT_REASON_TIMEOUT,
-  DEFAULT_FETCH_TIMEOUT_MS,
-  getCacheBuster,
-  getTimeoutAbortSignal,
-  getUrlSearchParams,
-  isURLSearchParamsInit,
-} from './helpers.ts';
+import PQueue from 'p-queue';
+import { isError } from '../error.ts';
 import {
   FetchAbortError,
   FetchError,
@@ -24,8 +11,21 @@ import {
   FetchTimeoutError,
   isFetchError,
 } from './errors.ts';
-import { isError } from '../error.ts';
-import PQueue from 'p-queue';
+import {
+  ABORT_REASON_TIMEOUT,
+  DEFAULT_FETCH_TIMEOUT_MS,
+  getCacheBuster,
+  getTimeoutAbortSignal,
+  getUrlSearchParams,
+  isURLSearchParamsInit,
+} from './helpers.ts';
+import type {
+  FetchCommonJsonRequest,
+  FetchGetJsonRequest,
+  FetchPostJsonRequest,
+  FetchRequestInit,
+  HttpHelper,
+} from './types.ts';
 
 /** response decoded as JSON */
 export async function getJson<TResponse>(request: FetchGetJsonRequest): Promise<TResponse> {
@@ -125,7 +125,7 @@ export function makeRateLimitedHttpHelper(
   concurrentRequests: number = 1
 ): HttpHelper {
   const queue = new PQueue({
-    intervalCap: requestsPerSecond >= 1 ? requestsPerSecond : 1,
+    intervalCap: Math.max(requestsPerSecond, 1),
     interval: requestsPerSecond >= 1 ? 1000 : 1000 / requestsPerSecond,
     concurrency: concurrentRequests,
     carryoverConcurrencyCount: true,
@@ -145,15 +145,17 @@ function getRequestUrlInit(request: FetchCommonJsonRequest): {
   init: FetchRequestInit;
 } {
   const signal: AbortSignal | undefined =
-    'signal' in request && request.signal !== undefined ? request.signal
-    : 'timeout' in request && request.timeout !== undefined ? getTimeoutAbortSignal(request.timeout)
-    : getTimeoutAbortSignal(DEFAULT_FETCH_TIMEOUT_MS);
+    'signal' in request && request.signal !== undefined
+      ? request.signal
+      : 'timeout' in request && request.timeout !== undefined
+        ? getTimeoutAbortSignal(request.timeout)
+        : getTimeoutAbortSignal(DEFAULT_FETCH_TIMEOUT_MS);
 
   const headers = request.headers ? new Headers(request.headers) : new Headers();
 
-  const params =
-    request.params ?
-      isURLSearchParamsInit(request.params) ? new URLSearchParams(request.params)
+  const params = request.params
+    ? isURLSearchParamsInit(request.params)
+      ? new URLSearchParams(request.params)
       : getUrlSearchParams(request.params, request.paramsOptions)
     : new URLSearchParams();
   if (request.cacheBuster) {

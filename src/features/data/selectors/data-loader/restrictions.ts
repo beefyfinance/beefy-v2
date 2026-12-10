@@ -1,6 +1,6 @@
 import {
-  DEFAULT_DISPATCHED_RECENT_SECONDS,
   createGlobalDataSelector,
+  DEFAULT_DISPATCHED_RECENT_SECONDS,
   hasLoaderSettledOnce,
   shouldLoaderLoadOnce,
 } from '../data-loader-helpers.ts';

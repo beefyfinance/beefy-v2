@@ -1,18 +1,18 @@
-import { legacyMakeStyles } from '../../../../helpers/mui.ts';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { forwardRef, memo, useCallback } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import type { BridgeEntity } from '../../../data/entities/bridge.ts';
-import { css, type CssStyles } from '@repo/styles/css';
-import { getAssetBridgeIcon } from '../../../../helpers/assetBridgeSrc.ts';
-import type { ChainEntity } from '../../../data/entities/chain.ts';
-import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
-import { styles } from './styles.ts';
+import { type CssStyles, css } from '#styles/css';
+import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
 import {
   DivWithTooltip,
   type DivWithTooltipProps,
 } from '../../../../components/Tooltip/DivWithTooltip.tsx';
-import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
+import { getAssetBridgeIcon } from '../../../../helpers/assetBridgeSrc.ts';
+import { legacyMakeStyles } from '../../../../helpers/mui.ts';
+import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
+import type { BridgeEntity } from '../../../data/entities/bridge.ts';
+import type { ChainEntity } from '../../../data/entities/chain.ts';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -28,9 +28,7 @@ export const NativeTag = memo(function NativeTag({ chain, css: cssProp }: Native
 
   return (
     <TagWithTooltip tooltip={<NativeTooltip chain={chain} />} css={cssProp} hoverCloseDelay={150}>
-      {icon ?
-        <img src={icon} alt={chain.name} className={classes.icon} width={24} />
-      : null}
+      {icon ? <img src={icon} alt={chain.name} className={classes.icon} width={24} /> : null}
       {t('TokenBridge-native')}
     </TagWithTooltip>
   );
@@ -43,8 +41,9 @@ export type BridgeTagProps = {
 };
 export const BridgeTag = memo(function BridgeTag({ bridge, chain, css: cssProp }: BridgeTagProps) {
   const classes = useStyles();
-  const icon =
-    bridge.id.includes('canonical') ? getNetworkSrc(chain.id) : getAssetBridgeIcon(bridge.id);
+  const icon = bridge.id.includes('canonical')
+    ? getNetworkSrc(chain.id)
+    : getAssetBridgeIcon(bridge.id);
 
   return (
     <TagWithTooltip
@@ -52,9 +51,7 @@ export const BridgeTag = memo(function BridgeTag({ bridge, chain, css: cssProp }
       css={cssProp}
       hoverCloseDelay={150}
     >
-      {icon ?
-        <img src={icon} alt={bridge.name} className={classes.icon} width={24} />
-      : null}
+      {icon ? <img src={icon} alt={bridge.name} className={classes.icon} width={24} /> : null}
       {bridge.tagName}
     </TagWithTooltip>
   );

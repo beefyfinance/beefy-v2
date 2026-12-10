@@ -165,9 +165,9 @@ export function orderByBigNumber<T>(
   direction: 'asc' | 'desc' = 'asc'
 ): T[] {
   return [...items].sort(
-    direction === 'asc' ?
-      (a, b) => compareBigNumber(extractor(a), extractor(b))
-    : (a, b) => compareBigNumber(extractor(b), extractor(a))
+    direction === 'asc'
+      ? (a, b) => compareBigNumber(extractor(a), extractor(b))
+      : (a, b) => compareBigNumber(extractor(b), extractor(a))
   );
 }
 

@@ -1,11 +1,11 @@
 import { memo } from 'react';
+import { styled } from '#styles/jsx';
 import { selectTokenByAddress } from '../../../../features/data/selectors/tokens.ts';
 import {
   selectVaultById,
   selectVaultPricePerFullShare,
 } from '../../../../features/data/selectors/vaults.ts';
 import { useAppSelector } from '../../../../features/data/store/hooks.ts';
-import { styled } from '@repo/styles/jsx';
 import { AssetsImage } from '../../../AssetsImage/AssetsImage.tsx';
 
 export const PricePerFullShare = memo(function PricePerFullShare() {

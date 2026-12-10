@@ -3,13 +3,13 @@ import { maxBy, minBy } from 'lodash-es';
 import { useMemo } from 'react';
 import { getClmInvestorFeesTimeSeries } from '../../../../../../../helpers/graph/timeseries.ts';
 import type { GraphBucket } from '../../../../../../../helpers/graph/types.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import type { VaultEntity } from '../../../../../../data/entities/vault.ts';
 import {
   selectUserClmHarvestTimelineByVaultId,
   selectUserFirstDepositDateByVaultId,
 } from '../../../../../../data/selectors/analytics.ts';
 import { selectWalletAddress } from '../../../../../../data/selectors/wallet.ts';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 
 // Same object reference for empty chart data
 export const NO_CHART_DATA = { data: [], tokens: [], minUsd: 0, maxUsd: 0 };

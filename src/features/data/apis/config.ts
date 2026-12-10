@@ -1,4 +1,7 @@
+import { mapValues } from 'lodash-es';
 import { config as chainConfigs, enabledChainIds } from '../../../config/config.ts';
+import { getMinterConfig } from '../../../helpers/getConfig.ts';
+import { entries } from '../../../helpers/object.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import type {
   AmmConfig,
@@ -12,14 +15,11 @@ import type {
   PlatformType,
   SwapAggregatorConfig,
   SwapAggregatorConfigLoose,
-  ZapPriorityTokensConfig,
   VaultConfig,
   ZapConfig,
   ZapFeeRule,
+  ZapPriorityTokensConfig,
 } from './config-types.ts';
-import { mapValues } from 'lodash-es';
-import { entries } from '../../../helpers/object.ts';
-import { getMinterConfig } from '../../../helpers/getConfig.ts';
 
 const ammsChainPathToImportFn = import.meta.glob<AmmConfig[]>('../../../config/zap/amm/*.json', {
   import: 'default',

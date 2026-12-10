@@ -1,62 +1,58 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
+import { styled } from '#styles/jsx';
 import { AlertError } from '../../../../../../components/Alerts/Alerts.tsx';
 import { LoadingIndicator } from '../../../../../../components/LoadingIndicator/LoadingIndicator.tsx';
 import { TextLoader } from '../../../../../../components/TextLoader/TextLoader.tsx';
 import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/TokenAmount.tsx';
 import { errorToString } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { transactSetInputAmount } from '../../../../../data/actions/transact.ts';
 import { TransactStatus } from '../../../../../data/reducers/wallet/transact-types.ts';
 import {
   selectTransactForceSelection,
-  selectTransactIsActiveSelectionVaultSourceWithdraw,
   selectTransactOptionsError,
   selectTransactOptionsStatus,
   selectTransactVaultId,
-  selectTransactWithdrawAvailableInShareToken,
+  selectTransactWithdrawAvailableAsInput,
   selectTransactWithdrawAvailableWithToken,
 } from '../../../../../data/selectors/transact.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { Actions } from '../Actions/Actions.tsx';
 import { CrossChainBelowFeeNotice } from '../CrossChainBelowFeeNotice/CrossChainBelowFeeNotice.tsx';
 import { FormFooter } from '../FormFooter/FormFooter.tsx';
+import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
 import { TransactQuote } from '../TransactQuote/TransactQuote.tsx';
 import { WithdrawActions } from '../WithdrawActions/WithdrawActions.tsx';
 import { WithdrawnInWalletNotice } from '../WithdrawnInWalletNotice/WithdrawnInWalletNotice.tsx';
 import { WithdrawQueueLoader } from '../WithdrawQueue/WithdrawQueueLoader.tsx';
 import { WithdrawTokenAmountInput } from '../WithdrawTokenAmountInput/WithdrawTokenAmountInput.tsx';
-import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
 const DepositedInVault = memo(function DepositedInVault() {
   const vaultId = useAppSelector(selectTransactVaultId);
-  const isVaultSourceWithdraw = useAppSelector(selectTransactIsActiveSelectionVaultSourceWithdraw);
   const dispatch = useDispatch();
   const depositTokenAmount = useAppSelector(state =>
     vaultId ? selectTransactWithdrawAvailableWithToken(state) : undefined
   );
-  const shareBalance = useAppSelector(state =>
-    vaultId ? selectTransactWithdrawAvailableInShareToken(state) : undefined
+  const maxInput = useAppSelector(state =>
+    vaultId ? selectTransactWithdrawAvailableAsInput(state) : undefined
   );
   const forceSelection = useAppSelector(selectTransactForceSelection);
 
   const handleMax = useCallback(() => {
-    if (!depositTokenAmount) return;
-    // store-of-record is share-math for vault-source withdraws; dispatch exact share-balance to avoid round-trip wei loss
-    const amount = isVaultSourceWithdraw && shareBalance ? shareBalance : depositTokenAmount.amount;
+    if (!maxInput) return;
     dispatch(
       transactSetInputAmount({
         index: 0,
-        amount,
+        amount: maxInput,
         max: true,
       })
     );
-  }, [dispatch, depositTokenAmount, isVaultSourceWithdraw, shareBalance]);
+  }, [dispatch, maxInput]);
 
   if (!vaultId || !depositTokenAmount) {
     return <TextLoader placeholder="0.0000000 BNB-BIFI" />;
@@ -80,11 +76,13 @@ const WithdrawFormLoader = memo(function WithdrawFormLoader() {
 
   return (
     <Container noPadding={isLoading}>
-      {isLoading ?
+      {isLoading ? (
         <LoadingIndicator text={t('Transact-Loading')} height={468} />
-      : isError ?
+      ) : isError ? (
         <AlertError>{t('Transact-Options-Error', { error: errorToString(error) })}</AlertError>
-      : <WithdrawForm />}
+      ) : (
+        <WithdrawForm />
+      )}
     </Container>
   );
 });
@@ -140,5 +138,5 @@ const Container = styled('div', {
   },
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default WithdrawFormLoader;

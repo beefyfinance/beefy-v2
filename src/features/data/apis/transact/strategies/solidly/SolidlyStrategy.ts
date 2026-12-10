@@ -1,7 +1,7 @@
-import type { IComposableStrategy, IComposableStrategyStatic } from '../IStrategy.ts';
-import { UniswapLikeStrategy } from '../UniswapLikeStrategy.ts';
 import type { AmmEntity, AmmEntitySolidly } from '../../../../entities/zap.ts';
+import type { IComposableStrategy, IComposableStrategyStatic } from '../IStrategy.ts';
 import type { SolidlyStrategyConfig } from '../strategy-configs.ts';
+import { UniswapLikeStrategy } from '../UniswapLikeStrategy.ts';
 
 const strategyId = 'solidly';
 type StrategyId = typeof strategyId;

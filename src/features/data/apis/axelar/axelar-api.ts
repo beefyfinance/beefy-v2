@@ -1,8 +1,8 @@
 import BigNumber from 'bignumber.js';
+import { getJson } from '../../../../helpers/http/http.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
 import { API_URL } from '../beefy/beefy-api.ts';
 import type { AxelarEstimateGasFeeResponse, IAxelarApi } from './axelar-api-types.ts';
-import { getJson } from '../../../../helpers/http/http.ts';
 
 export class AxelarApi implements IAxelarApi {
   async estimateGasFee(

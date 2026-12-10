@@ -1,13 +1,13 @@
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { styled } from '@repo/styles/jsx';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import { styled } from '#styles/jsx';
 import {
   isCowcentratedGovVault,
   isVaultRetired,
   type VaultEntity,
 } from '../../../../../data/entities/vault.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export const MigrateNotice = memo(function MigrateNotice({
   oldVaultId,
@@ -24,8 +24,9 @@ export const MigrateNotice = memo(function MigrateNotice({
   const nounOf = (vault: VaultEntity) =>
     t(isCowcentratedGovVault(vault) ? 'ReplacementVault-Noun-pool' : 'ReplacementVault-Noun-vault');
 
-  const i18nKey =
-    isVaultRetired(oldVault) ? 'ReplacementVault-Notice-Retired' : 'ReplacementVault-Notice';
+  const i18nKey = isVaultRetired(oldVault)
+    ? 'ReplacementVault-Notice-Retired'
+    : 'ReplacementVault-Notice';
 
   return (
     <Notice>

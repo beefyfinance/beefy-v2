@@ -3,14 +3,14 @@ import {
   createDependencyFactoryWithCacheByChain,
   createDependencyInitializerFactory,
 } from '../utils/factory-utils.ts';
-import type { WalletConnectionOptions } from './wallet/wallet-connection-types.ts';
-import type { ISwapProvider } from './transact/swap/ISwapProvider.ts';
 import {
   featureFlag_disableEnso,
   featureFlag_disableKyber,
   featureFlag_disableLiquidSwap,
   featureFlag_disableOneInch,
 } from '../utils/feature-flags.ts';
+import type { ISwapProvider } from './transact/swap/ISwapProvider.ts';
+import type { WalletConnectionOptions } from './wallet/wallet-connection-types.ts';
 
 export const getBeefyApi = createDependencyFactory(
   async ({ BeefyAPI }) => new BeefyAPI(),

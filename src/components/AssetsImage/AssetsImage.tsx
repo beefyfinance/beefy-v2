@@ -1,13 +1,13 @@
 import { memo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
+import { areSameSingleAssets, type SingleAsset } from '../../helpers/singleAssetSrc.ts';
 import missingAssetUrl from '../../images/single-assets/missing-asset.svg';
+import { ChainIcon } from '../ChainIcon/ChainIcon.tsx';
 import { AssetArrangement } from './AssetArrangement.tsx';
 import { AssetImg } from './AssetImg.tsx';
-import { SingleAssetImg } from './SingleAssetImg.tsx';
 import { defaultSize, maxSupportedAssets } from './config.ts';
-import { css, type CssStyles } from '@repo/styles/css';
-import { ChainIcon } from '../ChainIcon/ChainIcon.tsx';
-import { areSameSingleAssets, type SingleAsset } from '../../helpers/singleAssetSrc.ts';
+import { SingleAssetImg } from './SingleAssetImg.tsx';
 
 const chainBadgeSize = 0.5;
 

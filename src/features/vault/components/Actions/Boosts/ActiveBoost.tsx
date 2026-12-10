@@ -1,10 +1,9 @@
-import { styled } from '@repo/styles/jsx';
 import { maxBy } from 'lodash-es';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { TimeUntil } from '../../../../../components/TimeUntil/TimeUntil.tsx';
 import { BIG_ZERO } from '../../../../../helpers/big-number.ts';
-import { useAppSelector } from '../../../../data/store/hooks.ts';
 import type { BoostPromoEntity } from '../../../../data/entities/promo.ts';
 import { selectBoostAprByRewardToken } from '../../../../data/selectors/apy.ts';
 import {
@@ -14,6 +13,7 @@ import {
 } from '../../../../data/selectors/balance.ts';
 import { selectBoostActiveRewards, selectBoostById } from '../../../../data/selectors/boosts.ts';
 import { selectVaultById } from '../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../data/store/hooks.ts';
 import { Claim } from './ActionButton/Claim.tsx';
 import { Unstake } from './ActionButton/Unstake.tsx';
 import { ActionConnectSwitch } from './ActionConnectSwitch.tsx';
@@ -87,7 +87,7 @@ export const ActiveBoost = memo(function ActiveBoost({
               maxParts={3}
               padLength={2}
               renderFuture={renderFuture}
-              renderPast={<>{t('Finished')}</>}
+              renderPast={t('Finished')}
             />
           </BoostCountdown>
         )}
@@ -170,5 +170,5 @@ function useAccordion<T extends string>(initialState: T | undefined = undefined)
       setOpen(prev => (prev === value ? undefined : value));
     };
     return [open, handleToggle] as const;
-  }, [open, setOpen]);
+  }, [open]);
 }

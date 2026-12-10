@@ -1,11 +1,11 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import { memo, type ReactElement, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { AlertWarning } from '../../../../components/Alerts/Alerts.tsx';
-import { useAppSelector } from '../../../data/store/hooks.ts';
-import { type VaultEntity } from '../../../data/entities/vault.ts';
-import { selectVaultById } from '../../../data/selectors/vaults.ts';
 import { ExternalLink } from '../../../../components/Links/ExternalLink.tsx';
+import type { VaultEntity } from '../../../data/entities/vault.ts';
+import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 
 export type RetirePauseReasonProps = {
   vaultId: VaultEntity['id'];
@@ -47,10 +47,7 @@ export const RetirePauseReason = memo(function RetirePauseReason({
         Link: <ExternalLink className={linkClass} />,
       };
       const values: Record<string, string> = {
-        type:
-          vault.type === 'cowcentrated' ? 'CLM'
-          : vault.type === 'gov' ? 'pool'
-          : 'vault',
+        type: vault.type === 'cowcentrated' ? 'CLM' : vault.type === 'gov' ? 'pool' : 'vault',
       };
 
       if (reasonCode) {

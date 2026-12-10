@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { maxOf, minOf } from '../../../../../../../helpers/collection.ts';
 import { getClmInvestorTimeSeries } from '../../../../../../../helpers/graph/timeseries.ts';
 import type { GraphBucket } from '../../../../../../../helpers/graph/types.ts';
-import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { isTimelineEntityCowcentrated } from '../../../../../../data/entities/analytics.ts';
 import {
   isCowcentratedStandardVault,
@@ -28,6 +27,7 @@ import {
   selectVaultPricePerFullShare,
 } from '../../../../../../data/selectors/vaults.ts';
 import { selectWalletAddress } from '../../../../../../data/selectors/wallet.ts';
+import { useAppSelector } from '../../../../../../data/store/hooks.ts';
 import { useVaultPeriods } from '../../../standard/hooks.ts';
 
 // Same object reference for empty chart data

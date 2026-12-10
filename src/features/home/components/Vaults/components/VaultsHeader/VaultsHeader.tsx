@@ -1,7 +1,7 @@
 import { memo } from 'react';
+import { css } from '#styles/css';
 import { VaultsSearch } from '../VaultsSearch/VaultsSearch.tsx';
 import { VaultsSort } from '../VaultsSort/VaultsSort.tsx';
-import { css } from '@repo/styles/css';
 
 export const VaultsHeader = memo(function VaultsHeader() {
   return (

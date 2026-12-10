@@ -5,12 +5,16 @@ import { Button } from '../../../../../../components/Button/Button.tsx';
 import { TenderlyTransactButton } from '../../../../../../components/Tenderly/Buttons/TenderlyTransactButton.tsx';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { getExecutionChainId } from '../../../../../../helpers/transactUtils.ts';
+import {
+  transactClearInput,
+  transactSetSuccessClosed,
+} from '../../../../../data/actions/transact.ts';
+import { stepperReset } from '../../../../../data/actions/wallet/stepper.ts';
 import {
   selectZapClaimRewards,
   transactSteps,
 } from '../../../../../data/actions/wallet/transact.ts';
-import { ActionRecovery } from '../CommonActions/ActionRecovery.tsx';
 import type {
   CrossChainWithdrawQuote,
   GovComposerZapWithdrawQuote,
@@ -53,21 +57,17 @@ import {
   selectIsVaultGov,
   selectVaultById,
 } from '../../../../../data/selectors/vaults.ts';
-import { ActionConnectSwitchWithFees as ActionConnectSwitch } from './ActionConnectSwitch.tsx';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { ActionRecovery } from '../CommonActions/ActionRecovery.tsx';
 import { ConfirmNotice } from '../ConfirmNotice/ConfirmNotice.tsx';
+import { useConfirmDisabled, useNotEnoughDisabled } from '../hooks/useActionGates.ts';
+import { usePriceImpactState } from '../hooks/usePriceImpactState.ts';
+import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
 import { NotEnoughNotice } from '../NotEnoughNotice/NotEnoughNotice.tsx';
 import { PriceImpactNotice } from '../PriceImpactNotice/PriceImpactNotice.tsx';
-import { usePriceImpactState } from '../hooks/usePriceImpactState.ts';
-import { useConfirmDisabled, useNotEnoughDisabled } from '../hooks/useActionGates.ts';
 import { VaultFees } from '../VaultFees/VaultFees.tsx';
+import { ActionConnectSwitchWithFees as ActionConnectSwitch } from './ActionConnectSwitch.tsx';
 import { styles } from './styles.ts';
-import { getExecutionChainId } from '../../../../../../helpers/transactUtils.ts';
-import {
-  transactClearInput,
-  transactSetSuccessClosed,
-} from '../../../../../data/actions/transact.ts';
-import { stepperReset } from '../../../../../data/actions/wallet/stepper.ts';
-import { useTransactSelectFlowCta } from '../hooks/useTransactSelectFlowCta.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -124,9 +124,9 @@ export const WithdrawActionsGov = memo(function WithdrawActionsGov() {
 
   return (
     <>
-      {showWithdraw ?
+      {showWithdraw ? (
         <ActionClaimWithdraw quote={quote} vault={vault} />
-      : quoteStatus === TransactStatus.Pending ?
+      ) : quoteStatus === TransactStatus.Pending ? (
         <ActionConnectSwitch
           css={styles.feesContainer}
           FeesComponent={VaultFees}
@@ -139,7 +139,9 @@ export const WithdrawActionsGov = memo(function WithdrawActionsGov() {
             <VaultFees />
           </div>
         </ActionConnectSwitch>
-      : <ActionWithdrawGovSelectFlow vault={vault} />}
+      ) : (
+        <ActionWithdrawGovSelectFlow vault={vault} />
+      )}
     </>
   );
 });
@@ -303,26 +305,24 @@ const ActionWithdraw = memo(function ActionWithdraw({ option, quote }: ActionWit
             borderless={true}
             onClick={isComplete ? handleClose : handleWithdraw}
           >
-            {isComplete ?
-              t('Transactn-Close')
-            : isCreating ?
-              t('Transact-CreatingTransaction')
-            : isTxInProgress ?
-              t('Transact-WithdrawInProgress')
-            : confirmNeededWithChanges ?
-              t(isMaxAll ? 'Transact-ConfirmWithdrawAll' : 'Transact-ConfirmWithdraw')
-            : t(
-                isMaxAll ?
-                  willClaim ? 'Transact-Claim-WithdrawAll'
-                  : 'Transact-WithdrawAll'
-                : 'Transact-Withdraw'
-              )
-            }
+            {isComplete
+              ? t('Transactn-Close')
+              : isCreating
+                ? t('Transact-CreatingTransaction')
+                : isTxInProgress
+                  ? t('Transact-WithdrawInProgress')
+                  : confirmNeededWithChanges
+                    ? t(isMaxAll ? 'Transact-ConfirmWithdrawAll' : 'Transact-ConfirmWithdraw')
+                    : t(
+                        isMaxAll
+                          ? willClaim
+                            ? 'Transact-Claim-WithdrawAll'
+                            : 'Transact-WithdrawAll'
+                          : 'Transact-Withdraw'
+                      )}
           </AnimatedButton>
         </ActionConnectSwitch>
-        {import.meta.env.DEV ?
-          <TenderlyTransactButton option={option} quote={quote} />
-        : null}
+        {import.meta.env.DEV ? <TenderlyTransactButton option={option} quote={quote} /> : null}
         <VaultFees />
       </div>
     </>
@@ -409,27 +409,24 @@ const ActionClaimWithdraw = memo(function ActionClaimWithdraw({
             borderless={true}
             onClick={isComplete ? handleClose : handleWithdraw}
           >
-            {isComplete ?
-              t('Transactn-Close')
-            : isCreating ?
-              t('Transact-CreatingTransaction')
-            : isTxInProgress ?
-              t('Transact-WithdrawInProgress')
-            : confirmNeededWithChanges ?
-              t(isMaxAll ? 'Transact-ConfirmWithdrawAll' : 'Transact-ConfirmWithdraw')
-            : t(
-                isMaxAll ?
-                  (quote.outputs.length > 1 && showClaim) || willClaim ?
-                    'Transact-Claim-WithdrawAll'
-                  : 'Transact-WithdrawAll'
-                : 'Transact-Withdraw'
-              )
-            }
+            {isComplete
+              ? t('Transactn-Close')
+              : isCreating
+                ? t('Transact-CreatingTransaction')
+                : isTxInProgress
+                  ? t('Transact-WithdrawInProgress')
+                  : confirmNeededWithChanges
+                    ? t(isMaxAll ? 'Transact-ConfirmWithdrawAll' : 'Transact-ConfirmWithdraw')
+                    : t(
+                        isMaxAll
+                          ? (quote.outputs.length > 1 && showClaim) || willClaim
+                            ? 'Transact-Claim-WithdrawAll'
+                            : 'Transact-WithdrawAll'
+                          : 'Transact-Withdraw'
+                      )}
           </AnimatedButton>
 
-          {import.meta.env.DEV ?
-            <TenderlyTransactButton option={option} quote={quote} />
-          : null}
+          {import.meta.env.DEV ? <TenderlyTransactButton option={option} quote={quote} /> : null}
           <VaultFees />
         </ActionConnectSwitch>
       </div>

@@ -453,9 +453,9 @@ function addVaultToState(sliceState: Draft<TokensState>, config: VaultConfig, en
       }
     }
     if (config.type === 'cowcentrated' && config.depositTokenAddresses) {
-      config.depositTokenAddresses.forEach(address =>
-        ensureInterestingToken(address, chainId, sliceState)
-      );
+      config.depositTokenAddresses.forEach(address => {
+        ensureInterestingToken(address, chainId, sliceState);
+      });
     }
   }
 
@@ -465,11 +465,13 @@ function addVaultToState(sliceState: Draft<TokensState>, config: VaultConfig, en
   // (Only v2 + of gov vaults have a receipt token)
   if (config.type !== 'gov' || (config.version || 1) > 1) {
     // rename clm and clm reward pool receipt tokens to a friendlier name
-    const receiptTokenSymbol =
-      isCowcentratedVault(entity) ? `${entity.names.short} CLM`
-      : isCowcentratedGovVault(entity) ? `${entity.names.short} rCLM`
-      : isCowcentratedStandardVault(entity) ? `${entity.names.short} mooCLM`
-      : config.earnedToken;
+    const receiptTokenSymbol = isCowcentratedVault(entity)
+      ? `${entity.names.short} CLM`
+      : isCowcentratedGovVault(entity)
+        ? `${entity.names.short} rCLM`
+        : isCowcentratedStandardVault(entity)
+          ? `${entity.names.short} mooCLM`
+          : config.earnedToken;
 
     const receiptToken: TokenErc20 = {
       type: 'erc20',

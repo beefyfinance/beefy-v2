@@ -1,6 +1,6 @@
-import { type CssStyles } from '@repo/styles/css';
-import { memo } from 'react';
 import { createCachedSelector } from 're-reselect';
+import { memo } from 'react';
+import type { CssStyles } from '#styles/css';
 import type { ChainEntity } from '../../features/data/entities/chain.ts';
 import type { TokenEntity } from '../../features/data/entities/token.ts';
 import type { VaultEntity } from '../../features/data/entities/vault.ts';
@@ -14,13 +14,13 @@ import {
   selectVaultByAddressOrUndefined,
   selectVaultById,
 } from '../../features/data/selectors/vaults.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import type { BeefyState } from '../../features/data/store/types.ts';
 import {
   areSameSingleAssets,
   type SingleAsset,
   singleAssetExists,
 } from '../../helpers/singleAssetSrc.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import type { AssetsImageProps } from '../AssetsImage/AssetsImage.tsx';
 import {
   AssetsImage,
@@ -131,9 +131,8 @@ const selectAssetsForVault = (
   state: BeefyState,
   { vault, assetsOnly = false }: VaultOptions
 ): SingleAsset[] | undefined => {
-  const assets =
-    assetsOnly ?
-      selectVaultTokenImageAssets(state, vault.id)
+  const assets = assetsOnly
+    ? selectVaultTokenImageAssets(state, vault.id)
     : selectVaultImageAssets(state, vault.id);
   return assets.length ? assets : undefined;
 };
@@ -153,9 +152,11 @@ export const TokenImage = memo(function TokenImage({
 }: TokenImageProps) {
   const assets = useAppSelector(state => selectAssetsForAddressChainId(state, options));
 
-  return assets ?
-      <AssetsImage assets={assets} css={cssProp} size={size} />
-    : <MissingAssetsImage css={cssProp} size={size} />;
+  return assets ? (
+    <AssetsImage assets={assets} css={cssProp} size={size} />
+  ) : (
+    <MissingAssetsImage css={cssProp} size={size} />
+  );
 });
 
 export type TokenImageFromEntityProps = TokenOptions & CommonTokenImageProps;
@@ -166,9 +167,11 @@ export const TokenImageFromEntity = memo(function TokenImageFromEntity({
 }: TokenImageFromEntityProps) {
   const assets = useAppSelector(state => selectAssetsForToken(state, options));
 
-  return assets ?
-      <AssetsImage assets={assets} css={cssProp} size={size} />
-    : <MissingAssetsImage css={cssProp} size={size} />;
+  return assets ? (
+    <AssetsImage assets={assets} css={cssProp} size={size} />
+  ) : (
+    <MissingAssetsImage css={cssProp} size={size} />
+  );
 });
 
 export type TokensImageProps = TokensOptions & CommonTokenImageProps;
@@ -182,9 +185,11 @@ export const TokensImage = memo(function TokensImage({
     areSameSingleAssets
   );
 
-  return assets ?
-      <AssetsImage assets={assets} css={cssProp} size={size} />
-    : <MissingAssetsImage css={cssProp} size={size} />;
+  return assets ? (
+    <AssetsImage assets={assets} css={cssProp} size={size} />
+  ) : (
+    <MissingAssetsImage css={cssProp} size={size} />
+  );
 });
 
 export type TokensImageWithChainProps = TokensOptions &
@@ -200,9 +205,11 @@ export const TokensImageWithChain = memo(function TokensImageWithChain({
     areSameSingleAssets
   );
 
-  return assets ?
-      <AssetsImageWithChain chainId={chainId} assets={assets} css={cssProp} size={size} />
-    : <MissingAssetsImage css={cssProp} size={size} />;
+  return assets ? (
+    <AssetsImageWithChain chainId={chainId} assets={assets} css={cssProp} size={size} />
+  ) : (
+    <MissingAssetsImage css={cssProp} size={size} />
+  );
 });
 
 export type VaultIdImageProps = VaultIdOptions & CommonTokenImageProps;
@@ -213,9 +220,11 @@ export const VaultIdImage = memo(function VaultIdImage({
 }: VaultIdImageProps) {
   const assets = useAppSelector(state => selectAssetsForVaultId(state, options));
 
-  return assets ?
-      <AssetsImage assets={assets} css={cssProp} size={size} />
-    : <MissingAssetsImage css={cssProp} size={size} />;
+  return assets ? (
+    <AssetsImage assets={assets} css={cssProp} size={size} />
+  ) : (
+    <MissingAssetsImage css={cssProp} size={size} />
+  );
 });
 
 export type VaultImageProps = VaultOptions & CommonTokenImageProps;
@@ -226,9 +235,11 @@ export const VaultImage = memo(function VaultImage({
 }: VaultImageProps) {
   const assets = useAppSelector(state => selectAssetsForVault(state, options));
 
-  return assets ?
-      <AssetsImage assets={assets} css={cssProp} size={size} />
-    : <MissingAssetsImage css={cssProp} size={size} />;
+  return assets ? (
+    <AssetsImage assets={assets} css={cssProp} size={size} />
+  ) : (
+    <MissingAssetsImage css={cssProp} size={size} />
+  );
 });
 
 export type VaultDepositTokenImageProps = Omit<VaultOptions, 'assetsOnly'> & CommonTokenImageProps;
@@ -241,7 +252,9 @@ export const VaultDepositTokenImage = memo(function VaultDepositTokenImage({
     selectAssetsForVault(state, { ...options, assetsOnly: true })
   );
 
-  return assets ?
-      <AssetsImage assets={assets} css={cssProp} size={size} />
-    : <MissingAssetsImage css={cssProp} size={size} />;
+  return assets ? (
+    <AssetsImage assets={assets} css={cssProp} size={size} />
+  ) : (
+    <MissingAssetsImage css={cssProp} size={size} />
+  );
 });

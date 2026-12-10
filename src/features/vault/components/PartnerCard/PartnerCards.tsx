@@ -1,5 +1,5 @@
-import { css } from '@repo/styles/css';
 import { memo, type ReactNode } from 'react';
+import { css } from '#styles/css';
 import { Collapsable } from '../../../../components/Collapsable/Collapsable.tsx';
 
 export type PartnerCardsProps = {

@@ -18,6 +18,7 @@ import {
   selectChainByIdOrUndefined,
   selectChainByNetworkChainId,
 } from '../../selectors/chains.ts';
+import { selectMerklRewardsForUserShouldLoad } from '../../selectors/data-loader/user-rewards.ts';
 import { selectVaultByAddressOrUndefined } from '../../selectors/vaults.ts';
 import { isDefined } from '../../utils/array-utils.ts';
 import { createAppAsyncThunk } from '../../utils/store-utils.ts';
@@ -25,7 +26,6 @@ import type {
   FetchUserMerklRewardsActionParams,
   FetchUserMerklRewardsFulfilledPayload,
 } from './merkl-user-rewards-types.ts';
-import { selectMerklRewardsForUserShouldLoad } from '../../selectors/data-loader/user-rewards.ts';
 
 // ChainId -> Merkl Distributor contract address
 // https://app.merkl.xyz/status
@@ -157,8 +157,9 @@ export const fetchUserMerklRewardsAction = createAppAsyncThunk<
     const response = await api.fetchRewards({
       user: walletAddress,
       chainId: supportedChains.map(chain => chain.networkChainId),
-      reloadChainId:
-        reloadChainId ? selectChainById(state, reloadChainId).networkChainId : undefined,
+      reloadChainId: reloadChainId
+        ? selectChainById(state, reloadChainId).networkChainId
+        : undefined,
     });
     const byVaultId: Record<string, MerklVaultReward[]> = {};
     const byChainId: Record<string, MerklTokenReward[]> = {};

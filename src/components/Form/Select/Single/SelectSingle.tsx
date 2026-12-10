@@ -1,10 +1,8 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { SelectItem, SelectSingleProps } from '../types.ts';
 import {
   autoUpdate,
-  flip as flipMiddleware,
   FloatingFocusManager,
   FloatingPortal,
+  flip as flipMiddleware,
   size as sizeMiddleware,
   useClick,
   useDismiss,
@@ -14,16 +12,18 @@ import {
   useRole,
   useTypeahead,
 } from '@floating-ui/react';
-import { SelectDropdown } from '../SelectDropdown.tsx';
-import { SelectButton } from '../SelectButton.tsx';
-import { SelectLabelPrefix } from '../SelectLabelPrefix.tsx';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Option } from '../Option.tsx';
+import { OptionBadge } from '../OptionBadge.tsx';
 import { OptionButton } from '../OptionButton.tsx';
+import { OptionLabel } from '../OptionLabel.tsx';
+import { SelectButton } from '../SelectButton.tsx';
+import { SelectDropdown } from '../SelectDropdown.tsx';
+import { SelectLabel } from '../SelectLabel.tsx';
+import { SelectLabelPrefix } from '../SelectLabelPrefix.tsx';
+import type { SelectItem, SelectSingleProps } from '../types.ts';
 import { indexOrNull } from './helpers.ts';
 import { Selected } from './Selected.tsx';
-import { Option } from '../Option.tsx';
-import { OptionLabel } from '../OptionLabel.tsx';
-import { SelectLabel } from '../SelectLabel.tsx';
-import { OptionBadge } from '../OptionBadge.tsx';
 import { SelectSingleContent } from './SelectSingleContent.tsx';
 
 export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem = SelectItem>({
@@ -70,7 +70,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
       }
       onChange(option.value);
     },
-    [options, setSelectedIndex, onChange]
+    [options, onChange]
   );
 
   const { refs, floatingStyles, context } = useFloating<HTMLButtonElement>({
@@ -83,9 +83,9 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
       sizeMiddleware({
         padding: 16,
         apply({ availableWidth, availableHeight, elements }) {
-          elements.floating.style.width = elements.reference.getBoundingClientRect().width + 'px';
-          elements.floating.style.maxWidth = availableWidth + 'px';
-          elements.floating.style.maxHeight = availableHeight + 'px';
+          elements.floating.style.width = `${elements.reference.getBoundingClientRect().width}px`;
+          elements.floating.style.maxWidth = `${availableWidth}px`;
+          elements.floating.style.maxHeight = `${availableHeight}px`;
         },
       }),
     ],
@@ -99,7 +99,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
         selectIndex(index);
       }
     },
-    [selectIndex, setActiveIndex, isOpen]
+    [selectIndex, isOpen]
   );
 
   const listNav = useListNavigation(context, {
@@ -133,7 +133,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
       selectIndex(index);
       setIsOpen(false);
     },
-    [selectIndex, setIsOpen]
+    [selectIndex]
   );
 
   const numOptions = options.length;
@@ -142,7 +142,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
       Array.from({ length: numOptions }, (_, index) => (el: HTMLButtonElement | null) => {
         listRef.current[index] = el;
       }),
-    [numOptions, listRef]
+    [numOptions]
   );
 
   const getItemProps = useCallback(
@@ -177,7 +177,7 @@ export const SelectSingle = memo(function SelectSingle<TItem extends SelectItem 
     if (index !== selectedIndex) {
       setSelectedIndex(index);
     }
-  }, [selected, options, selectedIndex, setSelectedIndex]);
+  }, [selected, options, selectedIndex]);
 
   const allSelected = false;
   const noneSelected = selectedIndex === null;

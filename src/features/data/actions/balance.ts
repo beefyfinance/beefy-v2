@@ -110,9 +110,9 @@ export const fetchBalanceAction = createAppAsyncThunk<
           govVaults.push(vault);
         } else {
           if (isCowcentratedLikeVault(vault)) {
-            selectCowcentratedLikeVaultDepositTokens(state, vault.id).forEach(token =>
-              tokens.push(token)
-            );
+            selectCowcentratedLikeVaultDepositTokens(state, vault.id).forEach(token => {
+              tokens.push(token);
+            });
           }
           if (!isCowcentratedVault(vault)) {
             tokens.push(selectTokenByAddress(state, chain.id, vault.depositTokenAddress));

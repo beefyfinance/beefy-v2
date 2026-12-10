@@ -1,13 +1,12 @@
-import { styled } from '@repo/styles/jsx';
 import { isEqual } from 'lodash-es';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
 import { DropdownContent } from '../../../../components/Dropdown/DropdownContent.tsx';
 import { DropdownProvider } from '../../../../components/Dropdown/DropdownProvider.tsx';
 import { DropdownButtonTrigger } from '../../../../components/Dropdown/DropdownTrigger.tsx';
 import { formatLargePercent } from '../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../data/store/hooks.ts';
 import ShareIcon from '../../../../images/icons/mui/Share.svg?react';
 import lensterIcon from '../../../../images/icons/share/lenster.svg';
 import linkIcon from '../../../../images/icons/share/link.svg';
@@ -27,6 +26,7 @@ import {
 import { selectChainById } from '../../../data/selectors/chains.ts';
 import { selectTokenByAddress } from '../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../data/store/hooks.ts';
 import type { BeefyState } from '../../../data/store/types.ts';
 import { styles } from './styles.ts';
 import type {
@@ -59,7 +59,7 @@ export const ShareButton = memo(function ShareButton({
       vaultApy: formatLargePercent(apys.totalApy, 2),
       vaultUrl: `https://app.beefy.com/vault/${vault.id}`,
       chainName: chain.name,
-      chainTag: '#' + chain.name.toLowerCase().replace(/[^a-z0-9-_]/gi, ''),
+      chainTag: `#${chain.name.toLowerCase().replace(/[^a-z0-9-_]/gi, '')}`,
       beefyHandle: '@beefyfinance',
     };
   }, [vault, chain, apys]);
@@ -78,19 +78,19 @@ export const ShareButton = memo(function ShareButton({
           return {
             kind: 'gov',
             earnToken: token.symbol,
-            earnTokenTag: '$' + token.symbol.replace(/[^a-z0-9-_]/gi, ''),
+            earnTokenTag: `$${token.symbol.replace(/[^a-z0-9-_]/gi, '')}`,
           };
         }
 
         const boostIds = selectPreStakeOrActiveBoostIds(state, vault.id);
         if (boostIds.length && apys.boostApr && apys.boostApr > 0) {
           const boost = selectBoostById(state, boostIds[0]);
-          if (boost && boost.partners?.length) {
+          if (boost?.partners?.length) {
             const mainPartner = selectBoostPartnerById(state, boost.partners[0]);
             const reward = boost.rewards[0];
             const boostToken = selectTokenByAddress(state, reward.chainId, reward.address);
-            const partnerTag = '#' + boost.title.toLowerCase().replace(' ', '');
-            let partnerHandle;
+            const partnerTag = `#${boost.title.toLowerCase().replace(' ', '')}`;
+            let partnerHandle: string | undefined;
             if (mainPartner.social?.twitter) {
               partnerHandle =
                 '@' +
@@ -105,7 +105,7 @@ export const ShareButton = memo(function ShareButton({
               kind: 'boosted',
               vaultApy: formatLargePercent(apys.boostedTotalApy, 2),
               boostToken: boostToken.symbol,
-              boostTokenTag: '$' + boostToken.symbol.replace(/[^a-z0-9-_]/gi, ''),
+              boostTokenTag: `$${boostToken.symbol.replace(/[^a-z0-9-_]/gi, '')}`,
               partnerName: boost.title,
               partnerHandle,
               partnerTag,

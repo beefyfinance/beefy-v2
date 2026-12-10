@@ -69,12 +69,7 @@ export function ucFirstLetter<T extends string>(word: T): Capitalize<T> {
 
 /** 0 exact, 1 prefix, 2 substring, 3 no match */
 export function rankStringMatch(text: string, needle: string): number {
-  return (
-    text === needle ? 0
-    : text.startsWith(needle) ? 1
-    : text.includes(needle) ? 2
-    : 3
-  );
+  return text === needle ? 0 : text.startsWith(needle) ? 1 : text.includes(needle) ? 2 : 3;
 }
 
 /**

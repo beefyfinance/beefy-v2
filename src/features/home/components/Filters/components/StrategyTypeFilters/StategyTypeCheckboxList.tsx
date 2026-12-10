@@ -1,13 +1,13 @@
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import { selectFilterStrategyType } from '../../../../../data/selectors/filtered-vaults.ts';
-import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
-import { TYPE_OPTIONS } from './type-options.ts';
-import { entries } from '../../../../../../helpers/object.ts';
-import type { StrategiesType } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import { SelectSingleContent } from '../../../../../../components/Form/Select/Single/SelectSingleContent.tsx';
 import type { SelectItem } from '../../../../../../components/Form/Select/types.ts';
+import { entries } from '../../../../../../helpers/object.ts';
+import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
+import type { StrategiesType } from '../../../../../data/reducers/filtered-vaults-types.ts';
+import { selectFilterStrategyType } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
+import { TYPE_OPTIONS } from './type-options.ts';
 
 type StrategyTypeOption = SelectItem & {
   value: StrategiesType;

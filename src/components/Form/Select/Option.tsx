@@ -1,6 +1,6 @@
 import { forwardRef, memo, type Ref } from 'react';
-import type { SelectItem, OptionProps } from './types.ts';
 import { OptionBadge } from './OptionBadge.tsx';
+import type { OptionProps, SelectItem } from './types.ts';
 
 export const Option = memo(
   forwardRef(function Option<TItem extends SelectItem = SelectItem>(

@@ -1,7 +1,7 @@
 import BigNumber from 'bignumber.js';
 import { first } from 'lodash-es';
 import type { Namespace, TFunction } from 'react-i18next';
-import { encodeFunctionData, type Address } from 'viem';
+import { type Address, encodeFunctionData } from 'viem';
 import { BoostAbi } from '../../../../../config/abi/BoostAbi.ts';
 import { BIG_ZERO, bigNumberToBigInt, fromWei, toWei } from '../../../../../helpers/big-number.ts';
 import { exitGovVault, stakeGovVault, unstakeGovVault } from '../../../actions/wallet/gov.ts';
@@ -22,7 +22,6 @@ import { selectErc20TokenByAddress, selectTokenByAddress } from '../../../select
 import { selectWalletAddress, selectWalletAddressOrThrow } from '../../../selectors/wallet.ts';
 import type { BeefyState, BeefyStateFn } from '../../../store/types.ts';
 import { fetchContract } from '../../rpc-contract/viem-contract.ts';
-import { getInsertIndex } from '../helpers/zap.ts';
 import {
   createOptionId,
   createQuoteId,
@@ -30,6 +29,7 @@ import {
   onlyInputCount,
   onlyOneInput,
 } from '../helpers/options.ts';
+import { getInsertIndex } from '../helpers/zap.ts';
 import {
   type AllowanceTokenAmount,
   type GovVaultDepositOption,
@@ -69,8 +69,8 @@ export class GovVaultType implements IGovVaultType {
   protected calculateDepositFee(input: TokenAmount, state: BeefyState): BigNumber {
     const fees = selectFeesByVaultId(state, this.vault.id);
     const depositFeePercent = fees?.deposit || 0;
-    return depositFeePercent > 0 ?
-        input.amount
+    return depositFeePercent > 0
+      ? input.amount
           .multipliedBy(depositFeePercent)
           .decimalPlaces(input.token.decimals, BigNumber.ROUND_FLOOR)
       : BIG_ZERO;
@@ -79,8 +79,8 @@ export class GovVaultType implements IGovVaultType {
   protected calculateWithdrawFee(input: TokenAmount, state: BeefyState): BigNumber {
     const fees = selectFeesByVaultId(state, this.vault.id);
     const withdrawFeePercent = fees?.withdraw || 0;
-    return withdrawFeePercent > 0 ?
-        input.amount
+    return withdrawFeePercent > 0
+      ? input.amount
           .multipliedBy(withdrawFeePercent)
           .decimalPlaces(input.token.decimals, BigNumber.ROUND_FLOOR)
       : BIG_ZERO;
@@ -125,9 +125,8 @@ export class GovVaultType implements IGovVaultType {
       amount: input.amount.minus(fee),
     };
 
-    const allowances =
-      isTokenErc20(input.token) ?
-        [
+    const allowances = isTokenErc20(input.token)
+      ? [
           {
             token: input.token,
             amount: input.amount,

@@ -1,9 +1,9 @@
 import { memo } from 'react';
-import { VaultsHeader } from './components/VaultsHeader/VaultsHeader.tsx';
-import { VaultsList } from './components/VaultsList/VaultsList.tsx';
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import { Container } from '../../../../components/Container/Container.tsx';
 import { useBreakpoint } from '../../../../hooks/useBreakpoint.ts';
+import { VaultsHeader } from './components/VaultsHeader/VaultsHeader.tsx';
+import { VaultsList } from './components/VaultsList/VaultsList.tsx';
 
 export const Vaults = memo(function Vaults() {
   const isMobile = useBreakpoint({ to: 'xs' });

@@ -1,10 +1,10 @@
 import { type CSSProperties, type FC, memo, type ReactNode, type SVGProps, useMemo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import HelpOutline from '../../images/icons/mui/HelpOutline.svg?react';
-import { css, type CssStyles } from '@repo/styles/css';
-import { TooltipProvider } from './TooltipProvider.tsx';
 import { TooltipContent } from './TooltipContent.tsx';
-import { useTooltipContext } from './useTooltipContext.ts';
+import { TooltipProvider } from './TooltipProvider.tsx';
 import type { TooltipOptions } from './types.ts';
+import { useTooltipContext } from './useTooltipContext.ts';
 
 export type IconWithTooltipProps = Partial<IconProps> &
   TooltipOptions & {

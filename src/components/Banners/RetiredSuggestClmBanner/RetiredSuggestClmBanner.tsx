@@ -20,11 +20,11 @@ import {
   selectAllCowcentratedVaultsByChainId,
   selectVaultById,
 } from '../../../features/data/selectors/vaults.ts';
+import { useAppSelector } from '../../../features/data/store/hooks.ts';
 import type { BeefyState } from '../../../features/data/store/types.ts';
 import { isDefined } from '../../../features/data/utils/array-utils.ts';
 import { formatLargePercent } from '../../../helpers/format.ts';
 import { getIcon } from '../../../helpers/iconSrc.ts';
-import { useAppSelector } from '../../../features/data/store/hooks.ts';
 import { ListJoin } from '../../ListJoin.tsx';
 import { DismissibleBanner } from '../Banner/DismissibleBanner.tsx';
 import { InternalLink } from '../Links/InternalLink.tsx';
@@ -125,7 +125,7 @@ const VaultLink = memo(function VaultLink({ vaultId }: { vaultId: VaultEntity['i
       i18nKey="Banner-RetiredSuggestClm-Link"
       values={{
         name: vault.names.short,
-        platform: (platform && platform.name) || vault.platformId,
+        platform: platform?.name || vault.platformId,
         apy: `${formatLargePercent(apy.boostedTotalApy || apy.totalApy)} ${apyLabel}`,
       }}
       components={{

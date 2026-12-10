@@ -1,16 +1,16 @@
 import { memo, useCallback, useState } from 'react';
-import { Button } from '../../../../../../components/Button/Button.tsx';
 import { useTranslation } from 'react-i18next';
-import { MobileFilters } from './MobileFilters.tsx';
+import { styled } from '#styles/jsx';
+import { Button } from '../../../../../../components/Button/Button.tsx';
+import { Count } from '../../../../../../components/Count/Count.tsx';
+import ClearIcon from '../../../../../../images/icons/clear.svg?react';
+import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
 import {
   selectFilterPopinFilterCount,
   selectHasActiveFilter,
 } from '../../../../../data/selectors/filtered-vaults.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import { styled } from '@repo/styles/jsx';
-import ClearIcon from '../../../../../../images/icons/clear.svg?react';
-import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
-import { Count } from '../../../../../../components/Count/Count.tsx';
+import { MobileFilters } from './MobileFilters.tsx';
 
 export const ExtendedFiltersButtonMobileFilters = memo(
   function ExtendedFiltersButtonMobileFilters() {
@@ -22,11 +22,11 @@ export const ExtendedFiltersButtonMobileFilters = memo(
 
     const handleClose = useCallback(() => {
       setIsOpen(false);
-    }, [setIsOpen]);
+    }, []);
 
     const handleOpen = useCallback(() => {
       setIsOpen(true);
-    }, [setIsOpen]);
+    }, []);
 
     const handleReset = useCallback(() => {
       dispatch(filteredVaultsActions.reset());
@@ -34,7 +34,7 @@ export const ExtendedFiltersButtonMobileFilters = memo(
 
     return (
       <>
-        {active ?
+        {active ? (
           <ActiveFilterContainer>
             <FilterButton
               size="sm"
@@ -56,10 +56,11 @@ export const ExtendedFiltersButtonMobileFilters = memo(
               <ClearIcon />
             </FilterButton>
           </ActiveFilterContainer>
-        : <Button size="sm" variant="filter" fullWidth={true} onClick={handleOpen}>
+        ) : (
+          <Button size="sm" variant="filter" fullWidth={true} onClick={handleOpen}>
             {t('Filter-Btn')}
           </Button>
-        }
+        )}
         <MobileFilters open={isOpen} onClose={handleClose} />
       </>
     );

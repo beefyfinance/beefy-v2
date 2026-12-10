@@ -1,11 +1,7 @@
-import type { GammaHypervisorData, IGammaPool } from '../types.ts';
-import type { ChainEntity } from '../../../entities/chain.ts';
-import type { AmmConfigGamma } from '../../config-types.ts';
 import BigNumber from 'bignumber.js';
+import { type Abi, type Address, encodeFunctionData } from 'viem';
 import { GammaHypervisorAbi } from '../../../../../config/abi/GammaHypervisorAbi.ts';
 import { GammaProxyAbi } from '../../../../../config/abi/GammaProxyAbi.ts';
-import { TickMath } from './TickMath.ts';
-import type { TokenAmount } from '../../transact/transact-types.ts';
 import {
   BIG_ZERO,
   bigNumberToBigInt,
@@ -14,13 +10,17 @@ import {
   toWei,
   toWeiString,
 } from '../../../../../helpers/big-number.ts';
-import type { ZapStep, ZapStepRequest, ZapStepResponse } from '../../transact/zap/types.ts';
-import { slipAllBy } from '../../transact/helpers/amounts.ts';
-import { getInsertIndex } from '../../transact/helpers/zap.ts';
 import { isFulfilledResult } from '../../../../../helpers/promises.ts';
-import { onlyOneTokenAmount } from '../../transact/helpers/options.ts';
-import { encodeFunctionData, type Abi, type Address } from 'viem';
+import type { ChainEntity } from '../../../entities/chain.ts';
+import type { AmmConfigGamma } from '../../config-types.ts';
 import { fetchContract } from '../../rpc-contract/viem-contract.ts';
+import { slipAllBy } from '../../transact/helpers/amounts.ts';
+import { onlyOneTokenAmount } from '../../transact/helpers/options.ts';
+import { getInsertIndex } from '../../transact/helpers/zap.ts';
+import type { TokenAmount } from '../../transact/transact-types.ts';
+import type { ZapStep, ZapStepRequest, ZapStepResponse } from '../../transact/zap/types.ts';
+import type { GammaHypervisorData, IGammaPool } from '../types.ts';
+import { getSqrtRatioAtTick } from './TickMath.ts';
 
 export class GammaPool implements IGammaPool {
   public readonly type = 'gamma';
@@ -41,7 +41,7 @@ export class GammaPool implements IGammaPool {
       hypervisorContract.read.getTotalAmounts(),
     ]);
 
-    const sqrtPrice = TickMath.getSqrtRatioAtTick(new BigNumber(currentTick));
+    const sqrtPrice = getSqrtRatioAtTick(new BigNumber(currentTick));
 
     this.hypervisorData = {
       currentTick: new BigNumber(currentTick),
@@ -261,9 +261,8 @@ export class GammaPool implements IGammaPool {
         ] as const satisfies Abi,
         args: [spender as Address, bigNumberToBigInt(amountWei)],
       }),
-      tokens:
-        insertBalance ?
-          [
+      tokens: insertBalance
+        ? [
             {
               token,
               index: getInsertIndex(1), // this has side effect of approving the token to spend itself

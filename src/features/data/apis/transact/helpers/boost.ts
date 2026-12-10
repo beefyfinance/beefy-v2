@@ -1,6 +1,7 @@
 import type { Namespace, TFunction } from 'react-i18next';
 import type { BoostPromoEntity } from '../../../entities/promo.ts';
 import { TransactMode } from '../../../reducers/wallet/transact-types.ts';
+import { isZapQuoteStepUnstake, type ZapQuoteStep } from '../transact-types.ts';
 
 /** v1 boosts mint no receipt token, so the zap router could not hold the stake */
 export const BOOST_ZAP_MIN_VERSION = 2;
@@ -26,6 +27,11 @@ export function zapTxnNoun(
     return t(isDeposit ? 'Deposit-Boost-noun' : 'Unstake-Withdraw-noun');
   }
   return t(isDeposit ? 'Deposit-noun' : 'Withdraw-noun');
+}
+
+/** whether a withdraw unstakes: a boosted route the wallet's shares cover has no unstake step */
+export function unstakesFromBoost(steps: ZapQuoteStep[]): boolean {
+  return steps.some(step => isZapQuoteStepUnstake(step) && !!step.boostId);
 }
 
 /** a copy of the option that also stakes into / unstakes from `boostId` */

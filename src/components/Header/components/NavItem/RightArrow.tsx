@@ -1,4 +1,4 @@
-import { styled } from '@repo/styles/jsx';
+import { styled } from '#styles/jsx';
 import ForwardArrowIcon from '../../../../images/icons/forward-arrow.svg?react';
 
 export const RightArrow = function RightArrow() {

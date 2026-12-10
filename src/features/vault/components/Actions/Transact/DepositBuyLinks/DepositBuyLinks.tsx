@@ -1,13 +1,13 @@
-import { css, type CssStyles } from '@repo/styles/css';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { type CssStyles, css } from '#styles/css';
 import { LinkButton } from '../../../../../../components/LinkButton/LinkButton.tsx';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   selectTransactNumTokens,
   selectTransactVaultId,
 } from '../../../../../data/selectors/transact.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
 
 export type DepositBuyLinksProps = {

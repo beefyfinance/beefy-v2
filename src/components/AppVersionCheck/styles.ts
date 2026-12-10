@@ -1,4 +1,4 @@
-import { css } from '@repo/styles/css';
+import { css } from '#styles/css';
 
 export const styles = {
   positioner: css.raw({

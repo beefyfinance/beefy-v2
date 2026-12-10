@@ -1,7 +1,7 @@
 import { type FC, memo, useCallback } from 'react';
-import type { ToggleButtonProps, ToggleButtonsProps } from './ToggleButtons.tsx';
-import { Buttons } from './Buttons.tsx';
 import { Button } from './Button.tsx';
+import { Buttons } from './Buttons.tsx';
+import type { ToggleButtonProps, ToggleButtonsProps } from './ToggleButtons.tsx';
 
 export type MultiToggleButtonProps<TValue extends string = string> = Omit<
   ToggleButtonProps<TValue>,

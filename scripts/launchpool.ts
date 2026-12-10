@@ -1,11 +1,11 @@
 // To run: npm run launchpool bsc <0x12312312> CafeSwap
-import { promises as fs } from 'fs';
-import { addressBookToAppId, type AppChainId, getVaultsForChain } from './common/config.ts';
+import { promises as fs } from 'node:fs';
+import { type Address, getAddress, getContract } from 'viem';
 import { BoostAbi } from '../src/config/abi/BoostAbi.ts';
 import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
-import partners from '../src/config/promos/partners.json';
+import { type AppChainId, addressBookToAppId, getVaultsForChain } from './common/config.ts';
 import { getViemClient } from './common/viem.ts';
-import { getContract, type Address, getAddress } from 'viem';
+import partners from '../src/config/promos/partners.json';
 
 const partnersFile = './src/config/boost/partners.json';
 let boostsFile = './src/config/boost/$chain.json';

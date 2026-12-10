@@ -7,7 +7,7 @@ import {
   selectUserVaultBalanceInDepositTokenIncludingDisplacedWithToken,
   selectUserVaultBalanceInUsdIncludingDisplaced,
 } from '../../features/data/selectors/balance.ts';
-
+import { selectIsBalanceAvailableForChainUser } from '../../features/data/selectors/data-loader/balance.ts';
 import { selectIsPricesAvailable } from '../../features/data/selectors/data-loader/prices.ts';
 import {
   selectVaultById,
@@ -17,13 +17,12 @@ import {
   selectIsBalanceHidden,
   selectWalletAddress,
 } from '../../features/data/selectors/wallet.ts';
+import { useAppSelector } from '../../features/data/store/hooks.ts';
 import type { BeefyState } from '../../features/data/store/types.ts';
 import { formatLargeUsd } from '../../helpers/format.ts';
-import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { TokenAmountFromEntity } from '../TokenAmount/TokenAmount.tsx';
 import { ValueBlock } from '../ValueBlock/ValueBlock.tsx';
 import { VaultDepositedTooltip } from '../VaultDepositedTooltip/VaultDepositedTooltip.tsx';
-import { selectIsBalanceAvailableForChainUser } from '../../features/data/selectors/data-loader/balance.ts';
 
 type VaultDepositedProps = {
   vaultId: VaultEntity['id'];

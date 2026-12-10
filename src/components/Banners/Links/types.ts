@@ -9,10 +9,6 @@ export type InternalLinkProps = {
   to: string;
 } & CommonLinkProps;
 
-export type ExternalLinkProps = {
-  href: string;
-} & CommonLinkProps;
-
 export type ButtonLinkProps = {
   onClick: () => void;
 } & CommonLinkProps;

@@ -39,7 +39,9 @@ export function ChainGroupedTokens({ items }: ChainGroupedTokensProps) {
     <>
       {groups.reduce<ReactNode>(
         (acc, group, i) =>
-          i === 0 ? group : (
+          i === 0 ? (
+            group
+          ) : (
             <>
               {acc}, and {group}
             </>

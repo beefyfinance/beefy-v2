@@ -1,15 +1,15 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useCallback } from 'react';
+import { styled } from '#styles/jsx';
 import { SortColumnHeader } from '../../../../../../components/SortColumnHeader/SortColumnHeader.tsx';
-import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
-import type { FilterValues, SortType } from '../../../../../data/reducers/filtered-vaults-types.ts';
+import { hasSubSort } from '../../../../../../hooks/useSubSort.ts';
 import { filteredVaultsActions } from '../../../../../data/reducers/filtered-vaults.ts';
+import type { FilterValues, SortType } from '../../../../../data/reducers/filtered-vaults-types.ts';
 import {
   selectFilterEffectiveSort,
   selectFilterSortDirection,
 } from '../../../../../data/selectors/filtered-vaults.ts';
+import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { SubColumnSort } from './SubColumnSort.tsx';
-import { hasSubSort } from '../../../../../../hooks/useSubSort.ts';
 
 type SortColumn = {
   [K in SortType]: {

@@ -1,20 +1,20 @@
-import type { VaultCowcentrated } from '../../entities/vault.ts';
 import type BigNumber from 'bignumber.js';
+import type { Address } from 'viem';
+import { BeefyCowcentratedLiquidityVaultAbi } from '../../../../config/abi/BeefyCowcentratedLiquidityVaultAbi.ts';
+import { toWeiString } from '../../../../helpers/big-number.ts';
+import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
+import { slipAllBy } from '../../apis/transact/helpers/amounts.ts';
+import type { VaultCowcentrated } from '../../entities/vault.ts';
+import { selectChainById } from '../../selectors/chains.ts';
+import { selectTokenByAddress } from '../../selectors/tokens.ts';
+import { selectTransactSelectedQuote, selectTransactSlippage } from '../../selectors/transact.ts';
+import { selectWalletAddress } from '../../selectors/wallet.ts';
 import {
   captureWalletErrors,
   selectVaultTokensToRefresh,
   sendTransaction,
   txStart,
 } from './common.ts';
-import { selectWalletAddress } from '../../selectors/wallet.ts';
-import { selectChainById } from '../../selectors/chains.ts';
-import { selectTransactSelectedQuote, selectTransactSlippage } from '../../selectors/transact.ts';
-import { contractCall } from '../../apis/rpc-contract/viem-contract.ts';
-import { BeefyCowcentratedLiquidityVaultAbi } from '../../../../config/abi/BeefyCowcentratedLiquidityVaultAbi.ts';
-import { slipAllBy } from '../../apis/transact/helpers/amounts.ts';
-import { toWeiString } from '../../../../helpers/big-number.ts';
-import type { Address } from 'viem';
-import { selectTokenByAddress } from '../../selectors/tokens.ts';
 
 export const v3Deposit = (
   vault: VaultCowcentrated,
@@ -92,9 +92,8 @@ export const v3Withdraw = (vault: VaultCowcentrated, withdrawAmount: BigNumber, 
       dispatch,
       chain: selectChainById(state, vault.chainId),
       account: address,
-      call:
-        max ?
-          contractCall({
+      call: max
+        ? contractCall({
             ...contract,
             functionName: 'withdrawAll',
             args: [BigInt(minOutputsWei[0]), BigInt(minOutputsWei[1])],

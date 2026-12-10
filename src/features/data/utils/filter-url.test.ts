@@ -6,8 +6,8 @@ import {
   decideFilterUrlSync,
   FIELD_CODECS,
   parseFilterSearch,
-  serializeFilters,
   serializeFilterState,
+  serializeFilters,
 } from './filter-url.ts';
 import { FILTER_DEFAULTS } from './filter-values.ts';
 

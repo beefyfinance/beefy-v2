@@ -1,12 +1,12 @@
-import { css } from '@repo/styles/css';
 import { memo } from 'react';
+import { css } from '#styles/css';
 import { formatLargeUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import { getNetworkSrc } from '../../../../../../helpers/networkSrc.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import { selectChainById } from '../../../../../data/selectors/chains.ts';
 import { selectTreasuryBalanceByChainId } from '../../../../../data/selectors/treasury.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { ExplorerLinks } from '../../../ExplorerLinks/ExplorerLinks.tsx';
 import { Assets } from '../Assets/Assets.tsx';
 import { styles } from './styles.ts';

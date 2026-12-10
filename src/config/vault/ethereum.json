@@ -56,7 +56,6 @@
     "createdAt": 1796621063,
     "platformId": "pendle",
     "assets": ["reUSDxyz"],
-    "icons": ["reUSDxyz"],
     "pointStructureIds": ["re.xyz"],
     "migrationIds": [],
     "risks": {
@@ -839,7 +838,6 @@
     "createdAt": 1787559000,
     "platformId": "stakedao",
     "assets": ["sUSG", "reUSDxyz"],
-    "icons": ["sUSG", "reUSDxyz"],
     "pointStructureIds": ["re.xyz"],
     "migrationIds": ["ethereum-convex", "ethereum-curve"],
     "risks": {
@@ -1199,12 +1197,15 @@
     "earnedTokenAddress": "0x98e2e221D3FaE4e14c4E56A8F7DEE7D15cF2a557",
     "oracle": "lps",
     "oracleId": "pendle-reusde-10dec26",
-    "status": "active",
+    "status": "eol",
     "createdAt": 1782299179,
+    "retireReason": "rewards",
+    "retiredAt": 1796860800,
     "platformId": "pendle",
     "assets": ["reUSDe"],
     "pointStructureIds": ["re.xyz"],
     "migrationIds": [],
+    "replacementVaultId": "pendle-reusde-20may27",
     "risks": {
       "complex": false,
       "curated": false,
@@ -1239,13 +1240,15 @@
     "earnedTokenAddress": "0x35574114eA193eBef17402a6b07Bf0dccdD58C54",
     "oracle": "lps",
     "oracleId": "pendle-reusd-10dec26",
-    "status": "active",
+    "status": "eol",
     "createdAt": 1782299143,
+    "retireReason": "rewards",
+    "retiredAt": 1796860800,
     "platformId": "pendle",
     "assets": ["reUSDxyz"],
-    "icons": ["reUSDxyz"],
     "pointStructureIds": ["re.xyz"],
     "migrationIds": [],
+    "replacementVaultId": "pendle-reusd-20may27",
     "risks": {
       "complex": false,
       "curated": false,
@@ -3937,7 +3940,7 @@
     "platformId": "magpie",
     "assets": ["reUSDe"],
     "migrationIds": ["magpie"],
-    "replacementVaultId": "pendle-reusde-10dec26",
+    "replacementVaultId": "pendle-reusde-20may27",
     "risks": {
       "complex": false,
       "curated": false,
@@ -3980,7 +3983,7 @@
     "platformId": "magpie",
     "assets": ["reUSDxyz"],
     "migrationIds": ["magpie"],
-    "replacementVaultId": "pendle-reusd-10dec26",
+    "replacementVaultId": "pendle-reusd-20may27",
     "risks": {
       "complex": false,
       "curated": false,
@@ -3996,7 +3999,6 @@
     "removeLiquidityUrl": "https://app.pendle.finance/trade/pools/0xf5929a1C332ceaB7918A4593a43Db2B9aC20095f/zap/out?chain=ethereum",
     "pointStructureIds": ["re.xyz", "ethena"],
     "network": "ethereum",
-    "icons": ["reUSDxyz"],
     "zaps": [
       {
         "strategyId": "pendle-v2",
@@ -4930,7 +4932,7 @@
     "createdAt": 1757929456,
     "platformId": "fx",
     "assets": ["reUSD", "fxUSD"],
-    "migrationIds": [],
+    "migrationIds": ["fx"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -7003,7 +7005,7 @@
     "createdAt": 1738663742,
     "platformId": "fx",
     "assets": ["fxUSD", "USDC"],
-    "migrationIds": [],
+    "migrationIds": ["fx"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -8948,6 +8950,7 @@
     "createdAt": 1711528299,
     "platformId": "fx",
     "assets": ["FXN", "WETH"],
+    "migrationIds": ["fx"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -8997,6 +9000,7 @@
     "createdAt": 1711528275,
     "platformId": "fx",
     "assets": ["GHO", "fxUSD"],
+    "migrationIds": ["fx"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,

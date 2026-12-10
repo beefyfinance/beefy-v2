@@ -1,5 +1,5 @@
-import { sample } from 'lodash-es';
 import { ChainId } from '@beefyfinance/blockchain-addressbook';
+import { sample } from 'lodash-es';
 import { config } from '../../src/config/config.ts';
 import type {
   AmmConfig,

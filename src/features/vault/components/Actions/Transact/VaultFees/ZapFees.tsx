@@ -1,10 +1,10 @@
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
 import { memo, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
+import { CCTP_CONFIG } from '../../../../../../config/cctp/cctp-config.ts';
 import { formatPercent, formatPercentTrim, formatUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import type { TransactOption, ZapFee } from '../../../../../data/apis/transact/transact-types.ts';
 import {
   isCrossChainOption,
@@ -14,7 +14,7 @@ import {
   selectedZapFeeEqual,
   selectTransactSelectedZapFee,
 } from '../../../../../data/selectors/transact.ts';
-import { CCTP_CONFIG } from '../../../../../../config/cctp/cctp-config.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { Label } from './Label.tsx';
 import { LabelCustomTooltip } from './LabelTooltip.tsx';
 import { Value } from './Value.tsx';
@@ -86,8 +86,9 @@ const ZapFees = memo(function ZapFees({ option, fee }: ZapFeesProps) {
       const display: FeeDisplay = {
         prefix: bridgePrefix,
         current: formatPercentTrim(withFastFee(fee.value)),
-        original:
-          hasDiscountFee ? formatPercentTrim(withFastFee(fee.campaign.original)) : undefined,
+        original: hasDiscountFee
+          ? formatPercentTrim(withFastFee(fee.campaign.original))
+          : undefined,
       };
       return { display, hasMultipleFees, crossChainFees };
     }
@@ -135,7 +136,7 @@ const ZapFees = memo(function ZapFees({ option, fee }: ZapFeesProps) {
         <TooltipRow>
           <TooltipLabel>{t('Transact-Fee-Zap-Row-Zap')}</TooltipLabel>
           <TooltipValue>
-            {hasDiscountFee ?
+            {hasDiscountFee ? (
               <Trans
                 t={t}
                 i18nKey="Transact-Fee-Zap-Row-Zap-Desc-Discounted"
@@ -145,7 +146,9 @@ const ZapFees = memo(function ZapFees({ option, fee }: ZapFeesProps) {
                 }}
                 components={{ Original: <span className={classes.original} /> }}
               />
-            : t('Transact-Fee-Zap-Row-Zap-Desc', { percent: formatPercent(fee.value) })}
+            ) : (
+              t('Transact-Fee-Zap-Row-Zap-Desc', { percent: formatPercent(fee.value) })
+            )}
           </TooltipValue>
         </TooltipRow>
       </TooltipRows>
@@ -160,12 +163,14 @@ const ZapFees = memo(function ZapFees({ option, fee }: ZapFeesProps) {
       </Label>
       <Value>
         {display.prefix}
-        {display.original != null ?
+        {display.original != null ? (
           <>
             <span className={classes.discounted}>{display.current}</span>
             <span className={classes.original}>{display.original}</span>
           </>
-        : display.current}
+        ) : (
+          display.current
+        )}
       </Value>
     </>
   );

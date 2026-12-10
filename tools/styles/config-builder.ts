@@ -1,3 +1,4 @@
+import { defineTextStyles } from '@pandacss/dev';
 import type {
   Config,
   Recursive,
@@ -7,7 +8,6 @@ import type {
   Token,
   Tokens,
 } from '@pandacss/types';
-import { defineTextStyles } from '@pandacss/dev';
 import { defaults, mapValues } from 'lodash-es';
 import { setColorOpacity } from './utils/color.ts';
 
@@ -166,16 +166,17 @@ function addNetworks(
     }
 
     let primaryColor: string = setColorOpacity(network.primary, defaultHeaderOpacity);
-    let secondaryColor: string | undefined =
-      network.secondary ? setColorOpacity(network.secondary, defaultHeaderOpacity) : undefined;
+    let secondaryColor: string | undefined = network.secondary
+      ? setColorOpacity(network.secondary, defaultHeaderOpacity)
+      : undefined;
 
     if (typeof network.header !== 'undefined') {
       const primaryColorOrOpacity =
         typeof network.header === 'object' ? network.header.primary : network.header;
       primaryColor =
-        typeof primaryColorOrOpacity === 'number' ?
-          setColorOpacity(network.primary, primaryColorOrOpacity)
-        : primaryColorOrOpacity;
+        typeof primaryColorOrOpacity === 'number'
+          ? setColorOpacity(network.primary, primaryColorOrOpacity)
+          : primaryColorOrOpacity;
 
       const secondaryColorOrOpacity =
         typeof network.header === 'object' ? network.header.secondary : undefined;

@@ -1,14 +1,14 @@
+import { cloneDeep, isEqual, keyBy, uniqBy } from 'lodash-es';
 import { type ArgumentConfig, parse } from 'ts-command-line-args';
+import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
 import {
   addressBookToAppId,
   appToAddressBookId,
   getAllVaultConfigsByChainId,
   getVaultsForChain,
 } from './common/config.ts';
-import { sortVaultKeys } from './common/vault-fields.ts';
 import { saveJson } from './common/files.ts';
-import { type VaultConfig } from '../src/features/data/apis/config-types.ts';
-import { cloneDeep, isEqual, keyBy, uniqBy } from 'lodash-es';
+import { sortVaultKeys } from './common/vault-fields.ts';
 import i18keys from '../src/locales/en/main.json';
 
 type RunArgs = {
@@ -198,16 +198,15 @@ async function updateVaults(vaultsToUpdate: VaultConfig[], chainId: string) {
   const modified = existingVaults.map(oldVault => vaultsToUpdateById[oldVault.id] ?? oldVault);
   const changed = modified.filter((vault, i) => !isEqual(vault, existingVaults[i])).length;
   const unchanged = Object.keys(vaultsToUpdateById).length - changed;
-  await saveJson(`./src/config/vault/${addressBookToAppId(chainId)}.json`, modified, 'prettier');
+  await saveJson(`./src/config/vault/${addressBookToAppId(chainId)}.json`, modified, 'biome');
   console.log(
     `[INFO] ${chainId}: ${changed} vaults modified${unchanged > 0 ? `, ${unchanged} already up to date` : ''}`
   );
 }
 
 async function getVaultsByIds(vaultIds: string[], chain?: string) {
-  const existingVaultsByChainId =
-    chain ?
-      { [appToAddressBookId(chain)]: await getVaultsForChain(chain) }
+  const existingVaultsByChainId = chain
+    ? { [appToAddressBookId(chain)]: await getVaultsForChain(chain) }
     : await getAllVaultConfigsByChainId();
   const res: typeof existingVaultsByChainId = {};
   const notFound = new Set(vaultIds);
@@ -216,7 +215,9 @@ async function getVaultsByIds(vaultIds: string[], chain?: string) {
     const filtered = existingVaultsByChainId[chainId].filter(vault => notFound.has(vault.id));
     if (filtered.length > 0) {
       res[chainId] = filtered;
-      filtered.forEach(vault => notFound.delete(vault.id));
+      filtered.forEach(vault => {
+        notFound.delete(vault.id);
+      });
     }
   }
 

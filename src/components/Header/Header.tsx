@@ -1,7 +1,9 @@
-import { styled } from '@repo/styles/jsx';
 import { memo, useEffect, useRef, useState } from 'react';
+import { styled } from '#styles/jsx';
 import { fetchLastArticle } from '../../features/data/actions/articles.ts';
 import { fetchActiveProposals } from '../../features/data/actions/proposal.ts';
+import { selectShouldInitArticles } from '../../features/data/selectors/data-loader/articles.ts';
+import { selectShouldInitProposals } from '../../features/data/selectors/data-loader/proposals.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { Container } from '../Container/Container.tsx';
 import { ConnectionStatus } from './components/ConnectionStatus/ConnectionStatus.tsx';
@@ -9,8 +11,6 @@ import { LogoLink } from './components/LogoLink/LogoLink.tsx';
 import { MainMenu } from './components/MainMenu/MainMenu.tsx';
 import { MobileMenu } from './components/MobileMenu/MobileMenu.tsx';
 import { BifiPricesDesktop } from './components/Prices/Prices.tsx';
-import { selectShouldInitArticles } from '../../features/data/selectors/data-loader/articles.ts';
-import { selectShouldInitProposals } from '../../features/data/selectors/data-loader/proposals.ts';
 
 export const Header = memo(function Header() {
   const dispatch = useAppDispatch();

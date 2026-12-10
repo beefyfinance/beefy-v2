@@ -1,12 +1,12 @@
 import BigNumber from 'bignumber.js';
+import { type Abi, type Address, encodeFunctionData } from 'viem';
+import { bigNumberToBigInt } from '../../../../../helpers/big-number.ts';
+import { fetchContract } from '../../rpc-contract/viem-contract.ts';
+import { getInsertIndex } from '../../transact/helpers/zap.ts';
+import type { ZapStep } from '../../transact/zap/types.ts';
 import type { SwapFeeParams } from '../types.ts';
 import type { PairData } from './SolidlyPool.ts';
 import { SolidlyPool } from './SolidlyPool.ts';
-import type { ZapStep } from '../../transact/zap/types.ts';
-import { getInsertIndex } from '../../transact/helpers/zap.ts';
-import { encodeFunctionData, type Abi, type Address } from 'viem';
-import { fetchContract } from '../../rpc-contract/viem-contract.ts';
-import { bigNumberToBigInt } from '../../../../../helpers/big-number.ts';
 
 export type FactoryData = {
   fee: BigNumber;

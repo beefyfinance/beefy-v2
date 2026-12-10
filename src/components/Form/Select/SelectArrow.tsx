@@ -1,9 +1,10 @@
-import { styled } from '@repo/styles/jsx';
 import { memo } from 'react';
-import type { CommonSelectArrowProps } from './types.ts';
+import { styled } from '#styles/jsx';
 import ExpandLess from '../../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../../images/icons/mui/ExpandMore.svg?react';
+import type { CommonSelectArrowProps } from './types.ts';
 
+// biome-ignore lint/style/useComponentExportOnlyModules: only rendered through the exported styled() component
 const Arrow = memo(function Arrow({ active = false, ...svgProps }: CommonSelectArrowProps) {
   const Component = active ? ExpandLess : ExpandMore;
   return <Component {...svgProps} />;

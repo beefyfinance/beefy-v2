@@ -1,10 +1,10 @@
 import { memo } from 'react';
-import { css } from '@repo/styles/css';
-import { styled } from '@repo/styles/jsx';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
+import { css } from '#styles/css';
+import { styled } from '#styles/jsx';
 import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { selectTransactVaultId } from '../../../../../data/selectors/transact.ts';
 import { selectVaultReplacementMigration } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { FeaturedVaultCard } from '../../../../../home/components/FeaturedVaultCard/FeaturedVaultCard.tsx';
 import { MigrateActions } from '../MigrateActions/MigrateActions.tsx';
 import { MigrateNotice, MigrateZapNotice } from './MigrateTexts.tsx';
@@ -27,30 +27,28 @@ type MigrateFormProps = {
 
 const MigrateForm = memo(function MigrateForm({ oldVaultId, newVaultId }: MigrateFormProps) {
   return (
-    <>
-      <Container>
-        <Section>
-          <MigrateNotice oldVaultId={oldVaultId} newVaultId={newVaultId} />
-        </Section>
+    <Container>
+      <Section>
+        <MigrateNotice oldVaultId={oldVaultId} newVaultId={newVaultId} />
+      </Section>
 
-        <Section background="light">
-          <FeaturedVaultCard
-            vaultId={newVaultId}
-            showChainBadge={false}
-            css={css.raw({
-              backgroundColor: 'background.content.light',
-              paddingBlock: '8px',
-              paddingInline: '0px',
-            })}
-          />
-        </Section>
+      <Section background="light">
+        <FeaturedVaultCard
+          vaultId={newVaultId}
+          showChainBadge={false}
+          css={css.raw({
+            backgroundColor: 'background.content.light',
+            paddingBlock: '8px',
+            paddingInline: '0px',
+          })}
+        />
+      </Section>
 
-        <Section>
-          <MigrateZapNotice />
-          <MigrateActions oldVaultId={oldVaultId} newVaultId={newVaultId} />
-        </Section>
-      </Container>
-    </>
+      <Section>
+        <MigrateZapNotice />
+        <MigrateActions oldVaultId={oldVaultId} newVaultId={newVaultId} />
+      </Section>
+    </Container>
   );
 });
 
@@ -85,5 +83,5 @@ const Section = styled('div', {
   },
 });
 
-// eslint-disable-next-line no-restricted-syntax -- default export required for React.lazy()
+// biome-ignore lint/style/noDefaultExport: default export required for React.lazy()
 export default MigrateFormLoader;

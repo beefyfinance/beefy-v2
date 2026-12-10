@@ -3,8 +3,8 @@ import type {
   TenderlySimulateResponse,
   TenderlySimulateResponseContract,
 } from '../../../features/data/apis/tenderly/types.ts';
-import { StackEntry } from './StackEntry.ts';
 import { formatAddressShort } from '../../../helpers/format.ts';
+import { StackEntry } from './StackEntry.ts';
 
 export class TenderlySimulateResponseProcessor {
   private readonly contracts: Record<string, TenderlySimulateResponseContract>;
@@ -36,14 +36,14 @@ export class TenderlySimulateResponseProcessor {
           });
         }
 
-        if (trace.calls && trace.calls.length) {
-          trace.calls.forEach((call, i) =>
+        if (trace.calls?.length) {
+          trace.calls.forEach((call, i) => {
             walk(
               call,
               [...stack, new StackEntry(`${lastStack.id}.${i}`, call, this.contracts)],
               reverts
-            )
-          );
+            );
+          });
         }
 
         return reverts;

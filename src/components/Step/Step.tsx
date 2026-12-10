@@ -1,8 +1,8 @@
 import { memo, type ReactNode, useMemo } from 'react';
+import { type CssStyles, css } from '#styles/css';
 import { legacyMakeStyles } from '../../helpers/mui.ts';
-import { styles } from './styles.ts';
-import { css, type CssStyles } from '@repo/styles/css';
 import BackArrow from '../../images/back-arrow.svg?react';
+import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
 
@@ -35,19 +35,17 @@ export const Step = memo(function Step({
 
   return (
     <div className={classes.container} style={cardStyle}>
-      {title ?
+      {title ? (
         <div className={classes.titleBar}>
-          {onBack !== undefined ?
+          {onBack !== undefined ? (
             <button type="button" onClick={onBack} className={classes.backButton}>
               <BackArrow className={classes.backIcon} />
             </button>
-          : null}
+          ) : null}
           <div>{title}</div>
-          {titleAdornment ?
-            <div className={classes.adornment}>{titleAdornment}</div>
-          : null}
+          {titleAdornment ? <div className={classes.adornment}>{titleAdornment}</div> : null}
         </div>
-      : null}
+      ) : null}
       <div className={css(styles.content, contentCss, noPadding && styles.noPadding)}>
         {children}
       </div>

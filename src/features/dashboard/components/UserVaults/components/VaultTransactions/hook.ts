@@ -2,7 +2,6 @@ import { isBefore, subDays } from 'date-fns';
 import { orderBy } from 'lodash-es';
 import { useCallback, useMemo, useState } from 'react';
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
-import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import {
   type AnyTimelineEntry,
   isTimelineEntryStandard,
@@ -14,6 +13,7 @@ import type { VaultEntity } from '../../../../../data/entities/vault.ts';
 import { selectUserFullTimelineEntriesByVaultId } from '../../../../../data/selectors/analytics.ts';
 import { selectTokenPriceByAddress } from '../../../../../data/selectors/tokens.ts';
 import { selectVaultById } from '../../../../../data/selectors/vaults.ts';
+import { useAppSelector } from '../../../../../data/store/hooks.ts';
 
 export type SortedOptions = {
   sort: 'datetime' | 'amount' | 'balance' | 'mooTokenBal' | 'usdBalance';
@@ -84,9 +84,9 @@ export function useSortedTransactionHistory(
         return orderBy(
           vaultTimelineFixed,
           tx =>
-            isTimelineEntryStandard(tx) ?
-              tx.shareBalance.times(tx.shareToUnderlyingPrice).toNumber()
-            : tx.usdBalance,
+            isTimelineEntryStandard(tx)
+              ? tx.shareBalance.times(tx.shareToUnderlyingPrice).toNumber()
+              : tx.usdBalance,
           sortedOptions.sortDirection
         );
       case 'mooTokenBal':
@@ -101,7 +101,6 @@ export function useSortedTransactionHistory(
           tx => tx.usdBalance?.toNumber() || 0,
           sortedOptions.sortDirection
         );
-      case 'datetime':
       default:
         return orderBy(
           vaultTimelineFixed,
