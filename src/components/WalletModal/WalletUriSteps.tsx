@@ -189,6 +189,7 @@ const CopyUriButton = memo(function CopyUriButton({ uri, variant }: CopyUriButto
     <ActionButton
       type="button"
       variant={variant}
+      borderless={variant !== 'filter'}
       aria-live="polite"
       fullWidth={true}
       disabled={!uri}

@@ -73,6 +73,7 @@ export const Actions = styled('div', {
 });
 
 const actionStyles = {
+  minHeight: '48px',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -86,11 +87,19 @@ const actionStyles = {
   },
 } as const;
 
-export const ActionButton = styled(Button, { base: actionStyles });
+export const ActionButton = styled(
+  Button,
+  { base: actionStyles },
+  { defaultProps: { borderless: true } }
+);
 
 const ButtonAnchor = styled('a', buttonRecipe);
 
-export const ActionAnchor = styled(ButtonAnchor, { base: actionStyles });
+export const ActionAnchor = styled(
+  ButtonAnchor,
+  { base: actionStyles },
+  { defaultProps: { borderless: true } }
+);
 
 export const Chevron = styled(ChevronRightIcon, {
   base: {

@@ -63,7 +63,13 @@ export const UseDifferentWalletButton = memo(function UseDifferentWalletButton()
   }, [dispatch]);
 
   return (
-    <ActionButton type="button" variant="filter" fullWidth={true} onClick={handleClick}>
+    <ActionButton
+      type="button"
+      variant="filter"
+      borderless={false}
+      fullWidth={true}
+      onClick={handleClick}
+    >
       {t('WalletModal-UseDifferent')}
     </ActionButton>
   );
