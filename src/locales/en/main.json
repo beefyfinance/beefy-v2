@@ -1118,6 +1118,7 @@
   "WalletModal-OpenWeb": "Open the {{wallet}} web app",
   "WalletModal-Copy": "Copy connection link",
   "WalletModal-Copied": "Link copied",
+  "WalletModal-CopyFailed": "Couldn't copy. Try again.",
   "WalletModal-DontHave": "Don't have {{wallet}}?",
   "WalletModal-GetOn-chrome": "Get it on the Chrome Web Store",
   "WalletModal-GetOn-app-store": "Get it on the App Store",

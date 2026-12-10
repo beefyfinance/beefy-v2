@@ -567,6 +567,16 @@ describe('WalletDialog', () => {
       expect(buttonNamed(host, 'Copy connection link')).toBeUndefined();
     });
 
+    it('says so when the copy fails', async () => {
+      vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'));
+      const host = await renderLive({ modal: QR });
+
+      await click(buttonNamed(host, 'Copy connection link'));
+
+      expect(buttonNamed(host, "Couldn't copy. Try again.")).toBeDefined();
+      expect(buttonNamed(host, 'Link copied')).toBeUndefined();
+    });
+
     it('prepares two steps and a disabled web app button for a wallet with a web app', () => {
       const host = render({
         options: options([{ ...RAINBOW, webApp: true }]),

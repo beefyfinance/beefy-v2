@@ -168,6 +168,13 @@ type CopyUriButtonProps = {
   variant: 'default' | 'filter';
 };
 
+const COPY_LABELS = {
+  idle: 'WalletModal-Copy',
+  pending: 'WalletModal-Copy',
+  success: 'WalletModal-Copied',
+  error: 'WalletModal-CopyFailed',
+} as const;
+
 const CopyUriButton = memo(function CopyUriButton({ uri, variant }: CopyUriButtonProps) {
   const { t } = useTranslation();
   const { copy, status } = useCopyToClipboard();
@@ -182,11 +189,12 @@ const CopyUriButton = memo(function CopyUriButton({ uri, variant }: CopyUriButto
     <ActionButton
       type="button"
       variant={variant}
+      aria-live="polite"
       fullWidth={true}
       disabled={!uri}
       onClick={handleCopy}
     >
-      {t(status === 'success' ? 'WalletModal-Copied' : 'WalletModal-Copy')}
+      {t(COPY_LABELS[status])}
     </ActionButton>
   );
 });
