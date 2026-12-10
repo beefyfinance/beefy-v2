@@ -1109,6 +1109,7 @@
   "WalletModal-QrLabel": "QR code for connecting {{wallet}}",
   "WalletModal-QrLoading": "QR code loading",
   "WalletModal-PreparingQr": "Preparing code…",
+  "WalletModal-QrFailed": "Couldn't create the QR code. Copy the connection link instead.",
   "WalletModal-Step-Open": "Open {{wallet}} on your phone",
   "WalletModal-Step-Open-any": "Open your wallet app on your phone",
   "WalletModal-Step-Scan": "Open its QR scanner and scan this code",

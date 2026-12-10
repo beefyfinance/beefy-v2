@@ -107,14 +107,17 @@ describe('WalletQrCode', () => {
     expect(host.textContent).toBe('');
   });
 
-  it('renders nothing and warns when generation fails', async () => {
+  it('says to copy the link instead and warns when generation fails', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const error = new Error('too long');
     renderQr.mockRejectedValueOnce(error);
 
     const host = await render(URI);
 
-    expect(host.innerHTML).toBe('');
+    expect(host.querySelector('img')).toBeNull();
+    expect(host.querySelector('[role="status"]')?.textContent).toBe(
+      "Couldn't create the QR code. Copy the connection link instead."
+    );
     expect(warn.mock.calls).toEqual([['[wallet] qr-failed', { error }]]);
   });
 

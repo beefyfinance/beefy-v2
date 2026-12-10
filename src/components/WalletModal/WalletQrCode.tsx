@@ -49,8 +49,11 @@ export const WalletQrCode = memo(function WalletQrCode({ uri, label, icon }: Wal
   }, [uri]);
 
   const generated = image?.uri === uri ? image : undefined;
-  if (!uri || (generated && !generated.src)) {
+  if (!uri) {
     return null;
+  }
+  if (generated && !generated.src) {
+    return <WalletQrFailed />;
   }
 
   return (
@@ -65,6 +68,12 @@ export const WalletQrCode = memo(function WalletQrCode({ uri, label, icon }: Wal
       )}
     </QrFrame>
   );
+});
+
+const WalletQrFailed = memo(function WalletQrFailed() {
+  const { t } = useTranslation();
+
+  return <Placeholder role="status">{t('WalletModal-QrFailed')}</Placeholder>;
 });
 
 export const WalletQrPlaceholder = memo(function WalletQrPlaceholder() {
@@ -129,7 +138,9 @@ const Placeholder = styled('div', {
     borderWidth: '2px',
     borderStyle: 'dashed',
     borderColor: 'background.border',
+    padding: '24px',
     textStyle: 'body.md',
+    textAlign: 'center',
     color: 'text.dark',
   },
 });
