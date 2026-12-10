@@ -14,10 +14,16 @@ import type { BuildUnstakeCallParams } from '../utils-types.ts';
 
 const id = 'l2-curve';
 
-const crvFactory = (chainId: ChainEntity['id']) =>
-  chainId === 'fraxtal'
-    ? '0xeF672bD94913CB6f1d2812a6e18c1fFdEd8eFf5c'
-    : '0xabC000d88f23Bb45525E447528DBF656A9D55bf5';
+const defaultFactories: Address[] = ['0xabC000d88f23Bb45525E447528DBF656A9D55bf5'];
+const crvFactories: Partial<Record<ChainEntity['id'], Address[]>> = {
+  fraxtal: ['0xeF672bD94913CB6f1d2812a6e18c1fFdEd8eFf5c'],
+  monad: ['0x41D2c5128A7241EC1f7CE346B162C347C19548B7'],
+  // Base moved to a new gauge factory; older gauges stay on the first one
+  base: [
+    '0xabC000d88f23Bb45525E447528DBF656A9D55bf5',
+    '0xe35A879E5EfB4F1Bb7F70dCF3250f2e19f096bd8',
+  ],
+};
 
 const override: Record<string, string> = {
   'spell-mim-crv': '0x6d2070b13929Df15B13D96cFC509C574168988Cd',
@@ -25,8 +31,14 @@ const override: Record<string, string> = {
 
 async function getStakingAddress(vault: VaultEntity, _: BeefyState): Promise<string> {
   if (vault.id in override) return override[vault.id];
-  const factory = fetchContract(crvFactory(vault.chainId) as Address, CurveAbi, vault.chainId);
-  return factory.read.get_gauge_from_lp_token([vault.depositTokenAddress as Address]);
+  const gauges = await Promise.all(
+    (crvFactories[vault.chainId] ?? defaultFactories).map(factory =>
+      fetchContract(factory, CurveAbi, vault.chainId).read.get_gauge_from_lp_token([
+        vault.depositTokenAddress as Address,
+      ])
+    )
+  );
+  return gauges.find(gauge => gauge !== ZERO_ADDRESS) ?? ZERO_ADDRESS;
 }
 
 async function getBalance(
