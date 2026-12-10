@@ -1395,7 +1395,7 @@
     "createdAt": 1781618039,
     "platformId": "aave-v4",
     "assets": ["frxUSD"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
