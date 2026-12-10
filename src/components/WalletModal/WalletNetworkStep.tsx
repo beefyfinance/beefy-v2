@@ -67,8 +67,8 @@ export const WalletNetworkStep = memo(function WalletNetworkStep({
               <NetworkName>{current ?? t('Network-Unsupported')}</NetworkName>
             </NetworkBox>
             <Chevron aria-hidden={true} />
-            <NetworkBox target={true}>
-              <NetworkLabel target={true}>{t('WalletModal-Network-Target')}</NetworkLabel>
+            <NetworkBox>
+              <NetworkLabel>{t('WalletModal-Network-Target')}</NetworkLabel>
               <NetworkName>{target}</NetworkName>
             </NetworkBox>
           </Networks>
@@ -108,27 +108,12 @@ const NetworkBox = styled('div', {
     backgroundColor: 'background.content',
     textAlign: 'left',
   },
-  variants: {
-    target: {
-      true: {
-        borderColor: 'green.40',
-        backgroundColor: 'status.ready.background',
-      },
-    },
-  },
 });
 
 const NetworkLabel = styled('span', {
   base: {
     textStyle: 'body.sm',
     color: 'text.dark',
-  },
-  variants: {
-    target: {
-      true: {
-        color: 'status.ready.text',
-      },
-    },
   },
 });
 
