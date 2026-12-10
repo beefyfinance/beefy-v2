@@ -1,7 +1,6 @@
 import {
   type KeyboardEvent,
   memo,
-  type RefObject,
   useCallback,
   useEffect,
   useId,
@@ -16,15 +15,18 @@ import type { WalletOption } from '../../features/data/apis/wallet/registry-type
 import type { WalletState } from '../../features/data/reducers/wallet/wallet-types.ts';
 import { selectWalletModal, selectWalletOptionById } from '../../features/data/selectors/wallet.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
+import { Card } from '../../features/vault/components/Card/Card.tsx';
+import { CardIconButton } from '../../features/vault/components/Card/CardIconButton.tsx';
 import BackArrowIcon from '../../images/back-arrow.svg?react';
 import CloseIcon from '../../images/icons/mui/Close.svg?react';
 import { WalletErrorStep } from './WalletErrorStep.tsx';
 import { WalletList } from './WalletList.tsx';
 import { WalletNetworkStep } from './WalletNetworkStep.tsx';
+import { StepTitle } from './WalletStepLayout.tsx';
 import { WalletAppLinkStep, WalletQrStep } from './WalletUriSteps.tsx';
 import { WalletApproveStep, WalletLoadingStep, WalletPopupStep } from './WalletWaitSteps.tsx';
 import { WalletDialogLabelsContext } from './wallet-dialog-labels.ts';
-import { TapTarget } from './wallet-step-styles.ts';
+import { focusRing, TapTarget } from './wallet-step-styles.ts';
 
 type OpenModal = Exclude<WalletState['modal'], { step: 'closed' }>;
 type StepModal = Exclude<OpenModal, { step: 'list' }>;
@@ -89,7 +91,7 @@ export const WalletDialog = memo(function WalletDialog() {
       >
         {modal.step === 'list' ? (
           <>
-            <ListHeader titleId={titleId} headingRef={headingRef} onClose={handleClose} />
+            <ListHeader onClose={handleClose} />
             <WalletList rejected={modal.rejected} moreOpen={moreOpen} onOpenMore={handleOpenMore} />
           </>
         ) : (
@@ -101,19 +103,15 @@ export const WalletDialog = memo(function WalletDialog() {
 });
 
 type ListHeaderProps = {
-  titleId: string;
-  headingRef: RefObject<HTMLHeadingElement>;
   onClose: () => void;
 };
 
-const ListHeader = memo(function ListHeader({ titleId, headingRef, onClose }: ListHeaderProps) {
+const ListHeader = memo(function ListHeader({ onClose }: ListHeaderProps) {
   const { t } = useTranslation();
 
   return (
     <Header data-drag-handle="">
-      <Title id={titleId} ref={headingRef} tabIndex={-1}>
-        {t('WalletModal-Title')}
-      </Title>
+      <StepTitle>{t('WalletModal-Title')}</StepTitle>
       <HeaderButton type="button" aria-label={t('WalletModal-Close')} onClick={onClose}>
         <TapTarget aria-hidden="true" />
         <CloseIcon />
@@ -143,10 +141,10 @@ const WalletStep = memo(function WalletStep({ modal, onClose }: WalletStepProps)
     <>
       <Header data-drag-handle="">
         {modal.step !== 'switch-chain-error' && (
-          <HeaderButton type="button" aria-label={t('WalletModal-BackToList')} onClick={handleBack}>
+          <BackButton type="button" aria-label={t('WalletModal-BackToList')} onClick={handleBack}>
             <TapTarget aria-hidden="true" />
-            <BackArrowIcon />
-          </HeaderButton>
+            <BackIcon />
+          </BackButton>
         )}
         <WalletName>
           {scanning ? `${modal.wallet.name} · WalletConnect` : modal.wallet.name}
@@ -235,20 +233,16 @@ const StepBody = memo(function StepBody({ modal, option }: StepBodyProps) {
   }
 });
 
-const Frame = styled('div', {
+const Frame = styled(Card, {
   base: {
-    display: 'flex',
-    flexDirection: 'column',
-    width: '100%',
     minHeight: 0,
     maxHeight: 'min(85dvh, 640px)',
     overflow: 'hidden',
-    borderTopRadius: '12px',
+    borderBottomRadius: 0,
     backgroundColor: 'background.content.dark',
-    outline: 'none',
     sm: {
       width: '400px',
-      borderRadius: '12px',
+      borderBottomRadius: '12px',
     },
   },
 });
@@ -257,18 +251,10 @@ const Header = styled('header', {
   base: {
     display: 'flex',
     alignItems: 'center',
+    justifyContent: 'space-between',
     gap: '12px',
     flexShrink: 0,
     padding: '20px 24px 12px',
-  },
-});
-
-const Title = styled('h2', {
-  base: {
-    flex: '1 1 auto',
-    textStyle: 'h3',
-    color: 'text.light',
-    outline: 'none',
   },
 });
 
@@ -279,33 +265,41 @@ const WalletName = styled('span', {
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
-    textStyle: 'body',
-    color: 'text.dark',
+    textStyle: 'body.medium',
+    color: 'text.middle',
   },
 });
 
-const HeaderButton = styled('button', {
+const HeaderButton = styled(CardIconButton, {
   base: {
     position: 'relative',
-    display: 'flex',
     flexShrink: 0,
-    width: '20px',
-    height: '20px',
-    padding: 0,
-    color: 'text.dark',
-    cursor: 'pointer',
+    display: 'flex',
+    borderRadius: '4px',
+    ...focusRing,
+    outlineOffset: '4px',
+  },
+});
+
+const BackButton = styled('button', {
+  base: {
+    position: 'relative',
+    flexShrink: 0,
+    width: '24px',
+    height: '24px',
+    borderRadius: '50%',
+    backgroundColor: 'background.button',
+    color: 'text.light',
+    ...focusRing,
     _hover: {
-      color: 'text.light',
+      backgroundColor: 'buttons.default.hover.background',
     },
-    _focusVisible: {
-      outline: 'solid 2px',
-      outlineColor: 'green.40',
-      outlineOffset: '4px',
-      borderRadius: '4px',
-    },
-    '& svg': {
-      width: '20px',
-      height: '20px',
-    },
+  },
+});
+
+const BackIcon = styled(BackArrowIcon, {
+  base: {
+    width: '12px',
+    height: '9px',
   },
 });

@@ -11,10 +11,10 @@ import {
   selectChainByNetworkChainId,
 } from '../../features/data/selectors/chains.ts';
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
-import ChevronRight from '../../images/icons/mui/ChevronRight.svg?react';
 import { WalletMessage } from './WalletMessage.tsx';
 import { WalletStateBody } from './WalletStateBody.tsx';
-import { ActionButton, Actions, StepContent } from './wallet-step-styles.ts';
+import { StepContent } from './WalletStepLayout.tsx';
+import { ActionButton, Actions, Chevron } from './wallet-step-styles.ts';
 import { anyWalletKey } from './wallet-strings.ts';
 
 export type WalletNetworkStepProps = {
@@ -66,7 +66,7 @@ export const WalletNetworkStep = memo(function WalletNetworkStep({
               </NetworkLabel>
               <NetworkName>{current ?? t('Network-Unsupported')}</NetworkName>
             </NetworkBox>
-            <Arrow aria-hidden={true} />
+            <Chevron aria-hidden={true} />
             <NetworkBox target={true}>
               <NetworkLabel target={true}>{t('WalletModal-Network-Target')}</NetworkLabel>
               <NetworkName>{target}</NetworkName>
@@ -139,14 +139,5 @@ const NetworkName = styled('span', {
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
-  },
-});
-
-const Arrow = styled(ChevronRight, {
-  base: {
-    flexShrink: 0,
-    width: '20px',
-    height: '20px',
-    color: 'text.dark',
   },
 });

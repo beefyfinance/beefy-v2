@@ -6,7 +6,7 @@ import type { PlatformKind } from '../../features/data/apis/wallet/platform.ts';
 import type { WalletOption } from '../../features/data/apis/wallet/registry-types.ts';
 import { useAppDispatch } from '../../features/data/store/hooks.ts';
 import ExternalLinkIcon from '../../images/icons/external-link.svg?react';
-import ChevronRight from '../../images/icons/mui/ChevronRight.svg?react';
+import { Chevron, focusRing } from './wallet-step-styles.ts';
 import { anyWalletKey } from './wallet-strings.ts';
 
 export type WalletRowKind = 'last-used' | 'detected' | 'other';
@@ -110,11 +110,8 @@ const Card = styled('div', {
 
 const RowButton = styled('button', {
   base: {
-    _focusVisible: {
-      outline: 'solid 2px',
-      outlineColor: 'green.40',
-      outlineOffset: 0,
-    },
+    ...focusRing,
+    outlineOffset: 0,
     display: 'flex',
     alignItems: 'center',
     gap: '12px',
@@ -129,6 +126,9 @@ const RowButton = styled('button', {
     cursor: 'pointer',
     _hover: {
       backgroundColor: 'background.content.light',
+      '& > svg': {
+        color: 'text.middle',
+      },
     },
   },
   variants: {
@@ -218,22 +218,10 @@ const DeclinedLabel = styled('span', {
   },
 });
 
-const Chevron = styled(ChevronRight, {
-  base: {
-    flexShrink: 0,
-    width: '20px',
-    height: '20px',
-    color: 'text.dark',
-  },
-});
-
 const InstallLink = styled('a', {
   base: {
-    _focusVisible: {
-      outline: 'solid 2px',
-      outlineColor: 'green.40',
-      outlineOffset: 0,
-    },
+    ...focusRing,
+    outlineOffset: 0,
     display: 'flex',
     alignItems: 'center',
     gap: '4px',

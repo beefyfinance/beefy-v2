@@ -694,6 +694,7 @@ describe('WalletDialog', () => {
 
       expect(scrolled).toHaveLength(1);
       const [{ element, options: scrollOptions }] = scrolled;
+      expect(element.classList.contains('scrollbar')).toBe(true);
       expect(element.contains(title(host))).toBe(true);
       expect(element.querySelector('img[alt="QR code for connecting Rainbow"]')).not.toBeNull();
       expect(scrollOptions).toMatchObject({ top: element.scrollHeight });

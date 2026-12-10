@@ -13,8 +13,8 @@ import CopyIcon from '../../images/icons/mui/FileCopy.svg?react';
 import { WalletInstallFooter } from './WalletInstallFooter.tsx';
 import { WalletQrCode, WalletQrPlaceholder } from './WalletQrCode.tsx';
 import { WalletStateBody } from './WalletStateBody.tsx';
-import { StepText, StepTitle, TextButton } from './WalletStepLayout.tsx';
-import { ActionAnchor, ActionButton, Actions, StepContent } from './wallet-step-styles.ts';
+import { StepContent, StepText, StepTitle, TextButton } from './WalletStepLayout.tsx';
+import { ActionAnchor, ActionButton, Actions, StepHeading } from './wallet-step-styles.ts';
 import { anyWalletKey } from './wallet-strings.ts';
 
 export type WalletQrStepProps = {
@@ -39,10 +39,10 @@ export const WalletQrStep = memo(function WalletQrStep({
   return (
     <>
       <StepContent>
-        <Heading>
+        <StepHeading>
           <StepTitle>{t(anyWalletKey('WalletModal-Scan', anyWallet), params)}</StepTitle>
           {anyWallet && <StepText>{t('WalletModal-Scan-Body-any')}</StepText>}
-        </Heading>
+        </StepHeading>
         {uri ? (
           <WalletQrCode uri={uri} label={t('WalletModal-QrLabel', params)} icon={wallet.icon} />
         ) : (
@@ -113,7 +113,7 @@ export const WalletAppLinkStep = memo(function WalletAppLinkStep({
 
   return (
     <>
-      <StepContent ref={contentRef} trailingText={!!uri && !qrOpen}>
+      <StepContent viewRef={contentRef} trailingText={!!uri && !qrOpen}>
         {uri && link ? (
           <WalletStateBody
             icon={wallet.icon}
@@ -238,15 +238,6 @@ const QrDisclosure = memo(function QrDisclosure({
       </div>
     </DisclosureGroup>
   );
-});
-
-const Heading = styled('div', {
-  base: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '8px',
-  },
 });
 
 const Steps = styled('ol', {

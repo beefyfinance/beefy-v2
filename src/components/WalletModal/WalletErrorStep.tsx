@@ -8,8 +8,8 @@ import { useAppDispatch } from '../../features/data/store/hooks.ts';
 import Refresh from '../../images/icons/mui/Refresh.svg?react';
 import { WalletMessage } from './WalletMessage.tsx';
 import { WalletStateBody, type WalletStateIcon } from './WalletStateBody.tsx';
-import { UseDifferentWalletButton } from './WalletStepLayout.tsx';
-import { ActionButton, Actions, StepContent } from './wallet-step-styles.ts';
+import { StepContent, UseDifferentWalletButton } from './WalletStepLayout.tsx';
+import { ActionButton, Actions } from './wallet-step-styles.ts';
 import { anyWalletKey } from './wallet-strings.ts';
 
 export type WalletErrorStepProps = {

@@ -1,10 +1,29 @@
-import { type ButtonHTMLAttributes, memo, type ReactNode, useCallback } from 'react';
+import { type ButtonHTMLAttributes, memo, type ReactNode, type Ref, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { styled } from '#styles/jsx';
 import { walletModalBack } from '../../features/data/actions/wallet.ts';
 import { useAppDispatch } from '../../features/data/store/hooks.ts';
+import { Scrollable } from '../Scrollable/Scrollable.tsx';
 import { useWalletDialogLabels } from './wallet-dialog-labels.ts';
-import { ActionButton, TapTarget } from './wallet-step-styles.ts';
+import { ActionButton, TapTarget, textAction } from './wallet-step-styles.ts';
+
+export type StepContentProps = {
+  children: ReactNode;
+  trailingText?: boolean;
+  viewRef?: Ref<HTMLDivElement>;
+};
+
+export const StepContent = memo(function StepContent({
+  children,
+  trailingText,
+  viewRef,
+}: StepContentProps) {
+  return (
+    <Scrollable sizing="content" background="content.dark" viewRef={viewRef}>
+      <StepColumn trailingText={trailingText}>{children}</StepColumn>
+    </Scrollable>
+  );
+});
 
 export type StepTitleProps = {
   children: ReactNode;
@@ -63,26 +82,12 @@ export const TextButton = memo(function TextButton({ children, ...rest }: TextBu
 
 const TextButtonBase = styled('button', {
   base: {
-    position: 'relative',
-    display: 'flex',
-    alignItems: 'center',
+    ...textAction,
     justifyContent: 'center',
     alignSelf: 'center',
-    gap: '4px',
     paddingBlock: '4px',
     paddingInline: '8px',
     borderRadius: '8px',
-    textStyle: 'body.md.medium',
-    color: 'text.middle',
-    cursor: 'pointer',
-    _hover: {
-      color: 'text.light',
-    },
-    _focusVisible: {
-      outline: 'solid 2px',
-      outlineColor: 'green.40',
-      outlineOffset: '2px',
-    },
     '& svg': {
       width: '20px',
       height: '20px',
@@ -101,7 +106,28 @@ const Title = styled('h2', {
 const Text = styled('p', {
   base: {
     textStyle: 'body',
-    color: 'text.dark',
+    color: 'text.middle',
     maxWidth: '34ch',
+  },
+});
+
+const StepColumn = styled('div', {
+  base: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '16px',
+    padding: '8px 24px 24px',
+    textAlign: 'center',
+    sm: {
+      paddingInline: '28px',
+    },
+  },
+  variants: {
+    trailingText: {
+      true: {
+        paddingBottom: '12px',
+      },
+    },
   },
 });
