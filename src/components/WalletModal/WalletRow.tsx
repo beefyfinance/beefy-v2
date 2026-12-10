@@ -45,13 +45,6 @@ export const WalletRow = memo(function WalletRow({
           </RowText>
           {declined ? (
             <DeclinedLabel>{t('WalletModal-Declined')}</DeclinedLabel>
-          ) : kind === 'last-used' ? (
-            <LastUsedPill>{t('WalletModal-LastUsed')}</LastUsedPill>
-          ) : kind === 'detected' ? (
-            <DetectedLabel>
-              <DetectedDot />
-              {t('WalletModal-Detected')}
-            </DetectedLabel>
           ) : (
             !install && <Chevron aria-hidden={true} />
           )}
@@ -176,37 +169,6 @@ const RowSubtitle = styled('span', {
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
-  },
-});
-
-const LastUsedPill = styled('span', {
-  base: {
-    flexShrink: 0,
-    padding: '2px 8px',
-    borderRadius: '4px',
-    textStyle: 'body.sm.medium',
-    color: 'status.ready.text',
-    backgroundColor: 'status.ready.background',
-  },
-});
-
-const DetectedLabel = styled('span', {
-  base: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
-    flexShrink: 0,
-    textStyle: 'body.sm.medium',
-    color: 'indicators.success.fg',
-  },
-});
-
-const DetectedDot = styled('span', {
-  base: {
-    width: '8px',
-    height: '8px',
-    borderRadius: '50%',
-    backgroundColor: 'indicators.success.fg',
   },
 });
 

@@ -266,7 +266,7 @@ describe('WalletDialog', () => {
       const host = render({ modal: { step: 'list' } });
 
       expect(sections(host)).toEqual([
-        { label: 'Detected in this browser', rows: ['MetaMask In this browser Detected'] },
+        { label: 'Detected in this browser', rows: ['MetaMask In this browser'] },
         {
           label: 'Other ways to connect',
           rows: [
@@ -283,15 +283,15 @@ describe('WalletDialog', () => {
       expect(sections(host).map(({ label }) => label)).toEqual([undefined]);
     });
 
-    it('puts the last-used wallet in its own section first, marked Last used', () => {
+    it('puts the last-used wallet in its own section first, under a Last used label', () => {
       const host = render({
         modal: { step: 'list' },
         autoConnect: { mode: 'wallet', walletId: RAINBOW.id },
       });
 
       expect(sections(host)).toEqual([
-        { label: 'Last used', rows: ['Rainbow Scan a QR code with the app Last used'] },
-        { label: 'Detected in this browser', rows: ['MetaMask In this browser Detected'] },
+        { label: 'Last used', rows: ['Rainbow Scan a QR code with the app'] },
+        { label: 'Detected in this browser', rows: ['MetaMask In this browser'] },
         {
           label: 'Other ways to connect',
           rows: ['WalletConnect Scan a QR code with a phone wallet'],
@@ -402,7 +402,7 @@ describe('WalletDialog', () => {
 
         expect(buttonNamed(host, 'More wallets')).toBeUndefined();
         expect(sections(host)).toEqual([
-          { label: 'Detected in this browser', rows: ['MetaMask In this browser Detected'] },
+          { label: 'Detected in this browser', rows: ['MetaMask In this browser'] },
           {
             label: 'Other ways to connect',
             rows: [
