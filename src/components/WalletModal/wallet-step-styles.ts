@@ -67,9 +67,10 @@ export const ActionAnchor = styled(ButtonAnchor, { base: actionStyles });
 export const TapTarget = styled('span', {
   base: {
     position: 'absolute',
-    inset: 0,
+    top: '50%',
+    left: '50%',
     width: 'max(100%, 44px)',
     height: 'max(100%, 44px)',
-    margin: 'auto',
+    transform: 'translate(-50%, -50%)',
   },
 });
