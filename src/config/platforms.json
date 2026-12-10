@@ -1291,7 +1291,12 @@
   {
     "id": "stakedao",
     "name": "StakeDAO",
-    "risks": ["NO_TIMELOCK", "HIGHLY_COMPLEX"]
+    "risks": ["NO_TIMELOCK", "HIGHLY_COMPLEX"],
+    "website": "https://stakedao.org/",
+    "twitter": "StakeDAOHQ",
+    "documentation": "https://docs.stakedao.org/",
+    "description": "Stake DAO lets Curve liquidity providers earn boosted CRV without locking CRV themselves. Its liquid locker permanently locks CRV as veCRV and shares the boost, up to 2.5x, with everyone who deposits LP tokens into its strategies.",
+    "type": "yield-boost"
   },
   {
     "id": "nile",
