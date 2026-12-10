@@ -45,12 +45,11 @@ export const StepFooter = styled('div', {
     gap: '4px 8px',
     flexShrink: 0,
     padding: '16px 24px',
-    borderTopWidth: '1px',
+    borderTopWidth: '2px',
     borderTopStyle: 'solid',
-    borderTopColor: 'background.content.light',
+    borderTopColor: 'background.border',
     textStyle: 'body.md',
     color: 'text.dark',
-    backgroundColor: 'background.content.darkest',
   },
   variants: {
     spread: {
