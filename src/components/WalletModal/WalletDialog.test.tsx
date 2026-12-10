@@ -611,6 +611,7 @@ describe('WalletDialog', () => {
       expect(statuses(host)).toEqual(['Preparing a link that opens the app.']);
       expect(buttonNamed(host, 'Open Rainbow')?.disabled).toBe(true);
       expect(buttonNamed(host, 'Copy connection link')?.disabled).toBe(true);
+      expect(text(host)).not.toContain('Nothing happened?');
     });
 
     it('opens the wallet through a link to the app link', () => {
@@ -620,9 +621,33 @@ describe('WalletDialog', () => {
       expect(text(host)).toContain(
         'Open the app, approve the connection, then come back to this page.'
       );
+      expect(text(host)).not.toContain('Nothing happened?');
       const link = linkNamed(host, 'Open Rainbow');
       expect(link?.getAttribute('href')).toBe(APP_LINK);
       expect(link?.hasAttribute('target')).toBe(false);
+    });
+
+    it.each([
+      ['Open Rainbow', RAINBOW_APP, 'Nothing happened? Make sure Rainbow is installed.'],
+      [
+        'Open your wallet app',
+        WALLETCONNECT_APP,
+        'Nothing happened? Make sure you have a wallet app installed.',
+      ],
+    ])('hints the app may be missing once %s is tapped', async (label, option, hint) => {
+      const host = await renderLive({
+        options: PHONE,
+        modal: { ...APP, wallet: walletRef(option) },
+      });
+      const stayHere = (event: Event) => event.preventDefault();
+      window.addEventListener('click', stayHere);
+      try {
+        await click(linkNamed(host, label));
+      } finally {
+        window.removeEventListener('click', stayHere);
+      }
+
+      expect(text(host)).toContain(hint);
     });
 
     it('copies the raw URI, not the app link', async () => {

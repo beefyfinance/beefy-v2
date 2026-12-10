@@ -27,6 +27,10 @@ export const textAction = css.raw({
   ...focusRing,
 });
 
+export const hintCss = css.raw({
+  textAlign: 'left',
+});
+
 export const StepHeading = styled('div', {
   base: {
     display: 'flex',

@@ -1,13 +1,12 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { css } from '#styles/css';
 import type { WalletRef } from '../../features/data/reducers/wallet/wallet-types.ts';
 import { selectWalletPlatform } from '../../features/data/selectors/wallet.ts';
 import { useAppSelector } from '../../features/data/store/hooks.ts';
 import { AlertInfo } from '../Alerts/Alerts.tsx';
 import { WalletStateBody } from './WalletStateBody.tsx';
 import { StepContent, UseDifferentWalletButton } from './WalletStepLayout.tsx';
-import { Actions } from './wallet-step-styles.ts';
+import { Actions, hintCss } from './wallet-step-styles.ts';
 
 export type WalletWaitStepProps = {
   wallet: WalletRef;
@@ -78,8 +77,4 @@ export const WalletPopupStep = memo(function WalletPopupStep({ wallet }: WalletW
       </Actions>
     </StepContent>
   );
-});
-
-const hintCss = css.raw({
-  textAlign: 'left',
 });

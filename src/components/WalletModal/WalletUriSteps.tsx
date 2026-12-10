@@ -8,10 +8,11 @@ import { useCopyToClipboard } from '../../hooks/useCopyToClipboard.ts';
 import ExternalLinkIcon from '../../images/icons/external-link.svg?react';
 import ExpandLess from '../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../images/icons/mui/ExpandMore.svg?react';
+import { AlertInfo } from '../Alerts/Alerts.tsx';
 import { WalletQrCode, WalletQrPlaceholder } from './WalletQrCode.tsx';
 import { WalletStateBody } from './WalletStateBody.tsx';
 import { StepContent, StepText, StepTitle, TextButton } from './WalletStepLayout.tsx';
-import { ActionAnchor, ActionButton, Actions, StepHeading } from './wallet-step-styles.ts';
+import { ActionAnchor, ActionButton, Actions, hintCss, StepHeading } from './wallet-step-styles.ts';
 import { anyWalletKey } from './wallet-strings.ts';
 
 export type WalletQrStepProps = {
@@ -88,6 +89,11 @@ export const WalletAppLinkStep = memo(function WalletAppLinkStep({
   const openLabel = t(anyWalletKey('WalletModal-OpenApp', anyWallet), params);
   const contentRef = useRef<HTMLDivElement>(null);
   const [qrOpen, setQrOpen] = useState(false);
+  const [opened, setOpened] = useState(false);
+
+  const handleOpen = useCallback(() => {
+    setOpened(true);
+  }, []);
 
   const handleToggleQr = useCallback(() => {
     setQrOpen(open => !open);
@@ -111,7 +117,13 @@ export const WalletAppLinkStep = memo(function WalletAppLinkStep({
           state="plain"
           title={t(anyWalletKey('WalletModal-AppLink', anyWallet), params)}
           body={t('WalletModal-AppLink-Body')}
-        />
+        >
+          {opened && (
+            <AlertInfo css={hintCss}>
+              {t(anyWalletKey('WalletModal-AppLink-Hint', anyWallet), params)}
+            </AlertInfo>
+          )}
+        </WalletStateBody>
       ) : (
         <WalletStateBody
           icon={wallet.icon}
@@ -123,7 +135,7 @@ export const WalletAppLinkStep = memo(function WalletAppLinkStep({
       )}
       <Actions>
         {uri && link ? (
-          <ActionAnchor href={link} variant="cta" fullWidth={true}>
+          <ActionAnchor href={link} variant="cta" fullWidth={true} onClick={handleOpen}>
             {openLabel}
           </ActionAnchor>
         ) : (

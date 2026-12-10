@@ -1120,6 +1120,8 @@
   "WalletModal-AppLink": "Approve in {{wallet}}",
   "WalletModal-AppLink-any": "Approve in your wallet app",
   "WalletModal-AppLink-Body": "Open the app, approve the connection, then come back to this page.",
+  "WalletModal-AppLink-Hint": "Nothing happened? Make sure {{wallet}} is installed.",
+  "WalletModal-AppLink-Hint-any": "Nothing happened? Make sure you have a wallet app installed.",
   "WalletModal-OpenApp": "Open {{wallet}}",
   "WalletModal-OpenApp-any": "Open your wallet app",
   "WalletModal-ShowQr": "Wallet on another device? Show QR code",
