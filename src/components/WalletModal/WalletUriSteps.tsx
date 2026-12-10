@@ -178,14 +178,6 @@ const CopyUriButton = memo(function CopyUriButton({ uri, variant }: CopyUriButto
     }
   }, [copy, uri]);
 
-  if (status === 'success') {
-    return (
-      <CopiedButton type="button" fullWidth={true} onClick={handleCopy}>
-        {t('WalletModal-Copied')}
-      </CopiedButton>
-    );
-  }
-
   return (
     <ActionButton
       type="button"
@@ -194,7 +186,7 @@ const CopyUriButton = memo(function CopyUriButton({ uri, variant }: CopyUriButto
       disabled={!uri}
       onClick={handleCopy}
     >
-      {t('WalletModal-Copy')}
+      {t(status === 'success' ? 'WalletModal-Copied' : 'WalletModal-Copy')}
     </ActionButton>
   );
 });
@@ -270,14 +262,6 @@ const StepNumber = styled('span', {
     textStyle: 'body.sm.medium',
     color: 'text.middle',
     backgroundColor: 'background.content',
-  },
-});
-
-const CopiedButton = styled(ActionButton, {
-  base: {
-    color: 'status.ready.text',
-    backgroundColor: 'status.ready.background',
-    borderColor: 'status.ready.background',
   },
 });
 
