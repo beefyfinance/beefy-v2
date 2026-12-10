@@ -5,7 +5,6 @@ import { walletConnectTo } from '../../features/data/actions/wallet.ts';
 import type { PlatformKind } from '../../features/data/apis/wallet/platform.ts';
 import type { WalletOption } from '../../features/data/apis/wallet/registry-types.ts';
 import { useAppDispatch } from '../../features/data/store/hooks.ts';
-import ExternalLinkIcon from '../../images/icons/external-link.svg?react';
 import { Chevron, focusRing } from './wallet-step-styles.ts';
 import { anyWalletKey } from './wallet-strings.ts';
 
@@ -28,7 +27,6 @@ export const WalletRow = memo(function WalletRow({
 }: WalletRowProps) {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
-  const install = kind !== 'last-used' && !option.installed ? option.install[0] : undefined;
 
   const handleClick = useCallback(() => {
     dispatch(walletConnectTo({ walletId: option.id }));
@@ -37,7 +35,7 @@ export const WalletRow = memo(function WalletRow({
   return (
     <li>
       <Card kind={kind}>
-        <RowButton ref={buttonRef} type="button" withInstall={!!install} onClick={handleClick}>
+        <RowButton ref={buttonRef} type="button" onClick={handleClick}>
           <RowIcon src={option.icon} alt="" width={36} height={36} />
           <RowText>
             <RowName>{option.name}</RowName>
@@ -46,15 +44,9 @@ export const WalletRow = memo(function WalletRow({
           {declined ? (
             <DeclinedLabel>{t('WalletModal-Declined')}</DeclinedLabel>
           ) : (
-            !install && <Chevron aria-hidden={true} />
+            <Chevron aria-hidden={true} />
           )}
         </RowButton>
-        {install && (
-          <InstallLink href={install.url} target="_blank" rel="noopener noreferrer">
-            {t('WalletModal-Install')}
-            <ExternalLinkIcon aria-hidden={true} />
-          </InstallLink>
-        )}
       </Card>
     </li>
   );
@@ -124,14 +116,6 @@ const RowButton = styled('button', {
       },
     },
   },
-  variants: {
-    withInstall: {
-      true: {
-        borderTopRightRadius: 0,
-        borderBottomRightRadius: 0,
-      },
-    },
-  },
 });
 
 const RowIcon = styled('img', {
@@ -177,33 +161,5 @@ const DeclinedLabel = styled('span', {
     flexShrink: 0,
     textStyle: 'body.sm.medium',
     color: 'text.warning',
-  },
-});
-
-const InstallLink = styled('a', {
-  base: {
-    ...focusRing,
-    outlineOffset: 0,
-    display: 'flex',
-    alignItems: 'center',
-    gap: '4px',
-    flexShrink: 0,
-    paddingInline: '12px',
-    textStyle: 'body.sm.medium',
-    color: 'text.middle',
-    textDecoration: 'none',
-    borderTopRightRadius: '7px',
-    borderBottomRightRadius: '7px',
-    borderLeftWidth: '1px',
-    borderLeftStyle: 'solid',
-    borderLeftColor: 'background.content.light',
-    _hover: {
-      color: 'text.light',
-      backgroundColor: 'background.content.light',
-    },
-    '& svg': {
-      width: '14px',
-      height: '14px',
-    },
   },
 });

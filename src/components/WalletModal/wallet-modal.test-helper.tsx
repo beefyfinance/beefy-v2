@@ -26,7 +26,6 @@ export const METAMASK: WalletOption = {
   icon: 'data:image/png;base64,bWV0YW1hc2s=',
   connect: 'external',
   installed: true,
-  install: [],
   providedByEnvironment: true,
 };
 
@@ -36,7 +35,6 @@ export const RAINBOW: WalletOption = {
   icon: '/wallets/rainbow.svg',
   connect: 'qr',
   installed: false,
-  install: [{ store: 'chrome', url: 'https://chromewebstore.google.com/detail/rainbow' }],
   providedByEnvironment: false,
 };
 
@@ -46,7 +44,6 @@ export const WALLETCONNECT: WalletOption = {
   icon: '/wallets/walletconnect.svg',
   connect: 'qr',
   installed: false,
-  install: [],
   providedByEnvironment: false,
   anyWallet: true,
 };
@@ -57,7 +54,6 @@ export const BROWSER_WALLET: WalletOption = {
   icon: '/wallets/browser-wallet.svg',
   connect: 'external',
   installed: true,
-  install: [],
   providedByEnvironment: true,
 };
 
@@ -67,7 +63,6 @@ export const BASE_ACCOUNT: WalletOption = {
   icon: '/wallets/base-account.svg',
   connect: 'popup',
   installed: false,
-  install: [],
   providedByEnvironment: false,
 };
 

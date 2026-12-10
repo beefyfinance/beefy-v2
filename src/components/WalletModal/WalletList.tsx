@@ -225,7 +225,7 @@ const ForgetFooter = memo(function ForgetFooter() {
   }
 
   return (
-    <StepFooter spread={true}>
+    <StepFooter>
       <span>{t('WalletModal-PreviouslyConnected', { address: formatAddressShort(address) })}</span>
       <ForgetButton type="button" onClick={handleForget}>
         <TapTarget aria-hidden="true" />

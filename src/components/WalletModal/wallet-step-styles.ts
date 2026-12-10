@@ -41,8 +41,8 @@ export const StepFooter = styled('div', {
     display: 'flex',
     flexWrap: 'wrap',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: '4px 8px',
+    justifyContent: 'space-between',
+    gap: '4px 12px',
     flexShrink: 0,
     padding: '16px 24px',
     borderTopWidth: '2px',
@@ -50,14 +50,6 @@ export const StepFooter = styled('div', {
     borderTopColor: 'background.border',
     textStyle: 'body.md',
     color: 'text.dark',
-  },
-  variants: {
-    spread: {
-      true: {
-        justifyContent: 'space-between',
-        columnGap: '12px',
-      },
-    },
   },
 });
 

@@ -52,7 +52,6 @@ const SAFE: WalletOption = {
   id: 'wc:safe',
   name: 'Safe',
   icon: '/wallets/safe.svg',
-  install: [],
   group: 'more',
 };
 const URI =
@@ -329,28 +328,6 @@ describe('WalletDialog', () => {
       }
     });
 
-    it('offers an Install link beside a row that is not installed', () => {
-      const host = render({ modal: { step: 'list' } });
-      const row = rowNamed(host, 'Rainbow');
-
-      const install = linkNamed(row!, 'Install');
-      expect(install?.getAttribute('href')).toBe(RAINBOW.install[0].url);
-      expect(install?.getAttribute('target')).toBe('_blank');
-      expect(install?.getAttribute('rel')).toBe('noopener noreferrer');
-      expect(rowButton(row)?.contains(install!)).toBe(false);
-    });
-
-    it('offers no Install link for an installed wallet, one without links, or the last used', () => {
-      const installedWithLinks = { ...METAMASK, install: RAINBOW.install };
-      const host = render({
-        modal: { step: 'list' },
-        options: options([installedWithLinks, RAINBOW, WALLETCONNECT]),
-        autoConnect: { mode: 'wallet', walletId: RAINBOW.id },
-      });
-
-      expect(host.querySelectorAll('a')).toHaveLength(0);
-    });
-
     it('scrolls the rows in the styled scroll area', () => {
       const host = render({ modal: { step: 'list' } });
 
@@ -601,16 +578,6 @@ describe('WalletDialog', () => {
       expect(text(host)).not.toContain('web app');
     });
 
-    it('shows the install link in the footer', () => {
-      const host = render({ modal: QR });
-
-      expect(text(host)).toContain("Don't have Rainbow?");
-      const link = linkNamed(host, 'Get it on the Chrome Web Store');
-      expect(link?.getAttribute('href')).toBe(RAINBOW.install[0].url);
-      expect(link?.getAttribute('target')).toBe('_blank');
-      expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
-    });
-
     it('speaks of any wallet app for the any-wallet entry', () => {
       const host = render({
         modal: { step: 'qr', requestId: 'r1', wallet: walletRef(WALLETCONNECT), uri: URI },
@@ -644,7 +611,6 @@ describe('WalletDialog', () => {
       expect(statuses(host)).toEqual(['Preparing a link that opens the app.']);
       expect(buttonNamed(host, 'Open Rainbow')?.disabled).toBe(true);
       expect(buttonNamed(host, 'Copy connection link')?.disabled).toBe(true);
-      expect(linkNamed(host, 'Get it on the Chrome Web Store')).toBeDefined();
     });
 
     it('opens the wallet through a link to the app link', () => {

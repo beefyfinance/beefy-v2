@@ -8,7 +8,6 @@ import { useCopyToClipboard } from '../../hooks/useCopyToClipboard.ts';
 import ExternalLinkIcon from '../../images/icons/external-link.svg?react';
 import ExpandLess from '../../images/icons/mui/ExpandLess.svg?react';
 import ExpandMore from '../../images/icons/mui/ExpandMore.svg?react';
-import { WalletInstallFooter } from './WalletInstallFooter.tsx';
 import { WalletQrCode, WalletQrPlaceholder } from './WalletQrCode.tsx';
 import { WalletStateBody } from './WalletStateBody.tsx';
 import { StepContent, StepText, StepTitle, TextButton } from './WalletStepLayout.tsx';
@@ -35,43 +34,38 @@ export const WalletQrStep = memo(function WalletQrStep({
   const openWebLabel = t('WalletModal-OpenWeb', params);
 
   return (
-    <>
-      <StepContent>
-        <StepHeading>
-          <StepTitle>{t(anyWalletKey('WalletModal-Scan', anyWallet), params)}</StepTitle>
-          <StepText>
-            {t(
-              webApp
-                ? 'WalletModal-Scan-Body-web'
-                : anyWalletKey('WalletModal-Scan-Body', anyWallet),
-              params
-            )}
-          </StepText>
-        </StepHeading>
-        {uri ? (
-          <WalletQrCode uri={uri} label={t('WalletModal-QrLabel', params)} icon={wallet.icon} />
+    <StepContent>
+      <StepHeading>
+        <StepTitle>{t(anyWalletKey('WalletModal-Scan', anyWallet), params)}</StepTitle>
+        <StepText>
+          {t(
+            webApp ? 'WalletModal-Scan-Body-web' : anyWalletKey('WalletModal-Scan-Body', anyWallet),
+            params
+          )}
+        </StepText>
+      </StepHeading>
+      {uri ? (
+        <WalletQrCode uri={uri} label={t('WalletModal-QrLabel', params)} icon={wallet.icon} />
+      ) : (
+        <WalletQrPlaceholder />
+      )}
+      <Actions>
+        {webLink ? (
+          <ActionAnchor href={webLink} target="_blank" rel="noopener noreferrer" fullWidth={true}>
+            {openWebLabel}
+            <ExternalLinkIcon aria-hidden={true} />
+          </ActionAnchor>
         ) : (
-          <WalletQrPlaceholder />
-        )}
-        <Actions>
-          {webLink ? (
-            <ActionAnchor href={webLink} target="_blank" rel="noopener noreferrer" fullWidth={true}>
+          webApp && (
+            <ActionButton type="button" fullWidth={true} disabled={true}>
               {openWebLabel}
               <ExternalLinkIcon aria-hidden={true} />
-            </ActionAnchor>
-          ) : (
-            webApp && (
-              <ActionButton type="button" fullWidth={true} disabled={true}>
-                {openWebLabel}
-                <ExternalLinkIcon aria-hidden={true} />
-              </ActionButton>
-            )
-          )}
-          <CopyUriButton uri={uri} variant={webApp ? 'filter' : 'default'} />
-        </Actions>
-      </StepContent>
-      <WalletInstallFooter option={option} />
-    </>
+            </ActionButton>
+          )
+        )}
+        <CopyUriButton uri={uri} variant={webApp ? 'filter' : 'default'} />
+      </Actions>
+    </StepContent>
   );
 });
 
@@ -110,42 +104,37 @@ export const WalletAppLinkStep = memo(function WalletAppLinkStep({
   }, [qrOpen]);
 
   return (
-    <>
-      <StepContent viewRef={contentRef} trailingText={!!uri && !qrOpen}>
+    <StepContent viewRef={contentRef} trailingText={!!uri && !qrOpen}>
+      {uri && link ? (
+        <WalletStateBody
+          icon={wallet.icon}
+          state="plain"
+          title={t(anyWalletKey('WalletModal-AppLink', anyWallet), params)}
+          body={t('WalletModal-AppLink-Body')}
+        />
+      ) : (
+        <WalletStateBody
+          icon={wallet.icon}
+          state="waiting"
+          title={t(anyWalletKey('WalletModal-PreparingLink-Title', anyWallet), params)}
+          body={t('WalletModal-PreparingLink')}
+          status={true}
+        />
+      )}
+      <Actions>
         {uri && link ? (
-          <WalletStateBody
-            icon={wallet.icon}
-            state="plain"
-            title={t(anyWalletKey('WalletModal-AppLink', anyWallet), params)}
-            body={t('WalletModal-AppLink-Body')}
-          />
+          <ActionAnchor href={link} variant="cta" fullWidth={true}>
+            {openLabel}
+          </ActionAnchor>
         ) : (
-          <WalletStateBody
-            icon={wallet.icon}
-            state="waiting"
-            title={t(anyWalletKey('WalletModal-PreparingLink-Title', anyWallet), params)}
-            body={t('WalletModal-PreparingLink')}
-            status={true}
-          />
+          <ActionButton type="button" variant="cta" fullWidth={true} disabled={true}>
+            {openLabel}
+          </ActionButton>
         )}
-        <Actions>
-          {uri && link ? (
-            <ActionAnchor href={link} variant="cta" fullWidth={true}>
-              {openLabel}
-            </ActionAnchor>
-          ) : (
-            <ActionButton type="button" variant="cta" fullWidth={true} disabled={true}>
-              {openLabel}
-            </ActionButton>
-          )}
-          <CopyUriButton uri={uri} variant="default" />
-          {uri && (
-            <QrDisclosure uri={uri} wallet={wallet} open={qrOpen} onToggle={handleToggleQr} />
-          )}
-        </Actions>
-      </StepContent>
-      <WalletInstallFooter option={option} />
-    </>
+        <CopyUriButton uri={uri} variant="default" />
+        {uri && <QrDisclosure uri={uri} wallet={wallet} open={qrOpen} onToggle={handleToggleQr} />}
+      </Actions>
+    </StepContent>
   );
 });
 
