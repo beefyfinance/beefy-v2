@@ -83,7 +83,17 @@ async function vaultData(
             ? ['bera-kodiak']
             : provider === 'kodiak'
               ? ['bera-infrared', 'bera-kodiak']
-              : [];
+              : provider === 'aavev3'
+                ? ['aave-v3']
+                : provider === 'neverland'
+                  ? ['neverland']
+                  : provider === 'morpho'
+                    ? ['morpho']
+                    : provider === 'fx'
+                      ? ['fx']
+                      : provider === 'lithos'
+                        ? ['plasma-lithos']
+                        : [];
 
   let tokenName = tokenSymbol.slice(tokenSymbol.lastIndexOf(' ') + 1);
   let token = tokenSymbol;

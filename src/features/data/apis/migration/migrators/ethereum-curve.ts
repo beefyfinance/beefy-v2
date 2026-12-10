@@ -56,6 +56,8 @@ async function unstakeCall({
   const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
   const amountInWei = toWei(balance, depositToken.decimals);
   const stakingAddress = await getStakingAddress(vault, state);
+  // a failed lookup would otherwise send a no-op withdraw to the zero address
+  if (stakingAddress === ZERO_ADDRESS) throw new Error(`${id} ${vault.id}: gauge not found`);
   return contractCall({
     address: stakingAddress as Address,
     abi,

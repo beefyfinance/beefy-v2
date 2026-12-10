@@ -4926,7 +4926,7 @@
     "createdAt": 1757929456,
     "platformId": "fx",
     "assets": ["reUSD", "fxUSD"],
-    "migrationIds": [],
+    "migrationIds": ["fx"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -6999,7 +6999,7 @@
     "createdAt": 1738663742,
     "platformId": "fx",
     "assets": ["fxUSD", "USDC"],
-    "migrationIds": [],
+    "migrationIds": ["fx"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -8944,6 +8944,7 @@
     "createdAt": 1711528299,
     "platformId": "fx",
     "assets": ["FXN", "WETH"],
+    "migrationIds": ["fx"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -8993,6 +8994,7 @@
     "createdAt": 1711528275,
     "platformId": "fx",
     "assets": ["GHO", "fxUSD"],
+    "migrationIds": ["fx"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
