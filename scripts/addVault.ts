@@ -72,10 +72,16 @@ async function vaultData(
           : provider === 'kodiak'
             ? 'infrared'
             : provider;
+  // l2-convex only where Convex is deployed
   const curveMigrationIds =
-    chain === 'ethereum' ? ['ethereum-convex', 'ethereum-curve'] : ['l2-convex', 'l2-curve'];
+    chain === 'ethereum'
+      ? ['ethereum-convex', 'ethereum-curve']
+      : ['arbitrum', 'fraxtal', 'polygon'].includes(chain)
+        ? ['l2-convex', 'l2-curve']
+        : ['l2-curve'];
+  // older StakeDAO vaults (Arbitrum) aren't ERC4626
   const migrationIds =
-    platform === 'stakedao'
+    platform === 'stakedao' && ['ethereum', 'base'].includes(chain)
       ? [...curveMigrationIds, 'stakedao']
       : ['curve', 'curve-lend'].includes(provider)
         ? curveMigrationIds

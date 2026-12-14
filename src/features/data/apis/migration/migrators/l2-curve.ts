@@ -18,6 +18,7 @@ const defaultFactories: Address[] = ['0xabC000d88f23Bb45525E447528DBF656A9D55bf5
 const crvFactories: Partial<Record<ChainEntity['id'], Address[]>> = {
   fraxtal: ['0xeF672bD94913CB6f1d2812a6e18c1fFdEd8eFf5c'],
   monad: ['0x41D2c5128A7241EC1f7CE346B162C347C19548B7'],
+  plasma: ['0x41D2c5128A7241EC1f7CE346B162C347C19548B7'],
   // Base moved to a new gauge factory; older gauges stay on the first one
   base: [
     '0xabC000d88f23Bb45525E447528DBF656A9D55bf5',

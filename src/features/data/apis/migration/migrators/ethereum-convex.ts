@@ -21,15 +21,26 @@ const convexBooster = '0xF403C135812408BFbE8713b5A23a04b3D48AAE31';
 // pools whose gauge has no Convex stash set yet
 const override: Record<string, Address> = {
   'curve-link-stlink-ng': '0x9C3EeFf60d4CBfE199D3fC15Fd3a4456EEaa961C',
+  'stakedao-frxusd-trusd': '0x866eEC4dd89FdE0F53179d3dD6Cdb3aC48Ae3287',
 };
 
-// from the lp's Curve gauge, so it works whatever the Beefy strategy stakes into
-async function getRewardPool(vault: VaultEntity): Promise<Address> {
+// Convex strategies know their pool; Curve and StakeDAO ones need it found from the lp's Curve gauge
+async function getRewardPool(vault: VaultEntity, state: BeefyState): Promise<Address> {
   if (vault.id in override) return override[vault.id];
-  const gauge = await getCurveGauge(vault);
+  if (vault.platformId === 'convex') {
+    const strategy = selectVaultStrategyAddress(state, vault.id);
+    const rewardPool = await fetchContract(
+      strategy,
+      ConvexStrategyAbi,
+      vault.chainId
+    ).read.rewardPool();
+    if (rewardPool !== ZERO_ADDRESS) return rewardPool;
+  }
+  const gauge = await getCurveGauge(vault, state);
   if (gauge === ZERO_ADDRESS) return ZERO_ADDRESS;
   const gaugeContract = fetchContract(gauge, ConvexLookupAbi, vault.chainId);
   const stash = await gaugeContract.read.rewards_receiver([convexVoterProxy]);
+  // unset until Convex's first earmark on the pool
   if (stash === ZERO_ADDRESS) return ZERO_ADDRESS;
   const pid = await fetchContract(stash, ConvexLookupAbi, vault.chainId).read.pid();
   const booster = fetchContract(convexBooster, ConvexLookupAbi, vault.chainId);
@@ -39,8 +50,15 @@ async function getRewardPool(vault: VaultEntity): Promise<Address> {
     : ZERO_ADDRESS;
 }
 
+// single-asset Curve lending tokens stake in a Convex pool like lps
+const stakedTokens = ['CVX', 'cvxCRV', 'cvxFXN', 'cvxFXS', 'cvxFPIS'];
+
+function isStakedToken(vault: VaultEntity): boolean {
+  return vault.assetIds.length === 1 && stakedTokens.includes(vault.assetIds[0]);
+}
+
 function getStakingAddress(vault: VaultEntity, state: BeefyState): Promise<Address> {
-  if (vault.assetIds.length > 1) return getRewardPool(vault);
+  if (!isStakedToken(vault)) return getRewardPool(vault, state);
   const strategyAddress = selectVaultStrategyAddress(state, vault.id);
   const strategy = fetchContract(strategyAddress, ConvexStrategyAbi, vault.chainId);
   return vault.assetIds[0] === 'cvxCRV' ? strategy.read.stakedCvxCrv() : strategy.read.staking();
@@ -71,7 +89,7 @@ async function unstakeCall({
   if (stakingAddress === ZERO_ADDRESS) throw new Error(`${id} ${vault.id}: reward pool not found`);
   const contract = { address: stakingAddress, abi: ConvexAbi } as const;
 
-  if (vault.assetIds.length === 1) {
+  if (isStakedToken(vault)) {
     if (vault.assetIds[0] === 'CVX') {
       return contractCall({
         ...contract,
@@ -90,6 +108,13 @@ async function unstakeCall({
 }
 
 const ConvexStrategyAbi = [
+  {
+    inputs: [],
+    name: 'rewardPool',
+    outputs: [{ internalType: 'address', name: '', type: 'address' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
   {
     inputs: [],
     name: 'stakedCvxCrv',

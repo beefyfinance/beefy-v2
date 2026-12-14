@@ -14,7 +14,6 @@ type UserData = BaseUserData & {
 
 const id = 'stakedao';
 
-// the StakeDAO vault Beefy's strategy deposits into, which holds the same lp
 export const migrator: Migrator<typeof id, UserData> = {
   id,
   name: 'StakeDAO',
@@ -22,6 +21,7 @@ export const migrator: Migrator<typeof id, UserData> = {
   async update({ migrationId, vault, walletAddress, getState }) {
     const state = getState();
     const strategy = selectVaultStrategyAddress(state, vault.id);
+    // the StakeDAO vault Beefy's strategy deposits into, which holds the same lp
     const sdVault = await fetchContract(
       strategy,
       StakeDaoStrategyAbi,
