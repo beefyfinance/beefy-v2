@@ -123,6 +123,7 @@ const RowIcon = styled('img', {
     flexShrink: 0,
     width: '36px',
     height: '36px',
+    objectFit: 'contain',
     borderRadius: '10px',
   },
 });

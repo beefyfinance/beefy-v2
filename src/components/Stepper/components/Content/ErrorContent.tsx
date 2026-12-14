@@ -23,7 +23,6 @@ const FriendlyMessage = styled('div', {
 
 const ErrorMessageBox = styled('div', {
   base: {
-    '--colors-scrollbar-thumb': 'colors.stepperErrorBackground',
     width: '100%',
     maxHeight: 'min(calc(80vw), 300px)',
     overflowX: 'hidden',

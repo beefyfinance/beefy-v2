@@ -127,6 +127,8 @@ const QrIcon = styled('div', {
     '& img': {
       width: '100%',
       height: 'auto',
+      aspectRatio: '1 / 1',
+      objectFit: 'contain',
       borderRadius: '10px',
     },
   },

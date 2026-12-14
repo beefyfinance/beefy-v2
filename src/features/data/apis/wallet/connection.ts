@@ -28,7 +28,7 @@ import {
   removePendingConnect,
   writePendingConnect,
 } from './pending-connect.ts';
-import { detectPlatform, type Platform, platformKind } from './platform.ts';
+import { detectPlatform, type PlatformKind } from './platform.ts';
 import { isEligible } from './policy.ts';
 import type { Registry } from './registry.ts';
 import { createRegistry } from './registry.ts';
@@ -107,7 +107,7 @@ export class WalletConnectionApi implements IWalletConnectionApi {
     });
     this.registry = this.createRegistry(discovery, platform);
     this.registry?.subscribe(list => {
-      options.onOptionsChanged('ready', list, platformKind(platform));
+      options.onOptionsChanged('ready', list, platform);
       for (const check of this.listingWaiters) {
         check();
       }
@@ -205,7 +205,7 @@ export class WalletConnectionApi implements IWalletConnectionApi {
     }
   }
 
-  private createRegistry(discovery: Discovery, platform: Platform): Registry | undefined {
+  private createRegistry(discovery: Discovery, platform: PlatformKind): Registry | undefined {
     try {
       return createRegistry({
         definitions: WALLET_DEFINITIONS,
@@ -215,7 +215,7 @@ export class WalletConnectionApi implements IWalletConnectionApi {
       });
     } catch (error) {
       console.warn('[wallet] registry-failed', { error });
-      this.options.onOptionsChanged('failed', [], platformKind(platform));
+      this.options.onOptionsChanged('failed', [], platform);
       return undefined;
     }
   }

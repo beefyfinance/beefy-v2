@@ -9,7 +9,7 @@ import { mainnet } from 'viem/chains';
 import type { MockInstance } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DiscoveredWallet } from './discovery/discovery-types.ts';
-import type { Platform } from './platform.ts';
+import type { PlatformKind } from './platform.ts';
 import type { Registry } from './registry.ts';
 import { createRegistry } from './registry.ts';
 import type { WalletDefinition, WalletOption } from './registry-types.ts';
@@ -31,9 +31,8 @@ const SECOND: Address = '0x2222222222222222222222222222222222222222';
 
 const ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg"/>')}`;
 
-const DESKTOP: Platform = { mobile: false, os: 'other' };
-const IOS: Platform = { mobile: true, os: 'ios' };
-const ANDROID: Platform = { mobile: true, os: 'android' };
+const DESKTOP: PlatformKind = 'desktop';
+const MOBILE: PlatformKind = 'mobile';
 
 const GENERIC: WalletDefinition = {
   id: 'wc:generic',
@@ -157,7 +156,7 @@ function setup({
   definitions = DEFINITIONS,
 }: {
   found?: DiscoveredWallet[];
-  platform?: Platform;
+  platform?: PlatformKind;
   definitions?: WalletDefinition[];
 } = {}) {
   const discovery = fakeDiscovery(found);
@@ -336,7 +335,7 @@ describe('options', () => {
       },
     };
     const desktop = setup({ definitions: [withWebApp, POPUP] }).registry;
-    const mobile = setup({ platform: IOS, definitions: [withWebApp] }).registry;
+    const mobile = setup({ platform: MOBILE, definitions: [withWebApp] }).registry;
 
     expect(findOption(desktop, 'wc:metamask')?.webApp).toBe(true);
     expect(findOption(desktop, 'popup')?.webApp).toBeUndefined();
@@ -357,8 +356,7 @@ describe('options', () => {
 
   it.each([
     { name: 'desktop', platform: DESKTOP, connect: 'qr' },
-    { name: 'iOS', platform: IOS, connect: 'app-link' },
-    { name: 'Android', platform: ANDROID, connect: 'app-link' },
+    { name: 'mobile', platform: MOBILE, connect: 'app-link' },
   ])('gives a static definition the connect mode for $name', ({ platform, connect }) => {
     const { registry } = setup({ platform });
 
@@ -443,7 +441,7 @@ describe('options', () => {
 
   it('gives options that survive a structured clone', () => {
     const { registry } = setup({
-      platform: ANDROID,
+      platform: MOBILE,
       found: [
         announced('io.rabby', 'Rabby'),
         injectedWallet('injected:okx', 'OKX Wallet', 'com.okex.wallet'),
@@ -819,8 +817,7 @@ describe('getConnector', () => {
 describe('behaviour', () => {
   it.each([
     { name: 'desktop', platform: DESKTOP, behaviour: METAMASK.platforms.desktop },
-    { name: 'iOS', platform: IOS, behaviour: METAMASK.platforms.mobile },
-    { name: 'Android', platform: ANDROID, behaviour: METAMASK.platforms.mobile },
+    { name: 'mobile', platform: MOBILE, behaviour: METAMASK.platforms.mobile },
   ])("returns a static definition's behaviour on $name", ({ platform, behaviour }) => {
     const { registry } = setup({ platform });
 
@@ -835,7 +832,7 @@ describe('behaviour', () => {
 
   it.each([
     { name: 'desktop', platform: DESKTOP },
-    { name: 'mobile', platform: IOS },
+    { name: 'mobile', platform: MOBILE },
   ])('returns external for a found wallet on $name', ({ platform }) => {
     const { registry } = setup({ platform, found: [announced('io.rabby', 'Rabby')] });
 

@@ -11,7 +11,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import baseAccountIcon from '../../../../../images/wallets/base-account.svg';
 import coinbaseWalletIcon from '../../../../../images/wallets/coinbase-wallet.svg';
 import type { DiscoveredWallet } from '../discovery/discovery-types.ts';
-import type { Platform } from '../platform.ts';
+import type { PlatformKind } from '../platform.ts';
 import type { Registry } from '../registry.ts';
 import { createRegistry } from '../registry.ts';
 import type { WalletDefinition, WalletEntry } from '../registry-types.ts';
@@ -34,7 +34,7 @@ type ExpectedWallet = {
 
 type PlatformCase = {
   label: string;
-  platform: Platform;
+  platform: PlatformKind;
 };
 
 const sdk = vi.hoisted(() => {
@@ -89,12 +89,11 @@ vi.mock('../session-check.ts', async importOriginal => ({
 const ORIGIN = 'https://app.example.com';
 const FOUND_ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg"/>')}`;
 
-const DESKTOP: Platform = { mobile: false, os: 'other' };
+const DESKTOP: PlatformKind = 'desktop';
 
 const PLATFORMS: PlatformCase[] = [
   { label: 'desktop', platform: DESKTOP },
-  { label: 'iOS', platform: { mobile: true, os: 'ios' } },
-  { label: 'Android', platform: { mobile: true, os: 'android' } },
+  { label: 'mobile', platform: 'mobile' },
 ];
 
 const WALLETS: ExpectedWallet[] = [
@@ -159,7 +158,7 @@ function fakeProvider() {
 }
 
 function registryFor(
-  platform: Platform,
+  platform: PlatformKind,
   {
     definitions = WALLET_DEFINITIONS,
     create = createRegistry,

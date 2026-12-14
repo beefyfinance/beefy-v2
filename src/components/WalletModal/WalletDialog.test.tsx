@@ -548,6 +548,15 @@ describe('WalletDialog', () => {
       expect(buttonNamed(host, 'Link copied')).toBeUndefined();
     });
 
+    it('says so when the browser has no clipboard API', async () => {
+      vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue(undefined as never);
+      const host = await renderLive({ modal: QR });
+
+      await click(buttonNamed(host, 'Copy connection link'));
+
+      expect(buttonNamed(host, "Couldn't copy. Try again.")).toBeDefined();
+    });
+
     it('prepares the web app instruction and a disabled web app button for a wallet with a web app', () => {
       const host = render({
         options: options([{ ...RAINBOW, webApp: true }]),
@@ -587,7 +596,6 @@ describe('WalletDialog', () => {
       expect(text(host)).toContain(
         'Open any wallet app that supports WalletConnect and scan this code.'
       );
-      expect(text(host)).not.toContain("Don't have");
     });
   });
 

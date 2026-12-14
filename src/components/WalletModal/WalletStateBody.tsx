@@ -78,6 +78,7 @@ const StateIcon = styled('img', {
   base: {
     width: '64px',
     height: '64px',
+    objectFit: 'contain',
     borderRadius: '18px',
   },
 });
@@ -138,6 +139,7 @@ const WaitingIcon = styled('img', {
     gridArea: '1 / 1',
     width: '56px',
     height: '56px',
+    objectFit: 'contain',
     borderRadius: '16px',
   },
 });

@@ -94,7 +94,7 @@ export const Scrollable = memo(function Scrollable({
 
   return (
     <Container ref={containerRef} sizing={sizing} surface={background} css={cssProp}>
-      <View ref={mergedViewRef} sizing={sizing} className="scrollbar">
+      <View ref={mergedViewRef} sizing={sizing} surface={background} className="scrollbar">
         {children}
       </View>
       {!hideShadows && (
@@ -131,7 +131,6 @@ const Container = styled('div', {
       },
       'content.dark': {
         '--scrollable-shadow-color': 'colors.background.content.dark',
-        '--colors-scrollbar-thumb': 'colors.background.content.light',
       },
       'content.darkest': {
         '--scrollable-shadow-color': 'colors.background.content.darkest',
@@ -155,6 +154,13 @@ const View = styled('div', {
         flex: '1 1 auto',
         minHeight: '0',
       },
+    },
+    surface: {
+      content: {},
+      'content.dark': {
+        scrollbarColor: '{colors.background.content.light} {colors.scrollbar.track}',
+      },
+      'content.darkest': {},
     },
   },
 });

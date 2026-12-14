@@ -22,7 +22,7 @@ import walletConnectIcon from '../../../../../images/wallets/wallet-connect.svg'
 import { formatAppLink } from '../app-links.ts';
 import { getAppMetadata } from '../app-metadata.ts';
 import type { DiscoveredWallet } from '../discovery/discovery-types.ts';
-import type { Platform } from '../platform.ts';
+import type { PlatformKind } from '../platform.ts';
 import type { Registry } from '../registry.ts';
 import { createRegistry } from '../registry.ts';
 import type { WalletDefinition, WalletEntry } from '../registry-types.ts';
@@ -45,7 +45,7 @@ type ExpectedWallet = {
 
 type PlatformCase = {
   label: string;
-  platform: Platform;
+  platform: PlatformKind;
 };
 
 const sdk = vi.hoisted(() => {
@@ -86,14 +86,12 @@ const ADDRESS: Address = '0x1111111111111111111111111111111111111111';
 const URI = 'wc:7f6e@2?relay-protocol=irn&symKey=587d';
 const ENCODED_URI = 'wc%3A7f6e%402%3Frelay-protocol%3Dirn%26symKey%3D587d';
 
-const DESKTOP: Platform = { mobile: false, os: 'other' };
-const IOS: Platform = { mobile: true, os: 'ios' };
-const ANDROID: Platform = { mobile: true, os: 'android' };
+const DESKTOP: PlatformKind = 'desktop';
+const MOBILE: PlatformKind = 'mobile';
 
 const PLATFORMS: PlatformCase[] = [
   { label: 'desktop', platform: DESKTOP },
-  { label: 'iOS', platform: IOS },
-  { label: 'Android', platform: ANDROID },
+  { label: 'mobile', platform: MOBILE },
 ];
 
 const WALLETS: ExpectedWallet[] = [
@@ -215,7 +213,7 @@ function testConfig(): Config {
 }
 
 function registryFor(
-  platform: Platform,
+  platform: PlatformKind,
   definitions: readonly WalletDefinition[] = WALLET_DEFINITIONS,
   create: typeof createRegistry = createRegistry
 ): Registry {
@@ -270,12 +268,12 @@ describe.each(WALLETS)('$id', wallet => {
       id: wallet.id,
       name: wallet.name,
       icon: wallet.icon,
-      connect: platform.mobile ? 'app-link' : 'qr',
+      connect: platform === 'mobile' ? 'app-link' : 'qr',
       installed: false,
       providedByEnvironment: false,
       ...(wallet.group && { group: wallet.group }),
       ...(wallet.anyWallet && { anyWallet: true }),
-      ...(wallet.webLink && !platform.mobile && { webApp: true }),
+      ...(wallet.webLink && platform === 'desktop' && { webApp: true }),
     });
   });
 
@@ -291,8 +289,8 @@ describe.each(WALLETS)('$id', wallet => {
     expect(behaviour?.appLink).toBeUndefined();
   });
 
-  it.each([IOS, ANDROID])('connects by app link on mobile ($os)', platform => {
-    const behaviour = registryFor(platform).behaviour(wallet.id);
+  it('connects by app link on mobile', () => {
+    const behaviour = registryFor(MOBILE).behaviour(wallet.id);
 
     expect(behaviour?.connect).toBe('app-link');
     expect(behaviour?.appLink).toBe(wallet.appLink);
@@ -300,7 +298,7 @@ describe.each(WALLETS)('$id', wallet => {
   });
 
   it('formats its app link and web link for a WalletConnect URI', () => {
-    const mobile = registryFor(IOS).behaviour(wallet.id);
+    const mobile = registryFor(MOBILE).behaviour(wallet.id);
     const desktop = registryFor(DESKTOP).behaviour(wallet.id);
 
     expect(mobile).toBeDefined();

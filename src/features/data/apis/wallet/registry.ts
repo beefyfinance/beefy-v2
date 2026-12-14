@@ -5,7 +5,7 @@ import type { EIP1193Provider } from 'viem';
 import type { Discovery } from './discovery/discovery.ts';
 import type { DiscoveredWallet } from './discovery/discovery-types.ts';
 import { INJECTED_WALLET_ORDER } from './discovery/injected.ts';
-import { type Platform, platformKind } from './platform.ts';
+import type { PlatformKind } from './platform.ts';
 import type {
   PlatformBehaviour,
   WalletDefinition,
@@ -43,7 +43,7 @@ export function createRegistry({
 }: {
   definitions: readonly WalletDefinition[];
   discovery: Pick<Discovery, 'subscribe'>;
-  platform: Platform;
+  platform: PlatformKind;
   config: Config;
 }): Registry {
   const listeners: RegistryListener[] = [];
@@ -139,7 +139,7 @@ export function createRegistry({
       return evictWalletConnector(config, walletId, { clearStorage: isWalletConnect(walletId) });
     },
     behaviour(walletId) {
-      return getWallet(walletId)?.platforms[platformKind(platform)];
+      return getWallet(walletId)?.platforms[platform];
     },
     async dropConnection(walletId) {
       const connector = config.connectors.find(({ uid }) => walletIdForUid(uid) === walletId);
@@ -170,7 +170,7 @@ function foundWalletEntry({ id, name, icon, rdns, provider }: DiscoveredWallet):
 function listOptions(
   definitions: readonly WalletDefinition[],
   found: DiscoveredWallet[],
-  platform: Platform
+  platform: PlatformKind
 ): WalletOption[] {
   const announced = found.filter(({ source }) => source === 'eip6963');
   const older = found.filter(({ source }) => source === 'injected').sort(byMatchingOrder);
@@ -224,9 +224,9 @@ function foundWalletOption({ id, name, icon }: DiscoveredWallet): WalletOption {
 
 function definitionOption(
   { id, name, icon, platforms, group, anyWallet }: WalletDefinition,
-  platform: Platform
+  platform: PlatformKind
 ): WalletOption {
-  const behaviour = platforms[platformKind(platform)];
+  const behaviour = platforms[platform];
   return {
     id,
     name,
