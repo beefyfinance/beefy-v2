@@ -8,15 +8,13 @@ import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';
 import type { BeefyState } from '../../../store/types.ts';
 import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
-import { convexBooster, convexStakedTokens } from '../convex.ts';
+import { convexBooster, convexStakedTokens, convexVoterProxy } from '../convex.ts';
 import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
 import type { BuildUnstakeCallParams } from '../utils-types.ts';
 import { getCurveGauge } from './ethereum-curve.ts';
 
 const id = 'ethereum-convex';
-
-const convexVoterProxy = '0x989AEb4d175e16225E39E87d0D97A3360524AD80';
 
 // pools whose gauge has no Convex stash set yet
 const override: Record<string, Address> = {
