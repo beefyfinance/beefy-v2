@@ -25,7 +25,7 @@ import type { DiscoveredWallet } from '../discovery/discovery-types.ts';
 import type { Platform } from '../platform.ts';
 import type { Registry } from '../registry.ts';
 import { createRegistry } from '../registry.ts';
-import type { InstallLink, WalletDefinition, WalletEntry } from '../registry-types.ts';
+import type { WalletDefinition, WalletEntry } from '../registry-types.ts';
 import type * as SessionCheckModule from '../session-check.ts';
 import { walletKeyValueStorage } from '../wagmi/storage.ts';
 import { WALLET_DEFINITIONS } from './index.ts';
@@ -37,7 +37,6 @@ type ExpectedWallet = {
   rdns?: string;
   appLink?: string;
   webLink?: string;
-  install: Partial<Record<InstallLink['store'], string>>;
   formattedAppLink: string;
   formattedWebLink?: string;
   group?: 'more';
@@ -47,7 +46,6 @@ type ExpectedWallet = {
 type PlatformCase = {
   label: string;
   platform: Platform;
-  stores: InstallLink['store'][];
 };
 
 const sdk = vi.hoisted(() => {
@@ -93,9 +91,9 @@ const IOS: Platform = { mobile: true, os: 'ios' };
 const ANDROID: Platform = { mobile: true, os: 'android' };
 
 const PLATFORMS: PlatformCase[] = [
-  { label: 'desktop', platform: DESKTOP, stores: ['chrome'] },
-  { label: 'iOS', platform: IOS, stores: ['app-store', 'web'] },
-  { label: 'Android', platform: ANDROID, stores: ['play-store', 'web'] },
+  { label: 'desktop', platform: DESKTOP },
+  { label: 'iOS', platform: IOS },
+  { label: 'Android', platform: ANDROID },
 ];
 
 const WALLETS: ExpectedWallet[] = [
@@ -103,7 +101,6 @@ const WALLETS: ExpectedWallet[] = [
     id: 'wc:generic',
     name: 'WalletConnect',
     icon: walletConnectIcon,
-    install: {},
     formattedAppLink: URI,
     anyWallet: true,
   },
@@ -114,11 +111,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: metamaskIcon,
     rdns: 'io.metamask',
     appLink: 'metamask://',
-    install: {
-      chrome: 'https://chrome.google.com/webstore/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn',
-      'app-store': 'https://apps.apple.com/us/app/metamask/id1438144202',
-      'play-store': 'https://play.google.com/store/apps/details?id=io.metamask',
-    },
     formattedAppLink: `metamask://wc?uri=${ENCODED_URI}`,
   },
   {
@@ -128,12 +120,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: trustIcon,
     rdns: 'com.trustwallet.app',
     appLink: 'trust://',
-    install: {
-      chrome:
-        'https://chrome.google.com/webstore/detail/trust-wallet/egjidjbpglichdcondbcbdnbeeppgdph',
-      'app-store': 'https://apps.apple.com/app/apple-store/id1288339409',
-      'play-store': 'https://play.google.com/store/apps/details?id=com.wallet.crypto.trustapp',
-    },
     formattedAppLink: `trust://wc?uri=${ENCODED_URI}`,
   },
   {
@@ -143,12 +129,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: cryptoComIcon,
     rdns: 'com.crypto.wallet',
     appLink: 'dfw://',
-    install: {
-      chrome:
-        'https://chromewebstore.google.com/detail/cryptocom-wallet-extensio/hifafgmccdpekplomjjkcfgodnhcellj',
-      'app-store': 'https://apps.apple.com/US/app/id1512048310?mt=8',
-      'play-store': 'https://play.google.com/store/apps/details?id=com.defi.wallet',
-    },
     formattedAppLink: `dfw://wc?uri=${ENCODED_URI}`,
   },
   {
@@ -158,12 +138,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: okxIcon,
     rdns: 'com.okex.wallet',
     appLink: 'okex://main',
-    install: {
-      chrome:
-        'https://chrome.google.com/webstore/detail/okx-wallet/mcohilncbfahbmgdjkbpemcciiolgcge',
-      'app-store': 'https://apps.apple.com/us/app/okx-buy-bitcoin-eth-crypto/id1327268470',
-      'play-store': 'https://play.google.com/store/apps/details?id=com.okinc.okex.gp',
-    },
     formattedAppLink: `okex://main/wc?uri=${ENCODED_URI}`,
   },
   {
@@ -173,11 +147,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: binanceIcon,
     rdns: 'com.binance.wallet',
     appLink: 'bnc://app.binance.com/cedefi/',
-    install: {
-      chrome:
-        'https://chromewebstore.google.com/detail/binance-wallet/cadiboklkpojfamcoggejbbdjcoiljjk',
-      web: 'https://www.binance.com/en/download',
-    },
     formattedAppLink: `bnc://app.binance.com/cedefi/wc?uri=${ENCODED_URI}`,
   },
   {
@@ -187,11 +156,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: bitgetIcon,
     rdns: 'com.bitget.web3',
     appLink: 'bitkeep://',
-    install: {
-      chrome:
-        'https://chrome.google.com/webstore/detail/bitkeep-crypto-nft-wallet/jiidiaalihmmhddjgbnbgdfflelocpak',
-      web: 'https://web3.bitget.com/en/wallet-download?type=0',
-    },
     formattedAppLink: `bitkeep://wc?uri=${ENCODED_URI}`,
   },
   {
@@ -201,12 +165,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: rabbyIcon,
     rdns: 'io.rabby',
     appLink: 'rabby://',
-    install: {
-      chrome:
-        'https://chrome.google.com/webstore/detail/rabby-wallet/acmacodkjbdgmoleebolmdjonilkdbch',
-      'app-store': 'https://apps.apple.com/us/app/rabby-wallet-crypto-evm/id6474381673',
-      'play-store': 'https://play.google.com/store/apps/details?id=com.debank.rabbymobile',
-    },
     formattedAppLink: `rabby://wc?uri=${ENCODED_URI}`,
   },
   {
@@ -216,12 +174,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: coreIcon,
     rdns: 'app.core.extension',
     appLink: 'core://',
-    install: {
-      chrome:
-        'https://chrome.google.com/webstore/detail/core-crypto-wallet-nft-ex/agoakfejjabomempkjlepdflaleeobhb',
-      'app-store': 'https://apps.apple.com/us/app/core-crypto-wallet-nfts/id6443685999',
-      'play-store': 'https://play.google.com/store/apps/details?id=com.avaxwallet&hl=en_US&gl=US',
-    },
     formattedAppLink: `core://wc?uri=${ENCODED_URI}`,
   },
   {
@@ -231,10 +183,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: safeIcon,
     appLink: 'safe://',
     webLink: 'https://app.safe.global/',
-    install: {
-      'app-store': 'https://apps.apple.com/app/id6748754793',
-      'play-store': 'https://play.google.com/store/apps/details?id=global.safe.mobileapp',
-    },
     formattedAppLink: `safe://wc?uri=${ENCODED_URI}`,
     formattedWebLink: `https://app.safe.global/wc?uri=${ENCODED_URI}`,
   },
@@ -245,10 +193,6 @@ const WALLETS: ExpectedWallet[] = [
     icon: fireblocksIcon,
     appLink: 'fireblocks-wc://',
     webLink: 'https://console.fireblocks.io/v2/',
-    install: {
-      'app-store': 'https://apps.apple.com/us/app/fireblocks/id1439296596',
-      'play-store': 'https://play.google.com/store/apps/details?id=com.fireblocks.client&gl=IL',
-    },
     formattedAppLink: `fireblocks-wc://wc?uri=${ENCODED_URI}`,
     formattedWebLink: `https://console.fireblocks.io/v2/wc?uri=${ENCODED_URI}`,
   },
@@ -290,13 +234,6 @@ async function connectorFor(walletId: string) {
   return registry.getConnector(walletId);
 }
 
-function expectedInstall({ install }: ExpectedWallet, stores: InstallLink['store'][]) {
-  return stores.flatMap(store => {
-    const url = install[store];
-    return url ? [{ store, url }] : [];
-  });
-}
-
 function fakeProvider() {
   return {
     events: { setMaxListeners: vi.fn() },
@@ -323,36 +260,24 @@ beforeEach(() => {
   sessions.hasWalletConnectSession.mockReset();
 });
 
-describe('install links', () => {
-  it.each(PLATFORMS)('gives every wallet at most one install link on $label', ({ platform }) => {
-    const options = registryFor(platform).options();
-
-    expect(options.filter(({ install }) => install.length > 1)).toEqual([]);
-  });
-});
-
 describe.each(WALLETS)('$id', wallet => {
-  it.each(PLATFORMS)(
-    'is listed on $label with its connect mode and install links',
-    ({ platform, stores }) => {
-      const option = registryFor(platform)
-        .options()
-        .find(({ id }) => id === wallet.id);
+  it.each(PLATFORMS)('is listed on $label with its connect mode', ({ platform }) => {
+    const option = registryFor(platform)
+      .options()
+      .find(({ id }) => id === wallet.id);
 
-      expect(option).toEqual({
-        id: wallet.id,
-        name: wallet.name,
-        icon: wallet.icon,
-        connect: platform.mobile ? 'app-link' : 'qr',
-        installed: false,
-        install: expectedInstall(wallet, stores),
-        providedByEnvironment: false,
-        ...(wallet.group && { group: wallet.group }),
-        ...(wallet.anyWallet && { anyWallet: true }),
-        ...(wallet.webLink && !platform.mobile && { webApp: true }),
-      });
-    }
-  );
+    expect(option).toEqual({
+      id: wallet.id,
+      name: wallet.name,
+      icon: wallet.icon,
+      connect: platform.mobile ? 'app-link' : 'qr',
+      installed: false,
+      providedByEnvironment: false,
+      ...(wallet.group && { group: wallet.group }),
+      ...(wallet.anyWallet && { anyWallet: true }),
+      ...(wallet.webLink && !platform.mobile && { webApp: true }),
+    });
+  });
 
   it('has its rdns', () => {
     expect(walletFor(registryFor(DESKTOP), wallet.id).rdns).toBe(wallet.rdns);

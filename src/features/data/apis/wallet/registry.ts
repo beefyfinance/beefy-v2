@@ -7,7 +7,6 @@ import type { DiscoveredWallet } from './discovery/discovery-types.ts';
 import { INJECTED_WALLET_ORDER } from './discovery/injected.ts';
 import { type Platform, platformKind } from './platform.ts';
 import type {
-  InstallLink,
   PlatformBehaviour,
   WalletDefinition,
   WalletEntry,
@@ -35,11 +34,6 @@ export type Registry = {
 
 const ENVIRONMENT_ID_PREFIXES = ['eip6963:', 'injected:'];
 const BROWSER_WALLET_ID = 'injected:browser';
-const DESKTOP_STORES: readonly InstallLink['store'][] = ['chrome'];
-const MOBILE_STORES: Record<'ios' | 'android', readonly InstallLink['store'][]> = {
-  ios: ['app-store', 'web'],
-  android: ['play-store', 'web'],
-};
 
 export function createRegistry({
   definitions,
@@ -224,7 +218,6 @@ function foundWalletOption({ id, name, icon }: DiscoveredWallet): WalletOption {
     icon,
     connect: 'external',
     installed: true,
-    install: [],
     providedByEnvironment: true,
   };
 }
@@ -234,14 +227,12 @@ function definitionOption(
   platform: Platform
 ): WalletOption {
   const behaviour = platforms[platformKind(platform)];
-  const stores = platform.mobile ? MOBILE_STORES[platform.os] : DESKTOP_STORES;
   return {
     id,
     name,
     icon,
     connect: behaviour.connect,
     installed: false,
-    install: (behaviour.install ?? []).filter(({ store }) => stores.includes(store)),
     providedByEnvironment: false,
     ...(group && { group }),
     ...(anyWallet && { anyWallet }),

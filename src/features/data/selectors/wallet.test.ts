@@ -36,7 +36,6 @@ const OPTIONS: WalletOption[] = [METAMASK, RABBY, WALLETCONNECT, BROWSER_WALLET]
   icon: `${id}.svg`,
   connect: 'external',
   installed: true,
-  install: [],
   providedByEnvironment: id !== WALLETCONNECT,
 }));
 

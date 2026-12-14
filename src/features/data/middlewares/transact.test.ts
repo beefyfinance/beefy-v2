@@ -60,7 +60,6 @@ function open(vaultId: string | undefined) {
           icon: 'metamask.svg',
           connect: 'external',
           installed: true,
-          install: [],
           providedByEnvironment: true,
         },
       ],

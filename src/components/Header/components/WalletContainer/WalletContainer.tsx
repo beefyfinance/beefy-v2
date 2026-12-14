@@ -19,8 +19,8 @@ import {
 } from '../../../../features/data/selectors/wallet.ts';
 import { useAppDispatch, useAppSelector } from '../../../../features/data/store/hooks.ts';
 import { formatAddressShort, formatDomain } from '../../../../helpers/format.ts';
-import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
 import iconUnsupportedChain from '../../../../images/icons/navigation/unsuported-chain.svg';
+import { ChainIcon } from '../../../ChainIcon/ChainIcon.tsx';
 import { WalletButton } from './WalletButton.tsx';
 
 const WalletContainer = memo(function WalletContainer() {
@@ -70,24 +70,16 @@ const WalletContainer = memo(function WalletContainer() {
     >
       <Address blurred={isWalletKnown && blurred && !showReconnecting}>{label}</Address>
       {isUnsupportedChain ? (
-        <ChainIcon height={20} width={20} alt="" src={iconUnsupportedChain} />
+        <UnsupportedChainIcon height={20} width={20} alt="" src={iconUnsupportedChain} />
       ) : currentChainId ? (
-        <ChainIcon
-          height={20}
-          width={20}
-          alt={currentChainId}
-          src={getNetworkSrc(currentChainId)}
-        />
+        <ChainIcon chainId={currentChainId} size={20} />
       ) : null}
     </WalletButton>
   );
 });
 
-const ChainIcon = styled('img', {
+const UnsupportedChainIcon = styled('img', {
   base: {
-    display: 'flex',
-    alignItems: 'center',
-    textDecoration: 'none',
     flexShrink: 0,
     height: '20px',
     width: '20px',

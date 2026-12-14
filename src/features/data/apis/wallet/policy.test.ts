@@ -24,7 +24,6 @@ const OPTIONS: readonly WalletOption[] = [METAMASK, RABBY, WALLETCONNECT, COINBA
   icon: `${id}.svg`,
   connect: 'external',
   installed: true,
-  install: [],
   providedByEnvironment: id.startsWith('eip6963:'),
 }));
 

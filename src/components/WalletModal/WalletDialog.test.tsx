@@ -52,7 +52,6 @@ const SAFE: WalletOption = {
   id: 'wc:safe',
   name: 'Safe',
   icon: '/wallets/safe.svg',
-  install: [],
   group: 'more',
 };
 const URI =
@@ -129,10 +128,6 @@ function sections(host: HTMLElement) {
 
 function statuses(host: HTMLElement) {
   return Array.from(host.querySelectorAll('[role="status"]')).map(text);
-}
-
-function steps(host: HTMLElement) {
-  return Array.from(host.querySelectorAll('ol li')).map(step => text(step.lastElementChild));
 }
 
 function details(host: HTMLElement) {
@@ -266,7 +261,7 @@ describe('WalletDialog', () => {
       const host = render({ modal: { step: 'list' } });
 
       expect(sections(host)).toEqual([
-        { label: 'Detected in this browser', rows: ['MetaMask In this browser Detected'] },
+        { label: 'Detected in this browser', rows: ['MetaMask In this browser'] },
         {
           label: 'Other ways to connect',
           rows: [
@@ -283,15 +278,15 @@ describe('WalletDialog', () => {
       expect(sections(host).map(({ label }) => label)).toEqual([undefined]);
     });
 
-    it('puts the last-used wallet in its own section first, marked Last used', () => {
+    it('puts the last-used wallet in its own section first, under a Last used label', () => {
       const host = render({
         modal: { step: 'list' },
         autoConnect: { mode: 'wallet', walletId: RAINBOW.id },
       });
 
       expect(sections(host)).toEqual([
-        { label: 'Last used', rows: ['Rainbow Scan a QR code with the app Last used'] },
-        { label: 'Detected in this browser', rows: ['MetaMask In this browser Detected'] },
+        { label: 'Last used', rows: ['Rainbow Scan a QR code with the app'] },
+        { label: 'Detected in this browser', rows: ['MetaMask In this browser'] },
         {
           label: 'Other ways to connect',
           rows: ['WalletConnect Scan a QR code with a phone wallet'],
@@ -331,28 +326,6 @@ describe('WalletDialog', () => {
         expect(icon?.getAttribute('src')).toBe(option.icon);
         expect(icon?.getAttribute('alt')).toBe('');
       }
-    });
-
-    it('offers an Install link beside a row that is not installed', () => {
-      const host = render({ modal: { step: 'list' } });
-      const row = rowNamed(host, 'Rainbow');
-
-      const install = linkNamed(row!, 'Install');
-      expect(install?.getAttribute('href')).toBe(RAINBOW.install[0].url);
-      expect(install?.getAttribute('target')).toBe('_blank');
-      expect(install?.getAttribute('rel')).toBe('noopener noreferrer');
-      expect(rowButton(row)?.contains(install!)).toBe(false);
-    });
-
-    it('offers no Install link for an installed wallet, one without links, or the last used', () => {
-      const installedWithLinks = { ...METAMASK, install: RAINBOW.install };
-      const host = render({
-        modal: { step: 'list' },
-        options: options([installedWithLinks, RAINBOW, WALLETCONNECT]),
-        autoConnect: { mode: 'wallet', walletId: RAINBOW.id },
-      });
-
-      expect(host.querySelectorAll('a')).toHaveLength(0);
     });
 
     it('scrolls the rows in the styled scroll area', () => {
@@ -402,7 +375,7 @@ describe('WalletDialog', () => {
 
         expect(buttonNamed(host, 'More wallets')).toBeUndefined();
         expect(sections(host)).toEqual([
-          { label: 'Detected in this browser', rows: ['MetaMask In this browser Detected'] },
+          { label: 'Detected in this browser', rows: ['MetaMask In this browser'] },
           {
             label: 'Other ways to connect',
             rows: [
@@ -523,7 +496,7 @@ describe('WalletDialog', () => {
   describe('QR steps', () => {
     const QR: WalletState['modal'] = { step: 'qr', requestId: 'r1', wallet: RAINBOW_REF, uri: URI };
 
-    it('prepares the code with a placeholder, the steps and a disabled copy button', () => {
+    it('prepares the code with a placeholder, the instruction and a disabled copy button', () => {
       const host = render({
         modal: { step: 'connecting', requestId: 'r1', wallet: RAINBOW_REF },
       });
@@ -531,11 +504,9 @@ describe('WalletDialog', () => {
       expect(text(title(host))).toBe('Scan with Rainbow');
       const placeholder = host.querySelector('[role="img"][aria-label="QR code loading"]');
       expect(text(placeholder)).toBe('Preparing code…');
-      expect(steps(host)).toEqual([
-        'Open Rainbow on your phone',
-        'Open its QR scanner and scan this code',
-        'Approve the connection in the app',
-      ]);
+      expect(text(host)).toContain(
+        'Open Rainbow on your phone and scan this code with its QR scanner.'
+      );
       expect(buttonNamed(host, 'Copy connection link')?.disabled).toBe(true);
     });
 
@@ -567,26 +538,34 @@ describe('WalletDialog', () => {
       expect(buttonNamed(host, 'Copy connection link')).toBeUndefined();
     });
 
-    it('prepares two steps and a disabled web app button for a wallet with a web app', () => {
+    it('says so when the copy fails', async () => {
+      vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'));
+      const host = await renderLive({ modal: QR });
+
+      await click(buttonNamed(host, 'Copy connection link'));
+
+      expect(buttonNamed(host, "Couldn't copy. Try again.")).toBeDefined();
+      expect(buttonNamed(host, 'Link copied')).toBeUndefined();
+    });
+
+    it('prepares the web app instruction and a disabled web app button for a wallet with a web app', () => {
       const host = render({
         options: options([{ ...RAINBOW, webApp: true }]),
         modal: { step: 'connecting', requestId: 'r1', wallet: RAINBOW_REF },
       });
 
-      expect(steps(host)).toEqual([
-        'Open Rainbow on your phone',
-        'Scan this code with its WalletConnect scanner',
-      ]);
+      expect(text(host)).toContain(
+        'Open Rainbow and scan this code with its WalletConnect scanner.'
+      );
       expect(buttonNamed(host, 'Open the Rainbow web app')?.disabled).toBe(true);
     });
 
-    it('offers the web app with two steps when there is a web link', () => {
+    it('offers the web app with its instruction when there is a web link', () => {
       const host = render({ modal: { ...QR, webLink: WEB_LINK } });
 
-      expect(steps(host)).toEqual([
-        'Open Rainbow on your phone',
-        'Scan this code with its WalletConnect scanner',
-      ]);
+      expect(text(host)).toContain(
+        'Open Rainbow and scan this code with its WalletConnect scanner.'
+      );
       const link = linkNamed(host, 'Open the Rainbow web app');
       expect(link?.getAttribute('href')).toBe(WEB_LINK);
       expect(link?.getAttribute('target')).toBe('_blank');
@@ -599,24 +578,15 @@ describe('WalletDialog', () => {
       expect(text(host)).not.toContain('web app');
     });
 
-    it('shows the install link in the footer', () => {
-      const host = render({ modal: QR });
-
-      expect(text(host)).toContain("Don't have Rainbow?");
-      const link = linkNamed(host, 'Get it on the Chrome Web Store');
-      expect(link?.getAttribute('href')).toBe(RAINBOW.install[0].url);
-      expect(link?.getAttribute('target')).toBe('_blank');
-      expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
-    });
-
     it('speaks of any wallet app for the any-wallet entry', () => {
       const host = render({
         modal: { step: 'qr', requestId: 'r1', wallet: walletRef(WALLETCONNECT), uri: URI },
       });
 
       expect(text(title(host))).toBe('Scan with your wallet app');
-      expect(text(host)).toContain('Any wallet that supports WalletConnect can scan this code.');
-      expect(steps(host)[0]).toBe('Open your wallet app on your phone');
+      expect(text(host)).toContain(
+        'Open any wallet app that supports WalletConnect and scan this code.'
+      );
       expect(text(host)).not.toContain("Don't have");
     });
   });
@@ -641,7 +611,7 @@ describe('WalletDialog', () => {
       expect(statuses(host)).toEqual(['Preparing a link that opens the app.']);
       expect(buttonNamed(host, 'Open Rainbow')?.disabled).toBe(true);
       expect(buttonNamed(host, 'Copy connection link')?.disabled).toBe(true);
-      expect(linkNamed(host, 'Get it on the Chrome Web Store')).toBeDefined();
+      expect(text(host)).not.toContain('Nothing happened?');
     });
 
     it('opens the wallet through a link to the app link', () => {
@@ -651,9 +621,33 @@ describe('WalletDialog', () => {
       expect(text(host)).toContain(
         'Open the app, approve the connection, then come back to this page.'
       );
+      expect(text(host)).not.toContain('Nothing happened?');
       const link = linkNamed(host, 'Open Rainbow');
       expect(link?.getAttribute('href')).toBe(APP_LINK);
       expect(link?.hasAttribute('target')).toBe(false);
+    });
+
+    it.each([
+      ['Open Rainbow', RAINBOW_APP, 'Nothing happened? Make sure Rainbow is installed.'],
+      [
+        'Open your wallet app',
+        WALLETCONNECT_APP,
+        'Nothing happened? Make sure you have a wallet app installed.',
+      ],
+    ])('hints the app may be missing once %s is tapped', async (label, option, hint) => {
+      const host = await renderLive({
+        options: PHONE,
+        modal: { ...APP, wallet: walletRef(option) },
+      });
+      const stayHere = (event: Event) => event.preventDefault();
+      window.addEventListener('click', stayHere);
+      try {
+        await click(linkNamed(host, label));
+      } finally {
+        window.removeEventListener('click', stayHere);
+      }
+
+      expect(text(host)).toContain(hint);
     });
 
     it('copies the raw URI, not the app link', async () => {
@@ -694,6 +688,7 @@ describe('WalletDialog', () => {
 
       expect(scrolled).toHaveLength(1);
       const [{ element, options: scrollOptions }] = scrolled;
+      expect(element.classList.contains('scrollbar')).toBe(true);
       expect(element.contains(title(host))).toBe(true);
       expect(element.querySelector('img[alt="QR code for connecting Rainbow"]')).not.toBeNull();
       expect(scrollOptions).toMatchObject({ top: element.scrollHeight });

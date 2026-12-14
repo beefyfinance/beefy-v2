@@ -1,4 +1,5 @@
-import { memo, type ReactNode, type RefObject, useLayoutEffect, useRef } from 'react';
+import { useMergeRefs } from '@floating-ui/react';
+import { memo, type ReactNode, type Ref, type RefObject, useLayoutEffect, useRef } from 'react';
 import type { CssStyles } from '#styles/css';
 import { styled } from '#styles/jsx';
 
@@ -12,6 +13,7 @@ export type ScrollableProps = {
   background?: ScrollableBackground;
   css?: CssStyles;
   hideShadows?: boolean;
+  viewRef?: Ref<HTMLDivElement>;
 };
 
 const SHADOW_DISTANCE = 20;
@@ -29,9 +31,11 @@ export const Scrollable = memo(function Scrollable({
   sizing = 'fill',
   background = 'content',
   hideShadows = false,
+  viewRef: externalViewRef,
 }: ScrollableProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
+  const mergedViewRef = useMergeRefs([viewRef, externalViewRef]);
   const topShadowRef = useRef<HTMLDivElement>(null);
   const bottomShadowRef = useRef<HTMLDivElement>(null);
   const leftShadowRef = useRef<HTMLDivElement>(null);
@@ -90,7 +94,7 @@ export const Scrollable = memo(function Scrollable({
 
   return (
     <Container ref={containerRef} sizing={sizing} surface={background} css={cssProp}>
-      <View ref={viewRef} sizing={sizing} className="scrollbar">
+      <View ref={mergedViewRef} sizing={sizing} className="scrollbar">
         {children}
       </View>
       {!hideShadows && (

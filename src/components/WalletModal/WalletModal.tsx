@@ -21,7 +21,6 @@ const WalletModal = memo(function WalletModal() {
       onClose={handleClose}
       layer={2}
       position={isDesktop ? 'center' : 'bottom'}
-      swipeToClose={!isDesktop}
     >
       <WalletDialog />
     </Drawer>

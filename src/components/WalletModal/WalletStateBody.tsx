@@ -2,6 +2,7 @@ import { memo, type ReactNode } from 'react';
 import { styled } from '#styles/jsx';
 import { CircularProgress } from '../CircularProgress/CircularProgress.tsx';
 import { StepText, StepTitle } from './WalletStepLayout.tsx';
+import { StepHeading } from './wallet-step-styles.ts';
 
 export type WalletStateIcon = 'waiting' | 'plain' | 'error' | 'warning' | 'expired';
 
@@ -26,9 +27,7 @@ export const WalletStateBody = memo(function WalletStateBody({
     <>
       {state === 'waiting' ? (
         <Ring>
-          <RingSpinner>
-            <CircularProgress size={88} />
-          </RingSpinner>
+          <RingSpinner size={88} thickness={1.8} />
           <WaitingIcon src={icon} alt="" width={56} height={56} />
         </Ring>
       ) : (
@@ -37,10 +36,10 @@ export const WalletStateBody = memo(function WalletStateBody({
           {state !== 'plain' && <StateBadge state={state} />}
         </IconHolder>
       )}
-      <Heading>
+      <StepHeading>
         <StepTitle>{title}</StepTitle>
         {body && <StepText status={status}>{body}</StepText>}
-      </Heading>
+      </StepHeading>
       {children}
     </>
   );
@@ -64,35 +63,6 @@ const StateBadge = memo(function StateBadge({ state }: StateBadgeProps) {
       </svg>
     </Badge>
   );
-});
-
-const Ring = styled('div', {
-  base: {
-    position: 'relative',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-    width: '88px',
-    height: '88px',
-    marginTop: '8px',
-  },
-});
-
-const RingSpinner = styled('div', {
-  base: {
-    position: 'absolute',
-    inset: 0,
-    color: 'green.40',
-  },
-});
-
-const WaitingIcon = styled('img', {
-  base: {
-    width: '56px',
-    height: '56px',
-    borderRadius: '16px',
-  },
 });
 
 const IconHolder = styled('div', {
@@ -145,11 +115,29 @@ const Badge = styled('span', {
   },
 });
 
-const Heading = styled('div', {
+const Ring = styled('div', {
   base: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '8px',
+    display: 'grid',
+    placeItems: 'center',
+    flexShrink: 0,
+    width: '88px',
+    height: '88px',
+    marginTop: '8px',
+  },
+});
+
+const RingSpinner = styled(CircularProgress, {
+  base: {
+    gridArea: '1 / 1',
+    color: 'green.40',
+  },
+});
+
+const WaitingIcon = styled('img', {
+  base: {
+    gridArea: '1 / 1',
+    width: '56px',
+    height: '56px',
+    borderRadius: '16px',
   },
 });

@@ -49,7 +49,6 @@ function option(id: string, providedByEnvironment: boolean): WalletOption {
     icon: `${id}.svg`,
     connect: providedByEnvironment ? 'external' : 'qr',
     installed: providedByEnvironment,
-    install: [],
     providedByEnvironment,
   };
 }

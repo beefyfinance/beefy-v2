@@ -197,24 +197,20 @@ beforeEach(() => {
 });
 
 describe.each(WALLETS)('$id', wallet => {
-  it.each(PLATFORMS)(
-    'is listed on $label as a popup wallet without install links',
-    ({ platform }) => {
-      const option = registryFor(platform)
-        .options()
-        .find(({ id }) => id === wallet.id);
+  it.each(PLATFORMS)('is listed on $label as a popup wallet', ({ platform }) => {
+    const option = registryFor(platform)
+      .options()
+      .find(({ id }) => id === wallet.id);
 
-      expect(option).toEqual({
-        id: wallet.id,
-        name: wallet.name,
-        icon: wallet.icon,
-        connect: 'popup',
-        installed: false,
-        install: [],
-        providedByEnvironment: false,
-      });
-    }
-  );
+    expect(option).toEqual({
+      id: wallet.id,
+      name: wallet.name,
+      icon: wallet.icon,
+      connect: 'popup',
+      installed: false,
+      providedByEnvironment: false,
+    });
+  });
 
   it.each(PLATFORMS)('connects by popup on $label, with no links', ({ platform }) => {
     expect(registryFor(platform).behaviour(wallet.id)).toEqual({ connect: 'popup' });

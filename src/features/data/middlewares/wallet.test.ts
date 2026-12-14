@@ -36,7 +36,6 @@ const OPTIONS: WalletOption[] = [
     icon: 'metamask.svg',
     connect: 'external',
     installed: true,
-    install: [],
     providedByEnvironment: true,
   },
 ];

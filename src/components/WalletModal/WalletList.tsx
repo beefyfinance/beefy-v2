@@ -16,13 +16,20 @@ import {
 import { useAppDispatch, useAppSelector } from '../../features/data/store/hooks.ts';
 import { formatAddressShort } from '../../helpers/format.ts';
 import ExpandMore from '../../images/icons/mui/ExpandMore.svg?react';
-import Refresh from '../../images/icons/mui/Refresh.svg?react';
+import { AlertWarning } from '../Alerts/Alerts.tsx';
 import { IconLoader } from '../IconLoader/IconLoader.tsx';
 import { Scrollable } from '../Scrollable/Scrollable.tsx';
 import { TextLoader } from '../TextLoader/TextLoader.tsx';
 import { WalletRow, type WalletRowKind } from './WalletRow.tsx';
-import { TextButton } from './WalletStepLayout.tsx';
-import { ActionButton, Actions, TapTarget } from './wallet-step-styles.ts';
+import { StepContent, StepText, TextButton } from './WalletStepLayout.tsx';
+import {
+  ActionButton,
+  Actions,
+  StepFooter,
+  StepHeading,
+  TapTarget,
+  textAction,
+} from './wallet-step-styles.ts';
 
 const PLACEHOLDER_ROWS = 3;
 const [MORE_GROUP] = WALLET_GROUPS;
@@ -80,16 +87,17 @@ const FailedList = memo(function FailedList() {
   }, []);
 
   return (
-    <Failed>
-      <FailedTitle>{t('WalletModal-LoadFailed-Title')}</FailedTitle>
-      <FailedText>{t('WalletModal-LoadFailed')}</FailedText>
+    <StepContent>
+      <StepHeading>
+        <FailedTitle>{t('WalletModal-LoadFailed-Title')}</FailedTitle>
+        <StepText>{t('WalletModal-LoadFailed')}</StepText>
+      </StepHeading>
       <Actions>
         <ActionButton type="button" variant="cta" fullWidth={true} onClick={handleReload}>
-          <Refresh aria-hidden={true} />
           {t('WalletModal-Reload')}
         </ActionButton>
       </Actions>
-    </Failed>
+    </StepContent>
   );
 });
 
@@ -136,10 +144,10 @@ const ReadyList = memo(function ReadyList({ rejected, moreOpen, onOpenMore }: Wa
     <Scrollable sizing="content" background="content.dark">
       <ListBody>
         {rejected && (
-          <Banner role="status">
+          <AlertWarning role="status">
             <BannerTitle>{t('WalletModal-Rejected', { wallet: rejected.name })}</BannerTitle>
-            <BannerText>{t('WalletModal-Rejected-Body')}</BannerText>
-          </Banner>
+            <p>{t('WalletModal-Rejected-Body')}</p>
+          </AlertWarning>
         )}
         {sections.map(section => (
           <ListSection
@@ -217,13 +225,13 @@ const ForgetFooter = memo(function ForgetFooter() {
   }
 
   return (
-    <Footer>
+    <StepFooter>
       <span>{t('WalletModal-PreviouslyConnected', { address: formatAddressShort(address) })}</span>
       <ForgetButton type="button" onClick={handleForget}>
         <TapTarget aria-hidden="true" />
         {t('WalletModal-Forget')}
       </ForgetButton>
-    </Footer>
+    </StepFooter>
   );
 });
 
@@ -267,20 +275,6 @@ const PlaceholderRow = styled('div', {
   },
 });
 
-const Failed = styled('div', {
-  base: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '8px',
-    padding: '24px 24px 24px',
-    textAlign: 'center',
-    sm: {
-      paddingInline: '28px',
-    },
-  },
-});
-
 const FailedTitle = styled('h3', {
   base: {
     textStyle: 'h3',
@@ -288,39 +282,10 @@ const FailedTitle = styled('h3', {
   },
 });
 
-const FailedText = styled('p', {
-  base: {
-    textStyle: 'body',
-    color: 'text.dark',
-    maxWidth: '34ch',
-  },
-});
-
-const Banner = styled('div', {
-  base: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '2px',
-    padding: '12px 14px',
-    borderRadius: '8px',
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: 'indicators.warning',
-    backgroundColor: 'alert.warning.background',
-  },
-});
-
 const BannerTitle = styled('p', {
   base: {
-    textStyle: 'body.md.medium',
-    color: 'text.warning',
-  },
-});
-
-const BannerText = styled('p', {
-  base: {
-    textStyle: 'body.md',
-    color: 'text.middle',
+    textStyle: 'body.medium',
+    color: 'text.light',
   },
 });
 
@@ -335,7 +300,7 @@ const SectionGroup = styled('div', {
 const SectionLabel = styled('p', {
   base: {
     paddingInline: '8px',
-    textStyle: 'body.sm',
+    textStyle: 'subline.sm.semiBold',
     color: 'text.dark',
   },
 });
@@ -351,37 +316,4 @@ const Rows = styled('ul', {
   },
 });
 
-const Footer = styled('div', {
-  base: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '4px 12px',
-    flexShrink: 0,
-    padding: '16px 24px',
-    borderTopWidth: '1px',
-    borderTopStyle: 'solid',
-    borderTopColor: 'background.content.light',
-    textStyle: 'body.md',
-    color: 'text.dark',
-    backgroundColor: 'background.content.darkest',
-  },
-});
-
-const ForgetButton = styled('button', {
-  base: {
-    _focusVisible: {
-      outline: 'solid 2px',
-      outlineColor: 'green.40',
-      outlineOffset: '2px',
-    },
-    position: 'relative',
-    textStyle: 'body.md.medium',
-    color: 'text.middle',
-    cursor: 'pointer',
-    _hover: {
-      color: 'text.light',
-    },
-  },
-});
+const ForgetButton = styled('button', { base: textAction });

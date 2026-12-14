@@ -58,7 +58,6 @@ const OPTIONS: WalletOption[] = [METAMASK, WALLETCONNECT].map(id => ({
   icon: `${id}.svg`,
   connect: id === METAMASK ? 'external' : 'qr',
   installed: id === METAMASK,
-  install: [],
   providedByEnvironment: id === METAMASK,
 }));
 
