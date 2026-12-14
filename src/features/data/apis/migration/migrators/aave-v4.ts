@@ -1,4 +1,11 @@
-import { type Abi, type Address, BaseError, ContractFunctionRevertedError, maxUint256 } from 'viem';
+import {
+  type Abi,
+  type Address,
+  BaseError,
+  ContractFunctionRevertedError,
+  ContractFunctionZeroDataError,
+  maxUint256,
+} from 'viem';
 import { fromWei } from '../../../../../helpers/big-number.ts';
 import icon from '../../../../../images/platforms/aave-v4.svg?url';
 import type { ChainEntity } from '../../../entities/chain.ts';
@@ -24,9 +31,20 @@ const id = 'aave-v4';
 
 // below this the gas outweighs the move, e.g. dust or a sliver of freed wrapper room
 const MIN_USD = 10;
+// Hub.MAX_ALLOWED_SPOKE_CAP: a spoke with this add cap has no cap
+const UNCAPPED = 2n ** 40n - 1n;
 
+// the spoke refused with a reason; an empty revert is a missing function or a failed read
+const isRevertWithData = (e: unknown) =>
+  e instanceof BaseError &&
+  e.walk(c => c instanceof ContractFunctionRevertedError && !!c.raw && c.raw !== '0x');
 const isRevert = (e: unknown) =>
   e instanceof BaseError && !!e.walk(c => c instanceof ContractFunctionRevertedError);
+// a function the contract doesn't have: absent; any other failure rejects the update so it retries
+const absentOnRevert = (e: unknown) => {
+  if (isRevert(e)) return undefined;
+  throw e;
+};
 
 const routesByVault = new Map<string, Promise<Route>>();
 
@@ -41,16 +59,51 @@ function getRoute(vault: VaultEntity, state: BeefyState): Promise<Route> {
   return route;
 }
 
+// the hub also lists its treasury and wrappers as spokes, which have no reserves
+async function getReserveId(
+  spoke: Address,
+  hub: Address,
+  assetId: bigint,
+  chainId: ChainEntity['id']
+): Promise<bigint | undefined> {
+  const contract = fetchContract(spoke, SpokeAbi, chainId);
+  try {
+    return await contract.read.getReserveId([hub, assetId]);
+  } catch (e) {
+    // ReserveNotListed, or a listed contract whose fallback returns nothing
+    if (
+      isRevertWithData(e) ||
+      (e instanceof BaseError && e.walk(c => c instanceof ContractFunctionZeroDataError))
+    ) {
+      return undefined;
+    }
+    if (!isRevert(e)) throw e;
+    // a real spoke answers this, so the empty revert above was a failed read
+    const isSpoke = await contract.read.getReserveCount().then(
+      () => true,
+      (countError: unknown) => {
+        if (isRevert(countError)) return false;
+        throw countError;
+      }
+    );
+    if (isSpoke) throw e;
+    return undefined;
+  }
+}
+
 // users supply on any spoke of the hub, not only the one Beefy's strategy uses
 async function findRoute(vault: VaultEntity, state: BeefyState): Promise<Route> {
   const strategy = selectVaultStrategyAddress(state, vault.id) as Address;
   const strategyContract = fetchContract(strategy, HubAssetAbi, vault.chainId);
   // spoke strategies expose the hub themselves, ERC4626 ones supply through Aave's wrapper
   const [ownHub, ownSpoke, wrapper] = await Promise.all([
-    strategyContract.read.hub().catch(() => undefined),
-    strategyContract.read.spoke().catch(() => undefined),
-    strategyContract.read.erc4626().catch(() => undefined),
+    strategyContract.read.hub().catch(absentOnRevert),
+    strategyContract.read.spoke().catch(absentOnRevert),
+    strategyContract.read.erc4626().catch(absentOnRevert),
   ]);
+  // a spoke strategy has both, so one without the other is a failed read
+  if (!ownHub !== !ownSpoke)
+    throw new Error(`${id} ${vault.id}: strategy has a hub or a spoke, not both`);
   const source = ownHub
     ? strategyContract
     : wrapper
@@ -61,35 +114,43 @@ async function findRoute(vault: VaultEntity, state: BeefyState): Promise<Route> 
 
   const hubContract = fetchContract(hub, HubAbi, vault.chainId);
   const count = await hubContract.read.getSpokeCount([assetId]);
-  const spokes = await Promise.all(
+  const listed = await Promise.all(
     Array.from({ length: Number(count) }, (_, i) =>
       hubContract.read.getSpokeAddress([assetId, BigInt(i)])
     )
   );
-  // wrappers and treasury spokes are listed too but have no reserves
+  // a spoke strategy only gets back the room the user frees on its own spoke
+  const spokes = listed.filter(spoke => (ownSpoke ? spoke === ownSpoke : spoke !== wrapper));
   const reserveIds = await Promise.all(
-    spokes.map(spoke =>
-      fetchContract(spoke, SpokeAbi, vault.chainId)
-        .read.getReserveId([hub, assetId])
-        .catch((e: unknown) => {
-          if (isRevert(e)) return undefined;
-          throw e;
-        })
-    )
+    spokes.map(spoke => getReserveId(spoke, hub, assetId, vault.chainId))
   );
   const reserves = spokes.flatMap((spoke, i) => {
     const reserveId = reserveIds[i];
-    // a spoke strategy only gets back the room the user frees on its own spoke
-    if (ownSpoke && spoke !== ownSpoke) return [];
     return reserveId === undefined ? [] : [{ spoke, reserveId }];
   });
   if (!reserves.length) throw new Error(`${id} ${vault.id}: no spoke lists the asset`);
   return { reserves, strategy, hub, assetId, wrapper: ownHub ? undefined : wrapper };
 }
 
-// a wrapper has its own cap; a spoke strategy reuses the room the user's withdraw frees
-async function getRoom(route: Route, chainId: ChainEntity['id'], margin = true): Promise<bigint> {
-  if (!route.wrapper) return maxUint256;
+// what the vault can take: the wrapper's own cap, or the add cap of the strategy's spoke
+async function getRoom(
+  route: Route,
+  chainId: ChainEntity['id'],
+  decimals: number,
+  margin = true
+): Promise<bigint> {
+  if (!route.wrapper) {
+    const hub = fetchContract(route.hub, HubAbi, chainId);
+    const spoke = route.reserves[0].spoke;
+    const [{ addCap }, added] = await Promise.all([
+      hub.read.getSpokeConfig([route.assetId, spoke]),
+      hub.read.getSpokeAddedAssets([route.assetId, spoke]),
+    ]);
+    // the user's withdraw frees what it moves on this spoke, so only a cap cut below usage blocks it
+    return BigInt(addCap) === UNCAPPED || added < BigInt(addCap) * 10n ** BigInt(decimals)
+      ? maxUint256
+      : 0n;
+  }
   const wrapper = fetchContract(route.wrapper, WrapperAbi, chainId);
   const [room, total] = await Promise.all([
     wrapper.read.maxDeposit([route.strategy]),
@@ -119,74 +180,94 @@ export const migrator: Migrator<typeof id, UserData> = {
         ])
       )
     );
-    const largest = supplied.reduce((best, assets, i) => (assets > supplied[best] ? i : best), 0);
-    const reserve = route.reserves[largest];
-    const result = (assets: bigint, amount = maxUint256) => ({
+    const total = supplied.reduce((sum, assets) => sum + assets, 0n);
+    const result = (reserve: Reserve, assets: bigint, amount = maxUint256, isPartial = false) => ({
       migrationId,
       data: {
         balance: fromWei(assets, depositToken.decimals),
+        total: isPartial ? fromWei(total, depositToken.decimals) : undefined,
         symbol: depositToken.symbol,
         amount,
         ...reserve,
       },
     });
-    if (supplied[largest] === 0n) return result(0n);
+    const positions = route.reserves
+      .map((reserve, i) => ({ reserve, assets: supplied[i] }))
+      .filter(({ assets }) => assets > 0n)
+      .sort((a, b) => (b.assets > a.assets ? 1 : b.assets < a.assets ? -1 : 0));
+    if (!positions.length) return result(route.reserves[0], 0n);
 
-    const spoke = fetchContract(reserve.spoke, SpokeAbi, vault.chainId);
     const hub = fetchContract(route.hub, HubAbi, vault.chainId);
-    const [account, config, spokeConfig, room, liquidity] = await Promise.all([
-      spoke.read.getUserAccountData([walletAddress]),
-      spoke.read.getReserveConfig([reserve.reserveId]),
-      hub.read.getSpokeConfig([route.assetId, reserve.spoke]),
-      getRoom(route, vault.chainId),
+    const [states, room, liquidity] = await Promise.all([
+      Promise.all(
+        positions.map(({ reserve: { spoke, reserveId } }) => {
+          const spokeContract = fetchContract(spoke, SpokeAbi, vault.chainId);
+          return Promise.all([
+            spokeContract.read.getUserAccountData([walletAddress]),
+            spokeContract.read.getReserveConfig([reserveId]),
+            hub.read.getSpokeConfig([route.assetId, spoke]),
+          ]);
+        })
+      ),
+      getRoom(route, vault.chainId, depositToken.decimals),
       hub.read.getAssetLiquidity([route.assetId]),
     ]);
-    // pulling collateral from under a loan lowers its health factor
-    if (hasDebt(account)) return result(0n);
-    // frozen still allows the withdraw, but blocks a spoke strategy supplying back into it
-    if (config.paused || (config.frozen && !route.wrapper)) return result(0n);
-    if (!spokeConfig.active || spokeConfig.halted) return result(0n);
+    // each spoke keeps its own account, so a loan on one doesn't block the others
+    const position = positions.find((_, i) => {
+      const [account, config, spokeConfig] = states[i];
+      // pulling collateral from under a loan lowers its health factor
+      if (hasDebt(account)) return false;
+      // frozen still allows the withdraw, but blocks a spoke strategy supplying back into it
+      if (config.paused || (config.frozen && !route.wrapper)) return false;
+      return spokeConfig.active && !spokeConfig.halted;
+    });
+    if (!position) return result(positions[0].reserve, 0n);
+    const { reserve, assets } = position;
+
     // move what the vault can take and the hub can pay out now, leave the rest in Aave
     // biome-ignore lint/complexity/useMathMinMax: Math.min doesn't take bigints
     const fits = room < liquidity ? room : liquidity;
-    const amount = supplied[largest] > fits ? fits : maxUint256;
-    const moving = amount === maxUint256 ? supplied[largest] : amount;
+    const amount = assets > fits ? fits : maxUint256;
+    const moving = amount === maxUint256 ? assets : amount;
+    if (moving === 0n) return result(reserve, 0n);
+    // an unknown price is not a small position
     const price = selectTokenPriceByAddress(state, vault.chainId, vault.depositTokenAddress);
-    if (fromWei(moving, depositToken.decimals).times(price).lt(MIN_USD)) return result(0n);
+    if (price.gt(0) && fromWei(moving, depositToken.decimals).times(price).lt(MIN_USD)) {
+      return result(reserve, 0n);
+    }
+
+    // decided here from one batch of reads, as the simulation below may hit another node
+    const isPartial = total > moving;
 
     // reverts if it can't exit for a reason the reads above don't cover
-    return spoke.simulate
-      .withdraw([reserve.reserveId, amount, walletAddress], { account: walletAddress })
+    return fetchContract(reserve.spoke, SpokeAbi, vault.chainId)
+      .simulate.withdraw([reserve.reserveId, amount, walletAddress], { account: walletAddress })
       .then(
-        ({ result: [, assets] }) => result(assets, amount),
+        ({ result: [, withdrawn] }) => result(reserve, withdrawn, amount, isPartial),
         (e: unknown) => {
-          // a revert without data is an RPC failure, not the spoke refusing
-          if (
-            e instanceof BaseError &&
-            e.walk(c => c instanceof ContractFunctionRevertedError && c.raw !== undefined)
-          ) {
-            return result(0n);
-          }
+          if (isRevertWithData(e)) return result(reserve, 0n);
           throw e;
         }
       );
   },
   execute: buildExecute(
     id,
-    async ({ vault, walletAddress, getState, data: { spoke, reserveId, amount } }) => {
-      const route = await getRoute(vault, getState());
+    async ({ vault, walletAddress, getState, t, data: { spoke, reserveId, amount } }) => {
+      const state = getState();
+      const route = await getRoute(vault, state);
+      const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
       const spokeContract = fetchContract(spoke, SpokeAbi, vault.chainId);
       const [account, room, moving] = await Promise.all([
         spokeContract.read.getUserAccountData([walletAddress]),
-        getRoom(route, vault.chainId, false),
+        getRoom(route, vault.chainId, depositToken.decimals, false),
         amount === maxUint256
           ? spokeContract.read.getUserSuppliedAssets([reserveId, walletAddress])
           : amount,
       ]);
       // a loan taken since the card's last refresh
-      if (hasDebt(account)) throw new Error(`${id} ${vault.id}: wallet has debt`);
-      // someone may have filled the vault's cap since then, which would fail the deposit
-      if (moving > room) throw new Error(`${id} ${vault.id}: vault cap reached`);
+      if (hasDebt(account)) throw new Error(t('Migration-Error-Debt'));
+      // the vault's cap may have filled since then, which would fail the deposit
+      if (moving > room) throw new Error(t('Migration-Error-VaultFull'));
       return contractCall({
         address: spoke,
         abi: SpokeAbi,
@@ -269,6 +350,16 @@ const HubAbi = [
     type: 'function',
   },
   {
+    inputs: [
+      { name: 'assetId', type: 'uint256' },
+      { name: 'spoke', type: 'address' },
+    ],
+    name: 'getSpokeAddedAssets',
+    outputs: [{ name: '', type: 'uint256' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
     inputs: [{ name: 'assetId', type: 'uint256' }],
     name: 'getAssetLiquidity',
     outputs: [{ name: '', type: 'uint256' }],
@@ -295,6 +386,13 @@ const HubAbi = [
 ] as const satisfies Abi;
 
 const SpokeAbi = [
+  {
+    inputs: [],
+    name: 'getReserveCount',
+    outputs: [{ name: '', type: 'uint256' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
   {
     inputs: [
       { name: 'hub', type: 'address' },
