@@ -8,6 +8,7 @@ import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';
 import type { BeefyState } from '../../../store/types.ts';
 import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import { convexBooster } from '../convex.ts';
 import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
 import type { BuildUnstakeCallParams } from '../utils-types.ts';
@@ -23,8 +24,17 @@ export async function getCurveGauge(vault: VaultEntity, state: BeefyState): Prom
   const gauge = pool === ZERO_ADDRESS ? ZERO_ADDRESS : await registry.read.get_gauge([pool]);
   // the registry misses lending vault tokens and some gauges; StakeDAO strategies have no gauge()
   if (gauge !== ZERO_ADDRESS || vault.platformId === 'stakedao') return gauge;
-  const strategy = selectVaultStrategyAddress(state, vault.id);
-  return fetchContract(strategy, abi, vault.chainId).read.gauge();
+  const strategy = fetchContract(selectVaultStrategyAddress(state, vault.id), abi, vault.chainId);
+  try {
+    return await strategy.read.gauge();
+  } catch {
+    // old Convex-only strategies have no gauge(), only their Convex pid
+    const pid = await strategy.read.pid();
+    const [, , boosterGauge] = await fetchContract(convexBooster, abi, vault.chainId).read.poolInfo(
+      [pid]
+    );
+    return boosterGauge;
+  }
 }
 
 async function getBalance(
@@ -63,6 +73,27 @@ const abi = [
     inputs: [],
     name: 'gauge',
     outputs: [{ name: '', type: 'address' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'pid',
+    outputs: [{ name: '', type: 'uint256' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [{ name: '', type: 'uint256' }],
+    name: 'poolInfo',
+    outputs: [
+      { name: 'lptoken', type: 'address' },
+      { name: 'token', type: 'address' },
+      { name: 'gauge', type: 'address' },
+      { name: 'crvRewards', type: 'address' },
+      { name: 'stash', type: 'address' },
+      { name: 'shutdown', type: 'bool' },
+    ],
     stateMutability: 'view',
     type: 'function',
   },

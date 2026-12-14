@@ -8,6 +8,7 @@ import { selectTokenByAddress } from '../../../selectors/tokens.ts';
 import { selectVaultStrategyAddress } from '../../../selectors/vaults.ts';
 import type { BeefyState } from '../../../store/types.ts';
 import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import { convexBooster, convexStakedTokens } from '../convex.ts';
 import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
 import type { BuildUnstakeCallParams } from '../utils-types.ts';
@@ -16,7 +17,6 @@ import { getCurveGauge } from './ethereum-curve.ts';
 const id = 'ethereum-convex';
 
 const convexVoterProxy = '0x989AEb4d175e16225E39E87d0D97A3360524AD80';
-const convexBooster = '0xF403C135812408BFbE8713b5A23a04b3D48AAE31';
 
 // pools whose gauge has no Convex stash set yet
 const override: Record<string, Address> = {
@@ -50,11 +50,8 @@ async function getRewardPool(vault: VaultEntity, state: BeefyState): Promise<Add
     : ZERO_ADDRESS;
 }
 
-// single-asset Curve lending tokens stake in a Convex pool like lps
-const stakedTokens = ['CVX', 'cvxCRV', 'cvxFXN', 'cvxFXS', 'cvxFPIS'];
-
 function isStakedToken(vault: VaultEntity): boolean {
-  return vault.assetIds.length === 1 && stakedTokens.includes(vault.assetIds[0]);
+  return vault.assetIds.length === 1 && convexStakedTokens.includes(vault.assetIds[0]);
 }
 
 function getStakingAddress(vault: VaultEntity, state: BeefyState): Promise<Address> {

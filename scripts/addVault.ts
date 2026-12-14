@@ -5,12 +5,26 @@ import { ERC20Abi } from '../src/config/abi/ERC20Abi.ts';
 import { StandardVaultAbi } from '../src/config/abi/StandardVaultAbi.ts';
 import { StratAbi } from '../src/config/abi/StrategyAbi.ts';
 import type { VaultConfig } from '../src/features/data/apis/config-types.ts';
+import { convexStakedTokens } from '../src/features/data/apis/migration/convex.ts';
 import { type AppChainId, addressBookToAppId } from './common/config.ts';
 import { loadJson, saveJson } from './common/files.ts';
 import { sortVaultKeys } from './common/vault-fields.ts';
 import { getViemClient } from './common/viem.ts';
 
 let vaultsFile = './src/config/vault/$chain.json';
+
+// chains where l2-curve.ts finds gauges: its default factory has code, or it maps one
+const curveFactoryChains = [
+  'arbitrum',
+  'avax',
+  'base',
+  'bsc',
+  'fraxtal',
+  'monad',
+  'optimism',
+  'plasma',
+  'polygon',
+];
 
 async function vaultData(
   chain: AppChainId,
@@ -72,13 +86,16 @@ async function vaultData(
           : provider === 'kodiak'
             ? 'infrared'
             : provider;
-  // l2-convex only where Convex is deployed
+  // l2-convex only where Convex is deployed, l2-curve only where l2-curve.ts has a gauge factory
   const curveMigrationIds =
     chain === 'ethereum'
-      ? ['ethereum-convex', 'ethereum-curve']
-      : ['arbitrum', 'fraxtal', 'polygon'].includes(chain)
-        ? ['l2-convex', 'l2-curve']
-        : ['l2-curve'];
+      ? convexStakedTokens.includes(tokenSymbol)
+        ? ['ethereum-convex']
+        : ['ethereum-convex', 'ethereum-curve']
+      : [
+          ...(['arbitrum', 'fraxtal', 'polygon'].includes(chain) ? ['l2-convex'] : []),
+          ...(curveFactoryChains.includes(chain) ? ['l2-curve'] : []),
+        ];
   // older StakeDAO vaults (Arbitrum) aren't ERC4626
   const migrationIds =
     platform === 'stakedao' && ['ethereum', 'base'].includes(chain)
