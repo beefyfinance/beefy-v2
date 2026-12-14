@@ -285,7 +285,7 @@ export async function buildFixture() {
       wallet: {
         ...built.user.wallet,
         address: FIXTURE_WALLET,
-        connectedAddress: FIXTURE_WALLET,
+        active: { walletId: 'fixture', address: FIXTURE_WALLET, networkChainId: 0, chainId: null },
       },
       balance: makeBalances(
         built,

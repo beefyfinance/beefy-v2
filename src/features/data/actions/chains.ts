@@ -1,6 +1,6 @@
 import { createAction } from '@reduxjs/toolkit';
 import { isObject, isPlainObject } from 'lodash-es';
-import { storageGet, storageSet } from '../../../helpers/storage.ts';
+import { safeStorage } from '../../../helpers/storage.ts';
 import type { ChainConfig } from '../apis/config-types.ts';
 import { getConfigApi } from '../apis/instances.ts';
 import { rpcClientManager } from '../apis/rpc-contract/rpc-manager.ts';
@@ -16,7 +16,7 @@ const RPCS_STORAGE_KEY = 'activeRpcsByChainId';
 
 const fetchLocalStoredRpcs = (): Partial<Record<ChainEntity['id'], string[]>> => {
   try {
-    const readStorage = storageGet(RPCS_STORAGE_KEY);
+    const readStorage = safeStorage.getItem(RPCS_STORAGE_KEY);
     if (readStorage?.startsWith('{') && readStorage.endsWith('}')) {
       const parsedValues: unknown = JSON.parse(readStorage);
       if (
@@ -28,7 +28,7 @@ const fetchLocalStoredRpcs = (): Partial<Record<ChainEntity['id'], string[]>> =>
         return parsedValues;
       }
     }
-    storageSet(RPCS_STORAGE_KEY, JSON.stringify({}));
+    safeStorage.setItem(RPCS_STORAGE_KEY, JSON.stringify({}));
   } catch {
     console.warn('Failed to read activeRpcsByChainId from localStorage');
   }
@@ -38,11 +38,11 @@ const fetchLocalStoredRpcs = (): Partial<Record<ChainEntity['id'], string[]>> =>
 
 const addLocalStoredRpcs = (chainId: ChainId, rpc: string) => {
   try {
-    const readStorage = storageGet(RPCS_STORAGE_KEY);
+    const readStorage = safeStorage.getItem(RPCS_STORAGE_KEY);
     const parsedValues = readStorage ? JSON.parse(readStorage) : {};
     if (isPlainObject(parsedValues)) {
       parsedValues[chainId] = [rpc];
-      storageSet(RPCS_STORAGE_KEY, JSON.stringify(parsedValues));
+      safeStorage.setItem(RPCS_STORAGE_KEY, JSON.stringify(parsedValues));
     }
   } catch {
     console.warn('Failed to write activeRpcsByChainId to localStorage');
@@ -51,12 +51,12 @@ const addLocalStoredRpcs = (chainId: ChainId, rpc: string) => {
 
 const removeLocalStoredRpcs = (chainId: ChainId) => {
   try {
-    const readStorage = storageGet(RPCS_STORAGE_KEY);
+    const readStorage = safeStorage.getItem(RPCS_STORAGE_KEY);
     const parsedValues = readStorage ? JSON.parse(readStorage) : {};
     if (isPlainObject(parsedValues)) {
       if (parsedValues[chainId]) {
         delete parsedValues[chainId];
-        storageSet(RPCS_STORAGE_KEY, JSON.stringify(parsedValues));
+        safeStorage.setItem(RPCS_STORAGE_KEY, JSON.stringify(parsedValues));
       }
     }
   } catch {

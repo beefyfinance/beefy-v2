@@ -21,18 +21,11 @@ import { calculateZapAvailabilityAction } from '../actions/zap.ts';
 import { filteredVaultsActions } from '../reducers/filtered-vaults.ts';
 import { storeFilters } from '../reducers/filtered-vaults-storage.ts';
 import { savedVaultsActions } from '../reducers/saved-vaults.ts';
-import {
-  accountHasChanged,
-  chainHasChanged,
-  chainHasChangedToUnsupported,
-  userDidConnect,
-  walletHasDisconnected,
-} from '../reducers/wallet/wallet.ts';
 import { selectActiveChainIds } from '../selectors/chains.ts';
 import { selectIsConfigAvailable } from '../selectors/data-loader/config.ts';
-import { selectWalletAddress } from '../selectors/wallet.ts';
 import { diffFilterValues } from '../utils/filter-values.ts';
 import { startAppListening } from './listener-middleware.ts';
+import { hasWalletAddressChanged } from './wallet.ts';
 
 const hasDataLoaded = isFulfilled(fetchChainConfigs, fetchAllVaults, fetchPlatforms, initPromos);
 
@@ -60,14 +53,6 @@ const hasFiltersChanged = isAnyOf(
   hasFiltersChangedViaUI,
   filteredVaultsActions.setFromUrl,
   filteredVaultsActions.reconcile
-);
-
-const hasWalletChanged = isAnyOf(
-  userDidConnect,
-  accountHasChanged,
-  walletHasDisconnected,
-  chainHasChanged,
-  chainHasChangedToUnsupported
 );
 
 export function addFilteredVaultsListeners() {
@@ -133,18 +118,11 @@ export function addFilteredVaultsListeners() {
 
     /** Short debounced recalculate when user wallet changes */
     startAppListening({
-      matcher: hasWalletChanged,
-      effect: async (
-        _action,
-        { dispatch, delay, cancelActiveListeners, getState, getOriginalState }
-      ) => {
-        const hasWalletChanged =
-          selectWalletAddress(getState()) !== selectWalletAddress(getOriginalState());
-        if (hasWalletChanged) {
-          cancelActiveListeners();
-          await delay(50);
-          await dispatch(recalculateFilteredVaultsAction({ dataChanged: true }));
-        }
+      predicate: hasWalletAddressChanged,
+      effect: async (_action, { dispatch, delay, cancelActiveListeners }) => {
+        cancelActiveListeners();
+        await delay(50);
+        await dispatch(recalculateFilteredVaultsAction({ dataChanged: true }));
       },
     });
 

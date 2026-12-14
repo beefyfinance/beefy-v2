@@ -5,7 +5,6 @@ import {
   askForWalletConnection,
   doDisconnectWallet,
 } from '../../../../features/data/actions/wallet.ts';
-import type { ChainEntity } from '../../../../features/data/entities/chain.ts';
 import { useResolveAddress } from '../../../../features/data/hooks/resolver.ts';
 import { isFulfilledStatus } from '../../../../features/data/reducers/wallet/resolver-types.ts';
 import { selectHasWalletInitialized } from '../../../../features/data/selectors/data-loader/wallet.ts';
@@ -13,13 +12,15 @@ import { selectLoaderStatus } from '../../../../features/data/selectors/data-loa
 import {
   selectCurrentChainId,
   selectIsBalanceHidden,
+  selectIsUnsupportedChain,
   selectIsWalletConnected,
+  selectIsWalletReconnecting,
   selectWalletAddress,
 } from '../../../../features/data/selectors/wallet.ts';
 import { useAppDispatch, useAppSelector } from '../../../../features/data/store/hooks.ts';
 import { formatAddressShort, formatDomain } from '../../../../helpers/format.ts';
-import { getNetworkSrc } from '../../../../helpers/networkSrc.ts';
 import iconUnsupportedChain from '../../../../images/icons/navigation/unsuported-chain.svg';
+import { ChainIcon } from '../../../ChainIcon/ChainIcon.tsx';
 import { WalletButton } from './WalletButton.tsx';
 
 const WalletContainer = memo(function WalletContainer() {
@@ -31,18 +32,24 @@ const WalletContainer = memo(function WalletContainer() {
   const blurred = useAppSelector(selectIsBalanceHidden);
   const resolverStatus = useResolveAddress(walletAddress);
   const currentChainId = useAppSelector(selectCurrentChainId);
+  const isUnsupportedChain = useAppSelector(selectIsUnsupportedChain);
+  const isReconnecting = useAppSelector(selectIsWalletReconnecting);
   const isWalletKnown = !!walletAddress;
+  const showReconnecting = isReconnecting && !isWalletConnected;
   const status = useAppSelector(selectLoaderStatus);
 
   const handleWalletConnect = useCallback(() => {
-    if (walletAddress) {
+    if (isWalletConnected) {
       dispatch(doDisconnectWallet());
     } else {
       dispatch(askForWalletConnection());
     }
-  }, [dispatch, walletAddress]);
+  }, [dispatch, isWalletConnected]);
 
   const label = useMemo(() => {
+    if (showReconnecting) {
+      return t('WalletModal-Reconnecting');
+    }
     if (!walletInitialized || !walletAddress) {
       return t('Network-ConnectWallet');
     }
@@ -50,7 +57,7 @@ const WalletContainer = memo(function WalletContainer() {
       return formatDomain(resolverStatus.value);
     }
     return formatAddressShort(walletAddress);
-  }, [walletInitialized, walletAddress, resolverStatus, t]);
+  }, [showReconnecting, walletInitialized, walletAddress, resolverStatus, t]);
 
   return (
     <WalletButton
@@ -61,28 +68,18 @@ const WalletContainer = memo(function WalletContainer() {
       onClick={handleWalletConnect}
       disabled={!walletInitialized}
     >
-      <Address blurred={isWalletKnown && blurred}>{label}</Address>
-      {isWalletConnected && <ActiveChain chainId={currentChainId} />}
+      <Address blurred={isWalletKnown && blurred && !showReconnecting}>{label}</Address>
+      {isUnsupportedChain ? (
+        <UnsupportedChainIcon height={20} width={20} alt="" src={iconUnsupportedChain} />
+      ) : currentChainId ? (
+        <ChainIcon chainId={currentChainId} size={20} />
+      ) : null}
     </WalletButton>
   );
 });
 
-const ActiveChain = ({ chainId }: { chainId: ChainEntity['id'] | null }) => {
-  return (
-    <ChainIcon
-      height={20}
-      width={20}
-      alt={chainId ?? ''}
-      src={chainId ? getNetworkSrc(chainId) : iconUnsupportedChain}
-    />
-  );
-};
-
-const ChainIcon = styled('img', {
+const UnsupportedChainIcon = styled('img', {
   base: {
-    display: 'flex',
-    alignItems: 'center',
-    textDecoration: 'none',
     flexShrink: 0,
     height: '20px',
     width: '20px',

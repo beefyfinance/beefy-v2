@@ -1,0 +1,166 @@
+import { memo, type RefObject, useCallback } from 'react';
+import { type TFunction, useTranslation } from 'react-i18next';
+import { styled } from '#styles/jsx';
+import { walletConnectTo } from '../../features/data/actions/wallet.ts';
+import type { PlatformKind } from '../../features/data/apis/wallet/platform.ts';
+import type { WalletOption } from '../../features/data/apis/wallet/registry-types.ts';
+import { useAppDispatch } from '../../features/data/store/hooks.ts';
+import { Chevron, focusRing } from './wallet-step-styles.ts';
+import { anyWalletKey } from './wallet-strings.ts';
+
+export type WalletRowKind = 'last-used' | 'detected' | 'other';
+
+export type WalletRowProps = {
+  option: WalletOption;
+  kind: WalletRowKind;
+  declined: boolean;
+  platform: PlatformKind;
+  buttonRef?: RefObject<HTMLButtonElement>;
+};
+
+export const WalletRow = memo(function WalletRow({
+  option,
+  kind,
+  declined,
+  platform,
+  buttonRef,
+}: WalletRowProps) {
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+
+  const handleClick = useCallback(() => {
+    dispatch(walletConnectTo({ walletId: option.id }));
+  }, [dispatch, option.id]);
+
+  return (
+    <li>
+      <Card kind={kind}>
+        <RowButton ref={buttonRef} type="button" onClick={handleClick}>
+          <RowIcon src={option.icon} alt="" width={36} height={36} />
+          <RowText>
+            <RowName>{option.name}</RowName>
+            <RowSubtitle>{subtitle(t, option, platform)}</RowSubtitle>
+          </RowText>
+          {declined ? (
+            <DeclinedLabel>{t('WalletModal-Declined')}</DeclinedLabel>
+          ) : (
+            <Chevron aria-hidden={true} />
+          )}
+        </RowButton>
+      </Card>
+    </li>
+  );
+});
+
+function subtitle(
+  t: TFunction,
+  { connect, name, anyWallet }: WalletOption,
+  platform: PlatformKind
+): string {
+  switch (connect) {
+    case 'external':
+      return t('WalletModal-Via-external');
+    case 'popup':
+      return t(`WalletModal-Via-popup-${platform}`);
+    default:
+      return t(anyWalletKey(`WalletModal-Via-${connect}`, anyWallet), { wallet: name });
+  }
+}
+
+const Card = styled('div', {
+  base: {
+    display: 'flex',
+    alignItems: 'stretch',
+    borderRadius: '8px',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+  },
+  variants: {
+    kind: {
+      'last-used': {
+        borderColor: 'green.40',
+        backgroundColor: 'background.content',
+      },
+      detected: {
+        borderColor: 'background.border',
+        backgroundColor: 'background.content',
+      },
+      other: {
+        borderColor: 'background.content.light',
+        backgroundColor: 'transparent',
+      },
+    },
+  },
+});
+
+const RowButton = styled('button', {
+  base: {
+    ...focusRing,
+    outlineOffset: 0,
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+    flex: '1 1 auto',
+    minWidth: 0,
+    justifyContent: 'flex-start',
+    minHeight: '60px',
+    padding: '10px 12px',
+    textAlign: 'left',
+    color: 'text.light',
+    borderRadius: '7px',
+    cursor: 'pointer',
+    _hover: {
+      backgroundColor: 'background.content.light',
+      '& > svg': {
+        color: 'text.middle',
+      },
+    },
+  },
+});
+
+const RowIcon = styled('img', {
+  base: {
+    flexShrink: 0,
+    width: '36px',
+    height: '36px',
+    objectFit: 'contain',
+    borderRadius: '10px',
+  },
+});
+
+const RowText = styled('span', {
+  base: {
+    display: 'flex',
+    flexDirection: 'column',
+    flex: '1 1 auto',
+    minWidth: 0,
+  },
+});
+
+const RowName = styled('span', {
+  base: {
+    textStyle: 'body.medium',
+    color: 'text.light',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+});
+
+const RowSubtitle = styled('span', {
+  base: {
+    textStyle: 'body.sm',
+    color: 'text.dark',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+});
+
+const DeclinedLabel = styled('span', {
+  base: {
+    flexShrink: 0,
+    textStyle: 'body.sm.medium',
+    color: 'text.warning',
+  },
+});
