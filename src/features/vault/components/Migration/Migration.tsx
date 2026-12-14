@@ -1,8 +1,13 @@
 import { memo, useCallback, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { styled } from '#styles/jsx';
+import { AlertError } from '../../../../components/Alerts/Alerts.tsx';
 import { Button } from '../../../../components/Button/Button.tsx';
-import { formatLargeUsdAtPrice, formatTokenDisplayCondensed } from '../../../../helpers/format.ts';
+import {
+  errorToString,
+  formatLargeUsdAtPrice,
+  formatTokenDisplayCondensed,
+} from '../../../../helpers/format.ts';
 import { migratorExecute, migratorLoad, migratorUpdate } from '../../../data/actions/migrator.ts';
 import { isVaultActive, type VaultEntity } from '../../../data/entities/vault.ts';
 import {
@@ -10,6 +15,7 @@ import {
   selectMigrationVaultUserState,
   selectMigratorById,
 } from '../../../data/selectors/migration.ts';
+import { selectIsVaultGeoBlockedForUser } from '../../../data/selectors/restrictions.ts';
 import {
   selectIsMigrationStepping,
   selectIsStepperStepping,
@@ -39,8 +45,9 @@ export const Migration = memo(function Migration({ vaultId }: MigrationProps) {
     selectVaultStrategyAddressOrUndefined(state, vaultId)
   );
   const isActive = useAppSelector(state => isVaultActive(selectVaultById(state, vaultId)));
+  const isGeoBlocked = useAppSelector(state => selectIsVaultGeoBlockedForUser(state, vaultId));
 
-  if (!isActive || !walletAddress || !migrationIds?.length || !strategyAddress) {
+  if (!isActive || isGeoBlocked || !walletAddress || !migrationIds?.length || !strategyAddress) {
     return null;
   }
 
@@ -98,8 +105,11 @@ const Migrator = memo(function Migrator({ vaultId, migrationId, walletAddress }:
 
   // the unstake zeroes the balance, so hold the last one until the whole migration ends
   const [shownState, setShownState] = useState(userState);
+  const [error, setError] = useState<string>();
   if (!isMigrating && shownState !== userState) {
     setShownState(userState);
+    // fresh data may have cleared what stopped the last click, e.g. a repaid loan
+    setError(undefined);
   }
 
   useEffect(() => {
@@ -150,9 +160,15 @@ const Migrator = memo(function Migrator({ vaultId, migrationId, walletAddress }:
   }, [dispatch, migrationId, userState, vaultId, walletAddress, isBusy]);
 
   const handleMigrateAll = useCallback(() => {
-    if (walletAddress) {
-      dispatch(migratorExecute({ vaultId, t, migrationId, walletAddress }));
-    }
+    setError(undefined);
+    dispatch(migratorExecute({ vaultId, t, migrationId, walletAddress }))
+      .then(action => {
+        // a refused second click isn't an error
+        if (migratorExecute.rejected.match(action) && !action.meta.condition) {
+          setError(errorToString(action.error));
+        }
+      })
+      .catch(e => console.error('Error executing migration', e));
   }, [dispatch, migrationId, t, vaultId, walletAddress]);
 
   if (
@@ -167,7 +183,7 @@ const Migrator = memo(function Migrator({ vaultId, migrationId, walletAddress }:
   const { name, icon } = migrator;
   const {
     status,
-    data: { balance, symbol },
+    data: { balance, total, symbol },
   } = shownState;
   const isUpdating = status === 'pending';
 
@@ -181,13 +197,14 @@ const Migrator = memo(function Migrator({ vaultId, migrationId, walletAddress }:
         <div>
           <Trans
             t={t}
-            i18nKey="Migration-Text"
+            i18nKey={total ? 'Migration-Text-Partial' : 'Migration-Text'}
             components={{
               Balance: <Balance updating={isUpdating} />,
               Usd: <Balance updating={isUpdating} hidden={price.isZero()} />,
             }}
             values={{
               balance: formatTokenDisplayCondensed(balance, 18),
+              total: formatTokenDisplayCondensed(total ?? balance, 18),
               migrator: name,
               symbol: symbol || 'LP tokens',
               usd: formatLargeUsdAtPrice(balance, price),
@@ -205,6 +222,7 @@ const Migrator = memo(function Migrator({ vaultId, migrationId, walletAddress }:
             {t('Migration-Action')}
           </Button>
         </ActionConnectSwitch>
+        {error ? <AlertError>{t('Migration-Error', { error })}</AlertError> : null}
       </Content>
     </Card>
   );
