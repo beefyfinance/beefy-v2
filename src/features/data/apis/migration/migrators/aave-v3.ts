@@ -65,11 +65,12 @@ export async function unstakeCall({
   vault,
   walletAddress,
   getState,
+  t,
 }: BuildUnstakeCallParams): Promise<TxCall> {
   const pool = fetchContract(await getPoolAddress(vault, getState()), AavePoolAbi, vault.chainId);
   const [, totalDebtBase] = await pool.read.getUserAccountData([walletAddress]);
   // a loan taken since the card's last refresh
-  if (totalDebtBase > 0n) throw new Error(`${id} ${vault.id}: wallet has debt`);
+  if (totalDebtBase > 0n) throw new Error(t('Migration-Error-Debt'));
 
   // max also takes the interest accrued since the balance was read, so no aToken dust is left
   return contractCall({

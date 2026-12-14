@@ -24,8 +24,3 @@ export type BuildUnstakeCallFn<
   TId extends string = string,
   TData extends BaseUserData = BaseUserData,
 > = (params: BuildUnstakeCallParams<TId, TData>) => Promise<TxCall>;
-
-export type BuildExecuteOptions = {
-  /** deposit the user's current balance, not the balance we queried at the update stage */
-  depositMax?: boolean;
-};
