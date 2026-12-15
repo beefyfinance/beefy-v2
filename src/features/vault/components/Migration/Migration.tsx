@@ -2,9 +2,13 @@ import { memo, useCallback, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { styled } from '#styles/jsx';
 import { Button } from '../../../../components/Button/Button.tsx';
-import { formatLargeUsdAtPrice, formatTokenDisplayCondensed } from '../../../../helpers/format.ts';
+import { formatLargeUsd, formatTokenDisplayCondensed } from '../../../../helpers/format.ts';
 import { migratorExecute, migratorLoad, migratorUpdate } from '../../../data/actions/migrator.ts';
-import { isVaultActive, type VaultEntity } from '../../../data/entities/vault.ts';
+import {
+  isCowcentratedGovVault,
+  isVaultActive,
+  type VaultEntity,
+} from '../../../data/entities/vault.ts';
 import {
   selectMigrationIdsByVaultId,
   selectMigrationVaultUserState,
@@ -39,8 +43,12 @@ export const Migration = memo(function Migration({ vaultId }: MigrationProps) {
     selectVaultStrategyAddressOrUndefined(state, vaultId)
   );
   const isActive = useAppSelector(state => isVaultActive(selectVaultById(state, vaultId)));
+  const isClmPool = useAppSelector(state =>
+    isCowcentratedGovVault(selectVaultById(state, vaultId))
+  );
 
-  if (!isActive || !walletAddress || !migrationIds?.length || !strategyAddress) {
+  // CLM pools have no strategy of their own; other gov vaults keep the strategy-based migrators out
+  if (!isActive || !walletAddress || !migrationIds?.length || (!strategyAddress && !isClmPool)) {
     return null;
   }
 
@@ -167,9 +175,10 @@ const Migrator = memo(function Migrator({ vaultId, migrationId, walletAddress }:
   const { name, icon } = migrator;
   const {
     status,
-    data: { balance, symbol },
+    data: { balance, symbol, usdValue },
   } = shownState;
   const isUpdating = status === 'pending';
+  const usd = usdValue ?? balance.times(price);
 
   return (
     <Card>
@@ -184,13 +193,13 @@ const Migrator = memo(function Migrator({ vaultId, migrationId, walletAddress }:
             i18nKey="Migration-Text"
             components={{
               Balance: <Balance updating={isUpdating} />,
-              Usd: <Balance updating={isUpdating} hidden={price.isZero()} />,
+              Usd: <Balance updating={isUpdating} hidden={usd.isZero()} />,
             }}
             values={{
               balance: formatTokenDisplayCondensed(balance, 18),
               migrator: name,
               symbol: symbol || 'LP tokens',
-              usd: formatLargeUsdAtPrice(balance, price),
+              usd: formatLargeUsd(usd),
             }}
           />
         </div>

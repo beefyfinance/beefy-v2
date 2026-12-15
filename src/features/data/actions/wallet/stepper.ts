@@ -1,7 +1,12 @@
 import { createAction } from '@reduxjs/toolkit';
 import { isEmpty } from '../../../../helpers/utils.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
-import { type BridgeStatus, type Step, StepContent } from '../../reducers/wallet/stepper-types.ts';
+import {
+  type BridgeStatus,
+  type Step,
+  StepContent,
+  type ZapStepDetails,
+} from '../../reducers/wallet/stepper-types.ts';
 import type { BeefyThunk } from '../../store/types.ts';
 import { createAppAsyncThunk } from '../../utils/store-utils.ts';
 import { pollCCTPBridgeStatus } from '../cctp.ts';
@@ -11,6 +16,10 @@ export const stepperReset = createAction('stepper/reset');
 export const stepperAddStep = createAction<{ step: Step }>('stepper/addStep');
 export const stepperUpdateCurrentStep = createAction<{ pending: boolean }>(
   'stepper/updateCurrentStep'
+);
+/** for steps that only learn their zap amounts while running */
+export const stepperSetCurrentStepZapDetails = createAction<{ zapDetails: ZapStepDetails }>(
+  'stepper/setCurrentStepZapDetails'
 );
 export const stepperUpdateCurrentStepIndex = createAction<{ stepIndex: number }>(
   'stepper/updateCurrentStepIndex'

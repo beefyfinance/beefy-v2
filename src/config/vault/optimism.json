@@ -6721,6 +6721,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["WLD", "opUSDCe"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -6763,6 +6764,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["WLD", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -6805,6 +6807,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["ZRO", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -6847,6 +6850,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["ZRO", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7383,6 +7387,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["CRV", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7425,6 +7430,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["WBTC", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7467,6 +7473,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WETH", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7509,6 +7516,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["WETH", "DAI"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7551,6 +7559,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["SNX", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7593,6 +7602,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WETH", "opUSDCe"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7635,6 +7645,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["OP", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7677,6 +7688,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WETH", "WBTC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7771,6 +7783,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["WETH", "OP"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7813,6 +7826,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WETH", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,

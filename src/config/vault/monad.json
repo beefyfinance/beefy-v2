@@ -2765,6 +2765,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["WBTC", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -2972,6 +2973,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["USDC", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -3052,6 +3054,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["WMON", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,

@@ -8,6 +8,7 @@ import {
   stepperReset,
   stepperSetBridgeStatus,
   stepperSetChainId,
+  stepperSetCurrentStepZapDetails,
   stepperSetModel,
   stepperSetRecoveryExecution,
   stepperSetStepContent,
@@ -45,6 +46,12 @@ export const stepperSlice = createSlice({
       })
       .addCase(stepperUpdateCurrentStep, (sliceState, action) => {
         sliceState.items[sliceState.currentStep].pending = action.payload.pending;
+      })
+      .addCase(stepperSetCurrentStepZapDetails, (sliceState, action) => {
+        const item = sliceState.items[sliceState.currentStep];
+        if (item) {
+          item.extraInfo = { ...item.extraInfo, zapDetails: action.payload.zapDetails };
+        }
       })
       .addCase(stepperUpdateCurrentStepIndex, (sliceState, action) => {
         sliceState.currentStep = action.payload.stepIndex;

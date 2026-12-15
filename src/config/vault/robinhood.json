@@ -880,6 +880,7 @@
     "feeTier": "Dynamic",
     "tickSpacing": 10,
     "assets": ["ANTrh", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1327,6 +1328,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WETH", "SPCXrh"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1406,6 +1408,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["USDG", "SKHYrh"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1486,6 +1489,7 @@
     "tickSpacing": 60,
     "assets": ["METArh", "WETH"],
     "icons": ["META", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1565,6 +1569,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["AVGOrh", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3018,6 +3023,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["SHROOM", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3096,6 +3102,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["FUGUI", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3174,6 +3181,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["ORBIO", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3252,6 +3260,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["ORBIO", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3330,6 +3339,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["NETrh", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3410,6 +3420,7 @@
     "tickSpacing": 60,
     "assets": ["MRNArh", "USDG"],
     "icons": ["MRNA", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3490,6 +3501,7 @@
     "tickSpacing": 60,
     "assets": ["BArh", "USDG"],
     "icons": ["BA", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3570,6 +3582,7 @@
     "tickSpacing": 60,
     "assets": ["Frh", "USDG"],
     "icons": ["F", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3889,6 +3902,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["USDG", "BErh"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -3967,6 +3981,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["USDG", "IBMrh"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4045,6 +4060,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["USDG", "DELLrh"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4125,6 +4141,7 @@
     "tickSpacing": 60,
     "assets": ["JNJrh", "USDG"],
     "icons": ["JNJ", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4205,6 +4222,7 @@
     "tickSpacing": 10,
     "assets": ["LLYrh", "USDG"],
     "icons": ["LLY", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4285,6 +4303,7 @@
     "tickSpacing": 60,
     "assets": ["PFErh", "USDG"],
     "icons": ["PFE", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4365,6 +4384,7 @@
     "tickSpacing": 60,
     "assets": ["SGOVrh", "USDG"],
     "icons": ["SGOV", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4444,6 +4464,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["BABArh", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4522,6 +4543,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["WETH", "musebook"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4600,6 +4622,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["GOOGLrh", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4678,6 +4701,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["GOOGLrh", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -4875,6 +4899,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["DELTA", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -5036,6 +5061,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["rhINDEX", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -5114,6 +5140,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["PAIR", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -5192,6 +5219,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["INU", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -6329,6 +6357,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["MEME", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -6407,6 +6436,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["MOO", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -6487,6 +6517,7 @@
     "tickSpacing": 60,
     "assets": ["AMCrh", "USDG"],
     "icons": ["AMC", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -6567,6 +6598,7 @@
     "tickSpacing": 60,
     "assets": ["LULUrh", "USDG"],
     "icons": ["LULU", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -6647,6 +6679,7 @@
     "tickSpacing": 60,
     "assets": ["SNAPrh", "USDG"],
     "icons": ["SNAP", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -6727,6 +6760,7 @@
     "tickSpacing": 60,
     "assets": ["MSTRrh", "rhcbBTC"],
     "icons": ["MSTR", "cbBTC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -6807,6 +6841,7 @@
     "tickSpacing": 200,
     "assets": ["MSTRrh", "USDG"],
     "icons": ["MSTR", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -6887,6 +6922,7 @@
     "tickSpacing": 200,
     "assets": ["DJTrh", "USDG"],
     "icons": ["DJT", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -6967,6 +7003,7 @@
     "tickSpacing": 60,
     "assets": ["QQQrh", "USDG"],
     "icons": ["QQQ", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7047,6 +7084,7 @@
     "tickSpacing": 60,
     "assets": ["USARrh", "USDG"],
     "icons": ["USAR", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7127,6 +7165,7 @@
     "tickSpacing": 200,
     "assets": ["CRCLrh", "WETH"],
     "icons": ["CRCL", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7207,6 +7246,7 @@
     "tickSpacing": 60,
     "assets": ["CRCLrh", "USDG"],
     "icons": ["CRCL", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7285,6 +7325,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["BONER", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7364,6 +7405,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["rhcbBTC", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7442,6 +7484,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["AI", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7522,6 +7565,7 @@
     "tickSpacing": 60,
     "assets": ["GLDrh", "USDG"],
     "icons": ["GLD", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7602,6 +7646,7 @@
     "tickSpacing": 60,
     "assets": ["SLVrh", "USDG"],
     "icons": ["SLV", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7682,6 +7727,7 @@
     "tickSpacing": 10,
     "assets": ["GLDrh", "SLVrh"],
     "icons": ["GLD", "SLV"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7762,6 +7808,7 @@
     "tickSpacing": 200,
     "assets": ["SNDKrh", "USDG"],
     "icons": ["SNDK", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7842,6 +7889,7 @@
     "tickSpacing": 60,
     "assets": ["MUrh", "USDG"],
     "icons": ["MU", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -7922,6 +7970,7 @@
     "tickSpacing": 200,
     "assets": ["TSMrh", "USDG"],
     "icons": ["TSM", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -8002,6 +8051,7 @@
     "tickSpacing": 60,
     "assets": ["AMDrh", "USDG"],
     "icons": ["AMD", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -8082,6 +8132,7 @@
     "tickSpacing": 200,
     "assets": ["MSTRrh", "WETH"],
     "icons": ["MSTR", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -8162,6 +8213,7 @@
     "tickSpacing": 60,
     "assets": ["COINrh", "WETH"],
     "icons": ["COIN", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -8242,6 +8294,7 @@
     "tickSpacing": 60,
     "assets": ["NVDArh", "WETH"],
     "icons": ["NVDA", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -8322,6 +8375,7 @@
     "tickSpacing": 10,
     "assets": ["NVDArh", "USDG"],
     "icons": ["NVDA", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -8402,6 +8456,7 @@
     "tickSpacing": 60,
     "assets": ["INTCrh", "USDG"],
     "icons": ["INTC", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -8482,6 +8537,7 @@
     "tickSpacing": 60,
     "assets": ["SPCXrh", "USDG"],
     "icons": ["SPCX", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -8562,6 +8618,7 @@
     "tickSpacing": 60,
     "assets": ["SPYrh", "USDG"],
     "icons": ["SPY", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -9494,6 +9551,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["VIRTUAL", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -9572,6 +9630,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["PONS", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -9734,6 +9793,7 @@
     "tickSpacing": 200,
     "assets": ["GMErh", "USDG"],
     "icons": ["GME", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -9814,6 +9874,7 @@
     "tickSpacing": 60,
     "assets": ["USOrh", "USDG"],
     "icons": ["USO", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -9894,6 +9955,7 @@
     "tickSpacing": 60,
     "assets": ["AAPLrh", "USDG"],
     "icons": ["AAPL", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -9974,6 +10036,7 @@
     "tickSpacing": 60,
     "assets": ["TSLArh", "USDG"],
     "icons": ["TSLA", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10054,6 +10117,7 @@
     "tickSpacing": 60,
     "assets": ["MSFTrh", "USDG"],
     "icons": ["MSFT", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10134,6 +10198,7 @@
     "tickSpacing": 200,
     "assets": ["RDDTrh", "USDG"],
     "icons": ["RDDT", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10214,6 +10279,7 @@
     "tickSpacing": 60,
     "assets": ["AMZNrh", "USDG"],
     "icons": ["AMZN", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10294,6 +10360,7 @@
     "tickSpacing": 60,
     "assets": ["NFLXrh", "USDG"],
     "icons": ["NFLX", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10374,6 +10441,7 @@
     "tickSpacing": 60,
     "assets": ["COSTrh", "USDG"],
     "icons": ["COST", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10454,6 +10522,7 @@
     "tickSpacing": 60,
     "assets": ["METArh", "USDG"],
     "icons": ["META", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10534,6 +10603,7 @@
     "tickSpacing": 60,
     "assets": ["RBLXrh", "USDG"],
     "icons": ["RBLX", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10614,6 +10684,7 @@
     "tickSpacing": 60,
     "assets": ["TTWOrh", "USDG"],
     "icons": ["TTWO", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10694,6 +10765,7 @@
     "tickSpacing": 60,
     "assets": ["HIMSrh", "USDG"],
     "icons": ["HIMS", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10774,6 +10846,7 @@
     "tickSpacing": 200,
     "assets": ["RCATrh", "USDG"],
     "icons": ["RCAT", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10854,6 +10927,7 @@
     "tickSpacing": 60,
     "assets": ["PLTRrh", "USDG"],
     "icons": ["PLTR", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -10932,6 +11006,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["STONKBROKER", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -11010,6 +11085,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["FRONG", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -11090,6 +11166,7 @@
     "tickSpacing": 200,
     "assets": ["UP33", "WETH"],
     "icons": ["UP33", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -11572,6 +11649,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["CASHCAT", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -11650,6 +11728,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["CASHCAT", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -11728,6 +11807,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["TENDIES", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -11806,6 +11886,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WETH", "USDG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,

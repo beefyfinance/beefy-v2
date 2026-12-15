@@ -1612,6 +1612,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["WBTC", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1690,6 +1691,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["WBTC", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1768,6 +1770,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["WETH", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1846,6 +1849,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["USDC", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1924,6 +1928,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["UNI", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -2002,6 +2007,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["AAVE", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -2080,6 +2086,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["LINK", "WETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -13450,6 +13457,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["PAXG", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,

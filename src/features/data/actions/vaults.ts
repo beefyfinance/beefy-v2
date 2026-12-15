@@ -1,4 +1,4 @@
-import { first, keyBy, mapValues } from 'lodash-es';
+import { first, keyBy, mapValues, union } from 'lodash-es';
 import { isFiniteNumber } from '../../../helpers/number.ts';
 import type { VaultConfig } from '../apis/config-types.ts';
 import { getBeefyApi, getConfigApi } from '../apis/instances.ts';
@@ -109,6 +109,7 @@ function getStandardVault(
       ...status,
       ...standardBase,
       ...clmBase,
+      migrationIds: union(base.migrationIds, clmBase.migrationIds),
       type: 'standard',
       assetType: 'clm',
       name: base.names.short,
@@ -151,6 +152,7 @@ function getGovVault(
         ...status,
         ...govBase,
         ...clmBase,
+        migrationIds: union(base.migrationIds, clmBase.migrationIds),
         type: 'gov',
         contractType: 'multi',
         receiptTokenAddress: config.earnContractAddress,
@@ -333,6 +335,7 @@ function getCowcentratedBases(configs: VaultConfig[]) {
         tickSpacing: config.tickSpacing,
         poolAddress: config.tokenAddress,
         tokenProviderId: config.tokenProviderId,
+        migrationIds: config.migrationIds || [],
         risks: risksWithUpdatedAt(risks, config.createdAt),
       };
 
