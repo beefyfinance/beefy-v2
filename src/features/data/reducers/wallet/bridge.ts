@@ -100,11 +100,14 @@ export const bridgeSlice = createSlice({
       sliceState.form.receiverIsDifferent = false;
       sliceState.form.receiverAddress = undefined;
 
-      if (sliceState.form.to === action.payload.chainId) {
-        const otherChains = sliceState.destinations.allChains.filter(
-          chainId => chainId !== action.payload.chainId
-        );
-        sliceState.form.to = otherChains[0];
+      const validDestinations = sliceState.destinations.chainToChain[action.payload.chainId];
+      if (
+        sliceState.form.to === action.payload.chainId ||
+        (validDestinations?.length && !validDestinations.includes(sliceState.form.to))
+      ) {
+        sliceState.form.to =
+          validDestinations?.[0] ??
+          sliceState.destinations.allChains.find(chainId => chainId !== action.payload.chainId)!;
       }
 
       sliceState.form.step = FormStep.Preview;

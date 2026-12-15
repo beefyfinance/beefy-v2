@@ -95,9 +95,11 @@ export const beefyBridgeConfig = {
       id: 'layer-zero',
       title: 'LayerZero',
       explorerUrl: 'https://layerzeroscan.com/tx/{{hash}}',
+      // V1 adapter only remains for Sonic -> Ethereum; other routes moved to V2
       chains: {
         ethereum: {
           bridge: '0xdddaEc9c267dF24aD66Edc3B2cBe25dB86422051',
+          sendDisabled: true,
           time: {
             outgoing: 1,
             incoming: 4,
@@ -106,30 +108,6 @@ export const beefyBridgeConfig = {
             approve: new BigNumber('70000'),
             outgoing: new BigNumber('350000'), // ~347,270 before refunds
             incoming: new BigNumber('1'),
-          },
-        },
-        optimism: {
-          bridge: '0xdddaEc9c267dF24aD66Edc3B2cBe25dB86422051',
-          time: {
-            outgoing: 1,
-            incoming: 4,
-          },
-          gasLimits: {
-            approve: new BigNumber('70000'),
-            outgoing: new BigNumber('280000'), // ~279,132 before refunds
-            incoming: new BigNumber('270000'), // ~261,283 before refunds
-          },
-        },
-        base: {
-          bridge: '0xdddaEc9c267dF24aD66Edc3B2cBe25dB86422051',
-          time: {
-            outgoing: 1,
-            incoming: 4,
-          },
-          gasLimits: {
-            approve: new BigNumber('70000'),
-            outgoing: new BigNumber('280000'), // ~279,132 before refunds
-            incoming: new BigNumber('270000'), // ~261,283 before refunds
           },
         },
         sonic: {
@@ -143,6 +121,49 @@ export const beefyBridgeConfig = {
             approve: new BigNumber('70000'),
             outgoing: new BigNumber('310000'), // ~301,943 before refunds
             incoming: new BigNumber('330000'), // ~325,620 before refunds
+          },
+        },
+      },
+    },
+    {
+      id: 'layer-zero-v2',
+      title: 'LayerZero',
+      explorerUrl: 'https://layerzeroscan.com/tx/{{hash}}',
+      chains: {
+        ethereum: {
+          bridge: '0xAb908904D27Ffc09c40E39450210Fcc126F66cDb',
+          time: {
+            outgoing: 1,
+            incoming: 4,
+          },
+          gasLimits: {
+            approve: new BigNumber('70000'),
+            outgoing: new BigNumber('390000'), // ~358,185-380,337 before refunds
+            incoming: new BigNumber('150000'), // ~140,240 before refunds
+          },
+        },
+        optimism: {
+          bridge: '0xAb908904D27Ffc09c40E39450210Fcc126F66cDb',
+          time: {
+            outgoing: 1,
+            incoming: 4,
+          },
+          gasLimits: {
+            approve: new BigNumber('70000'),
+            outgoing: new BigNumber('350000'), // ~316,241-339,855 before refunds
+            incoming: new BigNumber('150000'), // ~140,240 before refunds
+          },
+        },
+        base: {
+          bridge: '0xAb908904D27Ffc09c40E39450210Fcc126F66cDb',
+          time: {
+            outgoing: 1,
+            incoming: 4,
+          },
+          gasLimits: {
+            approve: new BigNumber('70000'),
+            outgoing: new BigNumber('350000'), // ~316,241-339,855 before refunds
+            incoming: new BigNumber('150000'), // ~140,240 before refunds
           },
         },
       },
