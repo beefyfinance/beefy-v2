@@ -1569,6 +1569,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WETHe", "WAVAX"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1648,6 +1649,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WAVAX", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1727,6 +1729,7 @@
     "feeTier": "0.01",
     "tickSpacing": 1,
     "assets": ["USDT", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1806,6 +1809,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["BTCb", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,

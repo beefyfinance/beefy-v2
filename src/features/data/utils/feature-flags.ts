@@ -367,6 +367,11 @@ export function featureFlag_disableEnso(): boolean {
   return featureFlag_disableSwapAggregators() || params.has('__disable_enso');
 }
 
+export function featureFlag_disableUniswapV3Migrator(): boolean {
+  const params = getSearchParams();
+  return params.has('__disable_uniswap_v3_migrator');
+}
+
 export function featureFlag_detailedTooltips(): boolean {
   if (import.meta.env.VITE_DETAILED_TOOLTIPS === 'true') {
     return true;

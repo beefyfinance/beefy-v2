@@ -1188,6 +1188,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WBTC", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1318,6 +1319,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["oldLINK", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1360,6 +1362,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["oldLINK", "WPOL"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1402,6 +1405,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["AAVE", "ETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1444,6 +1448,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["AAVE", "WPOL"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1486,6 +1491,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["ETH", "pUSDCe"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1528,6 +1534,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["ETH", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1570,6 +1577,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["ETH", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1612,6 +1620,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WBTC", "pUSDCe"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1654,6 +1663,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WBTC", "ETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1696,6 +1706,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WPOL", "ETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1738,6 +1749,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WPOL", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1780,6 +1792,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WPOL", "pUSDCe"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1822,6 +1835,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["WPOL", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1864,6 +1878,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["LDO", "WPOL"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1906,6 +1921,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["LDO", "ETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1948,6 +1964,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["oldLINK", "pUSDCe"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -1990,6 +2007,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["oldLINK", "ETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -2032,6 +2050,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["UNI", "ETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,

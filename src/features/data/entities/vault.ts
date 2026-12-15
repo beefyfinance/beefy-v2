@@ -179,6 +179,8 @@ export type VaultCowcentratedBaseOnly = {
   tokenProviderId?: PlatformEntity['id'];
   /** risk assessments per category */
   risks: VaultRisks;
+  /** set on the CLM config; its pools and vaults offer them too, the CLM itself is usually hidden */
+  migrationIds: string[];
 };
 
 type VaultCowcentratedOnly = VaultCowcentratedBaseOnly & {

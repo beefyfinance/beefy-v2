@@ -38,6 +38,8 @@ export type BaseUserData = {
   balance: BigNumber;
   /** optional symbol to display in the UI */
   symbol?: string;
+  /** for positions the deposit token price can't value, e.g. a count of NFTs */
+  usdValue?: BigNumber;
 };
 
 export type UpdateResult<TId extends string = string, TData extends BaseUserData = BaseUserData> = {

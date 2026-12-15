@@ -293,6 +293,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["USDT", "MSFTB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -371,6 +372,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["USDT", "SPYB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -449,6 +451,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["AAPLB", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -528,6 +531,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["USDT", "SPCXB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -606,6 +610,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["NVDAB", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -840,6 +845,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["NEAR", "WBNB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1074,6 +1080,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["BTW", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1464,6 +1471,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["QQQB", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -1699,6 +1707,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["USDT", "MarsCoin"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -2168,6 +2177,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["USDT", "CZ"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -2246,6 +2256,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["CAP", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -2406,6 +2417,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["USDT", "OPG"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "complex": true,
       "curated": false,
@@ -2485,6 +2497,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["ZEC", "WBNB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1776358218,
       "complex": true,
@@ -2565,6 +2578,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["ZEC", "BTCB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1776357709,
       "complex": true,
@@ -2645,6 +2659,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["ZEC", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1776357293,
       "complex": true,
@@ -3051,6 +3066,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["XPL", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -3131,6 +3147,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["ASTER", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -3211,6 +3228,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["XRP", "WBNB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -3291,6 +3309,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["CAKE", "WBNB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -3371,6 +3390,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["CAKE", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -3451,6 +3471,7 @@
     "feeTier": "0.3",
     "tickSpacing": 60,
     "assets": ["LINK", "WBNB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -3531,6 +3552,7 @@
     "feeTier": "1",
     "tickSpacing": 200,
     "assets": ["COAI", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -4427,6 +4449,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["ASTER", "WBNB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -6553,6 +6576,7 @@
     "feeTier": "0.30",
     "tickSpacing": 60,
     "assets": ["BTCB", "ETH"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -6633,6 +6657,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["BTCB", "WBNB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -6713,6 +6738,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["ETH", "WBNB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -6793,6 +6819,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["USDT", "WBNB"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -6873,6 +6900,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["ETH", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -6953,6 +6981,7 @@
     "feeTier": "0.01",
     "tickSpacing": 1,
     "assets": ["USDT", "USDC"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
@@ -7033,6 +7062,7 @@
     "feeTier": "0.05",
     "tickSpacing": 10,
     "assets": ["BTCB", "USDT"],
+    "migrationIds": ["uniswap-v3"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": true,
