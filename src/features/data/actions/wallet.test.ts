@@ -485,12 +485,18 @@ describe('askForNetworkChange', () => {
     expect(wallet().modal).toStrictEqual({ step: 'closed' });
   });
 
-  it('shows nothing when the user rejects the switch', async () => {
+  it('opens switch-chain-error when the user rejects the switch', async () => {
     api.switchChain.mockRejectedValue(new UserRejectedRequestError(new Error('User rejected')));
 
     await app.store.dispatch(askForNetworkChange({ chainId: 'bsc' }));
 
-    expect(wallet().modal).toStrictEqual({ step: 'closed' });
+    expect(wallet().modal).toStrictEqual({
+      step: 'switch-chain-error',
+      wallet: { id: METAMASK, name: `${METAMASK} name`, icon: `${METAMASK}.svg` },
+      chainId: 'bsc',
+      error: 'unknown',
+      detail: 'User rejected the request.',
+    });
   });
 });
 

@@ -5,7 +5,7 @@ import {
   readAutoConnect,
 } from '../apis/wallet/auto-connect-storage.ts';
 import type { WalletErrorKind } from '../apis/wallet/connection-types.ts';
-import { isUserRejection, toWalletError } from '../apis/wallet/wallet-errors.ts';
+import { toWalletError } from '../apis/wallet/wallet-errors.ts';
 import type { ChainEntity } from '../entities/chain.ts';
 import {
   walletAutoConnectLoaded,
@@ -122,9 +122,6 @@ export const askForNetworkChange = createAppAsyncThunk<
   try {
     await api.switchChain(chainId);
   } catch (error) {
-    if (isUserRejection(error)) {
-      throw error;
-    }
     return rejectWithValue(toWalletError(error));
   }
 });
