@@ -195,7 +195,8 @@ function activeConnection(sliceState: Draft<WalletState>): ActiveConnection | nu
     sliceState.connections,
     sliceState.autoConnect,
     sliceState.options.list,
-    sliceState.address
+    sliceState.address,
+    sliceState.reconnect
   );
 }
 

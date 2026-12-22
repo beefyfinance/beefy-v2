@@ -179,6 +179,38 @@ describe('active connection', () => {
     expect(state.active?.walletId).toBe(RABBY);
   });
 
+  it('waits for the persisted address when another connection arrives first, and saves its wallet', () => {
+    const waiting = reduce(
+      [ready, reconnecting, walletConnectionsChanged([connection(METAMASK, ALICE)])],
+      { ...reduce([]), address: BOB }
+    );
+    expect(waiting.active).toBeNull();
+    expect(waiting.address).toBe(BOB);
+
+    const state = reduce(
+      [
+        walletConnectionsChanged([connection(METAMASK, ALICE), connection(RABBY, BOB)]),
+        reconnected,
+      ],
+      waiting
+    );
+    expect(state.active?.walletId).toBe(RABBY);
+    expect(state.address).toBe(BOB);
+    expect(state.autoConnect).toStrictEqual(saved(RABBY));
+  });
+
+  it('activates and saves another connection once the reconnect is idle without the persisted address', () => {
+    const waiting = reduce(
+      [ready, reconnecting, walletConnectionsChanged([connection(METAMASK, ALICE)])],
+      { ...reduce([]), address: BOB }
+    );
+
+    const state = reduce([reconnected], waiting);
+    expect(state.active?.walletId).toBe(METAMASK);
+    expect(state.address).toBe(ALICE);
+    expect(state.autoConnect).toStrictEqual(saved(METAMASK));
+  });
+
   it('gives chainId null for an unsupported chain', () => {
     const state = reduce([
       ready,

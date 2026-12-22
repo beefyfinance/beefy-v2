@@ -41,12 +41,13 @@ export function selectActive(
   connections: readonly WalletConnectionSummary[],
   autoConnect: AutoConnect,
   options: readonly WalletOption[],
-  address: string | undefined
+  address: string | undefined,
+  reconnect: ReconnectStatus
 ): ActiveConnection | null {
   const persisted = address?.toLowerCase();
   const optionOrder = new Map(options.map(({ id }, index) => [id, index]));
   const matchesAddress = ({ accounts }: WalletConnectionSummary) =>
-    Number(accounts[0].toLowerCase() === persisted);
+    accounts[0].toLowerCase() === persisted;
   const optionIndex = ({ walletId }: WalletConnectionSummary) =>
     optionOrder.get(walletId) ?? options.length;
 
@@ -57,8 +58,14 @@ export function selectActive(
     return null;
   }
   const [first] = candidates.sort(
-    (a, b) => matchesAddress(b) - matchesAddress(a) || optionIndex(a) - optionIndex(b)
+    (a, b) =>
+      Number(matchesAddress(b)) - Number(matchesAddress(a)) || optionIndex(a) - optionIndex(b)
   );
+  const waitsForPersisted =
+    autoConnect.mode === 'environment' && reconnect.status === 'pending' && persisted !== undefined;
+  if (waitsForPersisted && !matchesAddress(first)) {
+    return null;
+  }
   return {
     walletId: first.walletId,
     address: first.accounts[0],

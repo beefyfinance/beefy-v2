@@ -119,7 +119,7 @@ describe('selectActive', () => {
       environmentConnection(RABBY, { accounts: [BOB], networkChainId: 137, chainId: 'polygon' }),
     ];
 
-    expect(selectActive(connections, ENVIRONMENT, OPTIONS, BOB)).toStrictEqual(
+    expect(selectActive(connections, ENVIRONMENT, OPTIONS, BOB, IDLE)).toStrictEqual(
       active(RABBY, BOB, { networkChainId: 137, chainId: 'polygon' })
     );
   });
@@ -130,7 +130,7 @@ describe('selectActive', () => {
       environmentConnection(RABBY, { accounts: [BOB] }),
     ];
 
-    expect(selectActive(connections, ENVIRONMENT, OPTIONS, upperHex(BOB))).toStrictEqual(
+    expect(selectActive(connections, ENVIRONMENT, OPTIONS, upperHex(BOB), IDLE)).toStrictEqual(
       active(RABBY, BOB)
     );
   });
@@ -141,7 +141,7 @@ describe('selectActive', () => {
       environmentConnection(RABBY, { accounts: [CAROL, BOB] }),
     ];
 
-    expect(selectActive(connections, ENVIRONMENT, OPTIONS, BOB)).toStrictEqual(
+    expect(selectActive(connections, ENVIRONMENT, OPTIONS, BOB, IDLE)).toStrictEqual(
       active(METAMASK, ALICE)
     );
   });
@@ -152,7 +152,7 @@ describe('selectActive', () => {
       environmentConnection(UNLISTED_FIRST, { accounts: [BOB] }),
     ];
 
-    expect(selectActive(connections, ENVIRONMENT, OPTIONS, BOB)).toStrictEqual(
+    expect(selectActive(connections, ENVIRONMENT, OPTIONS, BOB, IDLE)).toStrictEqual(
       active(UNLISTED_FIRST, BOB)
     );
   });
@@ -163,10 +163,10 @@ describe('selectActive', () => {
       environmentConnection(METAMASK, { accounts: [ALICE] }),
     ];
 
-    expect(selectActive(connections, ENVIRONMENT, OPTIONS, CAROL)).toStrictEqual(
+    expect(selectActive(connections, ENVIRONMENT, OPTIONS, CAROL, IDLE)).toStrictEqual(
       active(METAMASK, ALICE)
     );
-    expect(selectActive(connections, ENVIRONMENT, OPTIONS, undefined)).toStrictEqual(
+    expect(selectActive(connections, ENVIRONMENT, OPTIONS, undefined, IDLE)).toStrictEqual(
       active(METAMASK, ALICE)
     );
   });
@@ -176,13 +176,13 @@ describe('selectActive', () => {
     const second = environmentConnection(UNLISTED_SECOND, { accounts: [BOB] });
     const listed = environmentConnection(RABBY, { accounts: [CAROL] });
 
-    expect(selectActive([first, second, listed], ENVIRONMENT, OPTIONS, undefined)).toStrictEqual(
-      active(RABBY, CAROL)
-    );
-    expect(selectActive([first, second], ENVIRONMENT, OPTIONS, undefined)).toStrictEqual(
+    expect(
+      selectActive([first, second, listed], ENVIRONMENT, OPTIONS, undefined, IDLE)
+    ).toStrictEqual(active(RABBY, CAROL));
+    expect(selectActive([first, second], ENVIRONMENT, OPTIONS, undefined, IDLE)).toStrictEqual(
       active(UNLISTED_FIRST, ALICE)
     );
-    expect(selectActive([second, first], ENVIRONMENT, OPTIONS, undefined)).toStrictEqual(
+    expect(selectActive([second, first], ENVIRONMENT, OPTIONS, undefined, IDLE)).toStrictEqual(
       active(UNLISTED_SECOND, BOB)
     );
   });
@@ -194,7 +194,7 @@ describe('selectActive', () => {
       environmentConnection(RABBY, { accounts: [CAROL] }),
     ];
 
-    expect(selectActive(connections, ENVIRONMENT, OPTIONS, BOB)).toStrictEqual(
+    expect(selectActive(connections, ENVIRONMENT, OPTIONS, BOB, IDLE)).toStrictEqual(
       active(RABBY, CAROL)
     );
   });
@@ -205,18 +205,26 @@ describe('selectActive', () => {
       staticConnection(WALLETCONNECT, { accounts: [BOB] }),
     ];
 
-    expect(selectActive(connections, saved(WALLETCONNECT), OPTIONS, ALICE)).toStrictEqual(
+    expect(selectActive(connections, saved(WALLETCONNECT), OPTIONS, ALICE, IDLE)).toStrictEqual(
       active(WALLETCONNECT, BOB)
     );
   });
 
   it('returns null when no connection is eligible and has an account', () => {
-    expect(selectActive([], ENVIRONMENT, OPTIONS, undefined)).toBeNull();
-    expect(selectActive([staticConnection(WALLETCONNECT)], ENVIRONMENT, OPTIONS, ALICE)).toBeNull();
+    expect(selectActive([], ENVIRONMENT, OPTIONS, undefined, IDLE)).toBeNull();
     expect(
-      selectActive([environmentConnection(METAMASK, { accounts: [] })], ENVIRONMENT, OPTIONS, ALICE)
+      selectActive([staticConnection(WALLETCONNECT)], ENVIRONMENT, OPTIONS, ALICE, IDLE)
     ).toBeNull();
-    expect(selectActive([environmentConnection(METAMASK)], OFF, OPTIONS, ALICE)).toBeNull();
+    expect(
+      selectActive(
+        [environmentConnection(METAMASK, { accounts: [] })],
+        ENVIRONMENT,
+        OPTIONS,
+        ALICE,
+        IDLE
+      )
+    ).toBeNull();
+    expect(selectActive([environmentConnection(METAMASK)], OFF, OPTIONS, ALICE, IDLE)).toBeNull();
   });
 
   it('gives chainId null for an unsupported chain', () => {
@@ -224,8 +232,37 @@ describe('selectActive', () => {
       environmentConnection(METAMASK, { accounts: [ALICE], networkChainId: 31337, chainId: null }),
     ];
 
-    expect(selectActive(connections, ENVIRONMENT, OPTIONS, undefined)).toStrictEqual(
+    expect(selectActive(connections, ENVIRONMENT, OPTIONS, undefined, IDLE)).toStrictEqual(
       active(METAMASK, ALICE, { networkChainId: 31337, chainId: null })
+    );
+  });
+
+  it('waits for the persisted address while an environment reconnect is pending', () => {
+    const other = environmentConnection(METAMASK, { accounts: [ALICE] });
+    const persisted = environmentConnection(RABBY, { accounts: [BOB] });
+
+    expect(selectActive([other], ENVIRONMENT, OPTIONS, BOB, PENDING)).toBeNull();
+    expect(selectActive([other, persisted], ENVIRONMENT, OPTIONS, BOB, PENDING)).toStrictEqual(
+      active(RABBY, BOB)
+    );
+    expect(selectActive([other], ENVIRONMENT, OPTIONS, BOB, IDLE)).toStrictEqual(
+      active(METAMASK, ALICE)
+    );
+  });
+
+  it('does not wait while pending without a persisted address', () => {
+    const connections = [environmentConnection(METAMASK, { accounts: [ALICE] })];
+
+    expect(selectActive(connections, ENVIRONMENT, OPTIONS, undefined, PENDING)).toStrictEqual(
+      active(METAMASK, ALICE)
+    );
+  });
+
+  it('does not wait for the persisted address in wallet mode', () => {
+    const connections = [environmentConnection(METAMASK, { accounts: [ALICE] })];
+
+    expect(selectActive(connections, saved(METAMASK), OPTIONS, BOB, PENDING)).toStrictEqual(
+      active(METAMASK, ALICE)
     );
   });
 });
