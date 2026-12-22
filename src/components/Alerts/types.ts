@@ -1,4 +1,4 @@
-import type { ComponentProps, FC, ReactNode } from 'react';
+import type { AriaRole, ComponentProps, FC, ReactNode } from 'react';
 import type { CssStyles } from '#styles/css';
 import type {
   RecipeVariantFn,
@@ -28,6 +28,7 @@ export type AlertProps = {
   children: ReactNode;
   variant: RequiredRecipeVariantProp<AlertRecipe, 'variant'>;
   css?: CssStyles;
+  role?: AriaRole;
 };
 
 export type AlertVariantProps = Omit<AlertProps, 'IconComponent' | 'variant'>;

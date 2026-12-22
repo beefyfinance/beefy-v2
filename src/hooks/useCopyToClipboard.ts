@@ -17,6 +17,13 @@ export type UseCopyToClipboardReturn = {
   reset: () => void;
 };
 
+async function writeToClipboard(text: string) {
+  if (!navigator.clipboard) {
+    throw new Error('Clipboard API not available');
+  }
+  await navigator.clipboard.writeText(text);
+}
+
 export function useCopyToClipboard({
   clearResultAfter = 3000,
   timeoutAfter = 3000,
@@ -32,10 +39,7 @@ export function useCopyToClipboard({
   const copy = useCallback(
     (text: string) => {
       setStatus('pending');
-      Promise.race([
-        navigator.clipboard.writeText(text),
-        timeout(timeoutAfter, 'Copy to clipboard timed out'),
-      ])
+      Promise.race([writeToClipboard(text), timeout(timeoutAfter, 'Copy to clipboard timed out')])
         .then(() => {
           if (isMounted()) {
             setStatus(oldStatus => (oldStatus === 'pending' ? 'success' : oldStatus));

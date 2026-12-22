@@ -1,5 +1,5 @@
-import type { EIP1193Provider } from '@web3-onboard/core';
 import type { TFunction } from 'react-i18next';
+import type { EIP1193Provider } from 'viem';
 import { ZERO_ADDRESS } from '../../../helpers/addresses.ts';
 import { getWalletConnectionApi } from '../apis/instances.ts';
 import { TenderlyApi } from '../apis/tenderly/tenderly-api.ts';
@@ -122,7 +122,7 @@ export async function captureTransactionsFromSteps(steps: Step[], dispatch: Beef
               }
 
               console.log('[passthrough]', args);
-              return base(args) as never;
+              return Reflect.apply(base, target, [args]);
             };
           }
         }

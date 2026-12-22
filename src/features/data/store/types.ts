@@ -1,5 +1,6 @@
 import type { ThunkAction, ThunkDispatch } from '@reduxjs/toolkit';
 import type { UnknownAction } from 'redux';
+import type { PersistState } from 'redux-persist';
 import type { AddToWalletState } from '../reducers/add-to-wallet-types.ts';
 import type { AnalyticsState } from '../reducers/analytics-types.ts';
 import type { ApyState } from '../reducers/apy-types.ts';
@@ -77,7 +78,7 @@ export interface BeefyState {
     resolver: ResolverState;
     restrictions: RestrictionsState;
     rewards: UserRewardsState;
-    wallet: WalletState;
+    wallet: WalletState & { _persist?: PersistState };
     walletActions: WalletActionsState;
   };
   ui: {

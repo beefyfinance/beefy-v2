@@ -153,3 +153,7 @@ export function recordEqualBy<T>(valueEqual: (a: T, b: T) => boolean) {
     return true;
   };
 }
+
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}

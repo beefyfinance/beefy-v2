@@ -1,5 +1,5 @@
 import { getLiveLocation } from '../../../components/Router/live-location.ts';
-import { storageGet, storageSet } from '../../../helpers/storage.ts';
+import { safeStorage } from '../../../helpers/storage.ts';
 import { parseFilterSearch, serializeFilterState } from '../utils/filter-url.ts';
 import { FILTER_DEFAULTS, mergePreset } from '../utils/filter-values.ts';
 import {
@@ -34,7 +34,7 @@ export function composeInitialFilterValues(
 export function buildInitialFilteredVaultsState(): FilteredVaultsState {
   const location = typeof window !== 'undefined' ? getLiveLocation() : null;
   const values = composeInitialFilterValues(
-    storageGet(FILTERS_STORAGE_KEY),
+    safeStorage.getItem(FILTERS_STORAGE_KEY),
     // filter params are only meaningful on the vault list route
     location && location.pathname === '/' ? location.search : null
   );
@@ -52,5 +52,5 @@ export function buildInitialFilteredVaultsState(): FilteredVaultsState {
 }
 
 export function storeFilters(values: FilterValues, sortPickedDuringSearch: boolean): void {
-  storageSet(FILTERS_STORAGE_KEY, serializeFilterState(values, sortPickedDuringSearch));
+  safeStorage.setItem(FILTERS_STORAGE_KEY, serializeFilterState(values, sortPickedDuringSearch));
 }

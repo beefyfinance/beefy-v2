@@ -8,7 +8,7 @@ import type { TokenAllowance } from '../../apis/allowance/allowance-types.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
 import { selectMinterById } from '../../selectors/minters.ts';
 import type { AllowanceState } from './allowance-types.ts';
-import { accountHasChanged, walletHasDisconnected } from './wallet.ts';
+import { walletAllowancesReset } from './wallet.ts';
 
 export const initialAllowanceState: AllowanceState = { byChainId: {} };
 
@@ -19,11 +19,7 @@ export const allowanceSlice = createSlice({
     // standard reducer logic, with auto-generated action types per reducer
   },
   extraReducers: builder => {
-    // reset state on user disconnect or address change
-    builder.addCase(accountHasChanged, sliceState => {
-      sliceState.byChainId = {};
-    });
-    builder.addCase(walletHasDisconnected, sliceState => {
+    builder.addCase(walletAllowancesReset, sliceState => {
       sliceState.byChainId = {};
     });
 
