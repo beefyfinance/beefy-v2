@@ -183,7 +183,7 @@ const Migrator = memo(function Migrator({ vaultId, migrationId, walletAddress }:
   const { name, icon } = migrator;
   const {
     status,
-    data: { balance, symbol },
+    data: { balance, total, symbol },
   } = shownState;
   const isUpdating = status === 'pending';
 
@@ -197,13 +197,14 @@ const Migrator = memo(function Migrator({ vaultId, migrationId, walletAddress }:
         <div>
           <Trans
             t={t}
-            i18nKey="Migration-Text"
+            i18nKey={total ? 'Migration-Text-Partial' : 'Migration-Text'}
             components={{
               Balance: <Balance updating={isUpdating} />,
               Usd: <Balance updating={isUpdating} hidden={price.isZero()} />,
             }}
             values={{
               balance: formatTokenDisplayCondensed(balance, 18),
+              total: formatTokenDisplayCondensed(total ?? balance, 18),
               migrator: name,
               symbol: symbol || 'LP tokens',
               usd: formatLargeUsdAtPrice(balance, price),
