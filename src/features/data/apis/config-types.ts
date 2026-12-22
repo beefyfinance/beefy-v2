@@ -507,6 +507,10 @@ export type BeefyLayerZeroBridgeConfig = BeefyCommonBridgeConfig & {
   id: 'layer-zero';
 };
 
+export type BeefyLayerZeroV2BridgeConfig = BeefyCommonBridgeConfig & {
+  id: 'layer-zero-v2';
+};
+
 export type BeefyOptimismBridgeConfig = BeefyCommonBridgeConfig & {
   id: 'optimism';
 };
@@ -521,6 +525,7 @@ export type BeefyAxelarBridgeConfig = BeefyCommonBridgeConfig & {
 
 export type BeefyAnyBridgeConfig =
   | BeefyLayerZeroBridgeConfig
+  | BeefyLayerZeroV2BridgeConfig
   | BeefyOptimismBridgeConfig
   | BeefyChainlinkBridgeConfig
   | BeefyAxelarBridgeConfig;

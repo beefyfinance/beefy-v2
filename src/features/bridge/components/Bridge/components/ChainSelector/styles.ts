@@ -33,8 +33,11 @@ export const styles = {
     width: '24px',
     flex: '0 0 24px',
     background: 'purpleDarkest',
-    '&:hover > .arrow-button-arrow': {
+    '&:hover:not(:disabled) > .arrow-button-arrow': {
       transform: 'rotateY(180deg)',
+    },
+    _disabled: {
+      cursor: 'default',
     },
   }),
   arrow: css.raw({

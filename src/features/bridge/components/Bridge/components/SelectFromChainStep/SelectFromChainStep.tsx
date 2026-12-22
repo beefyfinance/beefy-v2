@@ -5,14 +5,14 @@ import { Step } from '../../../../../../components/Step/Step.tsx';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import { bridgeActions } from '../../../../../data/reducers/wallet/bridge.ts';
 import { FormStep } from '../../../../../data/reducers/wallet/bridge-types.ts';
-import { selectBridgeSupportedChainIds } from '../../../../../data/selectors/bridge.ts';
+import { selectBridgeOriginChainIds } from '../../../../../data/selectors/bridge.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { BalanceEndAdornment } from '../BalanceEndAdornment/BalanceEndAdornment.tsx';
 import { ChainListItem } from '../ListItem/ChainListItem.tsx';
 
 const ChainSelector = memo(function ChainSelector() {
   const dispatch = useAppDispatch();
-  const options = useAppSelector(selectBridgeSupportedChainIds);
+  const options = useAppSelector(selectBridgeOriginChainIds);
 
   const handleSelect = useCallback(
     (chainId: ChainEntity['id']) => {

@@ -6,7 +6,10 @@ import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
 import type { ChainEntity } from '../../../../../data/entities/chain.ts';
 import { bridgeActions } from '../../../../../data/reducers/wallet/bridge.ts';
 import { FormStep } from '../../../../../data/reducers/wallet/bridge-types.ts';
-import { selectBridgeFormState } from '../../../../../data/selectors/bridge.ts';
+import {
+  selectBridgeCanReverse,
+  selectBridgeFormState,
+} from '../../../../../data/selectors/bridge.ts';
 import { selectChainById } from '../../../../../data/selectors/chains.ts';
 import { useAppDispatch, useAppSelector } from '../../../../../data/store/hooks.ts';
 import { styles } from './styles.ts';
@@ -37,12 +40,18 @@ const ChainButton = memo(function ChainButton({ chainId, step, css: cssProp }: C
 const ArrowButton = memo(function ArrowButton() {
   const classes = useStyles();
   const dispatch = useAppDispatch();
+  const canReverse = useAppSelector(selectBridgeCanReverse);
   const handleClick = useCallback(() => {
     dispatch(bridgeActions.reverseDirection());
   }, [dispatch]);
 
   return (
-    <button type="button" className={css(styles.btn, styles.arrowButton)} onClick={handleClick}>
+    <button
+      type="button"
+      className={css(styles.btn, styles.arrowButton)}
+      onClick={handleClick}
+      disabled={!canReverse}
+    >
       <div className={cx('arrow-button-arrow', classes.arrow)}>
         <div className={classes.arrowInner} />
       </div>
