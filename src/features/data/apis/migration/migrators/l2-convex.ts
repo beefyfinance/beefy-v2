@@ -6,13 +6,13 @@ import type { ChainEntity } from '../../../entities/chain.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import type { BeefyState } from '../../../store/types.ts';
 import { contractCall, fetchContract, type TxCall } from '../../rpc-contract/viem-contract.ts';
+import { convexVoterProxy } from '../convex.ts';
 import type { Migrator } from '../migration-types.ts';
 import { buildExecute, buildUpdate } from '../utils.ts';
 import type { BuildUnstakeCallParams } from '../utils-types.ts';
 
 const id = 'l2-convex';
 
-const convexVoterProxy = '0x989AEb4d175e16225E39E87d0D97A3360524AD80';
 const crvFactory = (chainId: ChainEntity['id']) =>
   chainId === 'fraxtal'
     ? '0xeF672bD94913CB6f1d2812a6e18c1fFdEd8eFf5c'

@@ -9,6 +9,7 @@ import type { IBridgeApi } from './bridge-api-types.ts';
 import { AxelarProvider } from './providers/AxelarProvider.ts';
 import { ChainlinkProvider } from './providers/ChainlinkProvider.ts';
 import { LayerZeroProvider } from './providers/LayerZeroProvider.ts';
+import { LayerZeroV2Provider } from './providers/LayerZeroV2Provider.ts';
 import { OptimismProvider } from './providers/OptimismProvider.ts';
 import type { IBridgeProvider, IBridgeQuote } from './providers/provider-types.ts';
 
@@ -18,6 +19,7 @@ type ProviderMap = {
 
 const providers = {
   'layer-zero': new LayerZeroProvider(),
+  'layer-zero-v2': new LayerZeroV2Provider(),
   optimism: new OptimismProvider(),
   axelar: new AxelarProvider(),
   chainlink: new ChainlinkProvider(),

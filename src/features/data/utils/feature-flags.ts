@@ -272,10 +272,6 @@ export function featureFlag_breakpoints() {
   return params.has('__breakpoints');
 }
 
-export function featureFlag_walletConnectChainId(): number | undefined {
-  return getParam<undefined | number>('__chain_id', undefined, parseInt);
-}
-
 export function featureFlag_simulateBridgeRateLimit(): boolean {
   const params = getSearchParams();
   return params.has('__simulate_bridge_rate_limit');

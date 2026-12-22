@@ -172,7 +172,7 @@
     "createdAt": 1796017557,
     "platformId": "stakedao",
     "assets": ["LCAP", "eUSD"],
-    "migrationIds": ["l2-convex", "l2-curve"],
+    "migrationIds": ["l2-curve", "stakedao"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4065,7 +4065,7 @@
     "updatedAt": 1793923200,
     "platformId": "aave-v4",
     "assets": ["SPCXc"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4102,7 +4102,7 @@
     "updatedAt": 1793923200,
     "platformId": "aave-v4",
     "assets": ["AAPLc"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4139,7 +4139,7 @@
     "updatedAt": 1793923200,
     "platformId": "aave-v4",
     "assets": ["AMZNc"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4176,7 +4176,7 @@
     "updatedAt": 1793923200,
     "platformId": "aave-v4",
     "assets": ["GOOGLc"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4213,7 +4213,7 @@
     "updatedAt": 1793923200,
     "platformId": "aave-v4",
     "assets": ["METAc"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4250,7 +4250,7 @@
     "updatedAt": 1793923200,
     "platformId": "aave-v4",
     "assets": ["MSFTc"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4287,7 +4287,7 @@
     "updatedAt": 1793923200,
     "platformId": "aave-v4",
     "assets": ["NVDAc"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -4324,7 +4324,7 @@
     "updatedAt": 1793923200,
     "platformId": "aave-v4",
     "assets": ["TSLAc"],
-    "migrationIds": [],
+    "migrationIds": ["aave-v4"],
     "risks": {
       "complex": false,
       "curated": false,
@@ -18453,46 +18453,6 @@
     ]
   },
   {
-    "id": "aerodrome-cow-base-weth-cbbtc-v2-vault",
-    "name": "cbBTC-WETH",
-    "type": "standard",
-    "token": "cbBTC-WETH",
-    "tokenAddress": "0x7e0F462A961f8389c1348684465D779bf7af75B3",
-    "tokenDecimals": 18,
-    "tokenProviderId": "aerodrome",
-    "earnContractAddress": "0x57f7327844879638517CcF3fB9B604F20299cB42",
-    "earnedToken": "mooCowAerodromeWETH-cbBTCv2",
-    "earnedTokenAddress": "0x57f7327844879638517CcF3fB9B604F20299cB42",
-    "oracle": "lps",
-    "oracleId": "aerodrome-cow-base-weth-cbbtc-v2",
-    "status": "eol",
-    "createdAt": 1776673838,
-    "retireReason": "AeroLaunch26",
-    "retiredAt": 1793305662,
-    "platformId": "aerodrome",
-    "assets": ["cbBTC", "WETH"],
-    "risks": {
-      "complex": true,
-      "curated": false,
-      "notAudited": false,
-      "notBattleTested": false,
-      "notCorrelated": true,
-      "notTimelocked": false,
-      "notVerified": false,
-      "synthAsset": false
-    },
-    "strategyTypeId": "pool",
-    "network": "base",
-    "zaps": [
-      {
-        "strategyId": "vault-composer"
-      },
-      {
-        "strategyId": "reward-pool-to-vault"
-      }
-    ]
-  },
-  {
     "id": "aerodrome-cow-base-weth-cbbtc-v2-rp",
     "name": "cbBTC-WETH Reward Pool",
     "type": "gov",
@@ -31301,7 +31261,7 @@
     "createdAt": 1754302381,
     "platformId": "stakedao",
     "assets": ["superOETHb", "WETH"],
-    "migrationIds": ["l2-convex", "l2-curve"],
+    "migrationIds": ["l2-curve", "stakedao"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -34259,7 +34219,7 @@
     "createdAt": 1746781988,
     "platformId": "curve",
     "assets": ["superOETHb", "WETH"],
-    "migrationIds": ["l2-convex", "l2-curve"],
+    "migrationIds": ["l2-curve"],
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,
@@ -57314,12 +57274,13 @@
     "earnedTokenAddress": "0x22F8ff24861a7F7e2ec9b19C5668b43bB69202E3",
     "oracle": "lps",
     "oracleId": "aerodrome-usdc-mai",
-    "status": "paused",
-    "pausedAt": 1792623600,
-    "pauseReason": "AeroLaunch26",
+    "status": "eol",
     "createdAt": 1703168135,
+    "retireReason": "AeroNoReplacement26",
+    "retiredAt": 1796923868,
     "platformId": "aerodrome",
     "assets": ["USDC", "MAI"],
+    "replacementVaultId": "morpho-base-gauntlet-prime-usdc",
     "risks": {
       "updatedAt": 1765557014,
       "complex": false,

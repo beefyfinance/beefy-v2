@@ -1,3 +1,4 @@
+import { createSelector } from '@reduxjs/toolkit';
 import type { IBridgeQuote } from '../apis/bridge/providers/provider-types.ts';
 import type { BeefyAnyBridgeConfig } from '../apis/config-types.ts';
 import type { ChainEntity } from '../entities/chain.ts';
@@ -14,6 +15,11 @@ import { selectErc20TokenByAddress } from './tokens.ts';
 
 export const selectBridgeSupportedChainIds = (state: BeefyState) =>
   state.ui.bridge.destinations.allChains;
+
+export const selectBridgeOriginChainIds = createSelector(
+  (state: BeefyState) => state.ui.bridge.destinations,
+  ({ allChains, chainToChain }) => allChains.filter(chainId => !!chainToChain[chainId]?.length)
+);
 
 export const selectBridgeSupportedChainIdsFrom = (state: BeefyState, chainId: ChainEntity['id']) =>
   valueOrThrow(
@@ -86,6 +92,11 @@ export const selectBridgeFormState = (state: BeefyState) => {
   }
 
   return form;
+};
+
+export const selectBridgeCanReverse = (state: BeefyState) => {
+  const { from, to } = selectBridgeFormState(state);
+  return selectBridgeIdsFromTo(state, to, from).length > 0;
 };
 
 export const selectBridgeQuoteStatus = (state: BeefyState) => state.ui.bridge.quote.status;

@@ -38,6 +38,8 @@ export type BaseUserData = {
   balance: BigNumber;
   /** optional symbol to display in the UI */
   symbol?: string;
+  /** the whole position, set only when part of it stays behind */
+  total?: BigNumber;
 };
 
 export type UpdateResult<TId extends string = string, TData extends BaseUserData = BaseUserData> = {
