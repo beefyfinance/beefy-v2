@@ -1,4 +1,5 @@
 import type BigNumber from 'bignumber.js';
+import type { TransactionReceipt } from 'viem';
 import type { TxCall } from '../../apis/rpc-contract/viem-contract.ts';
 import type { VaultEntity } from '../../entities/vault.ts';
 import { selectChainById } from '../../selectors/chains.ts';
@@ -15,7 +16,8 @@ export const migrateUnstake = (
   unstakeCall: TxCall,
   vault: VaultEntity,
   amount: BigNumber,
-  migrationId: string
+  migrationId: string,
+  onMined: (receipt: TransactionReceipt) => void
 ) => {
   return captureWalletErrors(async (dispatch, getState) => {
     txStart(dispatch);
@@ -40,6 +42,7 @@ export const migrateUnstake = (
         migrationId,
         vaultId: vault.id,
       },
+      hooks: { onMined },
     });
   });
 };
