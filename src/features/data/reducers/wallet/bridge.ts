@@ -75,15 +75,7 @@ export const bridgeSlice = createSlice({
       if (!sliceState.form) {
         throw new Error(`Bridge form not initialized.`);
       }
-      const { from, to } = sliceState.form;
-      sliceState.form.to = from;
-      sliceState.form.from = to;
-      sliceState.form.input.amount = BIG_ZERO;
-      sliceState.form.input.max = false;
-      sliceState.form.receiverIsDifferent = false;
-      sliceState.form.receiverAddress = undefined;
-
-      resetQuotes(sliceState);
+      setRoute(sliceState, sliceState.form.to, sliceState.form.from);
     },
     setFromChain(
       sliceState,
@@ -94,25 +86,7 @@ export const bridgeSlice = createSlice({
       if (!sliceState.form) {
         throw new Error(`Bridge form not initialized.`);
       }
-      sliceState.form.from = action.payload.chainId;
-      sliceState.form.input.amount = BIG_ZERO;
-      sliceState.form.input.max = false;
-      sliceState.form.receiverIsDifferent = false;
-      sliceState.form.receiverAddress = undefined;
-
-      const validDestinations = sliceState.destinations.chainToChain[action.payload.chainId];
-      if (
-        sliceState.form.to === action.payload.chainId ||
-        (validDestinations?.length && !validDestinations.includes(sliceState.form.to))
-      ) {
-        sliceState.form.to =
-          validDestinations?.[0] ??
-          sliceState.destinations.allChains.find(chainId => chainId !== action.payload.chainId)!;
-      }
-
-      sliceState.form.step = FormStep.Preview;
-
-      resetQuotes(sliceState);
+      setRoute(sliceState, action.payload.chainId, sliceState.form.to);
     },
     setToChain(
       sliceState,
@@ -123,22 +97,7 @@ export const bridgeSlice = createSlice({
       if (!sliceState.form) {
         throw new Error(`Bridge form not initialized.`);
       }
-      sliceState.form.to = action.payload.chainId;
-      sliceState.form.input.amount = BIG_ZERO;
-      sliceState.form.input.max = false;
-      sliceState.form.receiverIsDifferent = false;
-      sliceState.form.receiverAddress = undefined;
-
-      if (sliceState.form.from === action.payload.chainId) {
-        const otherChains = sliceState.destinations.allChains.filter(
-          chainId => chainId !== action.payload.chainId
-        );
-        sliceState.form.from = otherChains[0];
-      }
-
-      sliceState.form.step = FormStep.Preview;
-
-      resetQuotes(sliceState);
+      setRoute(sliceState, sliceState.form.from, action.payload.chainId);
     },
     setInputAmount(sliceState, action: PayloadAction<InputTokenAmount<TokenErc20>>) {
       if (!sliceState.form) {
@@ -361,6 +320,26 @@ export const bridgeSlice = createSlice({
       });
   },
 });
+
+/** Falls back to the first reachable destination if `to` can not be reached from `from` */
+function setRoute(sliceState: Draft<BridgeState>, from: ChainEntity['id'], to: ChainEntity['id']) {
+  if (!sliceState.form) {
+    throw new Error(`Bridge form not initialized.`);
+  }
+  const destinations = sliceState.destinations.chainToChain[from];
+  if (!destinations?.length) {
+    throw new Error(`No destinations for ${from}`);
+  }
+  sliceState.form.from = from;
+  sliceState.form.to = destinations.includes(to) ? to : destinations[0];
+  sliceState.form.input.amount = BIG_ZERO;
+  sliceState.form.input.max = false;
+  sliceState.form.receiverIsDifferent = false;
+  sliceState.form.receiverAddress = undefined;
+  sliceState.form.step = FormStep.Preview;
+
+  resetQuotes(sliceState);
+}
 
 function setQuotes(
   sliceState: Draft<BridgeState>,

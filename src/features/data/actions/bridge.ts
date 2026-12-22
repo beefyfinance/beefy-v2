@@ -7,7 +7,6 @@ import { isFulfilledResult } from '../../../helpers/promises.ts';
 import type { IBridgeQuote } from '../apis/bridge/providers/provider-types.ts';
 import type { BeefyAnyBridgeConfig, BeefyBridgeConfig } from '../apis/config-types.ts';
 import { getBridgeApi, getConfigApi } from '../apis/instances.ts';
-import type { ChainEntity } from '../entities/chain.ts';
 import { type BridgeFormState, FormStep } from '../reducers/wallet/bridge-types.ts';
 import type { Step } from '../reducers/wallet/stepper-types.ts';
 import { selectAllowanceByTokenAddress } from '../selectors/allowances.ts';
@@ -17,10 +16,12 @@ import {
   selectBridgeDepositTokenForChainId,
   selectBridgeFormState,
   selectBridgeIdsFromTo,
+  selectBridgeOriginChainIds,
   selectBridgeQuoteById,
   selectBridgeQuoteSelectedId,
   selectBridgeSourceChainId,
   selectBridgeSupportedChainIds,
+  selectBridgeSupportedChainIdsFrom,
 } from '../selectors/bridge.ts';
 import { selectChainById } from '../selectors/chains.ts';
 import { selectShouldLoadBridgeConfig } from '../selectors/data-loader/bridge.ts';
@@ -73,24 +74,18 @@ export const initiateBridgeForm = createAppAsyncThunk<InitBridgeFormPayload, Ini
     }
 
     const state = getState();
-    const supportedChainIds = selectBridgeSupportedChainIds(state);
-
-    let fromChainId: ChainEntity['id'] = selectBridgeSourceChainId(state);
-    let toChainId: ChainEntity['id'] = supportedChainIds.filter(
-      chainId => chainId !== fromChainId
-    )[0];
-
     const chainId = selectCurrentChainId(state);
-    if (chainId && supportedChainIds.includes(chainId)) {
-      fromChainId = chainId;
-      toChainId = supportedChainIds.filter(chainId => chainId !== fromChainId)[0];
-    }
+    const fromChainId =
+      chainId && selectBridgeOriginChainIds(state).includes(chainId)
+        ? chainId
+        : selectBridgeSourceChainId(state);
+    const toChainId = selectBridgeSupportedChainIdsFrom(state, fromChainId)[0];
 
     const fromToken = selectBridgeDepositTokenForChainId(state, fromChainId);
     const toToken = selectBridgeDepositTokenForChainId(state, toChainId);
 
     if (walletAddress) {
-      for (const chainId of supportedChainIds) {
+      for (const chainId of selectBridgeSupportedChainIds(state)) {
         dispatch(
           fetchBalanceAction({
             chainId,
