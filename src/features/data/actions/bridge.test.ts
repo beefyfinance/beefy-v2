@@ -11,7 +11,7 @@ function stateOnChain(selectedChainId: ChainEntity['id'] | undefined): BeefyStat
       bridge: { ...makeBridgeState('ethereum', 'base'), form: undefined },
       dataLoader: { global: { bridgeConfig: { status: 'fulfilled', lastFulfilled: 1 } } },
     },
-    user: { wallet: { selectedChainId } },
+    user: { wallet: { active: selectedChainId ? { chainId: selectedChainId } : null } },
   } as unknown as BeefyState;
 }
 
