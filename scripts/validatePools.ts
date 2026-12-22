@@ -134,6 +134,8 @@ const nonHarvestOnDepositPools = [
   'aero-v2-optimism-usdc-alusd',
   'aero-v2-optimism-usdc-msusd',
   'aero-v2-optimism-mseth-weth',
+  'morpho-v2-monad-august-usdc-v2',
+  'morpho-monad-steakhouse-usdc',
 ];
 const isCowPancakeWithHodOff = (pool: VaultConfigWithStrategyData) =>
   ['base'].includes(pool.network) &&
@@ -843,14 +845,11 @@ const isHarvestOnDepositCorrect = (
       `Pool ${pool.id} should update to harvest on deposit. From: ${pool.harvestOnDeposit} To: true`
     );
 
-    if (!('harvestOnDeposit' in updates)) updates['harvestOnDeposit'] = {};
-    if (!(chain in updates.harvestOnDeposit)) updates.harvestOnDeposit[chain] = {};
-
-    if (pool.harvestOnDeposit && pool.harvestOnDeposit in updates.harvestOnDeposit[chain]) {
-      updates.harvestOnDeposit[chain][pool.harvestOnDeposit].push(pool.harvestOnDeposit);
-    } else {
-      updates.harvestOnDeposit[chain]['undefined'] = [pool.harvestOnDeposit];
-    }
+    const key = pool.harvestOnDeposit.toString();
+    updates.harvestOnDeposit ??= {};
+    updates.harvestOnDeposit[chain] ??= {};
+    updates.harvestOnDeposit[chain][key] ??= [];
+    updates.harvestOnDeposit[chain][key].push(pool.id);
   }
 
   return updates;
