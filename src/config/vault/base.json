@@ -18453,46 +18453,6 @@
     ]
   },
   {
-    "id": "aerodrome-cow-base-weth-cbbtc-v2-vault",
-    "name": "cbBTC-WETH",
-    "type": "standard",
-    "token": "cbBTC-WETH",
-    "tokenAddress": "0x7e0F462A961f8389c1348684465D779bf7af75B3",
-    "tokenDecimals": 18,
-    "tokenProviderId": "aerodrome",
-    "earnContractAddress": "0x57f7327844879638517CcF3fB9B604F20299cB42",
-    "earnedToken": "mooCowAerodromeWETH-cbBTCv2",
-    "earnedTokenAddress": "0x57f7327844879638517CcF3fB9B604F20299cB42",
-    "oracle": "lps",
-    "oracleId": "aerodrome-cow-base-weth-cbbtc-v2",
-    "status": "eol",
-    "createdAt": 1776673838,
-    "retireReason": "AeroLaunch26",
-    "retiredAt": 1793305662,
-    "platformId": "aerodrome",
-    "assets": ["cbBTC", "WETH"],
-    "risks": {
-      "complex": true,
-      "curated": false,
-      "notAudited": false,
-      "notBattleTested": false,
-      "notCorrelated": true,
-      "notTimelocked": false,
-      "notVerified": false,
-      "synthAsset": false
-    },
-    "strategyTypeId": "pool",
-    "network": "base",
-    "zaps": [
-      {
-        "strategyId": "vault-composer"
-      },
-      {
-        "strategyId": "reward-pool-to-vault"
-      }
-    ]
-  },
-  {
     "id": "aerodrome-cow-base-weth-cbbtc-v2-rp",
     "name": "cbBTC-WETH Reward Pool",
     "type": "gov",

@@ -656,8 +656,7 @@
           "aero-cow-weth-cbbtc-vault",
           "aerodrome-cow-base-cbbtc-weth-rp",
           "aerodrome-cow-base-cbbtc-weth-vault",
-          "aerodrome-cow-base-weth-cbbtc-v2-rp",
-          "aerodrome-cow-base-weth-cbbtc-v2-vault"
+          "aerodrome-cow-base-weth-cbbtc-v2-rp"
         ]
       }
     },
