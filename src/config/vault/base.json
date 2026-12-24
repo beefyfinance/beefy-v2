@@ -1,5 +1,124 @@
 [
   {
+    "id": "aero-cow-base-usdc-gen-vault",
+    "name": "GEN-USDC",
+    "type": "standard",
+    "token": "USDC-GEN",
+    "tokenAddress": "0x4C95b1e20967Ed28480dc1804A02a9106B095fcF",
+    "tokenDecimals": 18,
+    "tokenProviderId": "aero",
+    "earnContractAddress": "0xa5bBb1b7153334716bD2b45172d9FA4185e70e66",
+    "earnedToken": "mooCowAeroBaseUSDC-GEN",
+    "earnedTokenAddress": "0xa5bBb1b7153334716bD2b45172d9FA4185e70e66",
+    "oracle": "lps",
+    "oracleId": "aero-cow-base-usdc-gen",
+    "status": "active",
+    "createdAt": 1797893056,
+    "platformId": "aero",
+    "assets": ["GEN", "USDC"],
+    "risks": {
+      "complex": true,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": true,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "compounds",
+    "network": "base",
+    "zaps": [
+      {
+        "strategyId": "vault-composer"
+      },
+      {
+        "strategyId": "reward-pool-to-vault"
+      }
+    ]
+  },
+  {
+    "id": "aero-cow-base-usdc-gen-rp",
+    "name": "GEN-USDC Reward Pool",
+    "type": "gov",
+    "version": 2,
+    "token": "cowAeroBaseUSDC-GEN",
+    "tokenAddress": "0x4C95b1e20967Ed28480dc1804A02a9106B095fcF",
+    "tokenDecimals": 18,
+    "tokenProviderId": "aero",
+    "earnContractAddress": "0x056bC71232D51cA890A82F1932E53b21758E7f9C",
+    "earnedToken": "rCowAeroBaseUSDC-GEN",
+    "earnedTokenDecimals": 18,
+    "earnedTokenAddresses": [],
+    "oracle": "lps",
+    "oracleId": "aero-cow-base-usdc-gen",
+    "status": "active",
+    "createdAt": 1797893055,
+    "platformId": "aero",
+    "assets": ["GEN", "USDC"],
+    "risks": {
+      "complex": true,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": true,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "compounds",
+    "network": "base",
+    "zaps": [
+      {
+        "strategyId": "gov-composer"
+      },
+      {
+        "strategyId": "reward-pool-to-vault"
+      }
+    ]
+  },
+  {
+    "id": "aero-cow-base-usdc-gen",
+    "name": "GEN-USDC",
+    "type": "cowcentrated",
+    "token": "USDC-GEN aero",
+    "tokenAddress": "0x4760B87BD7d5bABEAb498987b94541f00Ce8F04d",
+    "tokenDecimals": 18,
+    "tokenProviderId": "aero",
+    "depositTokenAddresses": [
+      "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "0xDcDd3A0425770Fea7f4D90FD8810e08FDe6b2CA9"
+    ],
+    "earnContractAddress": "0x4C95b1e20967Ed28480dc1804A02a9106B095fcF",
+    "earnedToken": "cowAeroBaseUSDC-GEN",
+    "earnedTokenAddress": "0x4C95b1e20967Ed28480dc1804A02a9106B095fcF",
+    "oracle": "lps",
+    "oracleId": "aero-cow-base-usdc-gen",
+    "status": "active",
+    "createdAt": 1797893055,
+    "platformId": "beefy",
+    "feeTier": "0.01",
+    "tickSpacing": 1,
+    "assets": ["GEN", "USDC"],
+    "risks": {
+      "complex": true,
+      "curated": false,
+      "notAudited": false,
+      "notBattleTested": false,
+      "notCorrelated": true,
+      "notTimelocked": false,
+      "notVerified": false,
+      "synthAsset": false
+    },
+    "strategyTypeId": "compounds",
+    "network": "base",
+    "zaps": [
+      {
+        "strategyId": "cowcentrated"
+      }
+    ]
+  },
+  {
     "id": "aero-cow-base-usdc-inj-vault",
     "name": "INJ-USDC",
     "type": "standard",
