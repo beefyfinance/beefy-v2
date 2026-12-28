@@ -6,6 +6,7 @@ import { TokenAmountFromEntity } from '../../../../../../components/TokenAmount/
 import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
 import { errorToString, formatLargeUsd } from '../../../../../../helpers/format.ts';
 import { legacyMakeStyles } from '../../../../../../helpers/mui.ts';
+import { QuoteYieldBasisDepositError } from '../../../../../data/apis/transact/strategies/error.ts';
 import type { QuoteOutputTokenAmountChange } from '../../../../../data/apis/transact/transact-types.ts';
 import { TransactStatus } from '../../../../../data/reducers/wallet/transact-types.ts';
 import { selectTokenPriceByAddress } from '../../../../../data/selectors/tokens.ts';
@@ -16,7 +17,7 @@ import {
 } from '../../../../../data/selectors/transact.ts';
 import { useAppSelector } from '../../../../../data/store/hooks.ts';
 import { quoteRetryOf } from '../hooks/useQuoteAutoRefresh.ts';
-import { QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
+import { QuoteErrorAlert, QuoteRetryAlert } from '../QuoteErrorAlert/QuoteErrorAlert.tsx';
 import { styles } from './styles.ts';
 
 const useStyles = legacyMakeStyles(styles);
@@ -48,6 +49,9 @@ export const ConfirmNotice = memo(function ConfirmNotice({ css: cssProp }: Confi
     const retry = quoteRetryOf(error);
     if (retry) {
       return <QuoteRetryAlert retry={retry} css={cssProp} />;
+    }
+    if (error && QuoteYieldBasisDepositError.match(error)) {
+      return <QuoteErrorAlert error={error} action="deposit" css={cssProp} />;
     }
 
     return (

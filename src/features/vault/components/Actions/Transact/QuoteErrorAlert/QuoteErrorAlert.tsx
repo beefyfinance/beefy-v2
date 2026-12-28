@@ -11,6 +11,7 @@ import {
   QuoteCowcentratedNoSingleSideError,
   QuoteCowcentratedNotActionableError,
   QuoteCowcentratedNotCalmError,
+  QuoteYieldBasisDepositError,
 } from '../../../../../data/apis/transact/strategies/error.ts';
 import type { SerializedError } from '../../../../../data/apis/transact/strategies/error-types.ts';
 import {
@@ -167,6 +168,10 @@ export const QuoteErrorAlert = memo(function QuoteErrorAlert({
           css={cssProp}
         />
       );
+    }
+    if (QuoteYieldBasisDepositError.match(error)) {
+      const Alert = error.reason === 'closed' ? AlertWarning : AlertError;
+      return <Alert css={cssProp}>{t(`Transact-Quote-Error-YieldBasis-${error.reason}`)}</Alert>;
     }
   }
 
