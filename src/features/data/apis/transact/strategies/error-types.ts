@@ -18,8 +18,15 @@ export type SerializedQuoteCowcentratedNotActionableError = {
   actionableAt: number;
 };
 
+export type SerializedQuoteYieldBasisDepositError = {
+  name: 'QuoteYieldBasisDepositError';
+  message?: string;
+  reason: 'closed' | 'over-limit';
+};
+
 export type SerializedError =
   | SerializedAnyError
   | SerializedQuoteCowcentratedNoSingleSideError
   | SerializedQuoteCowcentratedNotCalmError
-  | SerializedQuoteCowcentratedNotActionableError;
+  | SerializedQuoteCowcentratedNotActionableError
+  | SerializedQuoteYieldBasisDepositError;

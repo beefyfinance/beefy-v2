@@ -7,6 +7,7 @@ import type {
   SerializedQuoteCowcentratedNoSingleSideError,
   SerializedQuoteCowcentratedNotActionableError,
   SerializedQuoteCowcentratedNotCalmError,
+  SerializedQuoteYieldBasisDepositError,
 } from './error-types.ts';
 
 export class QuoteChangedError extends Error {
@@ -120,6 +121,31 @@ export function assertCowcentratedActionable(
   }
   if (!actionable.actionable) {
     throw new QuoteCowcentratedNotActionableError(action, actionable.actionableAt);
+  }
+}
+
+export class QuoteYieldBasisDepositError extends SerializableError {
+  public static readonly name = 'QuoteYieldBasisDepositError';
+  public readonly name = QuoteYieldBasisDepositError.name;
+
+  constructor(public readonly reason: SerializedQuoteYieldBasisDepositError['reason']) {
+    super(
+      reason === 'closed'
+        ? "New deposits are temporarily unavailable as YieldBasis isn't accepting them. Please try again later."
+        : 'Selected amount is above the current YieldBasis deposit limit. Reduce the amount or try again later.'
+    );
+  }
+
+  serialize(): SerializedQuoteYieldBasisDepositError {
+    return {
+      ...miniSerializeError(this),
+      name: this.name,
+      reason: this.reason,
+    };
+  }
+
+  static match(error: SerializedError): error is SerializedQuoteYieldBasisDepositError {
+    return error.name === QuoteYieldBasisDepositError.name;
   }
 }
 

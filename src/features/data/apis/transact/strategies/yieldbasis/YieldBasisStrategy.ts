@@ -1,6 +1,12 @@
 import { uniqBy } from 'lodash-es';
 import type { Namespace, TFunction } from 'react-i18next';
-import { type Address, encodeFunctionData, parseAbi } from 'viem';
+import {
+  type Address,
+  BaseError,
+  ContractFunctionRevertedError,
+  encodeFunctionData,
+  parseAbi,
+} from 'viem';
 import {
   bigNumberToBigInt,
   fromWei,
@@ -55,6 +61,7 @@ import {
 } from '../../transact-types.ts';
 import { type IStandardVaultType, isStandardVaultType } from '../../vaults/IVaultType.ts';
 import type { OrderInput, OrderOutput, UserlessZapRequest, ZapStep } from '../../zap/types.ts';
+import { QuoteYieldBasisDepositError } from '../error.ts';
 import type {
   IZapStrategy,
   IZapStrategyStatic,
@@ -65,6 +72,18 @@ import type { YieldBasisStrategyConfig } from '../strategy-configs.ts';
 
 const strategyId = 'yieldbasis';
 type StrategyId = typeof strategyId;
+
+const unsafeReverts = ['Unsafe min', 'Unsafe max'];
+
+function findRevert(error: unknown): ContractFunctionRevertedError | undefined {
+  const revert =
+    error instanceof BaseError && error.walk(e => e instanceof ContractFunctionRevertedError);
+  return revert instanceof ContractFunctionRevertedError ? revert : undefined;
+}
+
+function isUnsafeRevert(error: unknown): boolean {
+  return unsafeReverts.includes(findRevert(error)?.reason ?? '');
+}
 
 class YieldBasisStrategyImpl implements IZapStrategy<StrategyId> {
   public static readonly id = strategyId;
@@ -81,7 +100,13 @@ class YieldBasisStrategyImpl implements IZapStrategy<StrategyId> {
   protected readonly stakeZap = '0xE862bC39B8D5F12D8c4117d3e2D493Dc20051EC6';
   protected readonly ltDepositZap = '0xF3a2bf354C28a1e0C84033f3ba3379e223F56E6A';
   protected readonly abi = parseAbi([
-    'function preview_deposit(address LT, uint assets) external view returns (uint)',
+    'function calc_debt(address LT, uint assets) external view returns (uint)',
+    'function preview_deposit(uint assets, uint debt, bool raise_overflow) external view returns (uint)',
+    'function is_killed() external view returns (bool)',
+    'function amm() external view returns (address)',
+    'function max_debt() external view returns (uint)',
+    'struct OraclizedValue { uint p_o; uint value; }',
+    'function value_change(uint collateral, uint debt, bool is_deposit) external view returns (OraclizedValue)',
     'function deposit(address LT, uint assets, uint min, address receiver, bool stake) external returns (uint)',
     'function preview_withdraw(uint yb) external view returns (uint)',
     'function previewDeposit(uint assets) external view returns (uint)',
@@ -145,8 +170,7 @@ class YieldBasisStrategyImpl implements IZapStrategy<StrategyId> {
       ybTokenAmount = toWeiBigInt(input.amount, input.token.decimals);
     } else if (isTokenEqual(input.token, this.asset) || isTokenNative(input.token)) {
       const assets = toWeiBigInt(input.amount, input.token.decimals);
-      const ltZap = fetchContract(this.ltDepositZap, this.abi, this.vault.chainId);
-      ybTokenAmount = await ltZap.read.preview_deposit([this.ybToken.address as Address, assets]);
+      ybTokenAmount = await this.previewLtDeposit(assets);
     } else {
       throw new Error(`Unsupported token ${input.token.symbol} ${input.token.address}`);
     }
@@ -173,6 +197,50 @@ class YieldBasisStrategyImpl implements IZapStrategy<StrategyId> {
       steps,
       fee: ZERO_FEE,
     };
+  }
+
+  /** ltDepositZap.preview_deposit skips the debt limit that deposit enforces, so preview on the LT */
+  protected async previewLtDeposit(assets: bigint): Promise<bigint> {
+    const ltZap = fetchContract(this.ltDepositZap, this.abi, this.vault.chainId);
+    const lt = fetchContract(this.ybToken.address, this.abi, this.vault.chainId);
+    const [debt, isKilled, ammAddress] = await Promise.all([
+      ltZap.read.calc_debt([this.ybToken.address as Address, assets]),
+      lt.read.is_killed(),
+      lt.read.amm(),
+    ]);
+    if (isKilled) {
+      throw new QuoteYieldBasisDepositError('closed');
+    }
+
+    try {
+      return await lt.read.preview_deposit([assets, debt, true]);
+    } catch (error) {
+      throw await this.toDepositError(error, ammAddress);
+    }
+  }
+
+  protected async toDepositError(error: unknown, ammAddress: Address): Promise<unknown> {
+    if (isUnsafeRevert(error)) {
+      return new QuoteYieldBasisDepositError('closed');
+    }
+    const revert = findRevert(error);
+    if (!revert) {
+      return error;
+    }
+    const fallback =
+      revert.reason === 'Debt too high' ? new QuoteYieldBasisDepositError('over-limit') : error;
+
+    // a deposit of 0 fails too when the market is full, or so far out of range that preview gives no reason
+    try {
+      const amm = fetchContract(ammAddress, this.abi, this.vault.chainId);
+      const [{ value }, maxDebt] = await Promise.all([
+        amm.read.value_change([0n, 0n, true]),
+        amm.read.max_debt(),
+      ]);
+      return value >= maxDebt / 2n ? new QuoteYieldBasisDepositError('closed') : fallback;
+    } catch (ammError) {
+      return isUnsafeRevert(ammError) ? new QuoteYieldBasisDepositError('closed') : fallback;
+    }
   }
 
   async fetchDepositStep(
