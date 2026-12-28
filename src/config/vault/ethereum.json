@@ -4053,8 +4053,10 @@
     "earnedTokenAddress": "0xf18b52793185A885975b6d9e307e7Aaacc614766",
     "oracle": "lps",
     "oracleId": "balancerv3-ethereum-waethweth-reth",
-    "status": "active",
+    "status": "eol",
     "createdAt": 1766583303,
+    "retireReason": "rewards",
+    "retiredAt": 1798471787,
     "platformId": "aura",
     "assets": ["rETH", "waEthWETH"],
     "risks": {
