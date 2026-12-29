@@ -1075,6 +1075,10 @@ class GammaStrategyImpl implements IComposableStrategy<StrategyId> {
     return canRouteToAllOf(this.helpers, this.options.swap, this.lpTokens, token);
   }
 
+  getRoutingTokens(): readonly TokenErc20[] {
+    return this.lpTokens;
+  }
+
   protected async aggregatorTokenSupport() {
     const { swapAggregator, getState } = this.helpers;
     const state = getState();

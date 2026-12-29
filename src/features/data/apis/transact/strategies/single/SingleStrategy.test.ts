@@ -1,8 +1,9 @@
-import { describe, it } from 'vitest';
-import type { TokenErc20 } from '../../../../entities/token.ts';
+import { describe, expect, it } from 'vitest';
+import type { TokenEntity } from '../../../../entities/token.ts';
 import {
   arcUsdc,
   baseNative,
+  baseUsdc,
   baseWeth,
   depositRowTokens,
   expectRowTokens,
@@ -17,7 +18,7 @@ import { SingleStrategy } from './SingleStrategy.ts';
 const state = makeState();
 const swapAggregator = new SwapAggregator([new WNativeSwapProvider()]);
 
-function makeStrategy(chainId: 'arc' | 'base', depositToken: TokenErc20) {
+function makeStrategy(chainId: 'arc' | 'base', depositToken: TokenEntity) {
   const helpers = {
     vault: {
       id: `${chainId}-single`,
@@ -54,5 +55,15 @@ describe('SingleStrategy option lists where native and wnative are separate bala
     const rows = depositRowTokens(await makeStrategy('base', baseWeth).fetchDepositOptions());
 
     expectRowTokens(rows, [baseNative, baseWeth]);
+  });
+});
+
+describe('SingleStrategy routing tokens', () => {
+  it('declares its erc20 deposit token', () => {
+    expect(makeStrategy('base', baseUsdc).getRoutingTokens()).toEqual([baseUsdc]);
+  });
+
+  it('declares nothing for a native deposit token', () => {
+    expect(makeStrategy('base', baseNative).getRoutingTokens()).toEqual([]);
   });
 });

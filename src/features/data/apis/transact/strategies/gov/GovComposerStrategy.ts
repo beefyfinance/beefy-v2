@@ -131,6 +131,10 @@ class GovComposerStrategyImpl implements IComposerStrategy<StrategyId> {
     return this.underlyingStrategy.canEmitTokenAsWithdraw(token);
   }
 
+  getRoutingTokens(): readonly TokenErc20[] {
+    return this.underlyingStrategy.getRoutingTokens();
+  }
+
   async beforeQuote(): Promise<void> {
     await this.underlyingStrategy.beforeQuote?.();
     await this.dualUnderlying?.beforeQuote?.();

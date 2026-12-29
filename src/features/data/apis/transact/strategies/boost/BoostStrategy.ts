@@ -117,6 +117,10 @@ export class BoostStrategy implements IComposableStrategy {
     return this.inner.canEmitTokenAsWithdraw(token);
   }
 
+  getRoutingTokens(): readonly TokenErc20[] {
+    return this.inner.getRoutingTokens();
+  }
+
   async fetchDepositQuote(
     inputs: InputTokenAmount[],
     option: DepositOption

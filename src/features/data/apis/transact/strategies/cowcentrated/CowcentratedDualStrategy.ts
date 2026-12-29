@@ -16,6 +16,7 @@ import {
   isTokenErc20,
   isTokenNative,
   type TokenEntity,
+  type TokenErc20,
 } from '../../../../entities/token.ts';
 import { isCowcentratedVault, type VaultCowcentrated } from '../../../../entities/vault.ts';
 import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
@@ -418,6 +419,10 @@ class CowcentratedDualStrategyImpl implements IComposableStrategy<StrategyId> {
 
   async canEmitTokenAsWithdraw(_token: TokenEntity): Promise<boolean> {
     return false;
+  }
+
+  getRoutingTokens(): readonly TokenErc20[] {
+    return [];
   }
 
   async fetchWithdrawOptions(): Promise<never[]> {

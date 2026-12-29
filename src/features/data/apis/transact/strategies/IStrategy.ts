@@ -1,5 +1,5 @@
 import type { Namespace, TFunction } from 'react-i18next';
-import type { TokenEntity } from '../../../entities/token.ts';
+import type { TokenEntity, TokenErc20 } from '../../../entities/token.ts';
 import type { VaultEntity } from '../../../entities/vault.ts';
 import type { ZapEntity } from '../../../entities/zap.ts';
 import type { Step } from '../../../reducers/wallet/stepper-types.ts';
@@ -91,6 +91,7 @@ export interface IComposableStrategy<TId extends ZapStrategyId = ZapStrategyId>
   ): Promise<UserlessZapWithdrawBreakdown>;
   canAcceptTokenAsDeposit(token: TokenEntity): Promise<boolean>;
   canEmitTokenAsWithdraw(token: TokenEntity): Promise<boolean>;
+  getRoutingTokens(): readonly TokenErc20[];
 }
 
 export type AnyComposableStrategy<TId extends ZapStrategyId = ZapStrategyId> = {

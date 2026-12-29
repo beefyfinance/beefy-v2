@@ -164,6 +164,11 @@ class SingleStrategyImpl implements IComposableStrategy<StrategyId> {
     return tokenSupport.any;
   }
 
+  getRoutingTokens(): readonly TokenErc20[] {
+    const { depositToken } = this.vaultType;
+    return isTokenErc20(depositToken) ? [depositToken] : [];
+  }
+
   async fetchDepositOptions(): Promise<SingleDepositOption[]> {
     if (this.isDepositDisabled()) {
       return [];

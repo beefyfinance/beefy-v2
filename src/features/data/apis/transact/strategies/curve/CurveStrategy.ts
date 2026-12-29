@@ -1080,6 +1080,10 @@ class CurveStrategyImpl implements IComposableStrategy<StrategyId> {
     return this.canRouteTokenAcrossPool(token);
   }
 
+  getRoutingTokens(): readonly TokenErc20[] {
+    return this.possibleTokens.map(option => option.token).filter(isTokenErc20);
+  }
+
   protected async canRouteTokenAcrossPool(token: TokenEntity): Promise<boolean> {
     // Skip natives — not swap-reachable
     const poolTokens = this.possibleTokens.map(o => o.token).filter(t => !isTokenNative(t));
