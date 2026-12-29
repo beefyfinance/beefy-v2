@@ -10,7 +10,11 @@ import { selectVaultById } from '../../../../selectors/vaults.ts';
 import type { BeefyState } from '../../../../store/types.ts';
 import { getTransactApi } from '../../../instances.ts';
 import { getSupportedChainIds, isChainSupported } from '../../cctp/CCTPProvider.ts';
-import { isComposableStrategy, isZapTransactHelpers } from '../IStrategy.ts';
+import {
+  type IComposableStrategy,
+  isComposableStrategy,
+  isZapTransactHelpers,
+} from '../IStrategy.ts';
 import type { ZapStrategyConfig } from '../strategy-configs.ts';
 
 export async function vaultAcceptsTokenDeposit(
@@ -45,28 +49,35 @@ export async function vaultCanWithdrawToToken(
   return anyComposableStrategyAccepts(vaultId, state, token, 'withdraw');
 }
 
-async function anyComposableStrategyAccepts(
+export async function resolveComposableStrategies(
   vaultId: VaultEntity['id'],
-  state: BeefyState,
-  token: TokenEntity,
-  direction: 'deposit' | 'withdraw'
-): Promise<boolean> {
+  state: BeefyState
+): Promise<IComposableStrategy[]> {
   const vault = selectVaultById(state, vaultId);
-  if (!vault?.zaps?.length) return false;
+  if (!vault?.zaps?.length) return [];
 
   // Skip basic IZapStrategy zaps; isComposableStrategy would discard them post-load.
   const eligibilityZap = (z: ZapStrategyConfig) =>
     z.strategyId !== 'reward-pool-to-vault' &&
     z.strategyId !== 'conic' &&
     z.strategyId !== 'yieldbasis';
-  if (!vault.zaps.some(eligibilityZap)) return false;
+  if (!vault.zaps.some(eligibilityZap)) return [];
 
   const api = await getTransactApi();
   const helpers = await api.getHelpersForVault(vaultId, () => state);
-  if (!isZapTransactHelpers(helpers)) return false;
+  if (!isZapTransactHelpers(helpers)) return [];
 
   const strategies = await api.getInnerZapStrategiesForVault(helpers, eligibilityZap);
-  const composables = strategies.filter(isComposableStrategy);
+  return strategies.filter(isComposableStrategy);
+}
+
+async function anyComposableStrategyAccepts(
+  vaultId: VaultEntity['id'],
+  state: BeefyState,
+  token: TokenEntity,
+  direction: 'deposit' | 'withdraw'
+): Promise<boolean> {
+  const composables = await resolveComposableStrategies(vaultId, state);
   if (composables.length === 0) return false;
 
   const verdicts = await allFulfilled(
