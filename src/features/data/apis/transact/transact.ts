@@ -2,10 +2,7 @@ import type BigNumber from 'bignumber.js';
 import { partition, uniqBy } from 'lodash-es';
 import type { Namespace, TFunction } from 'react-i18next';
 import { isVaultBlacklistedForV2V } from '../../../../config/vault-to-vault/blacklist.ts';
-import {
-  getRoutingTokensForChain,
-  hasRoutingTokensForChain,
-} from '../../../../config/vault-to-vault/routing-tokens.ts';
+import { hasRoutingTokensForChain } from '../../../../config/vault-to-vault/routing-tokens.ts';
 import { allFulfilled, isFulfilledResult } from '../../../../helpers/promises.ts';
 import type { ChainEntity } from '../../entities/chain.ts';
 import type { BoostPromoEntity } from '../../entities/promo.ts';
@@ -221,7 +218,7 @@ export class TransactApi implements ITransactApi {
         !isVaultBlacklistedForV2V(helpers.vault.id) &&
         isZapTransactHelpers(helpers) &&
         hasRoutingTokensForChain(helpers.vault.chainId) &&
-        this.anyComposableStrategyAcceptsAnyRoutingDeposit(helpers, zapStrategies, zapOptions)
+        this.anyComposableStrategyLoaded(zapStrategies, zapOptions)
       ) {
         try {
           const v2vStrategy = new VaultToVaultSingleTokenStrategy(
@@ -422,7 +419,7 @@ export class TransactApi implements ITransactApi {
       //   !isVaultBlacklistedForV2V(helpers.vault.id) &&
       //   isZapTransactHelpers(helpers) &&
       //   hasRoutingTokensForChain(helpers.vault.chainId) &&
-      //   this.anyComposableStrategyAcceptsAnyRoutingWithdraw(helpers, zapStrategies, zapOptions)
+      //   this.anyComposableStrategyLoaded(zapStrategies, zapOptions)
       // ) {
       //   try {
       //     const v2vStrategy = new VaultToVaultSingleTokenStrategy(
@@ -920,76 +917,13 @@ export class TransactApi implements ITransactApi {
     return false;
   }
 
-  private anyComposableStrategyAcceptsAnyRoutingDeposit(
-    helpers: ZapTransactHelpers,
+  // which routing tokens fit a pair is decided per pair by the v2v enumeration
+  private anyComposableStrategyLoaded(
     zapStrategies: IStrategy[],
-    zapOptions: PromiseSettledResult<DepositOption[]>[]
+    zapOptions: PromiseSettledResult<TransactOption[]>[]
   ): boolean {
-    const state = helpers.getState();
-    const routingTokens = getRoutingTokensForChain(helpers.vault.chainId, state);
-    if (!routingTokens.length) return false;
-
-    const vaultDepositAddr = helpers.vault.depositTokenAddress.toLowerCase();
-    const routingAddrs = new Set(routingTokens.map(t => t.address.toLowerCase()));
-
-    if (routingAddrs.has(vaultDepositAddr)) {
-      return zapStrategies.some(
-        (s, i) => isFulfilledResult(zapOptions[i]) && isComposableStrategy(s)
-      );
-    }
-
-    for (let i = 0; i < zapStrategies.length; i++) {
-      const result = zapOptions[i];
-      if (!isFulfilledResult(result) || !isComposableStrategy(zapStrategies[i])) continue;
-      if (
-        result.value.some(
-          o => o.inputs.length === 1 && routingAddrs.has(o.inputs[0].address.toLowerCase())
-        )
-      ) {
-        return true;
-      }
-    }
-
-    return false;
+    return zapStrategies.some(
+      (s, i) => isFulfilledResult(zapOptions[i]) && isComposableStrategy(s)
+    );
   }
-
-  // Same-chain v2v withdraw gate — disabled along with the call site above.
-  // /**
-  //  * At least one of the page vault's composable strategies must be able to emit
-  //  * at least one of the chain's configured routing tokens as a single output.
-  //  */
-  // private anyComposableStrategyAcceptsAnyRoutingWithdraw(
-  //   helpers: ZapTransactHelpers,
-  //   zapStrategies: IStrategy[],
-  //   zapOptions: PromiseSettledResult<WithdrawOption[]>[]
-  // ): boolean {
-  //   const state = helpers.getState();
-  //   const routingTokens = getRoutingTokensForChain(helpers.vault.chainId, state);
-  //   if (!routingTokens.length) return false;
-  //
-  //   const vaultDepositAddr = helpers.vault.depositTokenAddress.toLowerCase();
-  //   const routingAddrs = new Set(routingTokens.map(t => t.address.toLowerCase()));
-  //
-  //   if (routingAddrs.has(vaultDepositAddr)) {
-  //     return zapStrategies.some(
-  //       (s, i) => isFulfilledResult(zapOptions[i]) && isComposableStrategy(s)
-  //     );
-  //   }
-  //
-  //   for (let i = 0; i < zapStrategies.length; i++) {
-  //     const result = zapOptions[i];
-  //     if (!isFulfilledResult(result) || !isComposableStrategy(zapStrategies[i])) continue;
-  //     if (
-  //       result.value.some(
-  //         o =>
-  //           o.wantedOutputs.length === 1 &&
-  //           routingAddrs.has(o.wantedOutputs[0].address.toLowerCase())
-  //       )
-  //     ) {
-  //       return true;
-  //     }
-  //   }
-  //
-  //   return false;
-  // }
 }
