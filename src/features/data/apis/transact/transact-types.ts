@@ -479,8 +479,8 @@ export type VaultToVaultSingleTokenDepositOption = ZapBaseDepositOption & {
   srcVaultId: VaultEntity['id'];
   /** Destination vault — always the page vault. */
   destVaultId: VaultEntity['id'];
-  /** Token used as the routing handoff between source and destination legs. */
-  routingToken: TokenEntity;
+  /** Tokens to quote as the handoff between the legs; a quote's option holds only the one it used. */
+  routingTokens: TokenErc20[];
 };
 
 /**
@@ -493,8 +493,8 @@ export type VaultToVaultSingleTokenWithdrawOption = ZapBaseWithdrawOption & {
   srcVaultId: VaultEntity['id'];
   /** Destination vault — the user's chosen target. */
   destVaultId: VaultEntity['id'];
-  /** Token used as the routing handoff between source and destination legs. */
-  routingToken: TokenEntity;
+  /** Tokens to quote as the handoff between the legs; a quote's option holds only the one it used. */
+  routingTokens: TokenErc20[];
 };
 
 export type DepositOption =
