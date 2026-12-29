@@ -184,6 +184,10 @@ export abstract class UniswapLikeStrategy<
     return this.canRouteAcrossLp(token);
   }
 
+  getRoutingTokens(): readonly TokenErc20[] {
+    return this.lpTokens;
+  }
+
   protected async canRouteAcrossLp(token: TokenEntity): Promise<boolean> {
     const tokensWithNativeWrapped = includeWrappedAndNative(this.tokens, this.wnative, this.native);
     // a pool token is only trivially routable when it can be half-swapped in the pool itself

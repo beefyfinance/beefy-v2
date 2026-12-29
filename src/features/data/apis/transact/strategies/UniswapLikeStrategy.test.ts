@@ -431,3 +431,11 @@ describe('UniswapLikeStrategy route eligibility for pool tokens', () => {
     expect(await strategy.canEmitTokenAsWithdraw(baseWeth)).toBe(true);
   });
 });
+
+describe('UniswapLikeStrategy routing tokens', () => {
+  it('declares the pool tokens, with native as its wrapped token', () => {
+    const { strategy } = makeStrategy('base', ['ETH', 'USDC'], baseLp);
+
+    expect(strategy.getRoutingTokens()).toEqual([baseWeth, baseUsdc]);
+  });
+});

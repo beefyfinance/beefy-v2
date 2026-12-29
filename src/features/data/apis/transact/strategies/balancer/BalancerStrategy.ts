@@ -1577,6 +1577,11 @@ class BalancerStrategyImpl implements IComposableStrategy<StrategyId> {
     return this.canRouteAcrossEitherEmissionPath(token);
   }
 
+  getRoutingTokens(): readonly TokenErc20[] {
+    const tokens = this.singleTokenOptions.length ? this.singleTokenOptions : this.allTokenOptions;
+    return tokens.filter(isTokenErc20);
+  }
+
   protected async canRouteAcrossEitherEmissionPath(token: TokenEntity): Promise<boolean> {
     if (this.singleTokenOptions.some(t => isTokenEqual(t, token))) return true;
     if (

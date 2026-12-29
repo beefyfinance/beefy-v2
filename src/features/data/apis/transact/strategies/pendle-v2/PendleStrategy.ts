@@ -16,6 +16,7 @@ import {
   isTokenErc20,
   isTokenNative,
   type TokenEntity,
+  type TokenErc20,
 } from '../../../../entities/token.ts';
 import { isStandardVault, type VaultStandard } from '../../../../entities/vault.ts';
 import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
@@ -1024,6 +1025,10 @@ class PendleStrategyImpl implements IComposableStrategy<StrategyId> {
 
   async canEmitTokenAsWithdraw(token: TokenEntity): Promise<boolean> {
     return this.canRouteTokenAcrossPool(token);
+  }
+
+  getRoutingTokens(): readonly TokenErc20[] {
+    return this.possibleTokens.filter(isTokenErc20);
   }
 
   protected async canRouteTokenAcrossPool(token: TokenEntity): Promise<boolean> {

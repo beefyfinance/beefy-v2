@@ -1,8 +1,10 @@
+import type BigNumber from 'bignumber.js';
 import type { Namespace, TFunction } from 'react-i18next';
-import { getRoutingTokensForChain } from '../../../../../../config/vault-to-vault/routing-tokens.ts';
+import { BIG_ZERO } from '../../../../../../helpers/big-number.ts';
+import { isFulfilledResult, isRejectedResult } from '../../../../../../helpers/promises.ts';
 import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
 import type { BoostPromoEntity } from '../../../../entities/promo.ts';
-import type { TokenEntity } from '../../../../entities/token.ts';
+import type { TokenEntity, TokenErc20 } from '../../../../entities/token.ts';
 import { isVaultWithReceipt, type VaultEntity } from '../../../../entities/vault.ts';
 import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
 import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
@@ -30,6 +32,7 @@ import {
   createQuoteId,
   createSelectionId,
   onlyOneInput,
+  onlyOneToken,
 } from '../../helpers/options.ts';
 import {
   calculatePriceImpact,
@@ -52,6 +55,7 @@ import {
 } from '../../transact-types.ts';
 import type { UserlessZapRequest } from '../../zap/types.ts';
 import { findBridgeTokenMin } from '../cross-chain/handlers/utils.ts';
+import { isSerializableError } from '../error.ts';
 import {
   type IZapStrategy,
   type IZapStrategyStatic,
@@ -76,6 +80,18 @@ type V2VQuoteBody = {
   srcHandlerQuote: SourceHandlerQuote;
   destHandlerQuote: DestHandlerQuote;
 };
+
+type V2VOption = VaultToVaultSingleTokenDepositOption | VaultToVaultSingleTokenWithdrawOption;
+type V2VRoute = { routingToken: TokenErc20; body: V2VQuoteBody };
+
+const totalOutput = ({ body }: V2VRoute): BigNumber =>
+  body.outputs.reduce((sum, output) => sum.plus(output.amount), BIG_ZERO);
+
+// a quote's option names the one route it took, so re-quoting it at confirm checks the route that executes
+const pinRoutingToken = <T extends V2VOption>(option: T, routingToken: TokenErc20): T => ({
+  ...option,
+  routingTokens: [routingToken],
+});
 
 class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
   public static readonly id = strategyId;
@@ -137,29 +153,20 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
     const walletAddress = selectWalletAddress(state);
     if (!walletAddress) return [];
 
-    const routingTokens = getRoutingTokensForChain(vault.chainId, state);
-    if (!routingTokens.length) return [];
-
     const depositToken = selectTokenByAddress(state, vault.chainId, vault.depositTokenAddress);
-    const results: VaultToVaultSingleTokenDepositOption[] = [];
+    const candidates = await enumerateSameChainSrcCandidates(vault.id, state, walletAddress);
 
-    for (const routingToken of routingTokens) {
-      const candidates = await enumerateSameChainSrcCandidates(
-        vault.id,
-        state,
-        walletAddress,
-        routingToken
+    return candidates.flatMap(candidate => {
+      const srcVault = selectVaultById(state, candidate.vaultId);
+      if (!srcVault || !('contractAddress' in srcVault)) return [];
+      const shareToken = selectTokenByAddress(state, candidate.chainId, srcVault.contractAddress);
+      const selectionId = createSelectionId(
+        candidate.chainId,
+        [shareToken],
+        `v2v:${candidate.vaultId}`
       );
-      for (const candidate of candidates) {
-        const srcVault = selectVaultById(state, candidate.vaultId);
-        if (!srcVault || !('contractAddress' in srcVault)) continue;
-        const shareToken = selectTokenByAddress(state, candidate.chainId, srcVault.contractAddress);
-        const selectionId = createSelectionId(
-          candidate.chainId,
-          [shareToken],
-          `v2v:${candidate.vaultId}:${routingToken.address.toLowerCase()}`
-        );
-        results.push({
+      return [
+        {
           id: createOptionId(strategyId, vault.id, selectionId, candidate.vaultId),
           strategyId,
           mode: TransactMode.Deposit,
@@ -172,40 +179,36 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
           wantedOutputs: [depositToken],
           srcVaultId: candidate.vaultId,
           destVaultId: vault.id,
-          routingToken,
-        });
-      }
-    }
-    return results;
+          routingTokens: candidate.routingTokens,
+        },
+      ];
+    });
   }
 
   async fetchWithdrawOptions(): Promise<VaultToVaultSingleTokenWithdrawOption[]> {
     // if (true) return []; // --- withdrawals are disabled for the time being
     const { vault, getState } = this.helpers;
     const state = getState();
-    const routingTokens = getRoutingTokensForChain(vault.chainId, state);
-    if (!routingTokens.length) return [];
     if (!isVaultWithReceipt(vault)) return [];
 
     const shareToken = selectTokenByAddress(state, vault.chainId, vault.receiptTokenAddress);
-    const results: VaultToVaultSingleTokenWithdrawOption[] = [];
+    const candidates = await enumerateSameChainDstCandidates(vault.id, state);
 
-    for (const routingToken of routingTokens) {
-      const candidates = await enumerateSameChainDstCandidates(vault.id, state, routingToken);
-      for (const candidate of candidates) {
-        const destVault = selectVaultById(state, candidate.vaultId);
-        if (!destVault || !('contractAddress' in destVault)) continue;
-        const destShareToken = selectTokenByAddress(
-          state,
-          candidate.chainId,
-          destVault.contractAddress
-        );
-        const selectionId = createSelectionId(
-          candidate.chainId,
-          [destShareToken],
-          `v2v-withdraw:${candidate.vaultId}:${routingToken.address.toLowerCase()}`
-        );
-        results.push({
+    return candidates.flatMap(candidate => {
+      const destVault = selectVaultById(state, candidate.vaultId);
+      if (!destVault || !('contractAddress' in destVault)) return [];
+      const destShareToken = selectTokenByAddress(
+        state,
+        candidate.chainId,
+        destVault.contractAddress
+      );
+      const selectionId = createSelectionId(
+        candidate.chainId,
+        [destShareToken],
+        `v2v-withdraw:${candidate.vaultId}`
+      );
+      return [
+        {
           id: createOptionId(strategyId, vault.id, selectionId, candidate.vaultId),
           strategyId,
           mode: TransactMode.Withdraw,
@@ -217,22 +220,50 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
           wantedOutputs: [destShareToken],
           srcVaultId: vault.id,
           destVaultId: candidate.vaultId,
-          routingToken,
-        });
-      }
-    }
-    return results;
+          routingTokens: candidate.routingTokens,
+        },
+      ];
+    });
   }
 
   // --- DIRECTION-AGNOSTIC CORE ---
 
-  private async quoteVaultToVault(
+  // every routing token of the option is quoted and the best destination output kept
+  private async quoteVaultToVault(input: InputTokenAmount, option: V2VOption): Promise<V2VRoute> {
+    const results = await Promise.allSettled(
+      option.routingTokens.map(async (routingToken): Promise<V2VRoute> => {
+        const route = { routingToken, body: await this.quoteVia(routingToken, input, option) };
+        const output = totalOutput(route);
+        if (!output.isFinite() || output.lte(BIG_ZERO)) {
+          throw new Error(`[v2v] Route via ${routingToken.symbol} quoted no output`);
+        }
+        return route;
+      })
+    );
+
+    const routes = results.filter(isFulfilledResult).map(result => result.value);
+    if (routes.length) {
+      return routes.reduce((best, route) =>
+        totalOutput(best).gte(totalOutput(route)) ? best : route
+      );
+    }
+
+    // prefer typed errors (e.g. CLM not calm / locked) so the UI shows its retry alert
+    const failures = results.filter(isRejectedResult).map(result => result.reason);
+    throw (
+      failures.find(isSerializableError) ??
+      failures[0] ??
+      new Error(`[v2v] No routing token between ${option.srcVaultId} and ${option.destVaultId}`)
+    );
+  }
+
+  private async quoteVia(
+    routingToken: TokenErc20,
     input: InputTokenAmount,
-    option: VaultToVaultSingleTokenDepositOption | VaultToVaultSingleTokenWithdrawOption
+    option: V2VOption
   ): Promise<V2VQuoteBody> {
     const state = this.helpers.getState();
     const slippage = selectTransactSlippage(state);
-    const { routingToken } = option;
 
     const srcCtx = this.makeSourceContext(routingToken, boostIdForLeg(option, 'source'));
     const destCtx = this.makeDestContext(routingToken, boostIdForLeg(option, 'dest'));
@@ -299,7 +330,7 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
     quote: VaultToVaultSingleTokenDepositQuote | VaultToVaultSingleTokenWithdrawQuote,
     t: TFunction<Namespace>
   ): Promise<Step> {
-    const { routingToken } = quote.option;
+    const routingToken = onlyOneToken(quote.option.routingTokens);
 
     const srcCtx = this.makeSourceContext(routingToken, boostIdForLeg(quote.option, 'source'));
     const destCtx = this.makeDestContext(routingToken, boostIdForLeg(quote.option, 'dest'));
@@ -361,11 +392,11 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
     inputs: InputTokenAmount[],
     option: VaultToVaultSingleTokenDepositOption
   ): Promise<VaultToVaultSingleTokenDepositQuote> {
-    const body = await this.quoteVaultToVault(onlyOneInput(inputs), option);
+    const { routingToken, body } = await this.quoteVaultToVault(onlyOneInput(inputs), option);
     return {
       id: createQuoteId(option.id),
       strategyId,
-      option,
+      option: pinRoutingToken(option, routingToken),
       inputs,
       ...body,
       steps: [...body.sourceSteps, ...body.destSteps, ...body.trailingSteps],
@@ -376,11 +407,11 @@ class VaultToVaultSingleTokenStrategyImpl implements IZapStrategy<StrategyId> {
     inputs: InputTokenAmount[],
     option: VaultToVaultSingleTokenWithdrawOption
   ): Promise<VaultToVaultSingleTokenWithdrawQuote> {
-    const body = await this.quoteVaultToVault(onlyOneInput(inputs), option);
+    const { routingToken, body } = await this.quoteVaultToVault(onlyOneInput(inputs), option);
     return {
       id: createQuoteId(option.id),
       strategyId,
-      option,
+      option: pinRoutingToken(option, routingToken),
       inputs,
       ...body,
       steps: [...body.sourceSteps, ...body.destSteps, ...body.trailingSteps],

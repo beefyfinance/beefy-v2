@@ -1,22 +1,28 @@
 import type BigNumber from 'bignumber.js';
+import type { Namespace, TFunction } from 'react-i18next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { TokenErc20 } from '../../../../entities/token.ts';
 import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
 import type * as FeeHelpers from '../../helpers/fee.ts';
 import type * as QuoteHelpers from '../../helpers/quotes.ts';
-import { baseWeth, bn, makeState } from '../../helpers/same-balance.test-helper.ts';
+import { baseUsdc, baseWeth, bn, makeState } from '../../helpers/same-balance.test-helper.ts';
 import type {
   TokenAmount,
   VaultToVaultSingleTokenDepositOption,
   VaultToVaultSingleTokenWithdrawOption,
 } from '../../transact-types.ts';
+import { QuoteCowcentratedNotCalmError } from '../error.ts';
 import type { ZapTransactHelpers } from '../IStrategy.ts';
 import { VaultToVaultSingleTokenStrategy } from './VaultToVaultSingleTokenStrategy.ts';
 
-const { src, dest, fee } = vi.hoisted(() => ({
-  src: { fetchQuote: vi.fn() },
-  dest: { fetchQuote: vi.fn() },
+const { src, dest, fee, zapExecuteOrder } = vi.hoisted(() => ({
+  src: { fetchQuote: vi.fn(), fetchZapSteps: vi.fn() },
+  dest: { fetchQuote: vi.fn(), fetchZapSteps: vi.fn() },
   fee: { resolveZapFee: vi.fn() },
+  zapExecuteOrder: vi.fn(),
 }));
+
+vi.mock('../../../../actions/wallet/zap.ts', () => ({ zapExecuteOrder }));
 
 vi.mock('../../handlers/vault/VaultSourceHandler.ts', () => ({
   VaultSourceHandler: vi.fn(function VaultSourceHandler() {
@@ -43,7 +49,9 @@ vi.mock('../../helpers/quotes.ts', async importOriginal => ({
 }));
 
 const state = makeState({ ui: { transact: { swapSlippage: 0.01 } } });
-Object.assign(state.entities.tokens, { prices: { byOracleId: { WETH: bn('1') } } });
+Object.assign(state.entities.tokens, {
+  prices: { byOracleId: { WETH: bn('1'), USDC: bn('1') } },
+});
 
 const helpers = {
   vault: { id: 'dest', chainId: 'base' },
@@ -54,7 +62,7 @@ const option = {
   mode: TransactMode.Deposit,
   srcVaultId: 'src',
   destVaultId: 'dest',
-  routingToken: baseWeth,
+  routingTokens: [baseWeth],
 } as unknown as VaultToVaultSingleTokenDepositOption;
 const strategy = new VaultToVaultSingleTokenStrategy(
   { strategyId: 'vault-to-vault-single-token' },
@@ -150,5 +158,160 @@ describe('VaultToVaultSingleTokenStrategy boost', () => {
 
     expect(src.fetchQuote.mock.calls[0][1]).toMatchObject({ boostId: 'moo_dest-boost' });
     expect(dest.fetchQuote.mock.calls[0][1]).toMatchObject({ boostId: undefined });
+  });
+});
+
+describe('VaultToVaultSingleTokenStrategy routing token', () => {
+  const input = { token: baseWeth, amount: bn('10'), max: false };
+  const viaUsdcOrWeth = { ...option, routingTokens: [baseUsdc, baseWeth] };
+  const quotedVia = () =>
+    src.fetchQuote.mock.calls.map(([, ctx]) => (ctx as { outputToken: TokenErc20 }).outputToken);
+  // shares the destination returns per token it is handed, by which token that is
+  const destReturns = (rate: (token: TokenErc20) => number) =>
+    dest.fetchQuote.mockImplementation(
+      async (amount: BigNumber, ctx: { inputToken: TokenErc20 }) => ({
+        outputs: [{ token: baseWeth, amount: amount.times(rate(ctx.inputToken)) }],
+        returned: [],
+        destSteps: [],
+      })
+    );
+  const sourceFailsVia = (failure: (token: TokenErc20) => unknown) =>
+    src.fetchQuote.mockImplementation(async (_input: unknown, ctx: { outputToken: TokenErc20 }) => {
+      const error = failure(ctx.outputToken);
+      if (error) throw error;
+      return {
+        outputAmount: bn('10'),
+        returned: [],
+        sourceSteps: [],
+        allowances: [],
+        slippageAppliesToOutput: true,
+      };
+    });
+
+  it('quotes every routing token and pins the one with the best destination output', async () => {
+    destReturns(token => (token === baseUsdc ? 2 : 1));
+
+    const q = await strategy.fetchDepositQuote([input], viaUsdcOrWeth);
+
+    expect(quotedVia()).toEqual([baseUsdc, baseWeth]);
+    expect(q.option.routingTokens).toEqual([baseUsdc]);
+    expect(q.option.id).toBe(viaUsdcOrWeth.id);
+    // the discovery option still lists every candidate for the next refresh
+    expect(viaUsdcOrWeth.routingTokens).toEqual([baseUsdc, baseWeth]);
+  });
+
+  it('keeps the chain token when it gives more than the pair token', async () => {
+    destReturns(token => (token === baseWeth ? 2 : 1));
+
+    const q = await strategy.fetchDepositQuote([input], viaUsdcOrWeth);
+
+    expect(q.option.routingTokens).toEqual([baseWeth]);
+  });
+
+  it('re-quotes only the pinned token, as the confirm step does with the quote option', async () => {
+    destReturns(token => (token === baseUsdc ? 2 : 1));
+    const q = await strategy.fetchDepositQuote([input], viaUsdcOrWeth);
+    src.fetchQuote.mockClear();
+    destReturns(token => (token === baseWeth ? 2 : 1));
+
+    const requote = await strategy.fetchDepositQuote([input], q.option);
+
+    expect(quotedVia()).toEqual([baseUsdc]);
+    expect(requote.option.routingTokens).toEqual([baseUsdc]);
+  });
+
+  it('uses the token that can be quoted when the other cannot', async () => {
+    sourceFailsVia(token => token === baseUsdc && new Error('no route'));
+
+    const q = await strategy.fetchDepositQuote([input], viaUsdcOrWeth);
+
+    expect(q.option.routingTokens).toEqual([baseWeth]);
+  });
+
+  it('treats a route that returns nothing as failed', async () => {
+    destReturns(token => (token === baseUsdc ? 0 : 1));
+
+    const q = await strategy.fetchDepositQuote([input], viaUsdcOrWeth);
+
+    expect(q.option.routingTokens).toEqual([baseWeth]);
+  });
+
+  it('fails when every route returns nothing or an invalid amount', async () => {
+    destReturns(token => (token === baseUsdc ? 0 : Number.NaN));
+
+    await expect(strategy.fetchDepositQuote([input], viaUsdcOrWeth)).rejects.toThrow(
+      'quoted no output'
+    );
+  });
+
+  it('surfaces the typed error when no route can be quoted', async () => {
+    const typed = new QuoteCowcentratedNotCalmError('deposit');
+    sourceFailsVia(token => (token === baseWeth ? typed : new Error('no route')));
+
+    await expect(strategy.fetchDepositQuote([input], viaUsdcOrWeth)).rejects.toBe(typed);
+  });
+});
+
+describe('VaultToVaultSingleTokenStrategy step', () => {
+  const input = { token: baseWeth, amount: bn('10'), max: false };
+  const t = ((key: string) => key) as unknown as TFunction<Namespace>;
+  const feeRecipient = '0x000000000000000000000000000000000000fee5';
+
+  beforeEach(() => {
+    const handlerQuote = (token: TokenErc20) => ({
+      outputAmount: bn('10'),
+      returned: [],
+      sourceSteps: [],
+      allowances: [],
+      dustTokens: [],
+      slippageAppliesToOutput: true,
+      state: { token },
+    });
+    src.fetchQuote.mockImplementation(async (_input: unknown, ctx: { outputToken: TokenErc20 }) => {
+      if (ctx.outputToken === baseUsdc) throw new Error('no route');
+      return handlerQuote(ctx.outputToken);
+    });
+    dest.fetchQuote.mockImplementation(async (amount: BigNumber) => ({
+      outputs: [{ token: baseWeth, amount }],
+      returned: [],
+      destSteps: [],
+      dustTokens: [],
+    }));
+    fee.resolveZapFee.mockReturnValue({
+      step: { type: 'fee', netAmount: bn('9.995'), recipient: feeRecipient, bps: 5 },
+    });
+    src.fetchZapSteps
+      .mockReset()
+      .mockImplementation(async (_quote: unknown, ctx: { outputToken: TokenErc20 }) => ({
+        zapSteps: [],
+        orderInputs: [],
+        orderOutputs: [{ token: ctx.outputToken.address, minOutputAmount: '10000000000000000000' }],
+      }));
+    dest.fetchZapSteps
+      .mockReset()
+      .mockResolvedValue({ zapSteps: [], orderOutputs: [], expectedTokens: [] });
+    zapExecuteOrder.mockReset();
+  });
+
+  it('builds both legs and the fee transfer on the pinned token, not the first one listed', async () => {
+    const q = await strategy.fetchDepositQuote([input], {
+      ...option,
+      routingTokens: [baseUsdc, baseWeth],
+    });
+
+    await strategy.fetchDepositStep(q, t);
+
+    expect(src.fetchZapSteps.mock.calls[0][1]).toMatchObject({ outputToken: baseWeth });
+    expect(dest.fetchZapSteps.mock.calls[0][1]).toMatchObject({ inputToken: baseWeth });
+    const [, zapRequest] = zapExecuteOrder.mock.calls[0];
+    expect(zapRequest.steps).toHaveLength(1);
+    expect(zapRequest.steps[0].target).toBe(baseWeth.address);
+  });
+
+  it('refuses a quote whose option is not pinned to one token', async () => {
+    const q = await strategy.fetchDepositQuote([input], option);
+    const unpinned = { ...q, option: { ...q.option, routingTokens: [baseWeth, baseUsdc] } };
+
+    await expect(strategy.fetchDepositStep(unpinned, t)).rejects.toThrow('Invalid token count');
   });
 });

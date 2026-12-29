@@ -2,7 +2,12 @@ import { uniqBy } from 'lodash-es';
 import type { Namespace, TFunction } from 'react-i18next';
 import { BIG_ZERO, fromWei, toWeiString } from '../../../../../../helpers/big-number.ts';
 import { zapExecuteOrder } from '../../../../actions/wallet/zap.ts';
-import { isTokenEqual, isTokenErc20, type TokenEntity } from '../../../../entities/token.ts';
+import {
+  isTokenEqual,
+  isTokenErc20,
+  type TokenEntity,
+  type TokenErc20,
+} from '../../../../entities/token.ts';
 import { isStandardVault, type VaultStandard } from '../../../../entities/vault.ts';
 import type { Step } from '../../../../reducers/wallet/stepper-types.ts';
 import { TransactMode } from '../../../../reducers/wallet/transact-types.ts';
@@ -76,6 +81,11 @@ class VaultIdentityStrategyImpl implements IComposableStrategy<StrategyId> {
 
   async canEmitTokenAsWithdraw(token: TokenEntity): Promise<boolean> {
     return isTokenEqual(token, this.vaultType.depositToken);
+  }
+
+  getRoutingTokens(): readonly TokenErc20[] {
+    const { depositToken } = this.vaultType;
+    return isTokenErc20(depositToken) ? [depositToken] : [];
   }
 
   async fetchDepositOptions(): Promise<VaultIdentityDepositOption[]> {

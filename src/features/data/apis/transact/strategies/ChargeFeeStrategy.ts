@@ -1,7 +1,7 @@
 import type { Namespace, TFunction } from 'react-i18next';
 import { toWeiString } from '../../../../../helpers/big-number.ts';
 import { zapExecuteOrder } from '../../../actions/wallet/zap.ts';
-import { isTokenEqual, type TokenEntity } from '../../../entities/token.ts';
+import { isTokenEqual, type TokenEntity, type TokenErc20 } from '../../../entities/token.ts';
 import type { Step } from '../../../reducers/wallet/stepper-types.ts';
 import { selectTransactSlippage } from '../../../selectors/transact.ts';
 import type { BeefyThunk } from '../../../store/types.ts';
@@ -77,6 +77,10 @@ export class ChargeFeeStrategy<TId extends ZapStrategyId = ZapStrategyId>
 
   canEmitTokenAsWithdraw(token: TokenEntity): Promise<boolean> {
     return this.inner.canEmitTokenAsWithdraw(token);
+  }
+
+  getRoutingTokens(): readonly TokenErc20[] {
+    return this.inner.getRoutingTokens();
   }
 
   async fetchDepositQuote(
